@@ -1,6 +1,4 @@
-=======
-Freezer
-=======
+======== Freezer ========
 
 Freezer is a Python tool that helps you to automate the data backup and
 restore process.
@@ -41,30 +39,22 @@ Install required packages
 Ubuntu / Debian
 ---------------
 
-Swift client and Keystone client::
+Swift client and Keystone client:: $ sudo apt-get install -y
+python-swiftclient python-keystoneclient
 
-    $ sudo apt-get install -y python-swiftclient python-keystoneclient
+MongoDB backup:: $ sudo apt-get install -y python-pymongo
 
-MongoDB backup::
+MySQL backup:: $ sudo apt-get install -y python-mysqldb
 
-    $ sudo apt-get install -y python-pymongo
-
-MySQL backup::
-
-    $ sudo apt-get install -y python-mysqldb
-
-Freezer installation from Python package repo::
-
-    $ sudo pip install freezer 
-
-OR::
-
-    $ sudo easy\_install freezer
+Freezer installation from Python package repo:: $ sudo pip install
+freezer OR $ sudo easy_install freezer
 
 The basic Swift account configuration is needed to use freezer. Make
 sure python-swiftclient is installed.
 
 Also the following ENV var are needed you can put them in ~/.bashrc::
+
+::
 
     export OS_REGION_NAME=region-a.geo-1
     export OS_TENANT_ID=<account tenant>
@@ -73,10 +63,12 @@ Also the following ENV var are needed you can put them in ~/.bashrc::
     export OS_USERNAME=automationbackup
     export OS_TENANT_NAME=automationbackup
 
-    $ source ~/.barshrc
+    $ source ~/.bashrc
 
 Let's say you have a container called foobar-contaienr, by executing
 "swift list" you should see something like::
+
+::
 
     $ swift list
     foobar-container-2
@@ -96,8 +88,10 @@ Backup
 
 The most simple backup execution is a direct file system backup::
 
-    $ sudo freezerc --file-to-backup /data/dir/to/backup
-    --container new-data-backup --backup-name my-backup-name
+::
+
+    $ sudo freezerc --file-to-backup /data/dir/to/backup --container new-data-backup \
+        --backup-name my-backup-name
 
 By default --mode fs is set. The command would generate a compressed tar
 gzip file of the directory /data/dir/to/backup. The generated file will
@@ -107,16 +101,20 @@ new-data-backup, with backup name my-backup-name
 Now check if your backup is executing correctly looking at
 /var/log/freezer.log
 
-Execute a MongoDB backup using lvm snapshot:
+Execute a MongoDB backup using lvm snapshot::
 
 We need to check before on which volume group and logical volume our
 mongo data is. These information can be obtained as per following::
+
+::
 
     $ mount
     [...]
 
 Once we know the volume where our mongo data is mounted on, we can get
 the volume group and logical volume info::
+
+::
 
     $ sudo vgdisplay
     [...]
@@ -126,8 +124,10 @@ the volume group and logical volume info::
 We assume our mongo volume is "/dev/mongo/mongolv" and the volume group
 is "mongo"::
 
-    $ sudo freezerc --lvm-srcvol /dev/mongo/mongolv --lvm-dirmount /var/lib/snapshot-backup
-    --lvm-volgroup mongo --file-to-backup /var/lib/snapshot-backup/mongod_ops2
+::
+
+    $ sudo freezerc --lvm-srcvol /dev/mongo/mongolv --lvm-dirmount /var/lib/snapshot-backup \
+    --lvm-volgroup mongo --file-to-backup /var/lib/snapshot-backup/mongod_ops2 \
     --container mongodb-backup-prod --exclude "*.lock" --mode mongo --backup-name mongod-ops2
 
 Now freezerc create a lvm snapshot of the volume /dev/mongo/mongolv. If
@@ -136,31 +136,26 @@ The snap vol will be mounted automatically on /var/lib/snapshot-backup
 and the backup meta and segments will be upload in the container
 mongodb-backup-prod with the namemongod-ops2.
 
-Execute a file system backup using lvm snapshot::
-
-    $ sudo freezerc --lvm-srcvol /dev/jenkins/jenkins-home --lvm-dirmount
-    /var/snapshot-backup --lvm-volgroup jenkins
-    --file-to-backup /var/snapshot-backup --container jenkins-backup-prod
-    --exclude "\*.lock" --mode fs --backup-name jenkins-ops2
+Execute a file system backup using lvm snapshot:: $ sudo freezerc
+--lvm-srcvol /dev/jenkins/jenkins-home --lvm-dirmount
+/var/snapshot-backup
+ --lvm-volgroup jenkins --file-to-backup /var/snapshot-backup
+ --container jenkins-backup-prod --exclude "\*.lock" --mode fs
+--backup-name jenkins-ops2
 
 MySQL backup require a basic configuration file. The following is an
-example of the config::
-
-    $ sudo cat /root/.freezer/db.conf
-    host = your.mysql.host.ip
-    user = backup 
-    password = userpassword
+example of the config:: $ sudo cat /root/.freezer/db.conf host =
+your.mysql.host.ip user = backup password =
 
 Every listed option is mandatory. There's no need to stop the mysql
 service before the backup execution.
 
-Execute a MySQL backup using lvm snapshot::
-
-    $ sudo freezerc --lvm-srcvol /dev/mysqlvg/mysqlvol 
-    --lvm-dirmount /var/snapshot-backup
-    --lvm-volgroup mysqlvg --file-to-backup /var/snapshot-backup
-    --mysql-conf /root/.freezer/freezer-mysql.conf--container
-    mysql-backup-prod --mode mysql --backup-name mysql-ops002
+Execute a MySQL backup using lvm snapshot:: $ sudo freezerc --lvm-srcvol
+/dev/mysqlvg/mysqlvol --lvm-dirmount /var/snapshot-backup
+ --lvm-volgroup mysqlvg --file-to-backup /var/snapshot-backup
+ --mysql-conf /root/.freezer/freezer-mysql.conf--container
+mysql-backup-prod
+ --mode mysql --backup-name mysql-ops002
 
 All the freezerc activities are logged into /var/log/freezer.log.
 
@@ -172,39 +167,29 @@ write or read data should be stopped.
 
 There are 3 main options that need to be set for data restore
 
-File System Restore:
+File System Restore:: Execute a file system restore of the backup name
+adminui.git:: $ sudo freezerc --container foobar-container-2
+--backup-name adminui.git
+ --restore-from-host git-HP-DL380-host-001 --restore-abs-path
+/home/git/repositories/adminui.git/
+ --restore-from-date "23-05-2014T23:23:23"
 
-Execute a file system restore of the backup name
-adminui.git::
+MySQL restore:: Execute a MySQL restore of the backup name holly-mysql.
+Let's stop mysql service first:: $ sudo service mysql stop
 
-    $ sudo freezerc --container foobar-container-2
-    --backup-name adminui.git
-    --restore-from-host git-HP-DL380-host-001 --restore-abs-path
-    /home/git/repositories/adminui.git/
-    --restore-from-date "23-05-2014T23:23:23"
+Execute Restore:: $ sudo freezerc --container foobar-container-2
+--backup-name mysq-prod
+ --restore-from-host db-HP-DL380-host-001 --restore-abs-path
+/var/lib/mysql
+ --restore-from-date "23-05-2014T23:23:23"
 
-MySQL restore:
+And finally restart mysql:: $ sudo service mysql start
 
-Execute a MySQL restore of the backup name holly-mysql.
-Let's stop mysql service first::
-
-    $ sudo service mysql stop
-
-Execute Restore::
-
-    $ sudo freezerc --container foobar-container-2
-    --backup-name mysq-prod --restore-from-host db-HP-DL380-host-001
-    --restore-abs-path /var/lib/mysql --restore-from-date "23-05-2014T23:23:23"
-
-And finally restart mysql::
-
-    $ sudo service mysql start
-
-Execute a MongoDB restore of the backup name mongobigdata::
-
-    $ sudo freezerc --container foobar-container-2 --backup-name mongobigdata
-     --restore-from-host db-HP-DL380-host-001 --restore-abs-path
-    /var/lib/mongo --restore-from-date "23-05-2014T23:23:23"
+Execute a MongoDB restore of the backup name mongobigdata:: $ sudo
+freezerc --container foobar-container-2 --backup-name mongobigdata
+ --restore-from-host db-HP-DL380-host-001 --restore-abs-path
+/var/lib/mongo
+ --restore-from-date "23-05-2014T23:23:23"
 
 Architecture
 ============
@@ -267,6 +252,8 @@ following basic logic happens when Freezer execute:
    previous Freezer execution.
 
 The following is what the Swift Manifest looks like::
+
+::
 
     {
         'X-Object-Meta-Encrypt-Data': 'Yes',
