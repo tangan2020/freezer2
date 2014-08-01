@@ -47,7 +47,7 @@ MongoDB backup:: $ sudo apt-get install -y python-pymongo
 MySQL backup:: $ sudo apt-get install -y python-mysqldb
 
 Freezer installation from Python package repo:: $ sudo pip install
-freezer OR $ sudo easy\_install freezer
+freezer OR $ sudo easy_install freezer
 
 The basic Swift account configuration is needed to use freezer. Make
 sure python-swiftclient is installed.
@@ -63,7 +63,7 @@ Also the following ENV var are needed you can put them in ~/.bashrc::
     export OS_USERNAME=automationbackup
     export OS_TENANT_NAME=automationbackup
 
-    $ source ~/.barshrc
+    $ source ~/.bashrc
 
 Let's say you have a container called foobar-contaienr, by executing
 "swift list" you should see something like::
