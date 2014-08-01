@@ -74,6 +74,6 @@ setup(
         'python-keystoneclient>=0.8.0',
         'argparse>=1.2.1'],
     extras_require={
-        'testing': ['pytest'],
+        'testing': ['pytest', 'flake8'],
     }
 )
