@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "baada198_3cb88b11",
+        "filename": "README.rst",
+        "patchSetId": 10
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 11151
+      },
+      "writtenOn": "2014-08-02T00:06:40Z",
+      "side": 1,
+      "message": "Not correct. Previous version is the right one",
+      "revId": "9888da276e5c7a15e576e5260aff9470b5057ec1",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "baada198_fc48d32f",
+        "filename": "README.rst",
+        "patchSetId": 10
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 11151
+      },
+      "writtenOn": "2014-08-02T00:06:40Z",
+      "side": 1,
+      "message": "Not sure if this colon make sense here. Previous README.rst make more sense.",
+      "revId": "9888da276e5c7a15e576e5260aff9470b5057ec1",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
