@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "baada198_5657285a",
+        "filename": "freezer/arguments.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 11151
+      },
+      "writtenOn": "2014-08-07T16:26:17Z",
+      "side": 1,
+      "message": "\\ at end of line is not pythonic. Need to use \"\" for multiline",
+      "revId": "7aa772bd886aa017c331a21f4892bea0e771adb5",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "baada198_b61de4c1",
+        "filename": "freezer/swift.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 11151
+      },
+      "writtenOn": "2014-08-07T16:26:17Z",
+      "side": 1,
+      "message": "same error message is repeated in both locations, this should be:\n\nerr_msg \u003d \u0027[*] Error: add_object: {0}\u0027.format(error)\n\nand then use err_mesg on both logging and Exception.",
+      "revId": "7aa772bd886aa017c331a21f4892bea0e771adb5",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "baada198_162850ed",
+        "filename": "freezer/utils.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 537,
+      "author": {
+        "id": 11151
+      },
+      "writtenOn": "2014-08-07T16:26:17Z",
+      "side": 1,
+      "message": "\"existant\" doesn\u0027t not exist in english :). the right sentence would \"Error: provided path does not exist\".",
+      "revId": "7aa772bd886aa017c331a21f4892bea0e771adb5",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
