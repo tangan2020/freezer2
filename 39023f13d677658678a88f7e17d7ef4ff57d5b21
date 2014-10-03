@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "baa201ad_ac1c8a78",
+        "filename": "freezer/tar.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 11151
+      },
+      "writtenOn": "2014-10-03T10:40:18Z",
+      "side": 1,
+      "message": "(\"%08d\" % file_chunk_index) needs to be added also here, otherwise the last segment will not be correctly ordered",
+      "revId": "39023f13d677658678a88f7e17d7ef4ff57d5b21",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
