@@ -16,6 +16,24 @@
       "revId": "39023f13d677658678a88f7e17d7ef4ff57d5b21",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "baa201ad_879cffc1",
+        "filename": "freezer/tar.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 6550
+      },
+      "writtenOn": "2014-10-03T10:46:46Z",
+      "side": 1,
+      "message": "good catch!",
+      "parentUuid": "baa201ad_ac1c8a78",
+      "revId": "39023f13d677658678a88f7e17d7ef4ff57d5b21",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
     }
   ]
 }
