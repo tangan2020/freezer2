@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "baa201ad_a5b398e7",
+        "filename": "freezer/arguments.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1054
+      },
+      "writtenOn": "2014-10-06T13:25:20Z",
+      "side": 1,
+      "message": "Does pkg_resources not work particularly well?",
+      "revId": "f2ee7e9bd8fb2fd483f964cd83482914d448ef20",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "baa201ad_50bc68dc",
+        "filename": "freezer/tar.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1054
+      },
+      "writtenOn": "2014-10-06T13:25:20Z",
+      "side": 1,
+      "message": "Should this be controlled by two options? or possibly by allowing arguments to the \u0027dereference\u0027 option to freezer?\n\ni.e. one of [\u0027none\u0027, \u0027soft\u0027, \u0027hard\u0027, \u0027all\u0027]\n\nPick a sensible default and leave it to the user to override. Allowing for \u0027none\u0027 would be useful for scripts to ensure the correct behaviour by overriding any earlier options.",
+      "revId": "f2ee7e9bd8fb2fd483f964cd83482914d448ef20",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "baa201ad_a5eab8a9",
+        "filename": "requirements.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1054
+      },
+      "writtenOn": "2014-10-06T13:25:20Z",
+      "side": 1,
+      "message": "Isn\u0027t argparse still required?",
+      "revId": "f2ee7e9bd8fb2fd483f964cd83482914d448ef20",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "baa201ad_452d8cfd",
+        "filename": "requirements.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1054
+      },
+      "writtenOn": "2014-10-06T13:25:20Z",
+      "side": 1,
+      "message": "Isn\u0027t this a bit of a circular dependency? This file is used by pip, which means you already need pip installed for this file to be usable?",
+      "revId": "f2ee7e9bd8fb2fd483f964cd83482914d448ef20",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "baa201ad_858134c5",
+        "filename": "setup.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1054
+      },
+      "writtenOn": "2014-10-06T13:25:20Z",
+      "side": 1,
+      "message": "Suggest converting to pbr, install_requires and extra_requires will be gotten directly from the contents of the requirements.txt and test-requirements.txt which means you only have to maintain this info in one place.",
+      "revId": "f2ee7e9bd8fb2fd483f964cd83482914d448ef20",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
