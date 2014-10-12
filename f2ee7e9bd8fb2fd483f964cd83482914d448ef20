@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "baa201ad_cb949146",
+        "filename": "freezer/arguments.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 11151
+      },
+      "writtenOn": "2014-10-12T18:03:02Z",
+      "side": 1,
+      "message": "Unfortunately, sometimes not. In our operational environment happened that pkg_sources raised an exception while freezerc was in execution, because some dependency was failing, but the dependency was installed and importable. We need to investigate more on this, but as this is a blocker for the program execution, for now unfortuntately we have to use just a plain string in version on this case. This most probably will be fixed in the near future.",
+      "parentUuid": "baa201ad_a5b398e7",
+      "revId": "f2ee7e9bd8fb2fd483f964cd83482914d448ef20",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "baa201ad_50bc68dc",
         "filename": "freezer/tar.py",
         "patchSetId": 1
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "baa201ad_eb8f952c",
+        "filename": "freezer/tar.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 11151
+      },
+      "writtenOn": "2014-10-12T18:03:02Z",
+      "side": 1,
+      "message": "You are absolutely right. Will do in the next patch set of this same commit. Thanks.",
+      "parentUuid": "baa201ad_50bc68dc",
+      "revId": "f2ee7e9bd8fb2fd483f964cd83482914d448ef20",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "baa201ad_a5eab8a9",
         "filename": "requirements.txt",
         "patchSetId": 1
@@ -47,6 +83,24 @@
       "writtenOn": "2014-10-06T13:25:20Z",
       "side": 1,
       "message": "Isn\u0027t argparse still required?",
+      "revId": "f2ee7e9bd8fb2fd483f964cd83482914d448ef20",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "baa201ad_2b9a7d6e",
+        "filename": "requirements.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 11151
+      },
+      "writtenOn": "2014-10-12T18:03:02Z",
+      "side": 1,
+      "message": "Looks like now argparse dependency is satisfied as dependency of one of the other modole installed by python-swiftclient or python-keystoneclient, but I need to investiagate more on this.\n\nThe issue I have here is: \n\nIf I execute freezer with python26, argparse goes fine, but if I try to install argparse with python2.7 (argparse is already included in the standard library in 2.7) is fails. Right now honestly, I don\u0027t know how to fix this (i.e. have setup.py or pbr to have certain package as requirement with python2.7 and different package on 2.6. I need to understand how to do this, thanks.",
+      "parentUuid": "baa201ad_a5eab8a9",
       "revId": "f2ee7e9bd8fb2fd483f964cd83482914d448ef20",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
@@ -81,6 +135,24 @@
       "writtenOn": "2014-10-06T13:25:20Z",
       "side": 1,
       "message": "Suggest converting to pbr, install_requires and extra_requires will be gotten directly from the contents of the requirements.txt and test-requirements.txt which means you only have to maintain this info in one place.",
+      "revId": "f2ee7e9bd8fb2fd483f964cd83482914d448ef20",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "baa201ad_ab858d08",
+        "filename": "setup.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 11151
+      },
+      "writtenOn": "2014-10-12T18:03:02Z",
+      "side": 1,
+      "message": "Yes. I\u0027ll do my best to include it on this same commit. Otherwise it will be converted to pbr as soon as possible. Thanks.",
+      "parentUuid": "baa201ad_858134c5",
       "revId": "f2ee7e9bd8fb2fd483f964cd83482914d448ef20",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
