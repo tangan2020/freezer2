@@ -124,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "baa201ad_cba2d199",
+        "filename": "requirements.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 11151
+      },
+      "writtenOn": "2014-10-12T18:08:50Z",
+      "side": 1,
+      "message": "If you install freezer with pip, for sure you are absolutely right.. In our operational environment python-pip wasn\u0027t available, as the python modeules are installed as debian packages. so the dependencies were failing, even by adding all the deps of the modules, that\u0027s why I\u0027m adding it on requiremens.txt. I\u0027m a bit confused if in this cases would be better to add a module as dependency or not. May be worth an out ot band conversation about this. Thanks.",
+      "parentUuid": "baa201ad_452d8cfd",
+      "revId": "f2ee7e9bd8fb2fd483f964cd83482914d448ef20",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "baa201ad_858134c5",
         "filename": "setup.py",
         "patchSetId": 1
