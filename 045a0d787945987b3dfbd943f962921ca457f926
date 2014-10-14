@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "baa201ad_d5379fae",
+        "filename": "requirements.txt",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 6780
+      },
+      "writtenOn": "2014-10-14T10:50:42Z",
+      "side": 1,
+      "message": "typo?",
+      "revId": "045a0d787945987b3dfbd943f962921ca457f926",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
