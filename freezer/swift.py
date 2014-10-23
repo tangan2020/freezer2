@@ -394,6 +394,9 @@ def object_to_stream(backup_opt_dict, write_pipe, obj_name):
     # exists by removing it before
     for obj_chunk in sw_connector.get_object(
             backup_opt_dict.container, obj_name,
-            resp_chunk_size=backup_opt_dict.max_seg_size)[1]:
+            resp_chunk_size=65536)[1]:
 
         write_pipe.send(obj_chunk)
+
+    time.sleep(5)
+    write_pipe.send(False)
