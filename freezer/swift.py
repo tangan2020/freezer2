@@ -386,6 +386,8 @@ def object_to_stream(backup_opt_dict, write_pipe, obj_name):
             arguments: {0}'.format(','.join(required_list)))
         raise ValueError
 
+    resp_chunk_size = 65536
+
     sw_connector = backup_opt_dict.sw_connector
     logging.info('[*] Downloading data stream...')
 
@@ -394,6 +396,15 @@ def object_to_stream(backup_opt_dict, write_pipe, obj_name):
     # exists by removing it before
     for obj_chunk in sw_connector.get_object(
             backup_opt_dict.container, obj_name,
-            resp_chunk_size=backup_opt_dict.max_seg_size)[1]:
+            resp_chunk_size=resp_chunk_size)[1]:
 
         write_pipe.send(obj_chunk)
+
+    # Check if there's still data in the pipe. If the pipe
+    # is empty, False is send in the pipe so the loop will be
+    # interrupted in the other side.
+    while True:
+        if not write_pipe.poll():
+            write_pipe.send(False)
+            break
+        time.sleep(5)

@@ -150,15 +150,3 @@ def restore_fs_sort_obj(backup_opt_dict):
 
         process_stream.join()
         tar_stream.join()
-
-    logging.info(
-        '[*] Restore execution successfully finished for backup name {0}, \
-            from container {1}, into directory {2}'.format(
-            backup_opt_dict.backup_name, backup_opt_dict.container,
-            backup_opt_dict.restore_abs_path))
-
-    logging.info(
-        '[*] Restore execution successfully executed for backup name {0}, \
-            from container {1}, into directory {2}'.format(
-            backup_opt_dict.backup_name, backup_opt_dict.container,
-            backup_opt_dict.restore_abs_path))
