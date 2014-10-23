@@ -68,15 +68,27 @@ def tar_restore(backup_opt_dict, read_pipe):
     # Start loop reading the pipe and pass the data to the tar std input
     while True:
         data_stream = read_pipe.recv()
-        tar_cmd_proc.stdin.write(data_stream)
-        if len(data_stream) < int(backup_opt_dict.max_seg_size):
+        if data_stream is False:
             break
+        tar_cmd_proc.stdin.write(data_stream)
 
     tar_err = tar_cmd_proc.communicate()[1]
 
     if 'error' in tar_err.lower():
-        logging.critical('[*] Restore error: {0}'.format(tar_err))
-        raise Exception
+        logging.exception('[*] Restore error: {0}'.format(tar_err))
+        raise Exception(tar_err)
+    else:
+        logging.info(
+            '[*] Restore execution successfully finished for backup name {0}, \
+                from container {1}, into directory {2}'.format(
+                backup_opt_dict.backup_name, backup_opt_dict.container,
+                backup_opt_dict.restore_abs_path))
+
+        logging.info(
+            '[*] Restore execution successfully executed for backup name {0}, \
+                from container {1}, into directory {2}'.format(
+                backup_opt_dict.backup_name, backup_opt_dict.container,
+                backup_opt_dict.restore_abs_path))
 
 
 def tar_incremental(
