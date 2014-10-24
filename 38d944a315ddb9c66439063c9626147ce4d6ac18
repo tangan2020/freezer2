@@ -33,6 +33,23 @@
       "revId": "38d944a315ddb9c66439063c9626147ce4d6ac18",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9aa7fdbe_958080f8",
+        "filename": "freezer/tar.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 6780
+      },
+      "writtenOn": "2014-10-24T13:48:06Z",
+      "side": 1,
+      "message": "Seems like a duplicated log entry",
+      "revId": "38d944a315ddb9c66439063c9626147ce4d6ac18",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
     }
   ]
 }
