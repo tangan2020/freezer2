@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9aa7fdbe_0e9aba6d",
+        "filename": "freezer/swift.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 389,
+      "author": {
+        "id": 1054
+      },
+      "writtenOn": "2014-10-24T18:17:27Z",
+      "side": 1,
+      "message": "Unless you\u0027re planning to make this configurable I\u0027d suggest doing it at the top of the file outside of the function definition.\n\ni.e.\n\n RESP_CHUNK_SIZE \u003d 65536",
+      "revId": "e498e00a388738f3a1d8f0a7e6806890dd4ea0e0",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9aa7fdbe_0946344f",
+        "filename": "freezer/swift.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 401,
+      "author": {
+        "id": 1054
+      },
+      "writtenOn": "2014-10-24T18:17:27Z",
+      "side": 1,
+      "message": "Should you be using send_bytes here instead of send? Since send is uses pickle as well which is probably unnecessary for block data exchange.",
+      "revId": "e498e00a388738f3a1d8f0a7e6806890dd4ea0e0",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9aa7fdbe_8944e41b",
+        "filename": "freezer/swift.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 410,
+      "author": {
+        "id": 1054
+      },
+      "writtenOn": "2014-10-24T18:17:27Z",
+      "side": 1,
+      "message": "why not use.\n\n write_pipe.close()\n\nDon\u0027t know if you would still need to poll to see if there is data or if close will wait until fully closed, or if you need to poll and then call the close when empty. But it\u0027s probably better to trigger the EOF message correctly rather than risking a weird data packet could be understood to be a False boolean object on the receiving end.",
+      "revId": "e498e00a388738f3a1d8f0a7e6806890dd4ea0e0",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9aa7fdbe_4e1f626c",
+        "filename": "freezer/tar.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1054
+      },
+      "writtenOn": "2014-10-24T18:17:27Z",
+      "side": 1,
+      "message": "Is there any chance that this could be triggered by bad data?\n\nWhy not just keep reading until EOFError is raised by the pipe?\n\nhttps://docs.python.org/2/library/exceptions.html#exceptions.EOFError\n\nNo need to put False on the other side, just have the producer close the pipe when finished writing to it.",
+      "revId": "e498e00a388738f3a1d8f0a7e6806890dd4ea0e0",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
