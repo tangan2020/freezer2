@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9aa7fdbe_6a9c1b10",
+        "filename": "freezer/swift.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 397,
+      "author": {
+        "id": 12211
+      },
+      "writtenOn": "2014-10-24T13:27:41Z",
+      "side": 1,
+      "message": "Not very nice to have this number hardcoded like you are doing.\nBetter to define it at the beginning of the file.",
+      "revId": "38d944a315ddb9c66439063c9626147ce4d6ac18",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9aa7fdbe_4af03767",
+        "filename": "freezer/swift.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 401,
+      "author": {
+        "id": 12211
+      },
+      "writtenOn": "2014-10-24T13:27:41Z",
+      "side": 1,
+      "message": "Can you check if the pipe is empty and then send False in the queue.",
+      "revId": "38d944a315ddb9c66439063c9626147ce4d6ac18",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
