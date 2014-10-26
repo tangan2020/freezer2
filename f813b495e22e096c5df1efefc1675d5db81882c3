@@ -52,6 +52,24 @@
       "revId": "f813b495e22e096c5df1efefc1675d5db81882c3",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9aa7fdbe_5b1ab07d",
+        "filename": "freezer/swift.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 406,
+      "author": {
+        "id": 11151
+      },
+      "writtenOn": "2014-10-26T19:23:25Z",
+      "side": 1,
+      "message": "Ok, checking...",
+      "parentUuid": "9aa7fdbe_5b14709f",
+      "revId": "f813b495e22e096c5df1efefc1675d5db81882c3",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
     }
   ]
 }
