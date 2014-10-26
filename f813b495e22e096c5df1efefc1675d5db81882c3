@@ -34,6 +34,24 @@
       "revId": "f813b495e22e096c5df1efefc1675d5db81882c3",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9aa7fdbe_5b14709f",
+        "filename": "freezer/swift.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 406,
+      "author": {
+        "id": 1054
+      },
+      "writtenOn": "2014-10-26T18:15:58Z",
+      "side": 1,
+      "message": "I don\u0027t believe that will do the right thing. Poll is used to check if there is data in the pipe and the timeout is the amount of time to wait if it\u0027s empty.\n\nAs long as there is data in the pipe the poll will return immediately every time and not sleep for the timeout.\n\nWhere as you want this thread to sleep as long as there is still data in the pipe. Although I don\u0027t know if this really works if you poll the writer instead of the reader.",
+      "parentUuid": "9aa7fdbe_e08ad5bd",
+      "revId": "f813b495e22e096c5df1efefc1675d5db81882c3",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
     }
   ]
 }
