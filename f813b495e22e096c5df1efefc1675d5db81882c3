@@ -70,6 +70,24 @@
       "revId": "f813b495e22e096c5df1efefc1675d5db81882c3",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9aa7fdbe_97b86c2b",
+        "filename": "freezer/swift.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 406,
+      "author": {
+        "id": 11151
+      },
+      "writtenOn": "2014-10-26T20:16:17Z",
+      "side": 1,
+      "message": "From the source code documentation of multiprocessing.dummy.connection.Connection.pool looks like the following:\n\nWhen poll is called, if the pipe is not empty, return True, otherwise wait for timeout and re-execute the check again. So it is pretty much what you described on your previous comment. I\u0027ll proceed to remove the timeout in poll and add again time.sleep(1)",
+      "parentUuid": "9aa7fdbe_5b1ab07d",
+      "revId": "f813b495e22e096c5df1efefc1675d5db81882c3",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
     }
   ]
 }
