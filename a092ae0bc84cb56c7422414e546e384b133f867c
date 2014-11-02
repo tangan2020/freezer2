@@ -1,0 +1,9 @@
+Verified+2: Jenkins
+Code-Review+2: Fausto Marzi <fausto.marzi@hp.com>
+Workflow+1: Fausto Marzi <fausto.marzi@hp.com>
+Code-Review+1: Fabrizio Fresco <fabrizio.fresco@hp.com>
+Submitted-by: Jenkins
+Submitted-at: Sun, 02 Nov 2014 17:05:42 +0000
+Reviewed-on: https://review.openstack.org/132429
+Project: stackforge/freezer
+Branch: refs/heads/master
