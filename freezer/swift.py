@@ -43,8 +43,19 @@ def create_containers(backup_opt):
     containers
 
     :param backup_opt:
-    :return: True if both containers are succesfully created
+    :return: True if both containers are successfully created
     """
+
+    # The containers used by freezer to executed backups needs to have
+    # freezer_ prefix in the name. If the user provider container doesn't
+    # have the prefix, it is automatically added also to the container
+    # segments name. This is done to quickly identify the containers
+    # that contain freezer generated backups
+    if not backup_opt.container.startswith('freezer_'):
+        backup_opt.container = 'freezer_{0}'.format(
+            backup_opt.container)
+        backup_opt.container_segments = 'freezer_{0}'.format(
+            backup_opt.container_segments)
 
     # Create backup container
     logging.warning(
