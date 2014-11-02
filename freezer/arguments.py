@@ -43,7 +43,7 @@ def backup_arguments():
             " and other admin actions. Default backup."),
         dest='action', default='backup')
     arg_parser.add_argument(
-        '-F', '--file-to-backup', action='store',
+        '-F', '--path-to-backup', '--file-to-backup', action='store',
         help="The file or directory you want to back up to Swift",
         dest='src_file', default=False)
     arg_parser.add_argument(
@@ -58,7 +58,7 @@ def backup_arguments():
     arg_parser.add_argument(
         '-C', '--container', action='store',
         help="The Swift container used to upload files to",
-        dest='container', default=False)
+        dest='container', default='freezer_backups')
     arg_parser.add_argument(
         '-L', '--list-containers', action='store_true',
         help='''List the Swift containers on remote Object Storage Server''',
@@ -258,6 +258,6 @@ def backup_arguments():
     backup_args.__dict__['mysql_db_inst'] = ''
 
     # Freezer version
-    backup_args.__dict__['__version__'] = '1.0.9-2'
+    backup_args.__dict__['__version__'] = '1.1.0'
 
     return backup_args, arg_parser
