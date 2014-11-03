@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7a8c0949_95ac66a2",
+        "filename": "README.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1054
+      },
+      "writtenOn": "2014-11-03T23:33:37Z",
+      "side": 1,
+      "message": "Freezer will automatically add the prefix \"freezer_\" to the container name, where it is provided by the user and doesn\u0027t already start with this prefix. If no container name is provided, the default is freezer_backups.",
+      "revId": "09f91222ba21748cfdbf12974b90e570c4e6429c",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7a8c0949_d57c2e23",
+        "filename": "README.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 526,
+      "author": {
+        "id": 1054
+      },
+      "writtenOn": "2014-11-03T23:33:37Z",
+      "side": 1,
+      "message": "Might be worth considering converting to use sphinx to generate the docs and have this automatically from using argparse.",
+      "revId": "09f91222ba21748cfdbf12974b90e570c4e6429c",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
