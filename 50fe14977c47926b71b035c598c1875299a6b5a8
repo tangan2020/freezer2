@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5a890539_b0cc5663",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 11151
+      },
+      "writtenOn": "2014-11-18T17:33:25Z",
+      "side": 1,
+      "message": "Can we add the launchpad blueprint/bug, if any to the related commit?\n\nIn this case would be:\nhttps://blueprints.launchpad.net/freezer/+spec/horizon-webui",
+      "revId": "50fe14977c47926b71b035c598c1875299a6b5a8",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5a890539_f0509ed6",
+        "filename": "horizon_web_ui/freezer/freezerpanel/browsers.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 11151
+      },
+      "writtenOn": "2014-11-18T17:33:25Z",
+      "side": 1,
+      "message": "Copyright Nebula??",
+      "revId": "50fe14977c47926b71b035c598c1875299a6b5a8",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5a890539_705caeee",
+        "filename": "horizon_web_ui/freezer/freezerpanel/tables.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 11151
+      },
+      "writtenOn": "2014-11-18T17:33:25Z",
+      "side": 1,
+      "message": "can we remove this?",
+      "revId": "50fe14977c47926b71b035c598c1875299a6b5a8",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5a890539_f067beb5",
+        "filename": "horizon_web_ui/freezer/freezerpanel/tables.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 11151
+      },
+      "writtenOn": "2014-11-18T17:33:25Z",
+      "side": 1,
+      "message": "can we remove the commented code?",
+      "revId": "50fe14977c47926b71b035c598c1875299a6b5a8",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5a890539_f0fedead",
+        "filename": "horizon_web_ui/freezer/freezerpanel/tabs.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 11151
+      },
+      "writtenOn": "2014-11-18T17:33:25Z",
+      "side": 1,
+      "message": "can remove commented code?",
+      "revId": "50fe14977c47926b71b035c598c1875299a6b5a8",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
