@@ -126,8 +126,9 @@ def validate_all_args(required_list):
             if element is False or not element:
                 return False
     except Exception as error:
-        logging.critical("[*] Error: {0} please provide ALL of the following \
-            arguments: {1}".format(error, ' '.join(required_list)))
+        logging.exception(
+            "[*] Error: validate_all_args: {0} {1}".format(
+                required_list, error))
         raise Exception
 
     return True
@@ -135,7 +136,7 @@ def validate_all_args(required_list):
 
 def validate_any_args(required_list):
     '''
-    Ensure ANY of the elements of required_list are True. raise ValueError
+    Ensure ANY of the elements of required_list are True. raise Exception
     Exception otherwise
     '''
 
@@ -143,9 +144,10 @@ def validate_any_args(required_list):
         for element in required_list:
             if element:
                 return True
-    except Exception:
-        logging.critical("[*] Error: please provide ANY of the following \
-            arguments: {0}".format(' '.join(required_list)))
+    except Exception as error:
+        logging.exception(
+            "[*] Error: validate_any_args: {0} {1}".format(
+                required_list, error))
         raise Exception
 
     return False
@@ -179,7 +181,7 @@ def create_dir(directory):
                 os.path.expanduser(directory)))
     except Exception as error:
         logging.warning('[*] Error while creating directory {0}: {1}\
-            '.format(os.path.expanduser(directory, error)))
+            '.format(os.path.expanduser(directory), error))
         raise Exception
 
 
@@ -298,9 +300,9 @@ def get_abs_oldest_backup(backup_opt_dict):
     backup_timestamp = 0
     hostname = backup_opt_dict.hostname
     for remote_obj in backup_opt_dict.remote_match_backup:
-        object_name = remote_obj.get('name', None)
+        object_name = remote_obj.get('name', '')
         obj_name_match = re.search(r'{0}_({1})_(\d+)_(\d+?)$'.format(
-            hostname, backup_opt_dict.backup_name), remote_obj, re.I)
+            hostname, backup_opt_dict.backup_name), object_name.lower(), re.I)
         if not obj_name_match:
             continue
         remote_obj_timestamp = int(obj_name_match.group(2))
@@ -466,8 +468,6 @@ def get_vol_fs_type(backup_opt_dict):
         logging.info('[*] File system {0} found for volume {1}'.format(
             filesys_type, vol_name))
         return filesys_type.lower().strip()
-
-    raise Exception
 
 
 def check_backup_existance(backup_opt_dict):
