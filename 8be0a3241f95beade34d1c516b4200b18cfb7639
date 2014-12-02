@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5a890539_36d547b7",
+        "filename": "freezer/utils.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 12211
+      },
+      "writtenOn": "2014-12-02T10:28:35Z",
+      "side": 1,
+      "message": "Why if not element ?",
+      "revId": "8be0a3241f95beade34d1c516b4200b18cfb7639",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5a890539_7648afb3",
+        "filename": "freezer/utils.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 12211
+      },
+      "writtenOn": "2014-12-02T10:28:35Z",
+      "side": 1,
+      "message": "Pleas add the exception message to the raise in this cases",
+      "revId": "8be0a3241f95beade34d1c516b4200b18cfb7639",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5a890539_96bb5b74",
+        "filename": "freezer/utils.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 12211
+      },
+      "writtenOn": "2014-12-02T10:28:35Z",
+      "side": 1,
+      "message": "Same here, add msg plz",
+      "revId": "8be0a3241f95beade34d1c516b4200b18cfb7639",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5a890539_f6a1ff46",
+        "filename": "freezer/utils.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 465,
+      "author": {
+        "id": 12211
+      },
+      "writtenOn": "2014-12-02T10:28:35Z",
+      "side": 1,
+      "message": "Add a message to this exception plz !",
+      "revId": "8be0a3241f95beade34d1c516b4200b18cfb7639",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
