@@ -70,6 +70,91 @@
     },
     {
       "key": {
+        "uuid": "5a890539_25e4bd3a",
+        "filename": "horizon_web_ui/freezer/freezerpanel/tables.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 14028
+      },
+      "writtenOn": "2014-12-04T14:52:21Z",
+      "side": 1,
+      "message": "ContainersTable tries to lazy-load some values (see get_metadata()) but there is no ajax row_class defined here to perform the actual update of the values.",
+      "revId": "50fe14977c47926b71b035c598c1875299a6b5a8",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5a890539_45b62926",
+        "filename": "horizon_web_ui/freezer/freezerpanel/tables.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 14028
+      },
+      "writtenOn": "2014-12-04T14:52:21Z",
+      "side": 1,
+      "message": "No urls or templates implemented for this action",
+      "revId": "50fe14977c47926b71b035c598c1875299a6b5a8",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5a890539_e54b9528",
+        "filename": "horizon_web_ui/freezer/freezerpanel/tables.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 14028
+      },
+      "writtenOn": "2014-12-04T14:52:21Z",
+      "side": 1,
+      "message": "No urls or templates implemented for this action",
+      "revId": "50fe14977c47926b71b035c598c1875299a6b5a8",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5a890539_2552fddd",
+        "filename": "horizon_web_ui/freezer/freezerpanel/tables.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 14028
+      },
+      "writtenOn": "2014-12-04T14:52:21Z",
+      "side": 1,
+      "message": "No urls or templates implemented for this action",
+      "revId": "50fe14977c47926b71b035c598c1875299a6b5a8",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5a890539_655fa5e5",
+        "filename": "horizon_web_ui/freezer/freezerpanel/tables.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 14028
+      },
+      "writtenOn": "2014-12-04T14:52:21Z",
+      "side": 1,
+      "message": "No urls or templates implemented for this action",
+      "revId": "50fe14977c47926b71b035c598c1875299a6b5a8",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5a890539_f0fedead",
         "filename": "horizon_web_ui/freezer/freezerpanel/tabs.py",
         "patchSetId": 1
@@ -81,6 +166,23 @@
       "writtenOn": "2014-11-18T17:33:25Z",
       "side": 1,
       "message": "can remove commented code?",
+      "revId": "50fe14977c47926b71b035c598c1875299a6b5a8",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5a890539_25c59d5b",
+        "filename": "horizon_web_ui/freezer/freezerpanel/views.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 14028
+      },
+      "writtenOn": "2014-12-04T14:52:21Z",
+      "side": 1,
+      "message": "Template doesn\u0027t contain {{ name_browser.render }} which is necessary to render the ResourceBrowser",
       "revId": "50fe14977c47926b71b035c598c1875299a6b5a8",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
