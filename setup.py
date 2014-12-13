@@ -23,6 +23,7 @@ class PyTest(TestCommand):
     def run_tests(self):
         #import here, cause outside the eggs aren't loaded
         import pytest
+        import sys
         errno = pytest.main(self.pytest_args)
         sys.exit(errno)
 
@@ -53,7 +54,6 @@ setup(
     keywords="OpenStack Swift backup restore mongodb mysql lvm snapshot",
     packages=find_packages(),
     platforms='Linux, *BSD, OSX',
-    #test_suite='freezer.test.test_freezer',
     cmdclass={'test': PyTest},
     scripts=['bin/freezerc'],
     classifiers=[
