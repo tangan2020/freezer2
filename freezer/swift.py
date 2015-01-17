@@ -125,8 +125,8 @@ def remove_obj_older_than(backup_opt_dict):
         float(backup_opt_dict.remove_older_than))
     logging.info('[*] Removing object older {0} day(s)'.format(
         backup_opt_dict.remove_older_than))
-    # Compute the amount of seconds from days to compare with
-    # the remote backup timestamp
+    # Compute the amount of seconds from the number of days provided by
+    # remove_older_than and compare it with the remote backup timestamp
     max_time = backup_opt_dict.remove_older_than * 86400
     current_timestamp = backup_opt_dict.time_stamp
     backup_name = backup_opt_dict.backup_name
@@ -134,29 +134,73 @@ def remove_obj_older_than(backup_opt_dict):
     backup_opt_dict = get_match_backup(backup_opt_dict)
     sorted_remote_list = sort_backup_list(backup_opt_dict)
     sw_connector = backup_opt_dict.sw_connector
+
+    level_0_flag = None
+    tar_meta_0_flag = None
     for match_object in sorted_remote_list:
-        obj_name_match = re.search(r'{0}_({1})_(\d+)_\d+?$'.format(
+        obj_name_match = re.search(r'{0}_({1})_(\d+)_(\d+?)$'.format(
             hostname, backup_name), match_object, re.I)
         if not obj_name_match:
             continue
         remote_obj_timestamp = int(obj_name_match.group(2))
         time_delta = current_timestamp - remote_obj_timestamp
-        if time_delta > max_time:
-            logging.info('[*] Removing backup object: {0}'.format(
-                match_object))
-            sw_connector.delete_object(
-                backup_opt_dict.container, match_object)
-            # Try to remove also the corresponding tar_meta
-            # NEED TO BE IMPROVED!
+
+        # If the difference between current_timestamp and the backup
+        # timestamp is smaller then max_time, then the backup is valid
+        if time_delta < max_time:
+            continue
+
+        # If the time_delta is bigger then max_time, then we verify
+        # if the level of the backup is 0. In case is not 0, the backup
+        # is not removed as is part of a backup where the levels cross the
+        # max_time. In this case we don't remove the backup till its level 0.
+        # Both tar_meta data and backup objects names are handled
+        if match_object.startswith('tar_meta'):
+            if tar_meta_0_flag is None:
+                if obj_name_match.group(3) is not '0':
+                    continue
+                else:
+                    tar_meta_0_flag = True
+                    continue
+        elif level_0_flag is None:
+            if obj_name_match.group(3) is not '0':
+                continue
+            else:
+                level_0_flag = True
+                continue
+
+        logging.info('[*] Removing backup object: {0}'.format(
+            match_object))
+        sleep_time = 120
+        retry_max_count = 60
+        curr_count = 0
+        while True:
             try:
-                tar_match_object = 'tar_metadata_{0}'.format(match_object)
                 sw_connector.delete_object(
-                    backup_opt_dict.container, tar_match_object)
+                    backup_opt_dict.container, match_object)
                 logging.info(
-                    '[*] Object tar meta data removed: {0}'.format(
-                        tar_match_object))
+                    '[*] Remote object {0} removed'.format(
+                        match_object))
+                break
             except Exception:
-                pass
+                curr_count += 1
+                time.sleep(sleep_time)
+                if curr_count >= retry_max_count:
+                    logging.critical(
+                        ('[*] Remote Object {0} failed to be removed.'
+                            ' Retrying intent '
+                            '{1} out of {2} totals'.format(
+                                match_object, curr_count,
+                                retry_max_count)))
+                    break
+                else:
+                    logging.warning(
+                        ('[*] Remote object {0} failed to be removed'
+                            ' Retrying intent '
+                            '{1} out of {2} totals'.format(
+                                match_object, curr_count,
+                                retry_max_count)))
+                    continue
 
 
 def get_container_content(backup_opt_dict):

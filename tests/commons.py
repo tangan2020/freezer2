@@ -415,6 +415,38 @@ class FakeSwiftClient:
             def head_object(self, opt1=True, opt2=True):
                 return True
 
+            def put_container(self, container=True):
+                return True
+
+            def delete_object(self, *args, **kwargs):
+                return True
+
+
+class FakeSwiftClient1:
+
+    def __init__(self):
+        return None
+
+    class client:
+        def __init__(self):
+            return None
+
+        class Connection:
+            def __init__(self, key=True, os_options=True, auth_version=True, user=True, authurl=True, tenant_name=True, retries=True):
+                return None
+
+            def put_object(self, opt1=True, opt2=True, opt3=True, opt4=True, opt5=True, headers=True, content_length=True, content_type=True):
+                raise Exception
+
+            def head_object(self, opt1=True, opt2=True):
+                raise Exception
+
+            def put_container(self, container=True):
+                raise Exception
+
+            def delete_object(self, *args, **kwargs):
+                raise Exception
+
 
 class FakeRe:
 
@@ -502,13 +534,23 @@ class BackupOpt1:
             'test-hostname_test-backup-name_1234567_1',
             'test-hostname_test-backup-name_1234567_2']
         self.remote_obj_list = [
-            {'name' : 'test-hostname_test-backup-name_1234567_0'},
-            {'name' : 'test-hostname_test-backup-name_1234567_1'},
-            {'name' : 'test-hostname_test-backup-name_1234567_2'},
-            {'fakename' : 'test-hostname_test-backup-name_1234567_2'},
-            {'name' : 'test-hostname-test-backup-name-asdfa-asdfasdf'}]
+            {'name': 'test-hostname_test-backup-name_1234567_0',
+                'last_modified': 'testdate'},
+            {'name': 'test-hostname_test-backup-name_1234567_1',
+                'last_modified': 'testdate'},
+            {'name': 'test-hostname_test-backup-name_1234567_2',
+                'last_modified': 'testdate'},
+            #{'name': 'test-hostname_test-backup-name_1234567_2',
+            #    'last_modified': 'testdate'},
+            {'name': 'test-hostname-test-backup-name-asdfa-asdfasdf',
+                'last_modified': 'testdate'}]
         self.remote_objects = []
         self.restore_abs_path = '/tmp'
+        self.containers_list = [
+            {'name' : 'testcontainer1', 'bytes' : 123423, 'count' : 10}
+        ]
+        self.list_container = True
+        self.list_objects = True
 
 
 class FakeMySQLdb:
@@ -681,7 +723,6 @@ class Fake_get_vol_fs_type:
 
     def __init__(self):
         return None
-
 
     @classmethod
     def get_vol_fs_type1(self, opt1=True):
