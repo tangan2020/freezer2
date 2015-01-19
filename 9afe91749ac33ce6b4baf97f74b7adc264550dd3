@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3a961159_476fe660",
+        "filename": "freezer/swift.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 12211
+      },
+      "writtenOn": "2015-01-19T20:05:08Z",
+      "side": 1,
+      "message": "I think you should raise an exception in this case, there is a permanent error and you should take action.",
+      "revId": "9afe91749ac33ce6b4baf97f74b7adc264550dd3",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
