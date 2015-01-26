@@ -152,7 +152,8 @@ def backup_arguments():
         # cat ~/.freezer/backup_mysql_conf
         host     = <db-host>
         user     = <mysqluser>
-        password = <mysqlpass>''',
+        password = <mysqlpass>
+        port     = <db-port>''',
         dest='mysql_conf_file', default=False)
     arg_parser.add_argument(
         '--log-file', action='store',
