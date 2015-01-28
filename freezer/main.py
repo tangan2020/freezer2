@@ -116,6 +116,9 @@ def freezer_main(backup_args):
         elif backup_args.mode == 'mysql':
             backup.backup_mode_mysql(
                 backup_args, time_stamp, manifest_meta_dict)
+        elif backup_args.mode == 'sql_server':
+            backup.backup_mode_sql_server(
+                backup_args, time_stamp, manifest_meta_dict)
         else:
             raise ValueError('Please provide a valid backup mode')
 
