@@ -26,6 +26,12 @@ from freezer.tar import tar_backup, gen_tar_command
 from freezer.swift import add_object, manifest_upload, get_client
 from freezer.utils import gen_manifest_meta, add_host_name_ts_level
 
+# Windows support
+from freezer.vss import vss_create_shadow_copy
+from freezer.vss import vss_get_shadow_copy
+from freezer.vss import vss_delete_shadow_copy
+from freezer.vss import vss_snap_sql_server
+
 import multiprocessing
 import logging
 import os
@@ -188,3 +194,90 @@ def backup_mode_fs(backup_opt_dict, time_stamp, manifest_meta_dict):
 
     # Unmount and remove lvm snapshot volume
     lvm_snap_remove(backup_opt_dict)
+
+
+def backup_mode_fs_windows(backup_opt_dict, time_stamp, manifest_meta_dict):
+    logging.info('[*] File System backup for windows is being executed...')
+    try:
+        # Create a shadow copy (snapshot) on the specified volume
+        backup_opt_dict.shadow = vss_create_shadow_copy(
+            backup_opt_dict.volume)
+
+        # Get the path where the shadow copy is located
+        backup_opt_dict.shadow_path = vss_get_shadow_copy(
+            backup_opt_dict.shadow) + '\\'
+
+        # Generate a string hostname, backup name, timestamp and backup level
+        file_name = add_host_name_ts_level(backup_opt_dict, time_stamp)
+        meta_data_backup_file = u'rsync_metadata_{0}'.format(file_name)
+
+        # Generate rsync command
+        # Generate metadata file
+        # If private key provided encrypt the chunks
+
+        # Upload swift manifest for segments
+        if backup_opt_dict.upload:
+            # Request a new auth client in case the current token
+            # is expired before uploading tar meta data or the swift manifest
+            backup_opt_dict = get_client(backup_opt_dict)
+
+        # Create a backup of a sql server database
+        if backup_opt_dict.mode == 'sql_server':
+            vss_snap_sql_server(backup_opt_dict)
+    finally:
+        # Delete the shadow copy after the backup
+        vss_delete_shadow_copy(backup_opt_dict.shadow)
+
+
+def backup_mode_sql_server(backup_opt_dict, time_stamp, manifest_meta_dict):
+    """
+    Execute a SQL Server DB backup. Currently only backups with shadow
+    copy are supportted. This mean, as soon as the shadow copy is created
+    the db writes will be blocked and a checkpoint will be created, as soon
+    as the backup finish the db will be unlocked and the backup will be
+    uploaded. A sql_server.conf_file is required for this operation.
+    """
+    try:
+        # https://code.google.com/p/pyodbc/
+        import pyodbc
+    except ImportError:
+        raise ImportError('Please install pyodbc')
+
+    # initialize the DB object and connect to the database
+    # using the sql_server_config_file
+    db_host = db_port = db_user = db_pass = db_name = db_instance = None
+
+    with open(backup_opt_dict.sql_server_config_file, 'r') as sql_conf_file_fd:
+        for line in sql_conf_file_fd:
+            if 'host' in line:
+                db_host = line.split('=')[1].strip()
+                continue
+            elif 'port' in line:
+                db_port = line.split('=')[1].strip()
+                continue
+            elif 'user' in line:
+                db_user = line.split('=')[1].strip()
+                continue
+            elif 'password' in line:
+                db_pass = line.split('=')[1].strip()
+                continue
+            elif 'database' in line:
+                db_name = line.split('=')[1].strip()
+            elif 'instance' in line:
+                db_instance = line.split('=')[1].strip()
+                backup_opt_dict.sql_server_instance = db_instance
+
+    try:
+        backup_opt_dict.sql_server_db_inst = pyodbc.connect(
+            driver='{SQL Server}',
+            server=db_host,
+            port=db_port,
+            database=db_name,
+            uid=db_user,
+            pwd=db_pass,
+            autocommit=True)
+
+    except Exception as error:
+        raise Exception('[*] SQL Server: {0}'.format(error))
+
+    backup_mode_fs_windows(backup_opt_dict, time_stamp, manifest_meta_dict)

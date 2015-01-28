@@ -3,8 +3,12 @@
 from setuptools import setup, find_packages
 from setuptools.command.test import test as TestCommand
 import os
+import py2exe
 
 here = os.path.abspath(os.path.dirname(__file__))
+
+# py2exe
+setup(console=['bin/freezerc'])
 
 
 class PyTest(TestCommand):

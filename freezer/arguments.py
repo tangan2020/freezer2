@@ -25,6 +25,12 @@ import sys
 import argparse
 import distutils.spawn as distspawn
 import os
+import socket
+
+from freezer.winutils import is_windows
+
+from os.path import expanduser
+home = expanduser("~")
 
 
 def backup_arguments():
@@ -155,10 +161,16 @@ def backup_arguments():
         password = <mysqlpass>
         port     = <db-port>''',
         dest='mysql_conf_file', default=False)
-    arg_parser.add_argument(
-        '--log-file', action='store',
-        help='Set log file. By default logs to /var/log/freezer.log',
-        dest='log_file', default='/var/log/freezer.log')
+    if is_windows():
+        arg_parser.add_argument(
+            '--log-file', action='store',
+            help='Set log file. By default logs to ~/freezer.log',
+            dest='log_file', default='{0}/freezer.log'.format(home))
+    else:
+        arg_parser.add_argument(
+            '--log-file', action='store',
+            help='Set log file. By default logs to /var/log/freezer.log',
+            dest='log_file', default='/var/log/freezer.log')
     arg_parser.add_argument(
         '--exclude', action='store', help="Exclude files,\
         given as a PATTERN.Ex: --exclude '*.log' will exclude any file with \
@@ -217,6 +229,24 @@ def backup_arguments():
         help='''Suppress error messages''',
         dest='quiet', default=False)
 
+    # windows
+    arg_parser.add_argument(
+        '--sql-server-conf', action='store',
+        help='''Set the SQL Server configuration file where freezer retrieve
+        important information as db_name, user, password, host, port and
+        dabatabase. Following is an example of config file:
+        # cat ~/.freezer/backup_mysql_conf
+        host     = <db-host>
+        user     = <mysqluser>
+        password = <mysqlpass>
+        port     = <db-port>
+        database = <db-name>''',
+        dest='sql_server_config', default=False)
+    arg_parser.add_argument(
+        '--volume', action='store',
+        help='Volume to backup',
+        dest='volume', default='C:\\')
+
     backup_args = arg_parser.parse_args()
     # Set additional namespace attributes
     backup_args.__dict__['remote_match_backup'] = []
@@ -242,7 +272,7 @@ def backup_arguments():
 
     # If hostname is not set, hostname of the current node will be used
     if not backup_args.hostname:
-        backup_args.__dict__['hostname'] = os.uname()[1]
+        backup_args.__dict__['hostname'] = socket.gethostname()
     backup_args.__dict__['manifest_meta_dict'] = {}
     backup_args.__dict__['curr_backup_level'] = ''
     backup_args.__dict__['manifest_meta_dict'] = ''
@@ -271,6 +301,17 @@ def backup_arguments():
 
     # MySQLdb object
     backup_args.__dict__['mysql_db_inst'] = ''
+
+    # SQL Server object
+    backup_args.__dict__['sql_server_db_inst'] = ''
+    backup_args.__dict__['sql_server_config_file'] = '{0}/sql_server.config'\
+        .format(home)
+    backup_args.__dict__['sql_server_instance'] = ''
+    backup_args.__dict__['database'] = 'freezer'
+
+    # Windows volume
+    backup_args.__dict__['shadow'] = ''
+    backup_args.__dict__['shadow_path'] = ''
 
     # Freezer version
     backup_args.__dict__['__version__'] = '1.1.1'

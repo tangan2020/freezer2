@@ -471,6 +471,29 @@ class FakeSubProcess5:
             return True
 
 
+class FakeSubProcess6:
+    def __init__(self, opt1=True, stdin=True, stdout=True,
+            stderr=True):
+        return None
+
+    @classmethod
+    def Popen(cls, opt1=True, stdin=True, stdout=True,
+            stderr=True, shell=True, executable=True):
+        return cls
+
+    @classmethod
+    def communicate(cls):
+        return 'ShadowID: XXXXXXXX-XXXX-XXXX-XXXX-XXXXXXXXXXXX', ''
+
+    class stdin:
+        def __call__(self, *args, **kwargs):
+            return self
+
+        @classmethod
+        def write(cls, *args, **kwargs):
+            return True
+
+
 class Lvm:
     def __init__(self):
         return None
@@ -594,7 +617,7 @@ class BackupOpt1:
         self.lvm_auto_snap = '/dev/null'
         self.lvm_volgroup = 'testgroup'
         self.lvm_srcvol = 'testvol'
-        self.lvm_dirmount= '/tmp/testdir'
+        self.lvm_dirmount = '/tmp/testdir'
         self.lvm_snapsize = '1G'
         self.lvm_snapname = 'testsnapname'
         self.lvcreate_path = 'true'
@@ -608,7 +631,7 @@ class BackupOpt1:
         self.hostname = 'test-hostname'
         self.curr_backup_level = 0
         self.src_file = '/tmp'
-        self.tar_path= 'true'
+        self.tar_path = 'true'
         self.dereference_symlink = 'true'
         self.no_incremental = 'true'
         self.exclude = 'true'
@@ -826,6 +849,16 @@ class Os:
     def join(cls, directory1=True, directory2=True):
         return '/tmp/testdir'
 
+    @classmethod
+    def name(cls):
+        return 'linux'
+
+
+class OsWindows:
+
+    @classmethod
+    def name(cls):
+        return 'linux'
 
 class Fake_get_vol_fs_type:
 
@@ -940,3 +973,41 @@ class FakeUtils:
         manifest_meta = {}
         backup_opt.mode = None
         return backup_opt, manifest_meta
+
+
+class FakeVss:
+
+    def __init__(self):
+        return None
+
+    @classmethod
+    def vss_create_shadow_copy(self, volume):
+        return 'ShadowID: XXXXXXXX-XXXX-XXXX-XXXX-XXXXXXXXXXXX'
+
+    @classmethod
+    def vss_create_shadow_copy_error(self, volume):
+        return 'ShadowID: XXXXXXXX-XXXX-XXXX-XXXX-XXXXXXXXXXXX', 'error'
+
+    @classmethod
+    def vss_get_shadow_copy(self, shadow_id):
+        return 'Shadow Copy Volume: XXXXXXXX-XXXX-XXXX-XXXX-XXXXXXXXXXXX'
+
+    @classmethod
+    def vss_get_shadow_copy_error(self, shadow_id):
+        return 'Shadow Copy Volume: XXXXXXXX-XXXX-XXXX-XXXX-XXXXXXXXXXXX', ''
+
+    @classmethod
+    def vss_delete_shadow_copy(self, shadow_id):
+        return True
+
+    @classmethod
+    def vss_delete_shadow_copy_error(self, shadow_id):
+        return '', 'error'
+
+
+class FakeDisableFileSystemRedirection:
+    def __enter__(self):
+        return ''
+
+    def __exit__(self, type, value, traceback):
+        return ''
