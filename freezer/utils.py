@@ -27,6 +27,8 @@ import time
 import datetime
 import re
 import subprocess
+import sys
+import ctypes
 
 
 def gen_manifest_meta(
@@ -544,3 +546,44 @@ def get_mount_from_path(path):
         mount_point_path = os.path.dirname(mount_point_path)
 
     return mount_point_path
+
+
+def is_windows():
+    """
+    :return: True if the running platform is windows
+    """
+    return True if sys.platform == 'win32' else False
+
+
+def create_subprocess(cmd):
+    """
+    Create a new subprocess in the OS
+    :param cmd: command to execute in the subprocess
+    :return: the output and errors of the subprocess
+    """
+    process = subprocess.Popen(cmd,
+                               stdin=subprocess.PIPE,
+                               stdout=subprocess.PIPE,
+                               stderr=subprocess.PIPE,
+                               shell=True)
+
+    return process.communicate()
+
+
+class DisableFileSystemRedirection:
+    """
+    When a 32 bit program runs on a 64 bit operating system the paths
+    to C:/Windows/System32 automatically get redirected to the 32 bit
+    version (C:/Windows/SysWow64), if you really do need to access the
+    contents of System32, you need to disable the file system redirector first.
+    """
+    _disable = ctypes.windll.kernel32.Wow64DisableWow64FsRedirection
+    _revert = ctypes.windll.kernel32.Wow64RevertWow64FsRedirection
+
+    def __enter__(self):
+        self.old_value = ctypes.c_long()
+        self.success = self._disable(ctypes.byref(self.old_value))
+
+    def __exit__(self, type, value, traceback):
+        if self.success:
+            self._revert(self.old_value)
