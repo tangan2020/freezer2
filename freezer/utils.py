@@ -544,3 +544,16 @@ def get_mount_from_path(path):
         mount_point_path = os.path.dirname(mount_point_path)
 
     return mount_point_path
+
+
+def create_subprocess(cmd):
+    """
+    Create a new subprocess in the OS
+    :param cmd: command to execute in the subprocess
+    :return: the output and errors of the subprocess
+    """
+    process = subprocess.Popen(cmd,
+                               stdin=subprocess.PIPE,
+                               stdout=subprocess.PIPE,
+                               stderr=subprocess.PIPE)
+    return process.communicate()

@@ -25,17 +25,46 @@ from freezer import swift
 from freezer import utils
 from freezer import backup
 from freezer import restore
+from freezer.arguments import backup_arguments
 
+import os
+import subprocess
 import logging
 
 
-def freezer_main(backup_args):
+def freezer_main(backup_args=None):
     """Freezer Main execution function.
     This main function is a wrapper for most
     of the other functions. By calling main() the program execution start
     and the respective actions are taken. If you want only use the single
     function is probably better to not import main()
     """
+
+    # Initialize backup options
+    (backup_args, arg_parse) = backup_arguments()
+
+    # Configure logging
+    logging.basicConfig(
+        filename=backup_args.log_file,
+        level=logging.INFO,
+        format='%(asctime)s %(name)s %(levelname)s %(message)s')
+
+    # Try to execute freezer with highest priority execution if
+    # backup_args.max_priority is True. New priority will be set for child
+    # processes too, as niceness is inherited from father
+    if backup_args.max_priority:
+        try:
+            logging.warning(
+                '[*] Setting freezer execution with high CPU and I/O priority')
+            PID = os.getpid()
+            # Set cpu priority
+            os.nice(-19)
+            # Set I/O Priority to Real Time class with level 0
+            subprocess.call(
+                [u'{0}'.format(backup_args.ionice),
+                    u'-c', u'1', u'-n', u'0', u'-t', u'-p', u'{0}'.format(PID)])
+        except Exception as priority_error:
+            logging.warning('[*] Priority: {0}'.format(priority_error))
 
     # Computing execution start datetime and Timestamp
     (time_stamp, today_start) = utils.start_time()
@@ -115,6 +144,9 @@ def freezer_main(backup_args):
                 backup_args, time_stamp, manifest_meta_dict)
         elif backup_args.mode == 'mysql':
             backup.backup_mode_mysql(
+                backup_args, time_stamp, manifest_meta_dict)
+        elif backup_args.mode == 'sql_server':
+            backup.backup_mode_sql_server(
                 backup_args, time_stamp, manifest_meta_dict)
         else:
             raise ValueError('Please provide a valid backup mode')

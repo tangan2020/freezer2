@@ -3,8 +3,12 @@
 from setuptools import setup, find_packages
 from setuptools.command.test import test as TestCommand
 import os
+# import py2exe
 
 here = os.path.abspath(os.path.dirname(__file__))
+
+# py2exe
+# setup(console=['bin/freezerc'])
 
 
 class PyTest(TestCommand):
@@ -73,6 +77,7 @@ setup(
         'Operating System :: POSIX :: BSD :: OpenBSD',
         'Operating System :: POSIX :: Linux',
         'Operating System :: Unix',
+        'Operating System :: Microsoft :: Windows',
         'Topic :: System :: Archiving :: Backup',
         'Topic :: System :: Archiving :: Compression',
         'Topic :: System :: Archiving',
@@ -88,5 +93,10 @@ setup(
         "git+https://github.com/isislovecruft/pyrsync.git#egg=pyrsync"],
     extras_require={
         'testing': ['pytest', 'flake8'],
+    },
+    entry_points={
+        'console_scripts': [
+            'freezerc=freezer.main:freezer_main'
+        ]
     }
 )
