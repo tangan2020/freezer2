@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fa81d914_7248015c",
+        "filename": "freezer/vss.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 14786
+      },
+      "writtenOn": "2015-01-28T15:52:04Z",
+      "side": 1,
+      "message": "What happens if split() cannot find \u0027:\u0027 and you do not have index [1] but just [0]",
+      "revId": "cd32e544ff55ae2a66181af8c97c8193e3e3501a",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa81d914_725f210f",
+        "filename": "freezer/vss.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 14786
+      },
+      "writtenOn": "2015-01-28T15:52:04Z",
+      "side": 1,
+      "message": "Same as above what if line contains no \u0027:\u0027",
+      "revId": "cd32e544ff55ae2a66181af8c97c8193e3e3501a",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
