@@ -195,10 +195,8 @@ def get_match_backup(backup_opt_dict):
 
     if not backup_opt_dict.backup_name or not backup_opt_dict.container \
             or not backup_opt_dict.remote_obj_list:
-        err = "[*] Error: please provide a valid Swift container,\
-            backup name and the container contents"
-        logging.exception(err)
-        raise Exception(err)
+        raise Exception("[*] Error: please provide a valid Swift container,\
+            backup name and the container contents")
 
     backup_name = backup_opt_dict.backup_name.lower()
     if backup_opt_dict.remote_obj_list:
@@ -398,8 +396,16 @@ def set_backup_level(backup_opt_dict, manifest_meta_dict):
     Set the backup level params in backup_opt_dict and the swift
     manifest. This is a fundamental part of the incremental backup
     '''
+    if backup_opt_dict.no_incremental:
+        if backup_opt_dict.max_backup_level or \
+           backup_opt_dict.always_backup_level:
+            raise Exception(
+                'no-incremental option not compatible with current options')
 
-    if manifest_meta_dict.get('x-object-meta-backup-name'):
+        manifest_meta_dict['x-object-meta-backup-current-level'] = \
+            backup_opt_dict.curr_backup_level = '0'
+
+    elif manifest_meta_dict.get('x-object-meta-backup-name'):
         backup_opt_dict.curr_backup_level = int(
             manifest_meta_dict.get('x-object-meta-backup-current-level'))
         max_backup_level = manifest_meta_dict.get(
@@ -544,3 +550,9 @@ def get_mount_from_path(path):
         mount_point_path = os.path.dirname(mount_point_path)
 
     return mount_point_path
+
+
+def date_string_to_timestamp(date_string):
+    fmt = '%Y-%m-%dT%H:%M:%S'
+    opt_backup_date = datetime.datetime.strptime(date_string, fmt)
+    return int(time.mktime(opt_backup_date.timetuple()))

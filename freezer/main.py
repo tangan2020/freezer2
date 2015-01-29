@@ -120,7 +120,7 @@ def freezer_main(backup_args):
             raise ValueError('Please provide a valid backup mode')
 
     # Admin tasks code should go here, before moving it on a dedicated module
-    if backup_args.action == 'admin' or backup_args.remove_older_than:
+    if backup_args.action == 'admin':
         # Remove backups older if set.
         backup_args = swift.get_container_content(backup_args)
         swift.remove_obj_older_than(backup_args)
