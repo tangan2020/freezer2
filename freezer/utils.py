@@ -206,8 +206,8 @@ def get_match_backup(backup_opt_dict):
         for container_object in backup_opt_dict.remote_obj_list:
             object_name = container_object.get('name', None)
             if object_name:
-                obj_name_match = re.search(r'{0}_({1})_\d+?_\d+?$'.format(
-                    hostname, backup_name), object_name.lower(), re.I)
+                obj_name_match = re.search(r'({0})?_({1})?_\d+?_\d+?$'.format(
+                    hostname, backup_name), object_name, re.I)
                 if obj_name_match:
                     backup_opt_dict.remote_match_backup.append(
                         object_name)

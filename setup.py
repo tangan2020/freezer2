@@ -3,6 +3,8 @@
 from setuptools import setup, find_packages
 from setuptools.command.test import test as TestCommand
 import os
+import io
+
 
 here = os.path.abspath(os.path.dirname(__file__))
 
@@ -39,7 +41,7 @@ def read(*filenames, **kwargs):
 
 setup(
     name='freezer',
-    version='1.1.1',
+    version='1.1.2',
     url='https://github.com/stackforge/freezer',
     license='Apache Software License',
     author='Fausto Marzi, Ryszard Chojnacki, Emil Dimitrov',

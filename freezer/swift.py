@@ -112,7 +112,7 @@ def show_objects(backup_opt_dict):
 
 def remove_obj_older_than(backup_opt_dict):
     """
-    Remove object in remote swift server older more tqhen days
+    Remove object in remote swift server older more then days
     """
 
     if not backup_opt_dict.remote_obj_list \
@@ -120,8 +120,7 @@ def remove_obj_older_than(backup_opt_dict):
         logging.warning('[*] No remote objects will be removed')
         return False
 
-    backup_opt_dict.remove_older_than = int(
-        float(backup_opt_dict.remove_older_than))
+    backup_opt_dict.remove_older_than = float(backup_opt_dict.remove_older_than)
     logging.info('[*] Removing object older {0} day(s)'.format(
         backup_opt_dict.remove_older_than))
     # Compute the amount of seconds from the number of days provided by
@@ -134,37 +133,17 @@ def remove_obj_older_than(backup_opt_dict):
     sorted_remote_list = sort_backup_list(backup_opt_dict)
     sw_connector = backup_opt_dict.sw_connector
 
-    level_0_flag = None
-    tar_meta_0_flag = None
     for match_object in sorted_remote_list:
-        obj_name_match = re.search(r'{0}_({1})_(\d+)_(\d+?)$'.format(
+        obj_name_match = re.search(r'({0})?_({1})?_(\d+)_(\d+?)$'.format(
             hostname, backup_name), match_object, re.I)
 
         if obj_name_match:
-            remote_obj_timestamp = int(obj_name_match.group(2))
-            time_delta = current_timestamp - remote_obj_timestamp
+            remote_obj_timestamp = int(obj_name_match.group(3))
+            time_delta = int(current_timestamp) - int(remote_obj_timestamp)
 
             # If the difference between current_timestamp and the backup
-            # timestamp is smaller then max_time, then the backup is valid
+            # timestamp is bigger then max_time, then the backup is valid
             if time_delta > max_time:
-
-                # If the time_delta is bigger then max_time, then we verify
-                # if the level of the backup is 0. In case is not 0,
-                # the backup is not removed as is part of a backup where the
-                # levels cross the max_time. In this case we don't remove the
-                # backup till its level 0.
-                # Both tar_meta data and backup objects names are handled
-                if match_object.startswith('tar_meta'):
-                    if tar_meta_0_flag is None:
-                        if obj_name_match.group(3) is '0':
-                            tar_meta_0_flag = True
-                        else:
-                            continue
-                elif level_0_flag is None:
-                    if obj_name_match.group(3) is '0':
-                        level_0_flag = True
-                    else:
-                        continue
 
                 logging.info('[*] Removing backup object: {0}'.format(
                     match_object))
