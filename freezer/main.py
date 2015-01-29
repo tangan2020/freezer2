@@ -71,7 +71,7 @@ def freezer_main(backup_args):
         utils.elapsed_time(today_start)
         return True
 
-    if backup_args.action == 'restore':
+    elif backup_args.action == 'restore':
         logging.info('[*] Executing FS restore...')
 
         # Check if the provided container already exists in swift.
@@ -86,7 +86,7 @@ def freezer_main(backup_args):
         backup_args = swift.get_container_content(backup_args)
         restore.restore_fs(backup_args)
 
-    if backup_args.action == 'backup':
+    elif backup_args.action == 'backup':
         # Check if the provided container already exists in swift.
         containers = swift.check_container_existance(backup_args)
 
@@ -120,10 +120,14 @@ def freezer_main(backup_args):
             raise ValueError('Please provide a valid backup mode')
 
     # Admin tasks code should go here, before moving it on a dedicated module
-    if backup_args.action == 'admin' or backup_args.remove_older_than:
+    elif backup_args.action == 'admin' or backup_args.remove_older_than:
         # Remove backups older if set.
         backup_args = swift.get_container_content(backup_args)
         swift.remove_obj_older_than(backup_args)
+
+    else:
+        raise ValueError(
+            'Please provide a valid action mode: i.e. --action restore')
 
     # Compute elapsed time
     utils.elapsed_time(today_start)

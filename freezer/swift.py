@@ -134,8 +134,6 @@ def remove_obj_older_than(backup_opt_dict):
     sorted_remote_list = sort_backup_list(backup_opt_dict)
     sw_connector = backup_opt_dict.sw_connector
 
-    level_0_flag = None
-    tar_meta_0_flag = None
     for match_object in sorted_remote_list:
         obj_name_match = re.search(r'{0}_({1})_(\d+)_(\d+?)$'.format(
             hostname, backup_name), match_object, re.I)
@@ -145,26 +143,8 @@ def remove_obj_older_than(backup_opt_dict):
             time_delta = current_timestamp - remote_obj_timestamp
 
             # If the difference between current_timestamp and the backup
-            # timestamp is smaller then max_time, then the backup is valid
+            # timestamp is bigger then max_time, then the backup is valid
             if time_delta > max_time:
-
-                # If the time_delta is bigger then max_time, then we verify
-                # if the level of the backup is 0. In case is not 0,
-                # the backup is not removed as is part of a backup where the
-                # levels cross the max_time. In this case we don't remove the
-                # backup till its level 0.
-                # Both tar_meta data and backup objects names are handled
-                if match_object.startswith('tar_meta'):
-                    if tar_meta_0_flag is None:
-                        if obj_name_match.group(3) is '0':
-                            tar_meta_0_flag = True
-                        else:
-                            continue
-                elif level_0_flag is None:
-                    if obj_name_match.group(3) is '0':
-                        level_0_flag = True
-                    else:
-                        continue
 
                 logging.info('[*] Removing backup object: {0}'.format(
                     match_object))
