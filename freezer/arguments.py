@@ -273,6 +273,6 @@ def backup_arguments():
     backup_args.__dict__['mysql_db_inst'] = ''
 
     # Freezer version
-    backup_args.__dict__['__version__'] = '1.1.1'
+    backup_args.__dict__['__version__'] = '1.1.2'
 
     return backup_args, arg_parser
