@@ -170,6 +170,7 @@ class TestUtils:
 
         manifest_meta = dict()
         backup_opt = BackupOpt1()
+        backup_opt.__dict__['no_incremental'] = False
         manifest_meta['x-object-meta-backup-name'] = True
         manifest_meta['x-object-meta-backup-current-level'] = 1
         manifest_meta['x-object-meta-always-backup-level'] = 3
@@ -180,12 +181,14 @@ class TestUtils:
         assert manifest_meta['x-object-meta-backup-current-level'] is not False
 
         backup_opt = BackupOpt1()
+        backup_opt.__dict__['no_incremental'] = False
         manifest_meta['x-object-meta-maximum-backup-level'] = 2
         (backup_opt, manifest_meta_dict) = set_backup_level(
             backup_opt, manifest_meta)
         assert manifest_meta['x-object-meta-backup-current-level'] is not False
 
         backup_opt = BackupOpt1()
+        backup_opt.__dict__['no_incremental'] = False
         backup_opt.__dict__['curr_backup_level'] = 1
         (backup_opt, manifest_meta_dict) = set_backup_level(
             backup_opt, manifest_meta)
@@ -193,9 +196,22 @@ class TestUtils:
 
         manifest_meta = dict()
         backup_opt = BackupOpt1()
+        backup_opt.__dict__['no_incremental'] = False
         manifest_meta['x-object-meta-backup-name'] = False
         manifest_meta['x-object-meta-maximum-backup-level'] = 0
         manifest_meta['x-object-meta-backup-current-level'] = 1
+        (backup_opt, manifest_meta) = set_backup_level(
+            backup_opt, manifest_meta)
+        assert manifest_meta['x-object-meta-backup-current-level'] == '0'
+
+        backup_opt.__dict__['no_incremental'] = True
+        backup_opt.__dict__['max_backup_level'] = True
+        pytest.raises(Exception, set_backup_level, backup_opt , manifest_meta)
+
+        manifest_meta = dict()
+        backup_opt = BackupOpt1()
+        backup_opt.__dict__['max_backup_level'] = False
+        backup_opt.__dict__['always_backup_level'] = False
         (backup_opt, manifest_meta) = set_backup_level(
             backup_opt, manifest_meta)
         assert manifest_meta['x-object-meta-backup-current-level'] == '0'

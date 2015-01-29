@@ -7,7 +7,7 @@ import multiprocessing
 import subprocess
 import time
 import os
-import MySQLdb
+import pymysql as MySQLdb
 import pymongo
 import re
 from collections import OrderedDict
@@ -493,6 +493,7 @@ class FakeSwiftClient:
 
         class Connection:
             def __init__(self, key=True, os_options=True, auth_version=True, user=True, authurl=True, tenant_name=True, retries=True):
+                self.num_try = 0
                 return None
 
             def put_object(self, opt1=True, opt2=True, opt3=True, opt4=True, opt5=True, headers=True, content_length=True, content_type=True):
@@ -504,8 +505,12 @@ class FakeSwiftClient:
             def put_container(self, container=True):
                 return True
 
-            def delete_object(self, *args, **kwargs):
-                return True
+            def delete_object(self, container_name='', object_name=''):
+                if self.num_try > 0:
+                    self.num_try -= 1
+                    raise Exception("test num_try {0}".format(self.num_try))
+                else:
+                    return True
 
             def get_container(self, *args, **kwargs):
                 return [True, True]
@@ -627,7 +632,7 @@ class BackupOpt1:
         self.max_backup_level = '20'
         self.encrypt_pass_file = '/dev/random'
         self.always_backup_level = '20'
-        self.remove_older_than = '20'
+        self.remove_from_date = '2014-12-03T23:23:23'
         self.restart_always_backup = 100000
         self.remote_match_backup = [
             'test-hostname_test-backup-name_1234567_0',
@@ -825,6 +830,12 @@ class Os:
     @classmethod
     def join(cls, directory1=True, directory2=True):
         return '/tmp/testdir'
+
+
+class Os1(Os):
+    @classmethod
+    def exists(cls, directory=True):
+        return False
 
 
 class Fake_get_vol_fs_type:
