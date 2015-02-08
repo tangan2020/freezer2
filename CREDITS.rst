@@ -9,14 +9,18 @@ Maintainers
 ===========
 
 -  Fausto Marzi
--  Ryszard Chojnacki
--  Emil Dimitrov
+-  Fabrizio Fresco
 
 Contributors
 ============
 
+-  Jonas Pfannschmidt
 -  Duncan Thomas
 -  Coleman Corrigan
+-  Daniel Mellado Area
+-  Guillermo Ramirez Garcia
+-  Zach Zahariev
+-  Fabrizio Vanni
 
 Credits
 =======
