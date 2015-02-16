@@ -23,6 +23,7 @@ Arguments and general parameters definitions
 
 import sys
 import argparse
+import ConfigParser
 import distutils.spawn as distspawn
 import os
 
@@ -216,8 +217,23 @@ def backup_arguments():
         '-q', '--quiet', action='store_true',
         help='''Suppress error messages''',
         dest='quiet', default=False)
+    arg_parser.add_argument(
+        '--config', action='store_true',
+        help='Configuration file to use with freezer',
+        dest='config', default=False)
 
     backup_args = arg_parser.parse_args()
+
+    # If backup_args.config is present it will override the arguments
+    # from the command line.
+    # As long as the config file only has one section (default) there is no
+    # need to modify the existing code to make it work with the config file
+    if backup_args.__dict__['config']:
+        config = ConfigParser.ConfigParser()
+        config.read(backup_args.config)
+        for key, value in config._sections['default'].iteritems():
+            backup_args.__dict__[key] = value
+
     # Set additional namespace attributes
     backup_args.__dict__['remote_match_backup'] = []
     backup_args.__dict__['remote_objects'] = []
