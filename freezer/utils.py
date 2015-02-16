@@ -168,18 +168,18 @@ def create_dir(directory):
     Creates a directory if it doesn't exists and write the execution
     in the logs
     '''
-
+    expanded_dir_name = os.path.expanduser(directory)
     try:
-        if not os.path.isdir(os.path.expanduser(directory)):
+        if not os.path.isdir(expanded_dir_name):
             logging.warning('[*] Directory {0} does not exists,\
-                creating...'.format(os.path.expanduser(directory)))
-            os.makedirs(os.path.expanduser(directory))
+                creating...'.format(expanded_dir_name))
+            os.makedirs(expanded_dir_name)
         else:
             logging.warning('[*] Directory {0} found!'.format(
-                os.path.expanduser(directory)))
+                expanded_dir_name))
     except Exception as error:
         err = '[*] Error while creating directory {0}: {1}\
-            '.format(os.path.expanduser(directory), error)
+            '.format(expanded_dir_name, error)
         logging.exception(err)
         raise Exception(err)
 
