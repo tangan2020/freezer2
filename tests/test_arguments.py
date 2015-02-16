@@ -1,6 +1,6 @@
 #!/usr/bin/env python
 
-from freezer.arguments import  backup_arguments
+from freezer.arguments import backup_arguments
 import argparse
 from commons import *
 import sys
