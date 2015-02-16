@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "da86d52c_2817d555",
+        "filename": "bin/freezerc",
+        "patchSetId": 2
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 11151
+      },
+      "writtenOn": "2015-02-16T17:32:04Z",
+      "side": 1,
+      "message": "Hi, I did something similar in the past, please evaluate which approach may be better and/or there\u0027s anything to take from:\n\ntry:\n    logging.basicConfig(\n        filename\u003d\u0027/var/log/freezer.log\u0027,\n        level\u003dlogging.INFO,\n        format\u003d\u0027%(asctime)s %(name)s %(levelname)s %(message)s\u0027)\nexcept IOError:\n    FULL_LOG_PATH \u003d os.path.expanduser(\n        \u0027~/.freezer/logs\u0027)\n    if not os.path.exists(FULL_LOG_PATH):\n        os.makedirs(FULL_LOG_PATH)\n    logging.basicConfig(\n        filename\u003dos.path.expanduser(\n            \u0027{0}/freezer.log\u0027.format(FULL_LOG_PATH)),\n        level\u003dlogging.INFO,\n        format\u003d\u0027%(asctime)s %(name)s %(levelname)s %(message)s\u0027)",
+      "revId": "58a1dc7b78772491014ea31c2ad058bd40dc3ce9",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
