@@ -41,11 +41,37 @@ import sys
 # Initialize backup options
 (backup_args, arg_parse) = backup_arguments()
 
-# Configure logging
-logging.basicConfig(
-    filename=backup_args.log_file,
-    level=logging.INFO,
-    format='%(asctime)s %(name)s %(levelname)s %(message)s')
+
+def configure_log_file_using_defaults():
+
+    def create_needed_parent_dir(dir_name):
+        if os.path.isfile(dir_name):
+            raise Exception('Cannot create directory {0}: file exists'
+                            .format(dir_name))
+        if not os.path.exists(dir_name):
+            os.makedirs(dir_name)
+
+    def configure_logging(file_name):
+        expanded_file_name = os.path.expanduser(file_name)
+        expanded_dir_name = os.path.dirname(expanded_file_name)
+        create_needed_parent_dir(expanded_dir_name)
+        logging.basicConfig(
+            filename=expanded_file_name,
+            level=logging.INFO,
+            format='%(asctime)s %(name)s %(levelname)s %(message)s')
+        return expanded_file_name
+
+    if backup_args.log_file:
+        return configure_logging(backup_args.log_file)
+
+    for file_name in ['/var/log/freezer.log', '~/.freezer/freezer.log']:
+        try:
+            return configure_logging(file_name)
+        except IOError:
+            pass
+
+    raise Exception("Unable to write to log file")
+
 
 # Try to execute freezer with highest priority execution if
 # backup_args.max_priority is True. New priority will be set for child
@@ -73,15 +99,23 @@ if len(sys.argv) < 2:
     sys.exit(1)
 
 
-def fail(exit_code, e):
+def fail(exit_code, e, do_log=True):
     msg = '[*] Critical Error: {0}\n'.format(e)
     if not backup_args.quiet:
         sys.stderr.write(msg)
-    logging.critical(msg)
+    if do_log:
+        logging.critical(msg)
     sys.exit(exit_code)
 
 
 if __name__ == '__main__':
+    try:
+        log_file_name = configure_log_file_using_defaults()
+    except Exception as err:
+        fail(1, err, do_log=False)
+
+    if not backup_args.quiet:
+        print 'log file at {0}'.format(log_file_name)
 
     try:
         freezer_main(backup_args)
