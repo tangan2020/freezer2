@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "da86d52c_285fd576",
+        "filename": "bin/freezerc",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 12211
+      },
+      "writtenOn": "2015-02-16T17:23:31Z",
+      "side": 1,
+      "message": "if you don\u0027t use e only do except:",
+      "revId": "895bc48321c658291310f2540b06a0006b39687d",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
