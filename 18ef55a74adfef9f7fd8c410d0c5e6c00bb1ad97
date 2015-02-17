@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "da86d52c_00156f9a",
+        "filename": "bin/freezerc",
+        "patchSetId": 8
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 11151
+      },
+      "writtenOn": "2015-02-17T11:41:09Z",
+      "side": 0,
+      "message": "The ImportError exception will never be caught, as the previous \"except Exception\" will caught any Exception. Please fix it when moving to the new place. Also make sure the coverage will not go down. Thanks.",
+      "revId": "18ef55a74adfef9f7fd8c410d0c5e6c00bb1ad97",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
