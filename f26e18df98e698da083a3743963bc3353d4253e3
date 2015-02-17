@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "da86d52c_f6974de9",
+        "filename": "freezer/arguments.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 12211
+      },
+      "writtenOn": "2015-02-17T08:37:19Z",
+      "side": 1,
+      "message": "Isn\u0027t it ~/.freezer/freezer.log ?",
+      "revId": "f26e18df98e698da083a3743963bc3353d4253e3",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
