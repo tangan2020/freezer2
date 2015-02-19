@@ -33,6 +33,24 @@
       "revId": "9bf581875e2a9601c634096ae003cc21fe27e6bf",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "da86d52c_af2c2f03",
+        "filename": "bin/freezerc",
+        "patchSetId": 6
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 12211
+      },
+      "writtenOn": "2015-02-19T11:27:12Z",
+      "side": 1,
+      "message": "I don\u0027t agree with you. I think that you should use a specific file in windows for the logging.\nThis behavior is the right one on linux IMHO.",
+      "parentUuid": "da86d52c_1e33b414",
+      "revId": "9bf581875e2a9601c634096ae003cc21fe27e6bf",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
     }
   ]
 }
