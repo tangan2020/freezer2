@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "da86d52c_beac6836",
+        "filename": "bin/freezerc",
+        "patchSetId": 6
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 14340
+      },
+      "writtenOn": "2015-02-19T11:19:37Z",
+      "side": 1,
+      "message": "there is a function on freezer/utils that helps you to create dirs, is better if we reuse code",
+      "revId": "9bf581875e2a9601c634096ae003cc21fe27e6bf",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "da86d52c_1e33b414",
+        "filename": "bin/freezerc",
+        "patchSetId": 6
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 14340
+      },
+      "writtenOn": "2015-02-19T11:19:37Z",
+      "side": 1,
+      "message": "I think we should stick to one log directory (the one in the user folder)\n1: because in windows the first doesn\u0027t exists\n2: it depends on the user who execute freezer, so it could be confuse",
+      "revId": "9bf581875e2a9601c634096ae003cc21fe27e6bf",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
