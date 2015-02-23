@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ba7be1f8_4b1b2e1b",
+        "filename": "tests/commons.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 495,
+      "author": {
+        "id": 14159
+      },
+      "writtenOn": "2015-02-23T10:23:00Z",
+      "side": 1,
+      "message": "there\u0027s already a auth_version parameter which reflects the one from the mocked swiftclient.connection",
+      "revId": "0676bf42c9f0c82ddc59e70b0f67e1e814cce728",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
