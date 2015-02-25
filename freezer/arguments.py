@@ -237,6 +237,10 @@ def backup_arguments():
         action='store',
         help=('Swift auth version, could be 1, 2 or 3'),
         dest='auth_version', default=2)
+    arg_parser.add_argument(
+        '--proxy', action='store',
+        help=('Enforce proxy that alters system HTTP_PROXY and HTTPS_PROXY'),
+        dest='proxy', default='')
 
     backup_args = arg_parser.parse_args()
     # Set additional namespace attributes
@@ -277,6 +281,15 @@ def backup_arguments():
         else:
             raise Exception('Please install gnu tar (gtar) as it is a '
                             'mandatory requirement to use freezer.')
+
+    # If we have provided --proxy then overwrite the system HTTP_PROXY and
+    # HTTPS_PROXY
+    if (
+        'proxy' in backup_args.__dict__.keys() and
+        backup_args.__dict__['proxy']
+       ):
+        os.environ['HTTP_PROXY'] = str(backup_args.__dict__['proxy'])
+        os.environ['HTTPS_PROXY'] = str(backup_args.__dict__['proxy'])
 
     # Get absolute path of other commands used by freezer
     backup_args.__dict__['lvcreate_path'] = distspawn.find_executable(
