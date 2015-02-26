@@ -22,9 +22,33 @@ Arguments and general parameters definitions
 """
 
 import sys
+import os
 import argparse
 import distutils.spawn as distspawn
-import os
+
+
+def alter_proxy(args_dict):
+    """
+    Read proxy option from dictionary and alter the HTTP_PROXY and/or
+    HTTPS_PROXY system variables
+    """
+    if 'proxy' not in args_dict.keys():
+        return
+    if not args_dict['proxy']:
+        try:
+            del os.environ['HTTP_PROXY']
+            del os.environ['HTTPS_PROXY']
+        except KeyError:
+            pass
+        return
+    proxy_value = args_dict['proxy'].lower()
+    if proxy_value.startswith('http://'):
+        os.environ['HTTP_PROXY'] = str(proxy_value)
+        return
+    if proxy_value.startswith('https://'):
+        os.environ['HTTPS_PROXY'] = str(proxy_value)
+        return
+    raise Exception('Proxy has unknown scheme')
 
 
 def backup_arguments():
@@ -237,6 +261,10 @@ def backup_arguments():
         action='store',
         help=('Swift auth version, could be 1, 2 or 3'),
         dest='auth_version', default=2)
+    arg_parser.add_argument(
+        '--proxy', action='store',
+        help=('Enforce proxy that alters system HTTP_PROXY and HTTPS_PROXY'),
+        dest='proxy', default='')
 
     backup_args = arg_parser.parse_args()
     # Set additional namespace attributes
@@ -277,6 +305,10 @@ def backup_arguments():
         else:
             raise Exception('Please install gnu tar (gtar) as it is a '
                             'mandatory requirement to use freezer.')
+
+    # If we have provided --proxy then overwrite the system HTTP_PROXY and
+    # HTTPS_PROXY
+    alter_proxy(backup_args.__dict__)
 
     # Get absolute path of other commands used by freezer
     backup_args.__dict__['lvcreate_path'] = distspawn.find_executable(
