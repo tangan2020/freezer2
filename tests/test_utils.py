@@ -1,4 +1,3 @@
-#!/usr/bin/env python
 
 from freezer.utils import (
     validate_all_args,
@@ -8,7 +7,6 @@ from freezer.utils import (
 import pytest
 import datetime
 from commons import *
-
 
 class TestUtils:
 
@@ -112,8 +110,8 @@ class TestDateTime:
         d = DateTime(1425750464)
         assert 1425750464 == d.timestamp
         #ensure that time is check with appropriate timezone offset
-        t = time.strftime("%Y-%m-%d %H:%M:%S", 
-              time.localtime((time.mktime(time.strptime("2015-03-07 17:47:44", 
+        t = time.strftime("%Y-%m-%d %H:%M:%S",
+              time.localtime((time.mktime(time.strptime("2015-03-07 17:47:44",
                                                     "%Y-%m-%d %H:%M:%S")))-time.timezone))
         assert t == '{}'.format(d)
 

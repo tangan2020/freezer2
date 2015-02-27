@@ -1,4 +1,5 @@
-"""
+"""Freezer functions to interact with OpenStack Swift client and server
+
 Copyright 2014 Hewlett-Packard
 
 Licensed under the Apache License, Version 2.0 (the "License");
@@ -18,16 +19,17 @@ This product includes cryptographic software written by Eric Young
 Hudson (tjh@cryptsoft.com).
 """
 
-from copy import deepcopy
-import multiprocessing
-
-from freezer import utils
-from freezer import tar
-import json
-import time
-import logging
-import os
+from freezer import rsync
 from freezer import storage
+from freezer import tar
+from freezer import utils
+
+from copy import deepcopy
+import json
+import logging
+import multiprocessing
+import os
+import time
 
 
 class SwiftStorage(storage.Storage):
@@ -149,22 +151,41 @@ class SwiftStorage(storage.Storage):
         process_stream.start()
 
         write_pipe.close()
-        # Start the tar pipe consumer process
-        tar_stream = multiprocessing.Process(
-            target=tar.tar_restore, args=(path, tar_builder.build(),
-                                          read_pipe))
-        tar_stream.daemon = True
-        tar_stream.start()
-        read_pipe.close()
-        process_stream.join()
-        tar_stream.join()
 
-        if tar_stream.exitcode:
-            raise Exception('failed to restore file')
+        if backup.repr().startswith('rsync_'):
+            rsync_stream = multiprocessing.Process(
+                target=rsync.rsync_restore, args=(path, read_pipe,))
+            rsync_stream.daemon = True
+            rsync_stream.start()
+            read_pipe.close()
+            process_stream.join()
+            rsync_stream.join()
+
+            if rsync_stream.exitcode:
+                raise Exception(
+                    '[*] failed to restore file: {0}'.format(backup))
+
+        elif backup.repr().startswith('tar_'):
+            # Start the tar pipe consumer process
+            tar_stream = multiprocessing.Process(
+                target=tar.tar_restore, args=(path, tar_builder.build(),
+                                              read_pipe))
+            tar_stream.daemon = True
+            tar_stream.start()
+            read_pipe.close()
+            process_stream.join()
+            tar_stream.join()
+
+            if tar_stream.exitcode:
+                raise Exception(
+                    '[*] failed to restore file: {0}'.format(backup))
+        else:
+            raise Exception(
+                '[*] Backup object not supported: {0}'.format(backup))
 
         logging.info(
-            '[*] Restore execution successfully executed \
-             for backup name {0}'.format(backup.repr()))
+            '[*] Restore execution successfully executed '
+            'for backup name {0}'.format(backup.repr()))
 
     def prepare(self):
         containers = self.check_container_existence()

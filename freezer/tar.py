@@ -26,8 +26,8 @@ from freezer import winutils
 
 import os
 import logging
-import subprocess
 import sys
+import subprocess
 
 
 class SshCommandBuilder(object):

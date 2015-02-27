@@ -64,7 +64,8 @@ DEFAULT_PARAMS = {
     'upload': True, 'mode': 'fs', 'action': 'backup',
     'vssadmin': True, 'shadow': '', 'shadow_path': '',
     'windows_volume': '', 'command': None, 'metadata_out': False,
-    'storage': 'swift', 'ssh_key': '', 'ssh_username': '', 'ssh_host': ''}
+    'storage': 'swift', 'ssh_key': '', 'ssh_username': '', 'ssh_host': '',
+    'backup_type': 'tar'}
 
 
 def alter_proxy(args_dict):
@@ -136,6 +137,19 @@ def backup_arguments(args_dict={}):
             " while admin is used to delete old backups"
             " and other admin actions. Default backup."),
         dest='action', default='backup')
+    arg_parser.add_argument(
+        '-T', '--backup-type', choices=['tar', 'rsync'],
+        help=('This feature is still BETA. It still does not support '
+              'any incremental feature. It only produce a level 0 backup'
+              'and metadata. Description: '
+              'Execute the backup and restore using tar/libarchive '
+              'or block based incremental (rsync algorithm). '
+              'Tar approach is time efficient (faster) '
+              'in respect to the rsync approach, as it checks only for '
+              'changes in the mtime and ctime inode fields. Rsync approach '
+              'tend to be slower as it check blocks differences, but is '
+              'bandwidth and space efficient. Tar is the '
+              'default backup type'), dest='backup_type', default='tar')
     arg_parser.add_argument(
         '-F', '--path-to-backup', '--file-to-backup', action='store',
         help="The file or directory you want to back up to Swift",

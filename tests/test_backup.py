@@ -1,7 +1,7 @@
-#!/usr/bin/env python
 
 from freezer.backup import backup_mode_mysql, backup_mode_mongo
 from freezer.backup import BackupOs
+from freezer import rsync
 from freezer import tar
 from freezer import local
 import freezer
@@ -164,3 +164,27 @@ class TestBackUP:
         backup_opt = BackupOpt1()
         BackupOs(backup_opt.client_manager,
                  backup_opt.container, backup_opt.storage).backup_cinder(34)
+
+    def test_backup_mode_fs_rsync(self, monkeypatch):
+
+        backup_opt = BackupOpt1()
+        fakelogging = FakeLogging()
+        monkeypatch.setattr(logging, 'critical', fakelogging.critical)
+        monkeypatch.setattr(logging, 'warning', fakelogging.warning)
+        monkeypatch.setattr(logging, 'exception', fakelogging.exception)
+        monkeypatch.setattr(logging, 'error', fakelogging.error)
+
+        # TEST 1
+        #monkeypatch.setattr(freezer.swift, 'add_object', fake_add_object)
+        time_stamp = str(time.time())
+        rsync_backup_obj_name = 'rsync_test-hostname_test-backup-name_1234567_0'
+        remote_manifest_meta = {}
+        backup_dir = FILES_DIR_PREFIX + '-mode-fs-rsync-' + time_stamp
+        gen_backup_files(backup_dir, time_stamp)
+        backup_opt.path_to_backup = backup_dir
+        backup_opt.backup_type = 'rsync'
+        backup_opt.upload = True
+        backup_opt.no_incremental = False
+        assert backup.backup_mode_fs_rsync(
+            rsync_backup_obj_name,
+            backup_opt, time_stamp, remote_manifest_meta) is None

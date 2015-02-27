@@ -17,9 +17,8 @@ limitations under the License.
 This product includes cryptographic software written by Eric Young
 (eay@cryptsoft.com). This product includes software written by Tim
 Hudson (tjh@cryptsoft.com).
-========================================================================
-
 """
+
 import unittest
 
 from freezer import restore
@@ -27,6 +26,7 @@ import commons
 
 
 class TestRestore(unittest.TestCase):
+
 
     def test_restore_cinder_by_glance(self):
         backup_opt = commons.BackupOpt1()
