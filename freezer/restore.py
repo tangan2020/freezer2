@@ -25,7 +25,7 @@ from freezer.tar import tar_restore
 from freezer.swift import object_to_stream
 from freezer.utils import (
     validate_all_args, get_match_backup, sort_backup_list)
-
+from freezer import rsync
 import multiprocessing
 import os
 import logging
@@ -87,14 +87,18 @@ def restore_fs(backup_opt_dict):
 
 
 def restore_fs_sort_obj(backup_opt_dict):
-    '''
-    Take options dict as argument and sort/remove duplicate elements from
-    backup_opt_dict.remote_match_backup and find the closes backup to the
+    """Take options dict as argument and sort/remove duplicate elements
+
+    Sort/remove duplicate elements from backup_opt_dict.remote_match_backup
+    and find the closes backup to the
     provided from backup_opt_dict.restore_from_date. Once the objects are
     looped backwards and the level 0 backup is found, along with the other
-    level 1,2,n, is download the object from swift and untar them locally
+    level 1,2,n, is download the object from swift and restore them locally
     starting from level 0 to level N.
-    '''
+
+    :param backup_opt_dict:
+    :return:
+    """
 
     # Convert backup_opt_dict.restore_from_date to timestamp
     fmt = '%Y-%m-%dT%H:%M:%S'
@@ -109,7 +113,8 @@ def restore_fs_sort_obj(backup_opt_dict):
     # backup_opt_dict.restore_from_date
     closest_backup_list = []
     for backup_obj in sorted_backups_list:
-        if backup_obj.startswith('tar_metadata'):
+        if backup_obj.startswith('tar_metadata') or backup_obj.startswith(
+                'rsync_metadata'):
             continue
         obj_name_match = re.search(
             r'\S+?_{0}_(\d+)_(\d+?)$'.format(backup_opt_dict.backup_name),
@@ -142,20 +147,23 @@ def restore_fs_sort_obj(backup_opt_dict):
         process_stream.start()
 
         write_pipe.close()
-        # Start the tar pipe consumer process
-        tar_stream = multiprocessing.Process(
-            target=tar_restore, args=(backup_opt_dict, read_pipe))
-        tar_stream.daemon = True
-        tar_stream.start()
-        read_pipe.close()
-        process_stream.join()
-        tar_stream.join()
 
-        if tar_stream.exitcode:
-            raise Exception('failed to restore file')
+        if backup_opt_dict.backup_type == 'tar':
+            tar_stream = multiprocessing.Process(
+                target=tar_restore, args=(backup_opt_dict, read_pipe))
+            tar_stream.daemon = True
+            tar_stream.start()
+            read_pipe.close()
+            process_stream.join()
+            tar_stream.join()
+
+            if tar_stream.exitcode:
+                raise Exception('failed to restore file')
+        elif backup_opt_dict.backup_type == 'rsync':
+            rsync.rsync_restore(backup_opt_dict, read_pipe, backup)
 
     logging.info(
-        '[*] Restore execution successfully executed for backup name {0},\
-            from container {1}, into directory {2}'.format(
-            backup_opt_dict.backup_name, backup_opt_dict.container,
-            backup_opt_dict.restore_abs_path))
+        ('[*] Restore execution successfully executed for backup name'
+         '{0} from container {1}, into directory {2}'.format(
+             backup_opt_dict.backup_name, backup_opt_dict.container,
+             backup_opt_dict.restore_abs_path)))

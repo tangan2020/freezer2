@@ -35,7 +35,7 @@ import time
 import logging
 import sys
 
-RESP_CHUNK_SIZE = 65536
+RESP_CHUNK_SIZE = 1048576
 
 
 def create_containers(backup_opt):
@@ -328,7 +328,6 @@ class SwiftOptions:
             options.auth_url = src_dict['OS_AUTH_URL']
             options.password = src_dict['OS_PASSWORD']
             options.tenant_id = src_dict.get('OS_TENANT_ID', None)
-            options.region_name = src_dict.get('OS_REGION_NAME', None)
         except Exception as e:
             raise Exception('missing swift connection parameter: {0}'
                             .format(e))
@@ -336,9 +335,10 @@ class SwiftOptions:
 
 
 def get_client(backup_opt_dict):
-    """
-    Initialize a swift client object and return it in
-    backup_opt_dict
+    """    Initialize and return  swift client object
+
+    :param backup_opt_dict:
+    :return:
     """
 
     options = SwiftOptions.create_from_dict(os.environ)
@@ -488,9 +488,15 @@ def object_to_file(backup_opt_dict, file_name_abs_path):
 
 
 def object_to_stream(backup_opt_dict, write_pipe, read_pipe, obj_name):
-    """
-    Take a payload downloaded from Swift
-    and generate a stream to be consumed from other processes
+    """Take a payload downloaded from Swift.
+
+    Generate a stream to be consumed from other processes
+
+    :param backup_opt_dict:
+    :param write_pipe:
+    :param read_pipe:
+    :param obj_name:
+    :return:
     """
 
     required_list = [
