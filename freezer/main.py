@@ -112,5 +112,3 @@ def freezer_main():
 
     freezer_job = job.create_job(backup_args)
     freezer_job.execute()
-
-    return

@@ -1,4 +1,5 @@
-"""
+"""Freezer functions to interact with OpenStack Swift client and server
+
 Copyright 2014 Hewlett-Packard
 
 Licensed under the Apache License, Version 2.0 (the "License");
@@ -16,9 +17,7 @@ limitations under the License.
 This product includes cryptographic software written by Eric Young
 (eay@cryptsoft.com). This product includes software written by Tim
 Hudson (tjh@cryptsoft.com).
-========================================================================
 
-Freezer functions to interact with OpenStack Swift client and server
 """
 
 from freezer.utils import (
@@ -137,6 +136,14 @@ def _remove_object(sw_connector, container, obj):
 
 
 def remove_object(sw_connector, container, obj):
+    """
+
+    :param sw_connector:
+    :param container:
+    :param obj:
+    :return:
+    """
+
     head_info = sw_connector.head_object(container, obj)
     manifest = head_info.get('x-object-manifest', None)
     _remove_object(sw_connector, container, obj)
@@ -326,9 +333,10 @@ class SwiftOptions:
 
 
 def get_client(backup_opt_dict):
-    """
-    Initialize a swift client object and return it in
-    backup_opt_dict
+    """    Initialize and return  swift client object
+
+    :param backup_opt_dict:
+    :return:
     """
 
     options = SwiftOptions.create_from_dict(os.environ)

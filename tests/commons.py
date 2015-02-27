@@ -705,6 +705,7 @@ class BackupOpt1:
         self.upload_limit = -1
         self.download_limit = -1
         self.sql_server_instance = 'Sql Server'
+        self.backup_type = 'tar'
 
 
 class FakeMySQLdb:
