@@ -1,4 +1,5 @@
-"""
+"""Freezer functions to interact with OpenStack Swift client and server
+
 Copyright 2014 Hewlett-Packard
 
 Licensed under the Apache License, Version 2.0 (the "License");
@@ -16,9 +17,7 @@ limitations under the License.
 This product includes cryptographic software written by Eric Young
 (eay@cryptsoft.com). This product includes software written by Tim
 Hudson (tjh@cryptsoft.com).
-========================================================================
 
-Freezer functions to interact with OpenStack Swift client and server
 """
 
 from freezer.utils import (
@@ -318,7 +317,6 @@ class SwiftOptions:
             options.auth_url = src_dict['OS_AUTH_URL']
             options.password = src_dict['OS_PASSWORD']
             options.tenant_id = src_dict.get('OS_TENANT_ID', None)
-            options.region_name = src_dict.get('OS_REGION_NAME', None)
         except Exception as e:
             raise Exception('missing swift connection parameter: {0}'
                             .format(e))
@@ -326,9 +324,10 @@ class SwiftOptions:
 
 
 def get_client(backup_opt_dict):
-    """
-    Initialize a swift client object and return it in
-    backup_opt_dict
+    """    Initialize and return  swift client object
+
+    :param backup_opt_dict:
+    :return:
     """
 
     options = SwiftOptions.create_from_dict(os.environ)
