@@ -108,7 +108,7 @@ class TestBackUP:
 
         backup_opt.__dict__['no_incremental'] = False
         with open(
-                '/tmp/tar_metadata_test-hostname_test-backup-name_123456789_0', 'w') as fd:
+                '/tmp/metadata_tar_test-hostname_test-backup-name_123456789_0', 'w') as fd:
             fd.write('testcontent\n')
         assert backup_mode_fs(
             backup_opt, 123456789, test_meta) is None
@@ -148,7 +148,7 @@ class TestBackUP:
 
         backup_opt.__dict__['no_incremental'] = False
         with open(
-                '/tmp/tar_metadata_test-hostname_test-backup-name_123456789_0', 'w') as fd:
+                '/tmp/metadata_tar_test-hostname_test-backup-name_123456789_0', 'w') as fd:
             fd.write('testcontent\n')
         assert backup_mode_fs(
             backup_opt, 123456789, test_meta) is None
