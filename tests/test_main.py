@@ -38,7 +38,7 @@ def test_freezer_main(monkeypatch):
     monkeypatch.setattr(sys, 'exit', fake_sys.fake_sys_exit)
     with pytest.raises(SystemExit):
         freezer_main()
-    
+
     monkeypatch.setattr(job, 'create_job', fake_create_job)
     monkeypatch.setattr(sys, 'argv', FakeSys.fake_sys_argv())
     assert freezer_main() is not None

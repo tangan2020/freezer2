@@ -27,6 +27,7 @@ import logging
 import re
 import datetime
 
+from freezer.rsync import rsync_restore
 from freezer.tar import tar_restore
 from freezer.swift import object_to_stream
 from freezer.glance import glance
@@ -108,7 +109,7 @@ def restore_fs_sort_obj(backup_opt_dict):
     # backup_opt_dict.restore_from_date
     closest_backup_list = []
     for backup_obj in sorted_backups_list:
-        if backup_obj.startswith('tar_metadata'):
+        if re.search(r'^metadata_', backup_obj):
             continue
         obj_name_match = re.search(
             r'\S+?_{0}_(\d+)_(\d+?)$'.format(backup_opt_dict.backup_name),
@@ -141,17 +142,33 @@ def restore_fs_sort_obj(backup_opt_dict):
         process_stream.start()
 
         write_pipe.close()
-        # Start the tar pipe consumer process
-        tar_stream = multiprocessing.Process(
-            target=tar_restore, args=(backup_opt_dict, read_pipe))
-        tar_stream.daemon = True
-        tar_stream.start()
-        read_pipe.close()
-        process_stream.join()
-        tar_stream.join()
+        # Retrieve backup meta from from Swift:
+        if backup.startswith('rsync'):
+            rsync_stream = multiprocessing.Process(
+                target=rsync_restore, args=(
+                    backup_opt_dict.restore_abs_path, read_pipe,))
+            rsync_stream.daemon = True
+            rsync_stream.start()
+            read_pipe.close()
+            process_stream.join()
+            rsync_stream.join()
 
-        if tar_stream.exitcode:
-            raise Exception('failed to restore file')
+        elif backup.startswith('tar'):
+            # Start the tar pipe consumer process
+            tar_stream = multiprocessing.Process(
+                target=tar_restore, args=(backup_opt_dict, read_pipe,))
+            tar_stream.daemon = True
+            tar_stream.start()
+            read_pipe.close()
+            process_stream.join()
+            tar_stream.join()
+
+            if tar_stream.exitcode:
+                raise Exception(
+                    '[*] failed to restore file: {0}'.format(backup))
+        else:
+            raise Exception(
+                '[*] Backup object not supported: {0}'.format(backup))
 
     logging.info(
         '[*] Restore execution successfully executed for backup name {0},\
