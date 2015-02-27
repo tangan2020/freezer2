@@ -27,8 +27,6 @@ from os.path import expanduser
 import time
 
 from freezer.lvm import lvm_snap, lvm_snap_remove, get_lvm_info
-from freezer.tar import tar_backup, TarCommandBuilder
-from freezer.utils import gen_manifest_meta, create_dir
 from freezer.vss import vss_create_shadow_copy
 from freezer.vss import vss_delete_shadow_copy
 from freezer.winutils import start_sql_server
@@ -36,6 +34,10 @@ from freezer.winutils import stop_sql_server
 from freezer.winutils import use_shadow
 from freezer.winutils import is_windows
 from freezer import swift
+from freezer.utils import (
+    gen_manifest_meta, rsync_gen_manifest_meta, create_dir)
+from freezer import rsync, tar
+
 
 home = expanduser("~")
 
@@ -270,133 +272,26 @@ def backup_mode_fs(backup_opt_dict, time_stamp, manifest_meta_dict):
             # Generate the lvm_snap if lvm arguments are available
             lvm_snap(backup_opt_dict)
 
-        file_name_f = u'{0}_{1}_{2}_{3}'.format(
-            backup_opt_dict.hostname,
-            backup_opt_dict.backup_name,
-            time_stamp,
-            backup_opt_dict.curr_backup_level)
-        meta_data_backup_file = u'tar_metadata_{0}'.format(file_name_f)
+        # Execute fs backup using tar or rsync approach accordingly
+        if backup_opt_dict.backup_type == 'tar':
+            file_name_f = u'tar_{0}_{1}_{2}_{3}'.format(
+                backup_opt_dict.hostname,
+                backup_opt_dict.backup_name,
+                time_stamp,
+                backup_opt_dict.curr_backup_level)
+            backup_mode_fs_tar(
+                file_name_f, backup_opt_dict,
+                time_stamp, manifest_meta_dict)
 
-        # Initialize a Queue for a maximum of 2 items
-        tar_backup_queue = multiprocessing.Queue(maxsize=2)
-
-        if is_windows():
-            backup_opt_dict.absolute_path = backup_opt_dict.path_to_backup
-            if backup_opt_dict.vssadmin:
-                backup_opt_dict.path_to_backup = use_shadow(
-                    backup_opt_dict.path_to_backup,
-                    backup_opt_dict.windows_volume)
-
-        path_to_backup = backup_opt_dict.path_to_backup
-        # Change che current working directory to op_dict.path_to_backup
-        os.chdir(os.path.normpath(path_to_backup.strip()))
-
-        logging.info('[*] Changing current working directory to: {0} \
-        '.format(path_to_backup))
-        logging.info('[*] Backup started for: {0}'.format(path_to_backup))
-
-        builder = TarCommandBuilder(backup_opt_dict.tar_path)
-        builder.set_dereference(backup_opt_dict.dereference_symlink)
-        curr_backup_level = manifest_meta_dict.get(
-            'x-object-meta-backup-current-level', '0')
-        tar_meta = manifest_meta_dict.get('x-object-meta-tar-meta-obj-name')
-
-        if not backup_opt_dict.no_incremental:
-            builder.set_level(curr_backup_level)
-            builder.set_work_dir(backup_opt_dict.work_dir)
-            if tar_meta:
-                builder.set_listed_incremental(tar_meta)
-            else:
-                builder.set_listed_incremental(meta_data_backup_file)
-        if backup_opt_dict.exclude:
-            builder.set_exclude(backup_opt_dict.exclude)
-
-        # Incremental backup section
-        if not backup_opt_dict.no_incremental:
-
-            if not os.path.exists(backup_opt_dict.path_to_backup):
-                raise Exception('Error: path-to-backup does not exist')
-            # Write the tar meta data file in ~/.freezer. It will be
-            # removed later on. If ~/.freezer does not exists it will
-            # be created'.
-            create_dir(backup_opt_dict.work_dir)
-
-            if tar_meta:
-                sw_connector = backup_opt_dict.client_manager.get_swift()
-                tar_meta_abs = "{0}/{1}".format(backup_opt_dict.work_dir,
-                                                tar_meta)
-
-                file_name = tar_meta_abs.split('/')[-1]
-                logging.info('[*] Downloading object {0} on {1}'.format(
-                             file_name, tar_meta_abs))
-
-                if os.path.exists(tar_meta_abs):
-                    os.remove(tar_meta_abs)
-
-                with open(tar_meta_abs, 'ab') as obj_fd:
-                    for obj_chunk in sw_connector.get_object(
-                            backup_opt_dict.container, file_name,
-                            resp_chunk_size=16000000)[1]:
-                        obj_fd.write(obj_chunk)
-
-        # Encrypt data if passfile is provided
-        if backup_opt_dict.encrypt_pass_file:
-            builder.set_encryption(
-                backup_opt_dict.openssl_path,
-                backup_opt_dict.encrypt_pass_file)
-
-        tar_backup_stream = multiprocessing.Process(
-            target=tar_backup, args=(
-                backup_opt_dict, builder.build(), tar_backup_queue,))
-
-        tar_backup_stream.daemon = True
-        tar_backup_stream.start()
-
-        add_object = backup_opt_dict.storage.add_object
-
-        add_object_stream = multiprocessing.Process(
-            target=add_object, args=(
-                backup_opt_dict.max_segment_size, tar_backup_queue,
-                file_name_f, time_stamp))
-        add_object_stream.daemon = True
-        add_object_stream.start()
-
-        tar_backup_stream.join()
-        tar_backup_queue.put(({False: False}))
-        tar_backup_queue.close()
-        add_object_stream.join()
-
-        if add_object_stream.exitcode:
-            raise Exception('failed to upload object to swift server')
-
-        (backup_opt_dict, manifest_meta_dict, tar_meta_to_upload,
-            tar_meta_prev) = gen_manifest_meta(
-                backup_opt_dict, manifest_meta_dict, meta_data_backup_file)
-
-        meta_data_abs_path = os.path.join(backup_opt_dict.work_dir,
-                                          tar_meta_prev)
-
-        client_manager = backup_opt_dict.client_manager
-        # Upload swift manifest for segments
-        if backup_opt_dict.upload:
-            # Request a new auth client in case the current token
-            # is expired before uploading tar meta data or the swift manifest
-            client_manager.create_swift()
-
-            if not backup_opt_dict.no_incremental:
-                # Upload tar incremental meta data file and remove it
-                logging.info('[*] Uploading tar meta data file: {0}'.format(
-                    tar_meta_to_upload))
-                with open(meta_data_abs_path, 'r') as meta_fd:
-                    client_manager.get_swift().put_object(
-                        backup_opt_dict.container, tar_meta_to_upload, meta_fd)
-                # Removing tar meta data file, so we have only one
-                # authoritative version on swift
-                logging.info('[*] Removing tar meta data file: {0}'.format(
-                    meta_data_abs_path))
-                os.remove(meta_data_abs_path)
-            backup_opt_dict.storage.upload_manifest(file_name_f,
-                                                    manifest_meta_dict)
+        elif backup_opt_dict.backup_type == 'rsync':
+            file_name_f = u'rsync_{0}_{1}_{2}_{3}'.format(
+                backup_opt_dict.hostname,
+                backup_opt_dict.backup_name,
+                time_stamp,
+                backup_opt_dict.curr_backup_level)
+            backup_mode_fs_rsync(
+                file_name_f, backup_opt_dict,
+                time_stamp, manifest_meta_dict)
 
     finally:
         if is_windows():
@@ -406,3 +301,214 @@ def backup_mode_fs(backup_opt_dict, time_stamp, manifest_meta_dict):
         else:
             # Unmount and remove lvm snapshot volume
             lvm_snap_remove(backup_opt_dict)
+
+
+def backup_mode_fs_tar(
+        file_name_f, backup_opt_dict, time_stamp, manifest_meta_dict):
+    """Execute fs backup using tar
+
+    :param file_name_f:
+    :param backup_opt_dict:
+    :param time_stamp:
+    :param manifest_meta_dict:
+    :return: None
+    """
+
+    meta_data_backup_file = u'metadata_{0}'.format(file_name_f)
+    tar_backup_queue = multiprocessing.Queue(maxsize=2)
+
+    if is_windows():
+        backup_opt_dict.absolute_path = backup_opt_dict.path_to_backup
+        if backup_opt_dict.vssadmin:
+            backup_opt_dict.path_to_backup = use_shadow(
+                backup_opt_dict.path_to_backup,
+                backup_opt_dict.windows_volume)
+
+    path_to_backup = backup_opt_dict.path_to_backup
+    # Change che current working directory to op_dict.path_to_backup
+    os.chdir(os.path.normpath(path_to_backup.strip()))
+
+    logging.info('[*] Changing current working directory to: {0} \
+    '.format(path_to_backup))
+    logging.info('[*] Backup started for: {0}'.format(path_to_backup))
+
+    builder = tar.TarCommandBuilder(backup_opt_dict.tar_path)
+    builder.set_dereference(backup_opt_dict.dereference_symlink)
+    curr_backup_level = manifest_meta_dict.get(
+        'x-object-meta-backup-current-level', '0')
+    tar_meta = manifest_meta_dict.get('x-object-meta-tar-meta-obj-name')
+
+    if not backup_opt_dict.no_incremental:
+        builder.set_level(curr_backup_level)
+        builder.set_work_dir(backup_opt_dict.work_dir)
+        if tar_meta:
+            builder.set_listed_incremental(tar_meta)
+        else:
+            builder.set_listed_incremental(meta_data_backup_file)
+    if backup_opt_dict.exclude:
+        builder.set_exclude(backup_opt_dict.exclude)
+
+    # Incremental backup section
+    if not backup_opt_dict.no_incremental:
+
+        if not os.path.exists(backup_opt_dict.path_to_backup):
+            raise Exception('Error: path-to-backup does not exist')
+        # Write the tar meta data file in ~/.freezer. It will be
+        # removed later on. If ~/.freezer does not exists it will
+        # be created'.
+        create_dir(backup_opt_dict.work_dir)
+
+        if tar_meta:
+            sw_connector = backup_opt_dict.client_manager.get_swift()
+            tar_meta_abs = "{0}/{1}".format(backup_opt_dict.work_dir,
+                                            tar_meta)
+
+            file_name = tar_meta_abs.split('/')[-1]
+            logging.info('[*] Downloading object {0} on {1}'.format(
+                         file_name, tar_meta_abs))
+
+            if os.path.exists(tar_meta_abs):
+                os.remove(tar_meta_abs)
+
+            with open(tar_meta_abs, 'ab') as obj_fd:
+                for obj_chunk in sw_connector.get_object(
+                        backup_opt_dict.container, file_name,
+                        resp_chunk_size=16000000)[1]:
+                    obj_fd.write(obj_chunk)
+
+    # Encrypt data if passfile is provided
+    if backup_opt_dict.encrypt_pass_file:
+        builder.set_encryption(
+            backup_opt_dict.openssl_path,
+            backup_opt_dict.encrypt_pass_file)
+
+    tar_backup_stream = multiprocessing.Process(
+        target=tar.tar_backup, args=(
+            backup_opt_dict, builder.build(), tar_backup_queue,))
+
+    tar_backup_stream.daemon = True
+    tar_backup_stream.start()
+
+    add_object = backup_opt_dict.storage.add_object
+
+    add_object_stream = multiprocessing.Process(
+        target=add_object, args=(
+            backup_opt_dict.max_segment_size, tar_backup_queue,
+            file_name_f, time_stamp))
+    add_object_stream.daemon = True
+    add_object_stream.start()
+
+    tar_backup_stream.join()
+    tar_backup_queue.put(({False: False}))
+    tar_backup_queue.close()
+    add_object_stream.join()
+
+    if add_object_stream.exitcode:
+        raise Exception('failed to upload object to swift server')
+
+    (backup_opt_dict, manifest_meta_dict, tar_meta_to_upload,
+        tar_meta_prev) = gen_manifest_meta(
+            backup_opt_dict, manifest_meta_dict, meta_data_backup_file)
+
+    meta_data_abs_path = os.path.join(backup_opt_dict.work_dir,
+                                      tar_meta_prev)
+
+    client_manager = backup_opt_dict.client_manager
+    # Upload swift manifest for segments
+    if backup_opt_dict.upload:
+        # Request a new auth client in case the current token
+        # is expired before uploading tar meta data or the swift manifest
+        client_manager.create_swift()
+
+        if not backup_opt_dict.no_incremental:
+            # Upload tar incremental meta data file and remove it
+            logging.info('[*] Uploading tar meta data file: {0}'.format(
+                tar_meta_to_upload))
+            with open(meta_data_abs_path, 'r') as meta_fd:
+                client_manager.get_swift().put_object(
+                    backup_opt_dict.container, tar_meta_to_upload, meta_fd)
+            # Removing tar meta data file, so we have only one
+            # authoritative version on swift
+            logging.info('[*] Removing tar meta data file: {0}'.format(
+                meta_data_abs_path))
+            os.remove(meta_data_abs_path)
+        backup_opt_dict.storage.upload_manifest(file_name_f,
+                                                manifest_meta_dict)
+
+
+def backup_mode_fs_rsync(
+        rsync_backup_obj_name,
+        backup_opt, time_stamp, remote_manifest_meta):
+    """Execute fs backup using pyrsync backup type
+
+    :param rsync_backup_obj_name:
+    :param old_rsync_meta:
+    :param backup_opt:
+    :param time_stamp:
+    :param remote_manifest_meta:
+    :return:
+    """
+
+    new_rsync_meta_file_name = u'metadata_{0}'.format(
+        rsync_backup_obj_name)
+
+    # Execute rsync backup type recursively on the specified directory
+    # tree and return small chunks, timestamp, backup, filename,
+    # file chunk index and the rsync meta-data file
+
+    add_object = backup_opt.storage.add_object
+
+    # Initialize a Queue for a maximum of 2 items
+    rsync_backup_queue = multiprocessing.Queue(maxsize=4)
+    rsync_backup_stream = multiprocessing.Process(
+        target=rsync.rsync_backup, args=(
+            backup_opt, rsync_backup_queue, new_rsync_meta_file_name))
+    rsync_backup_stream.daemon = True
+    rsync_backup_stream.start()
+
+    add_object_stream = multiprocessing.Process(
+        target=add_object, args=(
+            backup_opt.max_segment_size, rsync_backup_queue,
+            rsync_backup_obj_name, time_stamp))
+    add_object_stream.daemon = True
+    add_object_stream.start()
+
+    rsync_backup_stream.join()
+    rsync_backup_queue.close()
+    add_object_stream.join()
+
+    if add_object_stream.exitcode:
+        raise Exception('failed to upload object to swift server')
+
+    (backup_opt, manifest_meta_dict, rsync_meta_to_upload,
+        rsync_meta_prev) = rsync_gen_manifest_meta(
+            backup_opt, remote_manifest_meta, new_rsync_meta_file_name)
+
+    meta_data_abs_path = '{0}/{1}'.format(
+        backup_opt.work_dir, rsync_meta_to_upload)
+
+    client_manager = backup_opt.client_manager
+    # Upload swift manifest for segments
+    if backup_opt.upload:
+        # Request a new auth client in case the current token
+        # is expired before uploading tar meta data or the swift manifest
+        client_manager.create_swift()
+
+        if not backup_opt.no_incremental:
+            create_dir(backup_opt.work_dir)
+            # Upload rsync incremental meta data file and remove it
+            logging.info('[*] Uploading rsync meta data file: {0}'.format(
+                meta_data_abs_path))
+            meta_fd = open(meta_data_abs_path, 'rb')
+            backup_opt.client_manager.get_swift().put_object(
+                backup_opt.container, rsync_meta_to_upload, meta_fd)
+            # Removing rsync meta data file, so we have only one authoritative
+            # version on Swift and API
+            logging.info(
+                '[*] Removing rsync local meta data file: {0}'.format(
+                    meta_data_abs_path))
+            os.remove(meta_data_abs_path)
+        # Upload manifest to swift
+        backup_opt.storage.upload_manifest(
+            rsync_backup_obj_name,
+            manifest_meta_dict)
