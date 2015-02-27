@@ -96,15 +96,16 @@ class TestUtils:
         # different hostname
         pytest.raises(Exception, get_newest_backup, "hostname", "backup",
                       ["notthesamename_backup_1234_12",
-                       "tar_metadata_hostname_backup_1234_2"])
+                       "metadata_tar_hostname_backup_1234_2"])
 
         # no tar file
         pytest.raises(Exception, get_newest_backup, "hostname", "backup",
                       ["hostname_backup_1234_2"])
 
-        assert get_newest_backup("hostname", "backup",
-                                 ["hostname_backup_1234_2", "tar_metadata_hostname_backup_1234_2"]) == \
-               "hostname_backup_1234_2"
+        assert get_newest_backup(
+            "hostname", "backup",
+            ["tar_hostname_backup_1234_2",
+            "metadata_tar_hostname_backup_1234_2"], 'tar') == "tar_hostname_backup_1234_2"
 
     def test_get_rel_oldest_backup(self):
         remote_rel_oldest = get_rel_oldest_backup("test-hostname",
