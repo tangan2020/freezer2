@@ -692,7 +692,7 @@ class BackupOpt1:
         self.remote_objects = []
         self.restore_abs_path = '/tmp'
         self.containers_list = [
-            {'name' : 'testcontainer1', 'bytes' : 123423, 'count' : 10}
+            {'name': 'testcontainer1', 'bytes': 123423, 'count': 10}
         ]
         self.list_container = False
         self.list_objects = False
@@ -705,6 +705,7 @@ class BackupOpt1:
         self.upload_limit = -1
         self.download_limit = -1
         self.sql_server_instance = 'Sql Server'
+        self.backup_type = 'tar'
 
 
 class FakeMySQLdb:
@@ -798,7 +799,7 @@ class Os:
 
     @classmethod
     def remove(cls, directory=True):
-        True
+        return True
 
     @classmethod
     def makedirs(cls, directory=True):
