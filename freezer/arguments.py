@@ -237,6 +237,10 @@ def backup_arguments():
         action='store',
         help=('Swift auth version, could be 1, 2 or 3'),
         dest='auth_version', default=2)
+    arg_parser.add_argument(
+        '--dry-run', action='store_true',
+        help=('Do everything except writing or removing objects'),
+        dest='dry_run', default=False)
 
     backup_args = arg_parser.parse_args()
     # Set additional namespace attributes
