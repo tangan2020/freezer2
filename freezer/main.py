@@ -135,7 +135,14 @@ def freezer_main(args={}):
 
 
 def fail(exit_code, e, do_log=True):
-    """ Catch the exceptions and write it to log """
+    """Catch the exceptions and write it to log
+
+    :param exit_code:
+    :param e:
+    :param do_log:
+    :return:
+    """
+
     msg = '[*] Critical Error: {0}\n'.format(e)
     if not backup_args.quiet:
         sys.stderr.write(msg)

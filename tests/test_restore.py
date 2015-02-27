@@ -76,6 +76,7 @@ class TestRestore:
         backup_opt = BackupOpt1()
         fakemultiprocessing = FakeMultiProcessing1()
         monkeypatch.setattr(multiprocessing, 'Process', fakemultiprocessing.Process)
+
         pytest.raises(Exception, restore_fs_sort_obj, backup_opt)
 
     def test_restore_cinder_by_glance(self):
