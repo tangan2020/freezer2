@@ -1,7 +1,8 @@
 #!/usr/bin/env python
 
-from freezer.backup import backup_mode_mysql, backup_mode_fs, backup_mode_mongo
-from freezer.backup import backup_cinder
+from freezer.backup import (
+    backup_mode_mysql, backup_mode_fs, backup_mode_mongo,
+    backup_mode_fs_rsync, backup_cinder)
 import freezer
 import swiftclient
 import multiprocessing
@@ -18,6 +19,12 @@ from commons import *
 class TestBackUP:
 
     def test_backup_mode_mysql(self, monkeypatch):
+
+        fakelogging = FakeLogging()
+        monkeypatch.setattr(logging, 'critical', fakelogging.critical)
+        monkeypatch.setattr(logging, 'warning', fakelogging.warning)
+        monkeypatch.setattr(logging, 'exception', fakelogging.exception)
+        monkeypatch.setattr(logging, 'error', fakelogging.error)
 
         test_meta = dict()
         backup_opt = BackupOpt1()
@@ -73,6 +80,12 @@ class TestBackUP:
 
     def test_backup_mode_fs(self, monkeypatch):
 
+        fakelogging = FakeLogging()
+        monkeypatch.setattr(logging, 'critical', fakelogging.critical)
+        monkeypatch.setattr(logging, 'warning', fakelogging.warning)
+        monkeypatch.setattr(logging, 'exception', fakelogging.exception)
+        monkeypatch.setattr(logging, 'error', fakelogging.error)
+
         # Class and other settings initialization
         test_meta = dict()
         backup_opt = BackupOpt1()
@@ -104,12 +117,18 @@ class TestBackUP:
 
         backup_opt.__dict__['no_incremental'] = False
         with open(
-                '/tmp/tar_metadata_test-hostname_test-backup-name_123456789_0', 'w') as fd:
+                '/tmp/metadata_tar_test-hostname_test-backup-name_123456789_0', 'w') as fd:
             fd.write('testcontent\n')
         assert backup_mode_fs(
             backup_opt, 123456789, test_meta) is None
 
     def test_backup_mode_fs_dry_run(self, monkeypatch):
+
+        fakelogging = FakeLogging()
+        monkeypatch.setattr(logging, 'critical', fakelogging.critical)
+        monkeypatch.setattr(logging, 'warning', fakelogging.warning)
+        monkeypatch.setattr(logging, 'exception', fakelogging.exception)
+        monkeypatch.setattr(logging, 'error', fakelogging.error)
 
         # Class and other settings initialization
         test_meta = dict()
@@ -144,12 +163,18 @@ class TestBackUP:
 
         backup_opt.__dict__['no_incremental'] = False
         with open(
-                '/tmp/tar_metadata_test-hostname_test-backup-name_123456789_0', 'w') as fd:
+                '/tmp/metadata_tar_test-hostname_test-backup-name_123456789_0', 'w') as fd:
             fd.write('testcontent\n')
         assert backup_mode_fs(
             backup_opt, 123456789, test_meta) is None
 
     def test_backup_mode_mongo(self, monkeypatch):
+
+        fakelogging = FakeLogging()
+        monkeypatch.setattr(logging, 'critical', fakelogging.critical)
+        monkeypatch.setattr(logging, 'warning', fakelogging.warning)
+        monkeypatch.setattr(logging, 'exception', fakelogging.exception)
+        monkeypatch.setattr(logging, 'error', fakelogging.error)
 
         # Class and other settings initialization
         test_meta = dict()
@@ -193,3 +218,27 @@ class TestBackUP:
         backup_opt = BackupOpt1()
         backup_opt.volume_id = 34
         backup_cinder(backup_opt, 1417649003)
+
+    def test_backup_mode_fs_rsync(self, monkeypatch):
+
+        backup_opt = BackupOpt1()
+        fakelogging = FakeLogging()
+        monkeypatch.setattr(logging, 'critical', fakelogging.critical)
+        monkeypatch.setattr(logging, 'warning', fakelogging.warning)
+        monkeypatch.setattr(logging, 'exception', fakelogging.exception)
+        monkeypatch.setattr(logging, 'error', fakelogging.error)
+
+        # TEST 1
+        monkeypatch.setattr(freezer.swift, 'add_object', fake_add_object)
+        time_stamp = str(time.time())
+        rsync_backup_obj_name = 'rsync_test-hostname_test-backup-name_1234567_0'
+        remote_manifest_meta = {}
+        backup_dir = FILES_DIR_PREFIX + '-mode-fs-rsync-' + time_stamp
+        gen_backup_files(backup_dir, time_stamp)
+        backup_opt.path_to_backup = backup_dir
+        backup_opt.backup_type = 'rsync'
+        backup_opt.upload = True
+        backup_opt.no_incremental = False
+        assert backup_mode_fs_rsync(
+            rsync_backup_obj_name,
+            backup_opt, time_stamp, remote_manifest_meta) is None
