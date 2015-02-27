@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ba7be1f8_0bf5e4ca",
+        "filename": "freezer/arguments.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 14159
+      },
+      "writtenOn": "2015-02-27T10:19:27Z",
+      "side": 1,
+      "message": "args_dict has always a \u0027proxy\u0027 key due to the default provided at line 267",
+      "revId": "2b0a434f761a757b0f0d8b4b78167a9afa44f6d4",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba7be1f8_8b8c7437",
+        "filename": "freezer/arguments.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 14159
+      },
+      "writtenOn": "2015-02-27T10:19:27Z",
+      "side": 1,
+      "message": "when the user does not provide a --proxy parameter, args_dict[\u0027proxy\u0027] is an empty string, which triggers the deletion of the PROXY environment variables \n\nis this the correct behavior ?",
+      "revId": "2b0a434f761a757b0f0d8b4b78167a9afa44f6d4",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
