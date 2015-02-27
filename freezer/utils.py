@@ -80,6 +80,100 @@ class OpenstackOptions:
                             .format(e))
 
 
+def rsync_gen_manifest_meta(
+        backup_opt_dict, manifest_meta_dict, meta_data_backup_file):
+    """Generate backup metadata to be upload to the API and/or the storage.
+
+     It is used to keep information between consecutive backup
+     executions.
+     If the manifest_meta_dict is available, most probably this is not
+     the first backup run for the provided backup name and host.
+     In this case we remove all the conflicting keys -> values from
+     the dictionary.
+
+    :param backup_opt_dict:
+    :param manifest_meta_dict:
+    :param meta_data_backup_file:
+    :return:
+    """
+
+    if manifest_meta_dict.get('x-object-meta-prev-meta-obj-name'):
+        meta_prev = \
+            manifest_meta_dict['x-object-meta-prev-meta-obj-name']
+        meta_to_upload = \
+            manifest_meta_dict['x-object-meta-meta-obj-name'] = \
+            manifest_meta_dict['x-object-meta-prev-meta-obj-name'] = \
+            meta_data_backup_file
+    else:
+        manifest_meta_dict['x-object-meta-prev-meta-obj-name'] = \
+            meta_data_backup_file
+        manifest_meta_dict['x-object-meta-backup-name'] = \
+            backup_opt_dict.backup_name
+        manifest_meta_dict['x-object-meta-src-file-to-backup'] = \
+            backup_opt_dict.path_to_backup
+        manifest_meta_dict['x-object-meta-abs-file-path'] = ''
+        manifest_meta_dict['x-object-meta-backup-type'] = \
+            backup_opt_dict.backup_type
+
+        # Set manifest meta if encrypt_pass_file is provided
+        # The file will contain a plain password that will be used
+        # to encrypt and decrypt tasks
+        manifest_meta_dict['x-object-meta-encrypt-data'] = 'Yes'
+        if backup_opt_dict.encrypt_pass_file is False:
+            manifest_meta_dict['x-object-meta-encrypt-data'] = ''
+        manifest_meta_dict['x-object-meta-always-backup-level'] = ''
+        if backup_opt_dict.always_level:
+            manifest_meta_dict['x-object-meta-always-backup-level'] = \
+                backup_opt_dict.always_level
+
+        # Set manifest meta if max_backup_level argument is provided
+        # Once the incremental backup arrive to max_backup_level, it will
+        # restart from level 0
+        manifest_meta_dict['x-object-meta-maximum-backup-level'] = ''
+        if backup_opt_dict.max_level is not False:
+            manifest_meta_dict['x-object-meta-maximum-backup-level'] = \
+                str(backup_opt_dict.max_level)
+
+        # At the end of the execution, checks the objects ages for the
+        # specified swift container. If there are object older then the
+        # specified days they'll be removed.
+        # Unit is int and every int and 5 == five days.
+        manifest_meta_dict['x-object-meta-remove-backup-older-than-days'] = ''
+        if backup_opt_dict.remove_older_than is not False:
+            manifest_meta_dict['x-object-meta-remove-backup-older-than-days']\
+                = '{0}'.format(backup_opt_dict.remove_older_than)
+        manifest_meta_dict['x-object-meta-hostname'] = backup_opt_dict.hostname
+        manifest_meta_dict['x-object-meta-segments-size-bytes'] = \
+            str(backup_opt_dict.max_segment_size)
+        manifest_meta_dict['x-object-meta-backup-created-timestamp'] = \
+            str(backup_opt_dict.time_stamp)
+        manifest_meta_dict['x-object-meta-providers-list'] = ''
+        manifest_meta_dict['x-object-meta-meta-obj-name'] = \
+            meta_data_backup_file
+        meta_to_upload = meta_prev = \
+            manifest_meta_dict['x-object-meta-meta-obj-name'] = \
+            manifest_meta_dict['x-object-meta-prev-meta-obj-name']
+
+        # Need to be processed from the last existing backup file found
+        # in Swift, matching with hostname and backup name
+        # the last existing file can be extracted from the timestamp
+        manifest_meta_dict['x-object-meta-container-segments'] = \
+            segments_name(backup_opt_dict.container)
+
+        # Set the restart_always_backup value to n days. According
+        # to the following option, when the always_backup_level is set
+        # the backup will be reset to level 0 if the current backup
+        # times tamp is older then the days in x-object-meta-container-segments
+        manifest_meta_dict['x-object-meta-restart-always-backup'] = ''
+        if backup_opt_dict.restart_always_level is not False:
+            manifest_meta_dict['x-object-meta-restart-always-backup'] = \
+                backup_opt_dict.restart_always_level
+
+    return (
+        backup_opt_dict, manifest_meta_dict,
+        meta_to_upload, meta_prev)
+
+
 def gen_manifest_meta(
         backup_opt_dict, manifest_meta_dict, meta_data_backup_file):
     ''' This function is used to load backup metadata information on Swift.
@@ -220,6 +314,198 @@ def create_dir(directory, do_log=True):
         raise Exception(err)
 
 
+def get_match_backup(backup_opt_dict):
+    '''
+    Return a dictionary containing a list of remote matching backups from
+    backup_opt_dict.remote_obj_list.
+    Backup have to exactly match against backup name and hostname of the
+    node where freezer is executed. The matching objects are stored and
+    available in backup_opt_dict.remote_match_backup
+    '''
+
+    if not backup_opt_dict.backup_name or not backup_opt_dict.container \
+            or not backup_opt_dict.remote_obj_list:
+        raise Exception("[*] Error: please provide a valid Swift container,\
+            backup name and the container contents")
+
+    backup_name = backup_opt_dict.backup_name.lower()
+    if backup_opt_dict.remote_obj_list:
+        hostname = backup_opt_dict.hostname
+        for container_object in backup_opt_dict.remote_obj_list:
+            object_name = container_object.get('name', None)
+            if object_name:
+                obj_name_match = re.search(r'{0}_({1})_\d+?_\d+?$'.format(
+                    hostname, backup_name), object_name.lower(), re.I)
+                if obj_name_match:
+                    backup_opt_dict.remote_match_backup.append(
+                        object_name)
+                    backup_opt_dict.remote_objects.append(container_object)
+
+    return backup_opt_dict
+
+
+def get_newest_backup(backup_opt_dict):
+    '''
+    Return from backup_opt_dict.remote_match_backup, the newest backup
+    matching the provided backup name and hostname of the node where
+    freezer is executed. It correspond to the previous backup executed.
+    NOTE: If backup has no tar_metadata, no newest backup is returned.
+    '''
+
+    if not backup_opt_dict.remote_match_backup:
+        return backup_opt_dict
+
+    backup_timestamp = 0
+    hostname = backup_opt_dict.hostname
+    # Sort remote backup list using timestamp in reverse order,
+    # that is from the newest to the oldest executed backup
+    sorted_backups_list = sort_backup_list(backup_opt_dict)
+    for remote_obj in sorted_backups_list:
+        obj_name_match = re.search(
+            r'^{0}_{1}_({2})_(\d+)_\d+?$'.format(
+                backup_opt_dict.backup_type, hostname,
+                backup_opt_dict.backup_name), remote_obj, re.I)
+        if not obj_name_match:
+            continue
+        remote_obj_timestamp = int(obj_name_match.group(2))
+        if remote_obj_timestamp > backup_timestamp:
+            backup_timestamp = remote_obj_timestamp
+            break
+
+    metadata_obj = 'metadata_{0}'.format(remote_obj)
+    if metadata_obj in sorted_backups_list:
+        backup_opt_dict.remote_newest_backup = remote_obj
+
+    return backup_opt_dict
+
+
+def get_rel_oldest_backup(backup_opt_dict):
+    '''
+    Return from swift, the relative oldest backup matching the provided
+    backup name and hostname of the node where freezer is executed.
+    The relative oldest backup correspond the oldest backup from the
+    last level 0 backup.
+    '''
+
+    if not backup_opt_dict.backup_name:
+        err = "[*] Error: please provide a valid backup name in \
+            backup_opt_dict.backup_name"
+        logging.exception(err)
+        raise Exception(err)
+
+    backup_opt_dict.remote_rel_oldest = u''
+    backup_name = backup_opt_dict.backup_name
+    hostname = backup_opt_dict.hostname
+    first_backup_name = False
+    first_backup_ts = 0
+    for container_object in backup_opt_dict.remote_obj_list:
+        object_name = container_object.get('name', None)
+        if not object_name:
+            continue
+        obj_name_match = re.search(
+            r'{0}_{1}_({2})_(\d+)_(\d+?)$'.format(
+                backup_opt_dict.backup_type, hostname, backup_name),
+            object_name, re.I)
+        if not obj_name_match:
+            continue
+        remote_obj_timestamp = int(obj_name_match.group(2))
+        remote_obj_level = int(obj_name_match.group(3))
+        if remote_obj_level == 0 and (remote_obj_timestamp > first_backup_ts):
+            first_backup_name = object_name
+            first_backup_ts = remote_obj_timestamp
+
+    backup_opt_dict.remote_rel_oldest = first_backup_name
+    return backup_opt_dict
+
+
+def get_abs_oldest_backup(backup_opt_dict):
+    '''
+    Return from swift, the absolute oldest backup matching the provided
+    backup name and hostname of the node where freezer is executed.
+    The absolute oldest backup correspond the oldest available level 0 backup.
+    '''
+    if not backup_opt_dict.backup_name:
+        err = "[*] Error: please provide a valid backup name in \
+            backup_opt_dict.backup_name"
+        logging.exception(err)
+        raise Exception(err)
+
+    backup_opt_dict.remote_abs_oldest = u''
+    if len(backup_opt_dict.remote_match_backup) == 0:
+        return backup_opt_dict
+
+    backup_timestamp = 0
+    hostname = backup_opt_dict.hostname
+    for remote_obj in backup_opt_dict.remote_match_backup:
+        object_name = remote_obj.get('name', '')
+        obj_name_match = re.search(
+            r'{0}_{1}_({2})_(\d+)_(\d+?)$'.format(
+                backup_opt_dict.backup_type,
+                hostname, backup_opt_dict.backup_name),
+            object_name.lower(), re.I)
+        if not obj_name_match:
+            continue
+        remote_obj_timestamp = int(obj_name_match.group(2))
+        if backup_timestamp == 0:
+            backup_timestamp = remote_obj_timestamp
+
+        if remote_obj_timestamp <= backup_timestamp:
+            backup_timestamp = remote_obj_timestamp
+            backup_opt_dict.remote_abs_oldest = object_name
+
+    return backup_opt_dict
+
+
+def eval_restart_backup(backup_opt_dict):
+    '''
+    Restart backup level if the first backup execute with always_level
+    is older then restart_always_level
+    '''
+
+    if not backup_opt_dict.restart_always_level:
+        logging.info('[*] No need to set Backup {0} to level 0.'.format(
+            backup_opt_dict.backup_name))
+        return False
+
+    logging.info('[*] Checking always backup level timestamp...')
+    # Compute the amount of seconds to be compared with
+    # the remote backup timestamp
+    max_time = int(float(backup_opt_dict.restart_always_level) * 86400)
+    current_timestamp = backup_opt_dict.time_stamp
+    backup_name = backup_opt_dict.backup_name
+    hostname = backup_opt_dict.hostname
+    # Get relative oldest backup by calling get_rel_oldes_backup()
+    backup_opt_dict = get_rel_oldest_backup(backup_opt_dict)
+    if not backup_opt_dict.remote_rel_oldest:
+        logging.info('[*] Relative oldest backup for backup name {0} on \
+            host {1} not available. The backup level is NOT restarted'.format(
+            backup_name, hostname))
+        return False
+
+    obj_name_match = re.search(
+        r'{0}_{1}_({2})_(\d+)_(\d+?)$'.format(
+            backup_opt_dict.backup_type, hostname, backup_name),
+        backup_opt_dict.remote_rel_oldest, re.I)
+    if not obj_name_match:
+        err = ('[*] No backup match available for backup {0} '
+               'and host {1}'.format(backup_name, hostname))
+        logging.info(err)
+        return Exception(err)
+
+    first_backup_ts = int(obj_name_match.group(2))
+    if (current_timestamp - first_backup_ts) > max_time:
+        logging.info(
+            '[*] Backup {0} older then {1} days. Backup level set to 0'.format(
+                backup_name, backup_opt_dict.restart_always_level))
+
+        return True
+    else:
+        logging.info('[*] No need to set level 0 for Backup {0}.'.format(
+            backup_name))
+
+    return False
+
+
 class DateTime(object):
     def __init__(self, value):
         if isinstance(value, int):
@@ -279,6 +565,62 @@ def get_vol_fs_type(backup_opt_dict):
         logging.info('[*] File system {0} found for volume {1}'.format(
             filesys_type, vol_name))
         return filesys_type.lower().strip()
+
+
+def check_backup_and_tar_meta_existence(backup_opt_dict):
+    '''
+    Check if any backup is already available on Swift.
+    The verification is done by backup_name, which needs to be unique
+    in Swift. This function will return an empty dict if no backup are
+    found or the Manifest metadata if the backup_name is available
+    '''
+
+    if not backup_opt_dict.backup_name or not backup_opt_dict.container or \
+            not backup_opt_dict.remote_obj_list:
+        logging.warning(
+            ('[*] A valid Swift container, or backup name or container '
+             'content not available. Level 0 backup is being executed '))
+        return dict()
+
+    logging.info("[*] Retrieving backup name {0} on container \
+    {1}".format(
+        backup_opt_dict.backup_name.lower(), backup_opt_dict.container))
+    backup_opt_dict = get_match_backup(backup_opt_dict)
+    backup_opt_dict = get_newest_backup(backup_opt_dict)
+
+    if backup_opt_dict.remote_newest_backup:
+        swift = backup_opt_dict.client_manager.get_swift()
+        logging.info("[*] Backup {0} found!".format(
+            backup_opt_dict.backup_name))
+        backup_match = swift.head_object(
+            backup_opt_dict.container, backup_opt_dict.remote_newest_backup)
+
+        return backup_match
+    else:
+        logging.warning("[*] No such backup {0} available... Executing \
+            level 0 backup".format(backup_opt_dict.backup_name))
+        return dict()
+
+
+def add_host_name_ts_level(backup_opt_dict, time_stamp=int(time.time())):
+    '''
+    Create the object name as:
+    hostname_backupname_timestamp_backup_level
+    '''
+
+    if backup_opt_dict.backup_name is False:
+        err = ('[*] Error: Please specify the backup name with '
+               '--backup-name option')
+        logging.exception(err)
+        raise Exception(err)
+
+    backup_name = u'{0}_{1}_{2}_{3}_{4}'.format(
+        backup_opt_dict.backup_type,
+        backup_opt_dict.hostname,
+        backup_opt_dict.backup_name,
+        time_stamp, backup_opt_dict.curr_backup_level)
+
+    return backup_name
 
 
 def get_mount_from_path(path):
@@ -429,3 +771,23 @@ class ReSizeStream:
     def read(self, chunk_size):
         self.chunk_size = chunk_size
         return self.next()
+
+
+def restore_args_valid(backup_opt_dict):
+    """Validate restore arguments
+
+    :param backup_opt_dict:
+    :return:
+    """
+
+    required_list = [
+        os.path.exists(backup_opt_dict.restore_abs_path)]
+    try:
+        valid_args = validate_all_args(required_list)   # might raise
+        if not valid_args:
+            raise Exception(('please provide ALL of the following '
+                             'argument: --restore-abs-path'))
+    except Exception as err:
+        valid_args = False
+        logging.critical('[*] Critical Error: {0}'.format(err))
+    return valid_args
