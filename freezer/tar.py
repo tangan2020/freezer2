@@ -22,7 +22,8 @@ Freezer Tar related functions
 """
 
 from freezer.utils import (
-    validate_all_args, add_host_name_ts_level, create_dir)
+    validate_all_args, add_host_name_ts_level, create_dir,
+    restore_args_valid)
 from freezer.swift import object_to_file
 from freezer.winutils import is_windows
 
@@ -33,27 +34,13 @@ import time
 import sys
 
 
-def tar_restore_args_valid(backup_opt_dict):
-    required_list = [
-        os.path.exists(backup_opt_dict.restore_abs_path)]
-    try:
-        valid_args = validate_all_args(required_list)   # might raise
-        if not valid_args:
-            raise Exception(('please provide ALL of the following '
-                             'argument: --restore-abs-path'))
-    except Exception as err:
-        valid_args = False
-        logging.critical('[*] Critical Error: {0}'.format(err))
-    return valid_args
-
-
 def tar_restore(backup_opt_dict, read_pipe):
     """
     Restore the provided file into backup_opt_dict.restore_abs_path
     Decrypt the file if backup_opt_dict.encrypt_pass_file key is provided
     """
 
-    if not tar_restore_args_valid(backup_opt_dict):
+    if not restore_args_valid(backup_opt_dict):
         sys.exit(1)
 
     if backup_opt_dict.dry_run:
