@@ -318,7 +318,6 @@ class SwiftOptions:
             options.auth_url = src_dict['OS_AUTH_URL']
             options.password = src_dict['OS_PASSWORD']
             options.tenant_id = src_dict.get('OS_TENANT_ID', None)
-            options.region_name = src_dict.get('OS_REGION_NAME', None)
         except Exception as e:
             raise Exception('missing swift connection parameter: {0}'
                             .format(e))
@@ -326,9 +325,10 @@ class SwiftOptions:
 
 
 def get_client(backup_opt_dict):
-    """
-    Initialize a swift client object and return it in
-    backup_opt_dict
+    """    Initialize and return  swift client object
+
+    :param backup_opt_dict:
+    :return:
     """
 
     options = SwiftOptions.create_from_dict(os.environ)
@@ -345,7 +345,11 @@ def get_client(backup_opt_dict):
         authurl=options.auth_url,
         user=options.user_name, key=options.password,
         tenant_name=options.tenant_name,
+<<<<<<< HEAD
         os_options=options.os_options,
+=======
+        os_options={'tenant_id': options.tenant_id},
+>>>>>>> c604bb6... Support for rsync block based backups
         auth_version=backup_opt_dict.auth_version,
         insecure=backup_opt_dict.insecure, retries=6)
 
