@@ -29,6 +29,63 @@ import re
 import subprocess
 
 
+def rsync_gen_manifest_meta(
+        backup_opt_dict, manifest_meta_dict, meta_data_backup_file):
+    """Generate backup metadata to be upload to the API and/or the storage.
+
+     It is used to keep information between consecutive backup
+     executions.
+     If the manifest_meta_dict is available, most probably this is not
+     the first backup run for the provided backup name and host.
+     In this case we remove all the conflicting keys -> values from
+     the dictionary.
+
+    :param backup_opt_dict:
+    :param manifest_meta_dict:
+    :param meta_data_backup_file:
+    :return:
+    """
+
+    def get_meta(src):
+        return manifest_meta_dict.get('x-object-meta-{0}'.format(src), '')
+
+    def set_meta(value, dest):
+        if not value:
+            value = ''
+        manifest_meta_dict['x-object-meta-{0}'.format(dest)] = value
+
+    meta_prev = get_meta('obj-name')
+
+    if meta_prev:
+        old_level = meta_prev.rsplit('_', 1)[1]
+        new_level = meta_data_backup_file.rsplit('_', 1)[1]
+
+        if old_level == new_level:
+            meta_prev = get_meta('prev-meta-obj-name')
+
+    set_meta(meta_prev, 'prev-meta-obj-name')
+    set_meta(meta_data_backup_file, 'obj-name')
+    meta_to_upload = meta_data_backup_file  # redundant
+
+    if not meta_prev:  # new backup
+        set_meta(backup_opt_dict.backup_name, 'backup-name')
+        set_meta(backup_opt_dict.src_file, 'src-file-to-backup')
+        encrypt_data = 'Yes' if backup_opt_dict.encrypt_pass_file else ''
+        set_meta(encrypt_data, 'encrypt-data')
+        set_meta(backup_opt_dict.always_backup_level, 'always-backup-level')
+        set_meta(backup_opt_dict.max_backup_level, 'maximum-backup-level')
+        set_meta(backup_opt_dict.remove_older_than, 'remove-backup-older-than-days')
+        set_meta(backup_opt_dict.hostname, 'hostname')
+        set_meta(backup_opt_dict.max_seg_size, 'segments-size-bytes')
+        set_meta(backup_opt_dict.time_stamp, 'backup-created-timestamp')
+        set_meta('HP', 'providers-list')
+        set_meta(backup_opt_dict.container_segments, 'container-segments')
+        set_meta(backup_opt_dict.restart_always_backup, 'restart-always-backup')
+
+    return (backup_opt_dict, manifest_meta_dict,
+            meta_to_upload, meta_prev)
+
+
 def gen_manifest_meta(
         backup_opt_dict, manifest_meta_dict, meta_data_backup_file):
     ''' This function is used to load backup metadata information on Swift.
@@ -216,34 +273,43 @@ def get_match_backup(backup_opt_dict):
 
 
 def get_newest_backup(backup_opt_dict):
-    '''
+    """ Get newest backup from list
+
     Return from backup_opt_dict.remote_match_backup, the newest backup
     matching the provided backup name and hostname of the node where
     freezer is executed. It correspond to the previous backup executed.
-    NOTE: If backup has no tar_metadata, no newest backup is returned.
-    '''
+    NOTE: If backup has no (tar|rsync)_metadata, no newest backup
+    is returned.
+
+    :param backup_opt_dict:
+    :return:
+    """
 
     if not backup_opt_dict.remote_match_backup:
         return backup_opt_dict
 
-    backup_timestamp = 0
     hostname = backup_opt_dict.hostname
     # Sort remote backup list using timestamp in reverse order,
     # that is from the newest to the oldest executed backup
     sorted_backups_list = sort_backup_list(backup_opt_dict)
+
+    remote_obj_match = None
     for remote_obj in sorted_backups_list:
         obj_name_match = re.search(r'^{0}_({1})_(\d+)_\d+?$'.format(
             hostname, backup_opt_dict.backup_name), remote_obj, re.I)
-        if not obj_name_match:
-            continue
-        remote_obj_timestamp = int(obj_name_match.group(2))
-        if remote_obj_timestamp > backup_timestamp:
-            backup_timestamp = remote_obj_timestamp
+        if obj_name_match:
+            remote_obj_match = obj_name_match.group()
             break
 
-    tar_metadata_obj = 'tar_metadata_{0}'.format(remote_obj)
-    if tar_metadata_obj in sorted_backups_list:
-        backup_opt_dict.remote_newest_backup = remote_obj
+    if remote_obj_match:
+        metadata_obj = None
+        if backup_opt_dict.backup_type == 'tar':
+            metadata_obj = 'tar_metadata_{0}'.format(remote_obj_match)
+        elif backup_opt_dict.backup_type == 'rsync':
+            metadata_obj = 'rsync_metadata_{0}'.format(remote_obj_match)
+
+        if metadata_obj in sorted_backups_list:
+            backup_opt_dict.remote_newest_backup = remote_obj_match
 
     return backup_opt_dict
 
@@ -388,10 +454,14 @@ class TimeStamp(object):
 
 
 def set_backup_level(backup_opt_dict, manifest_meta_dict):
-    '''
-    Set the backup level params in backup_opt_dict and the swift
-    manifest. This is a fundamental part of the incremental backup
-    '''
+    """Set the backup level params in backup_opt_dict and the swift manifest.
+
+    This is a fundamental function of the incremental backup
+
+    :param backup_opt_dict:
+    :param manifest_meta_dict:
+    :return:
+    """
 
     if manifest_meta_dict.get('x-object-meta-backup-name'):
         backup_opt_dict.curr_backup_level = int(
