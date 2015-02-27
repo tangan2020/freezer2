@@ -1,4 +1,5 @@
-"""
+"""Freezer functions to interact with OpenStack Swift client and server
+
 Copyright 2014 Hewlett-Packard
 
 Licensed under the Apache License, Version 2.0 (the "License");
@@ -16,9 +17,7 @@ limitations under the License.
 This product includes cryptographic software written by Eric Young
 (eay@cryptsoft.com). This product includes software written by Tim
 Hudson (tjh@cryptsoft.com).
-========================================================================
 
-Freezer functions to interact with OpenStack Swift client and server
 """
 
 from freezer.utils import (
@@ -34,7 +33,8 @@ import time
 import logging
 import sys
 
-RESP_CHUNK_SIZE = 65536
+# 1 MB of chunk size
+RESP_CHUNK_SIZE = 1048576
 
 
 def create_containers(backup_opt):
@@ -137,6 +137,14 @@ def _remove_object(sw_connector, container, obj):
 
 
 def remove_object(sw_connector, container, obj):
+    """
+
+    :param sw_connector:
+    :param container:
+    :param obj:
+    :return:
+    """
+
     head_info = sw_connector.head_object(container, obj)
     manifest = head_info.get('x-object-manifest', None)
     _remove_object(sw_connector, container, obj)
@@ -298,9 +306,10 @@ class DryRunSwiftclientConnectionWrapper:
 
 
 def get_client(backup_opt_dict):
-    """
-    Initialize a swift client object and return it in
-    backup_opt_dict
+    """    Initialize and return  swift client object
+
+    :param backup_opt_dict:
+    :return:
     """
 
     options = backup_opt_dict.options
@@ -424,7 +433,37 @@ def add_object(
         package_name = u'{0}/{1}/{2}/{3}'.format(
             package_name, time_stamp,
             backup_opt_dict.max_segment_size, file_chunk_index)
+
         add_chunk(backup_opt_dict, package_name, file_chunk)
+
+        # If for some reason the swift client object is not available anymore
+        # an exception is generated and a new client object is initialized/
+        # If the exception happens for 10 consecutive times for a total of
+        # 1 hour, then the program will exit with an Exception.
+        count = 0
+        while True:
+            try:
+                logging.info(
+                    '[*] Uploading file chunk index: {0}'.format(
+                        package_name))
+                backup_opt_dict.sw_connector.put_object(
+                    backup_opt_dict.container_segments,
+                    package_name, file_chunk,
+                    content_type='application/octet-stream',
+                    content_length=len(file_chunk))
+                logging.info('[*] Data successfully uploaded!')
+                break
+            except Exception as error:
+                time.sleep(60)
+                logging.info(
+                    '[*] Retrying to upload file chunk index: {0}'.format(
+                        package_name))
+                backup_opt_dict = get_client(backup_opt_dict)
+                count += 1
+                if count == 10:
+                    logging.critical('[*] Error: add_object: {0}'
+                                     .format(error))
+                    sys.exit(1)
 
 
 def get_containers_list(backup_opt_dict):
@@ -501,9 +540,7 @@ def object_to_stream(backup_opt_dict, write_pipe, read_pipe, obj_name):
         write_pipe.send_bytes(obj_chunk)
 
     # Closing the pipe after checking no data
-    # is still vailable in the pipe.
-    while True:
-        if not write_pipe.poll():
-            write_pipe.close()
-            break
+    # is still available in the pipe.
+    while write_pipe.poll():
         time.sleep(1)
+    write_pipe.close()
