@@ -29,6 +29,100 @@ import re
 import subprocess
 
 
+def rsync_gen_manifest_meta(
+        backup_opt_dict, manifest_meta_dict, meta_data_backup_file):
+    """Generate backup metadata to be upload to the API and/or the storage.
+
+     It is used to keep information between consecutive backup
+     executions.
+     If the manifest_meta_dict is available, most probably this is not
+     the first backup run for the provided backup name and host.
+     In this case we remove all the conflicting keys -> values from
+     the dictionary.
+
+    :param backup_opt_dict:
+    :param manifest_meta_dict:
+    :param meta_data_backup_file:
+    :return:
+    """
+
+    if manifest_meta_dict.get('x-object-meta-prev-meta-obj-name'):
+        meta_prev = \
+            manifest_meta_dict['x-object-meta-prev-meta-obj-name']
+        meta_to_upload = \
+            manifest_meta_dict['x-object-meta-obj-name'] = \
+            manifest_meta_dict['x-object-meta-prev-meta-obj-name'] = \
+            meta_data_backup_file
+    else:
+        manifest_meta_dict['x-object-meta-prev-meta-obj-name'] = \
+            meta_data_backup_file
+        manifest_meta_dict['x-object-meta-backup-name'] = \
+            backup_opt_dict.backup_name
+        manifest_meta_dict['x-object-meta-src-file-to-backup'] = \
+            backup_opt_dict.src_file
+        manifest_meta_dict['x-object-meta-abs-file-path'] = ''
+        manifest_meta_dict['x-object-meta-backup-type'] = \
+            backup_opt_dict.backup_type
+
+        # Set manifest meta if encrypt_pass_file is provided
+        # The file will contain a plain password that will be used
+        # to encrypt and decrypt tasks
+        manifest_meta_dict['x-object-meta-encrypt-data'] = 'Yes'
+        if backup_opt_dict.encrypt_pass_file is False:
+            manifest_meta_dict['x-object-meta-encrypt-data'] = ''
+        manifest_meta_dict['x-object-meta-always-backup-level'] = ''
+        if backup_opt_dict.always_backup_level:
+            manifest_meta_dict['x-object-meta-always-backup-level'] = \
+                backup_opt_dict.always_backup_level
+
+        # Set manifest meta if max_backup_level argument is provided
+        # Once the incremental backup arrive to max_backup_level, it will
+        # restart from level 0
+        manifest_meta_dict['x-object-meta-maximum-backup-level'] = ''
+        if backup_opt_dict.max_backup_level is not False:
+            manifest_meta_dict['x-object-meta-maximum-backup-level'] = \
+                str(backup_opt_dict.max_backup_level)
+
+        # At the end of the execution, checks the objects ages for the
+        # specified swift container. If there are object older then the
+        # specified days they'll be removed.
+        # Unit is int and every int and 5 == five days.
+        manifest_meta_dict['x-object-meta-remove-backup-older-than-days'] = ''
+        if backup_opt_dict.remove_older_than is not False:
+            manifest_meta_dict['x-object-meta-remove-backup-older-than-days']\
+                = '{0}'.format(backup_opt_dict.remove_older_than)
+        manifest_meta_dict['x-object-meta-hostname'] = backup_opt_dict.hostname
+        manifest_meta_dict['x-object-meta-segments-size-bytes'] = \
+            str(backup_opt_dict.max_seg_size)
+        manifest_meta_dict['x-object-meta-backup-created-timestamp'] = \
+            str(backup_opt_dict.time_stamp)
+        manifest_meta_dict['x-object-meta-providers-list'] = ''
+        manifest_meta_dict['x-object-meta-obj-name'] = \
+            meta_data_backup_file
+        meta_to_upload = meta_prev = \
+            manifest_meta_dict['x-object-meta-obj-name'] = \
+            manifest_meta_dict['x-object-meta-prev-meta-obj-name']
+
+        # Need to be processed from the last existing backup file found
+        # in Swift, matching with hostname and backup name
+        # the last existing file can be extracted from the timestamp
+        manifest_meta_dict['x-object-meta-container-segments'] = \
+            backup_opt_dict.container_segments
+
+        # Set the restart_always_backup value to n days. According
+        # to the following option, when the always_backup_level is set
+        # the backup will be reset to level 0 if the current backup
+        # times tamp is older then the days in x-object-meta-container-segments
+        manifest_meta_dict['x-object-meta-restart-always-backup'] = ''
+        if backup_opt_dict.restart_always_backup is not False:
+            manifest_meta_dict['x-object-meta-restart-always-backup'] = \
+                backup_opt_dict.restart_always_backup
+
+    return (
+        backup_opt_dict, manifest_meta_dict,
+        meta_to_upload, meta_prev)
+
+
 def gen_manifest_meta(
         backup_opt_dict, manifest_meta_dict, meta_data_backup_file):
     ''' This function is used to load backup metadata information on Swift.
@@ -216,34 +310,43 @@ def get_match_backup(backup_opt_dict):
 
 
 def get_newest_backup(backup_opt_dict):
-    '''
+    """ Get newest backup from list
+
     Return from backup_opt_dict.remote_match_backup, the newest backup
     matching the provided backup name and hostname of the node where
     freezer is executed. It correspond to the previous backup executed.
-    NOTE: If backup has no tar_metadata, no newest backup is returned.
-    '''
+    NOTE: If backup has no (tar|rsync)_metadata, no newest backup
+    is returned.
+
+    :param backup_opt_dict:
+    :return:
+    """
 
     if not backup_opt_dict.remote_match_backup:
         return backup_opt_dict
 
-    backup_timestamp = 0
     hostname = backup_opt_dict.hostname
     # Sort remote backup list using timestamp in reverse order,
     # that is from the newest to the oldest executed backup
     sorted_backups_list = sort_backup_list(backup_opt_dict)
+
+    remote_obj_match = None
     for remote_obj in sorted_backups_list:
         obj_name_match = re.search(r'^{0}_({1})_(\d+)_\d+?$'.format(
             hostname, backup_opt_dict.backup_name), remote_obj, re.I)
-        if not obj_name_match:
-            continue
-        remote_obj_timestamp = int(obj_name_match.group(2))
-        if remote_obj_timestamp > backup_timestamp:
-            backup_timestamp = remote_obj_timestamp
+        if obj_name_match:
+            remote_obj_match = obj_name_match.group()
             break
 
-    tar_metadata_obj = 'tar_metadata_{0}'.format(remote_obj)
-    if tar_metadata_obj in sorted_backups_list:
-        backup_opt_dict.remote_newest_backup = remote_obj
+    if remote_obj_match:
+        metadata_obj = None
+        if backup_opt_dict.backup_type == 'tar':
+            metadata_obj = 'tar_metadata_{0}'.format(remote_obj_match)
+        elif backup_opt_dict.backup_type == 'rsync':
+            metadata_obj = 'rsync_metadata_{0}'.format(remote_obj_match)
+
+        if metadata_obj in sorted_backups_list:
+            backup_opt_dict.remote_newest_backup = remote_obj_match
 
     return backup_opt_dict
 
