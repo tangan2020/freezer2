@@ -21,6 +21,39 @@ os.environ['OS_USERNAME'] = 'testusername'
 os.environ['OS_TENANT_NAME'] = 'testtenantename'
 
 
+class FakeRsync:
+
+    @classmethod
+    def fake_make_files(cls, *args, **kwargs):
+        return '123\00'
+
+
+class FakeZlib:
+
+    @classmethod
+    def decompressobj(cls, opt1='test'):
+        return cls
+
+    @classmethod
+    def compress(cls, opt1='test'):
+        return 'aaaaaa'
+
+    @classmethod
+    def decompress(cls, opt1='test'):
+        inode_bin_str = (
+            b'{}\00{}\00{}\00{}\00{}'
+            b'\00{}\00{}\00{}\00{}\00{}'
+            b'\00{}\00{}\00{}\00{}\00{}\00{}').format(
+                10, 30600,
+                0, 0, 10, 123456789, 123456789, 'root', 'root',
+                'r', '', 999999999, 1, 0, 0, 'aaaaaaaaaa')
+        return inode_bin_str
+
+    @classmethod
+    def flush(cls):
+        return 'aaaaa'
+
+
 class FakeTime:
 
     def __init__(self):
@@ -159,12 +192,6 @@ class FakeOpen:
 
     @classmethod
     def fopen(self, opt1=True, op2=True):
-
-        #fd_open = __builtin__.open('/tmp/pytest-testopen', 'w')
-        #fd_open.write('/dev/mapper/testgroup-testsnapname\n')
-        #fd_open.close()
-        #with __builtin__.open('/tmp/pytest-testopen', 'r') as fd_open:
-        #    return fd_open
         fake_fd = [
             '/dev/mapper/testgroup-testsnapname test1 test2 test3',
             '/dev/mapjkhkper/testsdkjs-testsnaalskdjalpnme test1 test2 test3']
@@ -291,6 +318,7 @@ class FakeMultiProcessing1:
         def send_bytes(self, opt1=True):
             return False
 
+
         def recv_bytes(self, opt1=True):
             raise EOFError
 
@@ -299,6 +327,71 @@ class FakeMultiProcessing1:
 
         def recv(self, opt1=True):
             raise EOFError
+
+        def poll(self):
+            return False
+
+        def close(self):
+            return False
+
+        def __call__(self, duplex=True):
+            return [self, self]
+
+    class Process:
+        def __init__(self, target=True, args=True):
+            self.exitcode = 1
+            return None
+
+        def start(self):
+            return True
+
+        def stop(self):
+            return True
+
+        def daemon(self):
+            return True
+
+        def join(self):
+            return True
+
+    @classmethod
+    def util(cls):
+        return True
+
+
+class FakeMultiProcessing2:
+    def __init__(self, duplex=True, maxsize=True):
+        return None
+
+    class Queue:
+        def __init__(self, duplex=True, maxsize=2):
+            return None
+
+        def put(self, opt1=dict()):
+            return False
+
+        def get(self, opt1=dict()):
+
+            return {'item': 'test-item-value'}
+
+        def __call__(self, duplex=True):
+            return []
+
+    class Pipe:
+        def __init__(self, duplex=True):
+            return None
+
+        def send_bytes(self, opt1=True):
+            return False
+
+        def recv_bytes(self, opt1=True):
+            return 'abcdef'
+
+        def send(self, opt1=True):
+            return False
+
+        def recv(self, opt1=True):
+            raise 'abcdef'
 
         def poll(self):
             return False
@@ -523,7 +616,7 @@ class FakeSwiftClient:
 
             def head_object(self, container_name='', object_name=''):
                 if object_name == 'has_segments':
-                    return {'x-object-manifest': 'freezer_segments/hostname_backup_name_1234567890_0'}
+                    return {'x-object-manifest': 'freezer_segments/backup_type_hostname_backup_name_1234567890_0'}
                 else:
                     return {}
 
@@ -619,6 +712,19 @@ class FakeRe2:
         return None
 
 
+class FakeRe3:
+    @classmethod
+    def search(self, opt1=True, opt2=True, opt3=True):
+        return self
+
+    @classmethod
+    def group(self, opt1=True, opt2=True):
+        if opt1 == 1:
+            return '100000'
+        else:
+            return 'testgroup'
+
+
 class BackupOpt1:
 
     def __init__(self):
@@ -666,33 +772,47 @@ class BackupOpt1:
         self.remove_from_date = '2014-12-03T23:23:23'
         self.restart_always_backup = 100000
         self.remote_match_backup = [
-            'test-hostname_test-backup-name_1234567_0',
-            'test-hostname_test-backup-name_1234568_1',
-            'test-hostname_test-backup-name_1234569_2',
-            'test-hostname_test-backup-name_1234569_3',
-            'test-hostname_test-backup-name_1234569_4',
-            'test-hostname_test-backup-name_1234569_5',
-            'tar_metadata_test-hostname_test-backup-name_1234569_5',
-            'tar_metadata_test-hostname_test-backup-name_1234569_4',
-            'tar_metadata_test-hostname_test-backup-name_1234569_3',
-            'tar_metadata_test-hostname_test-backup-name_1234569_2',
-            'tar_metadata_test-hostname_test-backup-name_1234568_1',
-            'tar_metadata_test-hostname_test-backup-name_1234567_0']
+            'tar_test-hostname_test-backup_name_1234467_0',
+            'tar_test-hostname_test-backup-name_1234567_0',
+            'tar_test-hostname_test-backup-name_1234568_1',
+            'tar_test-hostname_test-backup-name_1234569_2',
+            'tar_test-hostname_test-backup-name_1234569_3',
+            'tar_test-hostname_test-backup-name_1234569_4',
+            'tar_test-hostname_test-backup-name_1234569_5',
+            'metadata_tar_test-hostname_test-backup_name_1234467_0',
+            'metadata_tar_test-hostname_test-backup-name_1234569_5',
+            'metadata_tar_test-hostname_test-backup-name_1234569_4',
+            'metadata_tar_test-hostname_test-backup-name_1234569_3',
+            'metadata_tar_test-hostname_test-backup-name_1234569_2',
+            'metadata_tar_test-hostname_test-backup-name_1234568_1',
+            'metadata_tar_test-hostname_test-backup-name_1234567_0']
         self.remote_obj_list = [
-            {'name': 'test-hostname_test-backup-name_1234567_0',
+            {'name': 'tar_test-hostname_test-backup-name_1234567_0',
                 'last_modified': 'testdate'},
-            {'name': 'test-hostname_test-backup-name_1234567_1',
+            {'name': 'tar_test-hostname_test-backup-name_1234567_1',
                 'last_modified': 'testdate'},
-            {'name': 'test-hostname_test-backup-name_1234567_2',
+            {'name': 'tar_test-hostname_test-backup-name_1234567_2',
                 'last_modified': 'testdate'},
-            {'name': 'tar_metadata_test-hostname_test-backup-name_1234567_2',
+            {'name': 'metadata_tar_test-hostname_test-backup-name_1234567_2',
                 'last_modified': 'testdate'},
-            {'name': 'test-hostname-test-backup-name-asdfa-asdfasdf',
+            {'name': 'tar_test-hostname-test-backup-name-asdfa-asdfasdf',
                 'last_modified': 'testdate'}]
+        self.remote_obj_list_rsync = [
+            {'name': 'rsync_test-hostname_test-backup-name_1234567_0',
+                'last_modified': 'testdate'},
+            {'name': 'rsync_test-hostname_test-backup-name_1234567_1',
+                'last_modified': 'testdate'},
+            {'name': 'rsync_test-hostname_test-backup-name_1234567_2',
+                'last_modified': 'testdate'},
+            {'name': 'metadata_rsync_test-hostname_test-backup-name_1234567_2',
+                'last_modified': 'testdate'},
+            {'name': 'tar_test-hostname-test-backup-name-asdfa-asdfasdf',
+                'last_modified': 'testdate'}]
+
         self.remote_objects = []
         self.restore_abs_path = '/tmp'
         self.containers_list = [
-            {'name' : 'testcontainer1', 'bytes' : 123423, 'count' : 10}
+            {'name': 'testcontainer1', 'bytes': 123423, 'count': 10}
         ]
         self.list_container = False
         self.list_objects = False
@@ -705,6 +825,8 @@ class BackupOpt1:
         self.upload_limit = -1
         self.download_limit = -1
         self.sql_server_instance = 'Sql Server'
+        self.backup_type = 'tar'
+        self.backup_type_rsync = 'rsync'
 
 
 class FakeMySQLdb:
@@ -798,7 +920,7 @@ class Os:
 
     @classmethod
     def remove(cls, directory=True):
-        True
+        return True
 
     @classmethod
     def makedirs(cls, directory=True):
@@ -883,6 +1005,14 @@ class Os:
     @classmethod
     def chdir2(cls, directory1=True):
         raise Exception
+
+    @classmethod
+    def chown(cls, name='', current_uid=0, current_gid=0):
+        return True
+
+    @classmethod
+    def mknod(cls, opt1=True, opt2=True, opt3=True, opt4=True):
+        return True
 
 
 class Os1(Os):
