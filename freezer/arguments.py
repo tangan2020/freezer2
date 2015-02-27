@@ -42,6 +42,15 @@ def backup_arguments():
             " and other admin actions. Default backup."),
         dest='action', default='backup')
     arg_parser.add_argument(
+        '-T', '--backup-type', choices=['tar', 'rsync'],
+        help=('Execute the backup and restore using tar/libarchive '
+              'or rsync/librsync. Tar approach is time efficient (faster)'
+              'in respect to the rsync approach, as it checks only for '
+              'changes in the mtime and ctime inode fields. Rsync approach'
+              'tend to be slower as it check blocks differences, but is '
+              'bandwidth and space efficient. Tar is the '
+              'default backup type'), dest='backup_type', default='tar')
+    arg_parser.add_argument(
         '-F', '--path-to-backup', '--file-to-backup', action='store',
         help="The file or directory you want to back up to Swift",
         dest='src_file', default=False)
