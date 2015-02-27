@@ -22,7 +22,8 @@ Hudson (tjh@cryptsoft.com).
 """
 
 from commons import *
-from freezer.tar import (tar_restore, tar_backup, tar_restore_args_valid)
+from freezer.tar import (tar_restore, tar_backup,
+    restore_args_valid)
 from freezer import winutils
 
 import os
@@ -94,7 +95,7 @@ class TestTar:
         backup_opt.__dict__['max_segment_size'] = 1
         assert tar_backup(backup_opt, 'tar_command', fakebackup_queue) is not False
 
-    def test_tar_restore_args_valid(self, monkeypatch):
+    def test_restore_args_valid(self, monkeypatch):
 
         backup_opt = BackupOpt1()
         fakelogging = FakeLogging()
@@ -105,12 +106,12 @@ class TestTar:
 
         fakeos = Os()
         monkeypatch.setattr(os.path, 'exists', fakeos.exists)
-        assert tar_restore_args_valid(backup_opt) is True
+        assert restore_args_valid(backup_opt) is True
 
         backup_opt.dry_run = True
-        assert tar_restore_args_valid(backup_opt) is True
+        assert restore_args_valid(backup_opt) is True
 
         fakeos1 = Os1()
         monkeypatch.setattr(os.path, 'exists', fakeos1.exists)
         backup_opt.dry_run = False
-        assert tar_restore_args_valid(backup_opt) is False
+        assert restore_args_valid(backup_opt) is False
