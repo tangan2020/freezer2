@@ -24,7 +24,9 @@ Freezer Backup modes related functions
 from freezer.lvm import lvm_snap, lvm_snap_remove, get_lvm_info
 from freezer.tar import tar_backup, gen_tar_command
 from freezer.swift import add_object, manifest_upload, get_client
-from freezer.utils import gen_manifest_meta, add_host_name_ts_level
+from freezer.utils import (
+    gen_manifest_meta, add_host_name_ts_level, rsync_gen_manifest_meta)
+from freezer import rsync
 
 import multiprocessing
 import logging
@@ -126,6 +128,31 @@ def backup_mode_fs(backup_opt_dict, time_stamp, manifest_meta_dict):
 
     # Generate a string hostname, backup name, timestamp and backup level
     file_name = add_host_name_ts_level(backup_opt_dict, time_stamp)
+
+    # Execute fs backup using tar or rsync approach accordingly
+    if backup_opt_dict.backup_type is 'tar':
+        backup_mode_fs_tar(
+            file_name, backup_opt_dict, time_stamp, manifest_meta_dict)
+
+    elif backup_opt_dict.backup_type is 'rsync':
+        backup_mode_fs_rsync(
+            file_name, backup_opt_dict, time_stamp, manifest_meta_dict)
+
+    # Unmount and remove lvm snapshot volume
+    lvm_snap_remove(backup_opt_dict)
+
+
+def backup_mode_fs_tar(
+        file_name, backup_opt_dict, time_stamp, manifest_meta_dict):
+    """Execute fs backup using tar
+
+    :param file_name:
+    :param backup_opt_dict:
+    :param time_stamp:
+    :param manifest_meta_dict:
+    :return: None
+    """
+
     meta_data_backup_file = u'tar_metadata_{0}'.format(file_name)
 
     # Execute a tar gzip of the specified directory and return
@@ -186,5 +213,77 @@ def backup_mode_fs(backup_opt_dict, time_stamp, manifest_meta_dict):
         manifest_upload(
             manifest_file, backup_opt_dict, file_name, manifest_meta_dict)
 
-    # Unmount and remove lvm snapshot volume
-    lvm_snap_remove(backup_opt_dict)
+
+def backup_mode_fs_rsync(
+        rsync_meta_file_name, old_rsync_meta,
+        backup_opt, time_stamp, swift_manifest_meta):
+    """Execute fs backup using pyrsync backup type
+
+    :param meta_file_name:
+    :param backup_opt:
+    :param time_stamp:
+    :param manifest_meta:
+    :return: None
+    """
+
+    rsync_meta_data_backup_name = u'rsync_metadata_{0}'.format(rsync_meta_file_name)
+
+    #rsync_backup(fs_path, max_seg_size, backup_queue, old_rsync_meta, new_meta_out)
+    # Execute rsync backup type recursively on the specified directory
+    # tree and return small chunks, timestamp, backup, filename,
+    # file chunk index and the rsync meta-data file
+
+    # Initialize a Queue for a maximum of 2 items
+    rsync_backup_queue = multiprocessing.Queue(maxsize=2)
+    rsync_backup_stream = multiprocessing.Process(
+        target=rsync.rsync_backup, args=(
+            backup_opt.src_file, backup_opt.max_seg_size,
+            rsync_backup_queue, old_rsync_meta, rsync_meta_data_backup_name))
+    rsync_backup_stream.daemon = True
+    rsync_backup_stream.start()
+
+    add_object_stream = multiprocessing.Process(
+        target=add_object, args=(
+            backup_opt, rsync_backup_queue, rsync_meta_file_name, time_stamp,))
+    add_object_stream.daemon = True
+    add_object_stream.start()
+
+    rsync_backup_stream.join()
+    rsync_backup_queue.put(({False: False}))
+    rsync_backup_queue.close()
+    add_object_stream.join()
+
+    if add_object_stream.exitcode:
+        raise Exception('failed to upload object to swift server')
+
+    (backup_opt, manifest_meta_dict, rsync_meta_to_upload,
+        rsync_meta_prev) = rsync_gen_manifest_meta(
+            backup_opt, swift_manifest_meta, rsync_meta_data_backup_name)
+
+    manifest_file = u''
+    meta_data_abs_path = '{0}/{1}'.format(
+        backup_opt.workdir, rsync_meta_prev)
+
+    # Upload swift manifest for segments
+    if backup_opt.upload:
+        # Request a new auth client in case the current token
+        # is expired before uploading rsync meta data or the swift manifest
+        backup_opt = get_client(backup_opt)
+
+        if not backup_opt.no_incremental:
+            # Upload rsync incremental meta data file and remove it
+            logging.info('[*] Uploading rsync meta data file: {0}'.format(
+                rsync_meta_to_upload))
+            meta_fd = open(meta_data_abs_path, 'rb')
+            backup_opt.sw_connector.put_object(
+                backup_opt.container, rsync_meta_to_upload, meta_fd)
+            # Removing rsync meta data file, so we have only one authoritative
+            # version on Swift and API
+            logging.info('[*] Removing rsync meta data file: {0}'.format(
+                meta_data_abs_path))
+            os.remove(meta_data_abs_path)
+        # Upload manifest to swift
+        manifest_upload(
+            manifest_file, backup_opt, rsync_meta_file_name, manifest_meta_dict)
+        # Upload to the API
+        ####
