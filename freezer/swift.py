@@ -1,4 +1,5 @@
-"""
+"""Freezer functions to interact with OpenStack Swift client and server
+
 Copyright 2014 Hewlett-Packard
 
 Licensed under the Apache License, Version 2.0 (the "License");
@@ -16,9 +17,7 @@ limitations under the License.
 This product includes cryptographic software written by Eric Young
 (eay@cryptsoft.com). This product includes software written by Tim
 Hudson (tjh@cryptsoft.com).
-========================================================================
 
-Freezer functions to interact with OpenStack Swift client and server
 """
 from freezer.storages.swiftstorage import SwiftStorage
 
@@ -28,7 +27,8 @@ import re
 import time
 import logging
 
-RESP_CHUNK_SIZE = 65536
+# 1 MB of chunk size
+RESP_CHUNK_SIZE = 1048576
 
 
 def show_containers(containers_list):
@@ -100,6 +100,14 @@ def _remove_object(sw_connector, container, obj):
 
 
 def remove_object(sw_connector, container, obj):
+    """
+
+    :param sw_connector:
+    :param container:
+    :param obj:
+    :return:
+    """
+
     head_info = sw_connector.head_object(container, obj)
     manifest = head_info.get('x-object-manifest', None)
     _remove_object(sw_connector, container, obj)
@@ -199,8 +207,8 @@ def get_container_content(client_manager, container):
         raise Exception('[*] Error: get_object_list: {0}'.format(error))
 
 
-def add_stream(client_manager, container, stream,
-               package_name, headers=None):
+def add_stream(
+        client_manager, container, stream, package_name, headers=None):
     i = 0
     container_segments = segments_name(container)
     swift_storage = SwiftStorage(client_manager, container)
@@ -213,10 +221,25 @@ def add_stream(client_manager, container, stream,
         headers = {}
     headers['X-Object-Manifest'] = u'{0}/{1}/'.format(
         container_segments, package_name)
-    headers['x-object-meta-length'] = len(stream)
+    headers['x-Object-Meta-Length'] = len(stream)
 
     swift = client_manager.get_swift()
     swift.put_object(container, package_name, "", headers=headers)
+
+
+class DryRunSwiftclientConnectionWrapper:
+    def __init__(self, sw_connector):
+        self.sw_connector = sw_connector
+        self.get_object = sw_connector.get_object
+        self.get_account = sw_connector.get_account
+        self.get_container = sw_connector.get_container
+        self.head_object = sw_connector.head_object
+        self.put_object = self.dummy
+        self.put_container = self.dummy
+        self.delete_object = self.dummy
+
+    def dummy(self, *args, **kwargs):
+        pass
 
 
 def object_to_stream(container, client_manager, write_pipe, read_pipe,
@@ -422,7 +445,8 @@ def check_backup_and_tar_meta_existence(backup_opt_dict):
     try:
         remote_newest_backup = get_newest_backup(backup_opt_dict.hostname,
                                                  backup_opt_dict.backup_name,
-                                                 remote_match_backup)
+                                                 remote_match_backup,
+                                                 backup_opt_dict.backup_type)
         swift = backup_opt_dict.client_manager.get_swift()
         logging.info("[*] Backup {0} found!".format(
             backup_opt_dict.backup_name))
@@ -436,7 +460,8 @@ def check_backup_and_tar_meta_existence(backup_opt_dict):
         return dict()
 
 
-def get_newest_backup(hostname, backup_name, remote_match_backup):
+def get_newest_backup(
+        hostname, backup_name, remote_match_backup, backup_type):
     """
     Return from backup_opt_dict.remote_match_backup, the newest backup
     matching the provided backup name and hostname of the node where
@@ -448,17 +473,18 @@ def get_newest_backup(hostname, backup_name, remote_match_backup):
     # that is from the newest to the oldest executed backup
 
     if not remote_match_backup:
-        raise Exception("remote match backups are empty")
+        raise Exception("[*] No remote matching backups available")
     sorted_backups_list = sort_backup_list(remote_match_backup)
 
     for remote_obj in sorted_backups_list:
-        obj_name_match = re.search(r'^{0}_({1})_(\d+)_\d+?$'.format(
-            hostname, backup_name), remote_obj, re.I)
+        obj_name_match = re.search(r'^{0}_{1}_({2})_(\d+)_\d+?$'.format(
+            backup_type, hostname, backup_name), remote_obj, re.I)
         if not obj_name_match:
             continue
-        tar_metadata_obj = 'tar_metadata_{0}'.format(remote_obj)
-        if tar_metadata_obj in sorted_backups_list:
+        metadata_obj = 'metadata_{0}'.format(remote_obj)
+        if metadata_obj in sorted_backups_list:
             return remote_obj
-        raise Exception("no tar file")
 
-    raise Exception('not backup found')
+        raise Exception("[*] No meta data file available")
+
+    raise Exception('[*] No backup found')

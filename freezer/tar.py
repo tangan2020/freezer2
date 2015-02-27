@@ -21,7 +21,8 @@ Hudson (tjh@cryptsoft.com).
 Freezer Tar related functions
 """
 
-from freezer.utils import validate_all_args
+from freezer.utils import (
+    validate_all_args, restore_args_valid)
 from freezer.winutils import is_windows
 
 import os
@@ -132,7 +133,7 @@ def tar_restore(backup_opt_dict, read_pipe):
     Decrypt the file if backup_opt_dict.encrypt_pass_file key is provided
     """
 
-    if not tar_restore_args_valid(backup_opt_dict):
+    if not restore_args_valid(backup_opt_dict):
         sys.exit(1)
 
     if backup_opt_dict.dry_run:
