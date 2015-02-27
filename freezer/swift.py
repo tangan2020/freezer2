@@ -1,4 +1,5 @@
-"""
+"""Freezer functions to interact with OpenStack Swift client and server
+
 Copyright 2014 Hewlett-Packard
 
 Licensed under the Apache License, Version 2.0 (the "License");
@@ -16,9 +17,7 @@ limitations under the License.
 This product includes cryptographic software written by Eric Young
 (eay@cryptsoft.com). This product includes software written by Tim
 Hudson (tjh@cryptsoft.com).
-========================================================================
 
-Freezer functions to interact with OpenStack Swift client and server
 """
 
 from freezer.utils import (
@@ -32,7 +31,8 @@ import time
 import logging
 import sys
 
-RESP_CHUNK_SIZE = 65536
+# 1 MB of chunk size
+RESP_CHUNK_SIZE = 1048576
 
 
 def create_containers(backup_opt):
@@ -136,6 +136,14 @@ def _remove_object(sw_connector, container, obj):
 
 
 def remove_object(sw_connector, container, obj):
+    """
+
+    :param sw_connector:
+    :param container:
+    :param obj:
+    :return:
+    """
+
     head_info = sw_connector.head_object(container, obj)
     manifest = head_info.get('x-object-manifest', None)
     _remove_object(sw_connector, container, obj)
@@ -280,6 +288,21 @@ def check_container_existance(backup_opt_dict):
         containers['container_segments'] = True
 
     return containers
+
+
+class DryRunSwiftclientConnectionWrapper:
+    def __init__(self, sw_connector):
+        self.sw_connector = sw_connector
+        self.get_object = sw_connector.get_object
+        self.get_account = sw_connector.get_account
+        self.get_container = sw_connector.get_container
+        self.head_object = sw_connector.head_object
+        self.put_object = self.dummy
+        self.put_container = self.dummy
+        self.delete_object = self.dummy
+
+    def dummy(self, *args, **kwargs):
+        pass
 
 
 def manifest_upload(
@@ -460,9 +483,7 @@ def object_to_stream(backup_opt_dict, write_pipe, read_pipe, obj_name):
         write_pipe.send_bytes(obj_chunk)
 
     # Closing the pipe after checking no data
-    # is still vailable in the pipe.
-    while True:
-        if not write_pipe.poll():
-            write_pipe.close()
-            break
+    # is still available in the pipe.
+    while write_pipe.poll():
         time.sleep(1)
+    write_pipe.close()
