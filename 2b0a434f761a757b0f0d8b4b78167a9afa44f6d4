@@ -19,6 +19,23 @@
     },
     {
       "key": {
+        "uuid": "ba7be1f8_66cf75b4",
+        "filename": "freezer/arguments.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 11151
+      },
+      "writtenOn": "2015-02-27T10:34:45Z",
+      "side": 1,
+      "message": "I think args_dict.keys() is redundant. In python to iterate over a dict you just need somethign like:\n\nif \u0027proxy\u0027 not in args_dict:\n\n....",
+      "revId": "2b0a434f761a757b0f0d8b4b78167a9afa44f6d4",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ba7be1f8_8b8c7437",
         "filename": "freezer/arguments.py",
         "patchSetId": 4
