@@ -471,6 +471,29 @@ class FakeSubProcess5:
             return True
 
 
+class FakeSubProcess6:
+    def __init__(self, opt1=True, stdin=True, stdout=True,
+            stderr=True):
+        return None
+
+    @classmethod
+    def Popen(cls, opt1=True, stdin=True, stdout=True,
+            stderr=True, shell=True, executable=True):
+        return cls
+
+    @classmethod
+    def communicate(cls):
+        return 'ShadowID: XXXXXXXX-XXXX-XXXX-XXXX-XXXXXXXXXXXX', ''
+
+    class stdin:
+        def __call__(self, *args, **kwargs):
+            return self
+
+        @classmethod
+        def write(cls, *args, **kwargs):
+            return True
+
+
 class Lvm:
     def __init__(self):
         return None
@@ -938,3 +961,41 @@ class FakeUtils:
         manifest_meta = {}
         backup_opt.mode = None
         return backup_opt, manifest_meta
+
+
+class FakeVss:
+
+    def __init__(self):
+        return None
+
+    @classmethod
+    def vss_create_shadow_copy(self, volume):
+        return 'ShadowID: XXXXXXXX-XXXX-XXXX-XXXX-XXXXXXXXXXXX'
+
+    @classmethod
+    def vss_create_shadow_copy_error(self, volume):
+        return 'ShadowID: XXXXXXXX-XXXX-XXXX-XXXX-XXXXXXXXXXXX', 'error'
+
+    @classmethod
+    def vss_get_shadow_copy(self, shadow_id):
+        return 'Shadow Copy Volume: XXXXXXXX-XXXX-XXXX-XXXX-XXXXXXXXXXXX'
+
+    @classmethod
+    def vss_get_shadow_copy_error(self, shadow_id):
+        return 'Shadow Copy Volume: XXXXXXXX-XXXX-XXXX-XXXX-XXXXXXXXXXXX', ''
+
+    @classmethod
+    def vss_delete_shadow_copy(self, shadow_id):
+        return True
+
+    @classmethod
+    def vss_delete_shadow_copy_error(self, shadow_id):
+        return '', 'error'
+
+
+class FakeDisableFileSystemRedirection:
+    def __enter__(self):
+        return ''
+
+    def __exit__(self, type, value, traceback):
+        return ''

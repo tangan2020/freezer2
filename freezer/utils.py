@@ -553,3 +553,16 @@ def date_string_to_timestamp(date_string):
     fmt = '%Y-%m-%dT%H:%M:%S'
     opt_backup_date = datetime.datetime.strptime(date_string, fmt)
     return int(time.mktime(opt_backup_date.timetuple()))
+
+
+def create_subprocess(cmd):
+    """
+    Create a new subprocess in the OS
+    :param cmd: command to execute in the subprocess
+    :return: the output and errors of the subprocess
+    """
+    process = subprocess.Popen(cmd,
+                               stdin=subprocess.PIPE,
+                               stdout=subprocess.PIPE,
+                               stderr=subprocess.PIPE)
+    return process.communicate()

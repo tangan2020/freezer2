@@ -25,6 +25,10 @@ import sys
 import argparse
 import distutils.spawn as distspawn
 import os
+import socket
+from freezer.winutils import is_windows
+
+home = os.path.expanduser("~")
 
 
 def backup_arguments():
@@ -165,12 +169,20 @@ def backup_arguments():
         password = <mysqlpass>
         port     = <db-port>''',
         dest='mysql_conf_file', default=False)
-    arg_parser.add_argument(
-        '--log-file', action='store',
-        help='Set log file. By default logs to /var/log/freezer.log'
-             'If that file is not writable, freezer tries to log'
-             'to ~/.freezer/freezer.log',
-        dest='log_file', default=None)
+    if is_windows():
+        arg_parser.add_argument(
+            '--log-file', action='store',
+            help='Set log file. By default logs to ~/freezer.log',
+            dest='log_file', default=os.path.join(home,
+                                                  '.freezer',
+                                                  'freezer.log'))
+    else:
+        arg_parser.add_argument(
+            '--log-file', action='store',
+            help='Set log file. By default logs to /var/log/freezer.log'
+                 'If that file is not writable, freezer tries to log'
+                 'to ~/.freezer/freezer.log',
+            dest='log_file', default=None)
     arg_parser.add_argument(
         '--exclude', action='store', help="Exclude files,\
         given as a PATTERN.Ex: --exclude '*.log' will exclude any file with \
@@ -237,6 +249,18 @@ def backup_arguments():
         action='store',
         help=('Swift auth version, could be 1, 2 or 3'),
         dest='auth_version', default=2)
+    # windows support
+    arg_parser.add_argument(
+        '--sql-server-conf', action='store',
+        help='''Set the SQL Server configuration file where freezer can
+        retrieve the sql server instance.
+        Following is an example of config file:
+        instance = <db-instance>''',
+        dest='sql_server_config', default=False)
+    arg_parser.add_argument(
+        '--volume', action='store',
+        help='Create a snapshot of the specified volume in windows',
+        dest='volume', default=False)
 
     backup_args = arg_parser.parse_args()
     # Set additional namespace attributes
@@ -245,7 +269,7 @@ def backup_arguments():
     backup_args.__dict__['remote_obj_list'] = []
     backup_args.__dict__['remote_newest_backup'] = u''
     # Set default workdir to ~/.freezer
-    backup_args.__dict__['workdir'] = os.path.expanduser(u'~/.freezer')
+    backup_args.__dict__['workdir'] = os.path.join(home, '.freezer')
     # Create a new namespace attribute for container_segments
     backup_args.__dict__['container_segments'] = u'{0}_segments'.format(
         backup_args.container)
@@ -263,7 +287,7 @@ def backup_arguments():
 
     # If hostname is not set, hostname of the current node will be used
     if not backup_args.hostname:
-        backup_args.__dict__['hostname'] = os.uname()[1]
+        backup_args.__dict__['hostname'] = socket.gethostname()
     backup_args.__dict__['manifest_meta_dict'] = {}
     backup_args.__dict__['curr_backup_level'] = ''
     backup_args.__dict__['manifest_meta_dict'] = ''
@@ -292,6 +316,17 @@ def backup_arguments():
 
     # MySQLdb object
     backup_args.__dict__['mysql_db_inst'] = ''
+
+    # SQL Server object
+    backup_args.__dict__['sql_server_instance'] = ''
+
+    # Windows volume
+    backup_args.__dict__['shadow'] = ''
+    backup_args.__dict__['shadow_path'] = ''
+    backup_args.__dict__['file_name'] = ''
+
+    # SQL Server object
+    backup_args.__dict__['sql_server_instance'] = ''
 
     # Freezer version
     backup_args.__dict__['__version__'] = '1.1.2'
