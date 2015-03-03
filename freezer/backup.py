@@ -25,6 +25,7 @@ from freezer.lvm import lvm_snap, lvm_snap_remove, get_lvm_info
 from freezer.tar import tar_backup, gen_tar_command
 from freezer.swift import add_object, manifest_upload, get_client
 from freezer.utils import gen_manifest_meta, add_host_name_ts_level
+from freezer.vss import start_sql_server, stop_sql_server
 
 import multiprocessing
 import logging
@@ -188,3 +189,25 @@ def backup_mode_fs(backup_opt_dict, time_stamp, manifest_meta_dict):
 
     # Unmount and remove lvm snapshot volume
     lvm_snap_remove(backup_opt_dict)
+
+
+def backup_mode_sql_server(backup_opt_dict, time_stamp, manifest_meta_dict):
+    """
+    Execute a SQL Server DB backup. Currently only backups with shadow
+    copy are supported. This mean, as soon as the shadow copy is created
+    the db writes will be blocked and a checkpoint will be created, as soon
+    as the backup finish the db will be unlocked and the backup will be
+    uploaded. A sql_server.conf_file is required for this operation.
+    """
+    with open(backup_opt_dict.sql_server_config, 'r') as sql_conf_file_fd:
+        for line in sql_conf_file_fd:
+            if 'instance' in line:
+                db_instance = line.split('=')[1].strip()
+                backup_opt_dict.sql_server_instance = db_instance
+                continue
+
+    try:
+        stop_sql_server(backup_opt_dict)
+        backup_mode_fs(backup_opt_dict, time_stamp, manifest_meta_dict)
+    finally:
+        start_sql_server(backup_opt_dict)
