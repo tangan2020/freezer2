@@ -1,0 +1,106 @@
+# Freezer builds a list of jobs, one for each [job:job_name] section
+#
+# each job specifies an action which can be the usual:
+#        'backup', 'restore', 'info', 'admin'
+#
+# NOTE: there's little use for info jobs, actually. Or maybe it could
+#       be used to gather information to be pushed to the API
+#
+#
+# Variables defined in [DEFAULT] section are "inherited"
+# by all job sections.
+# Each job section can overwrite any variable locally
+#
+# Swift OS_ variables
+# Freezer looks for each OS_* variable in three places:
+#   - environment variables OS_*
+#   - [DEFAULT] section (overwrite environment ones)
+#   - specific job section (overwrite [DEFAUL] and env ones)
+
+[DEFAULT]
+OS_AUTH_URL = https://region-b.geo-1.identity.hpcloudsvc.com:35357/v2.0/
+OS_TENANT_NAME = project1234
+OS_USERNAME = tyler
+OS_PASSWORD = quiet
+OS_REGION_NAME = region-b.geo-1
+OS_TENANT_ID = 1234123412341234
+
+encrypt_pass_file = private_key_file
+log_file = /var/log/freezer.log
+hostname = myworkstation
+max_cpu_priority = false
+insecure = true
+
+# this *has* to be global: either we use api for everything, or we don't
+# default should be true
+# api endpoint could be specified, or asked to keystone
+# if api is used then things could go different: api could for example
+# instruct freezer client to download a new config file.
+use_api = false
+
+
+[job:mybackup]
+action = backup
+hostname = myworkstation
+mode = fs
+src_file = /home/tylerdurden/project_mayhem
+backup_name = project_mayhem_backup
+container = my_backup_container
+
+
+[job:backup_important_data]
+action =  backup
+mode = fs
+description = optional, but can be useful
+src_file = /home/tylerdurden/project_mayhem
+backup_name = project_mayhem_backup
+container = my_backup_container
+max_backup_level = 7
+always_backup_level = 5
+restart_always_backup = 5
+no_incremental = true
+lvm_auto_snap = blabla
+lvm_srcvol = blabla
+lvm_snapname = blabla
+lvm_snapsize = 5G
+lvm_dirmount = blabla
+lvm_volgroup = blabla
+max_seg_size = 67108864
+exclude = *.log
+
+
+[job:backup_sql_server]
+action = backup
+mode = sqlserver
+sql_server_host = <db-host>
+sql_server_port = <dp-port>
+sql_server_user = <db-user>
+sql_server_password = <db-password>
+sql_server_database = <db-name>
+
+
+[job:backup_windows_volume]
+action = backup
+mode = fs
+volume = D:\
+
+
+[job:restore_my_folder]
+action = restore
+restore_abs_path = /home/tylerdurden/project_mayhem
+restore_from_host = myworkstation
+restore_from_date = 1974-03-25T23:23:23
+
+
+[job:remove_3days_old_backups]
+action = admin
+remove_older_than = 3
+backup_name = project_mayhem_backup
+container = my_backup_container
+
+
+[job:remove_outdated_backups]
+action = admin
+remove_from_date = 1974-03-25T23:23:23
+backup_name = project_mayhem_backup
+container = my_backup_container
