@@ -29,7 +29,7 @@ class RegistrationManager(object):
 
     def __init__(self, client):
         self.client = client
-        self.endpoint = self.client.endpoint + 'clients/'
+        self.endpoint = self.client.endpoint + '/v1/clients/'
         self.headers = {'X-Auth-Token': client.token}
 
     def create(self, client_info):
