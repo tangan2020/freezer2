@@ -52,8 +52,11 @@ class BackupsManager(object):
             raise exceptions.MetadataDeleteFailure(
                 "[*] Error {0}".format(r.status_code))
 
-    def list(self):
-        r = requests.get(self.endpoint, headers=self.headers)
+    def list(self, limit=10, offset=0, search=None):
+        data = json.dumps(search) if search else None
+        query = {'limit': int(limit), 'offset': int(offset)}
+        r = requests.get(self.endpoint, headers=self.headers,
+                         params=query, data=data)
         if r.status_code != 200:
             raise exceptions.MetadataGetFailure(
                 "[*] Error {0}".format(r.status_code))
