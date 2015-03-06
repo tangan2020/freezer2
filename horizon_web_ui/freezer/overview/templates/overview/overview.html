@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% load i18n %}
+{% block title %}{% trans "Backup Overview" %}{% endblock %}
+
+{% block main %}
+<div class="quota-dynamic">
+  <h3 class="quota-heading">{% trans "Backup Summary" %}</h3>
+    <div class="d3_quota_bar">
+      <div class="d3_pie_chart_usage" data-used="30"></div>
+      <strong>{% trans "Placeholder" %}<br />
+      30 out of 100
+      </strong>
+    </div>
+
+    <div class="d3_quota_bar">
+      <div class="d3_pie_chart_usage" data-used="70"></div>
+      <strong>{% trans "Placeholder" %}<br />
+      70 out of 100
+      </strong>
+    </div>
+</div>
+{% endblock %}
