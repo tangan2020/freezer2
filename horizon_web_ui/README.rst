@@ -13,9 +13,10 @@ To install the horizon web ui you need to do the following::
 
     # cd freezer/horizon_web_ui
 
-    # cp -r freezer /opt/stack/horizon/openstack_dashboard/dashboards/
-
     # cp _50_freezer.py  /opt/stack/horizon/openstack_dashboard/enabled/
+    
+    # modify _50_freezer.py (line 9) and point the path to the freezer repo.
+
     # cd /opt/stack/horizon/
 
     # ./run_tests.sh --runserver 0.0.0.0:8878
