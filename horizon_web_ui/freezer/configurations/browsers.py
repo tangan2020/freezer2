@@ -16,16 +16,13 @@ from django.utils.translation import ugettext_lazy as _
 
 from horizon import browsers
 
-from openstack_dashboard.dashboards.freezer.freezerpanel import tables
+from openstack_dashboard.dashboards.freezer.configurations import tables
 
 
 class ContainerBrowser(browsers.ResourceBrowser):
-    name = "swift"
-    verbose_name = _("Swift")
-    navigation_table_class = tables.ContainersTable
-    content_table_class = tables.ObjectsTable
-    navigable_item_name = _("Container")
-    navigation_kwarg_name = "container_name"
-    content_kwarg_name = "subfolder_path"
-    has_breadcrumb = True
-    breadcrumb_url = "horizon:freezer:freezerpanel:index"
+    name = "backup_configuration"
+    verbose_name = _("Backup Configuration")
+    navigation_table_class = tables.BackupConfigsTable
+    content_table_class = tables.InstancesTable
+    navigable_item_name = _("Backup Configuration")
+    navigation_kwarg_name = "name"
