@@ -22,6 +22,7 @@ Hudson (tjh@cryptsoft.com).
 import elasticsearch
 import logging
 from freezer_api.common.utils import BackupMetadataDoc
+from freezer_api.common.utils import ConfigDoc
 from freezer_api.common import exceptions
 
 
@@ -109,7 +110,8 @@ class BackupTypeManager(TypeManager):
             base_filter.append(
                 {"range": {"timestamp": {"lte": int(search['time_before'])}}}
             )
-        return {"filter": {"bool": {"must": base_filter}}}
+        query_filter = {"filter": {"bool": {"must": base_filter}}}
+        return {'query': {'filtered': query_filter}}
 
 
 class ClientTypeManager(TypeManager):
@@ -121,7 +123,21 @@ class ClientTypeManager(TypeManager):
         base_filter = TypeManager.get_base_search_filter(user_id, search)
         if doc_id is not None:
             base_filter.append({"term": {"client_id": doc_id}})
-        return {"filter": {"bool": {"must": base_filter}}}
+        query_filter = {"filter": {"bool": {"must": base_filter}}}
+        return {'query': {'filtered': query_filter}}
+
+
+class ConfigTypeManager(TypeManager):
+    def __init__(self, es, doc_type, index='freezer'):
+        TypeManager.__init__(self, es, doc_type, index=index)
+
+    @staticmethod
+    def get_search_query(user_id, doc_id, search={}):
+        base_filter = TypeManager.get_base_search_filter(user_id, search)
+        if doc_id is not None:
+            base_filter.append({"term": {"config_id": doc_id}})
+        query_filter = {"filter": {"bool": {"must": base_filter}}}
+        return {'query': {'filtered': query_filter}}
 
 
 class ElasticSearchEngine(object):
@@ -132,6 +148,7 @@ class ElasticSearchEngine(object):
         logging.info('Using Elasticsearch host {0}'.format(hosts))
         self.backup_manager = BackupTypeManager(self.es, 'backups')
         self.client_manager = ClientTypeManager(self.es, 'clients')
+        self.config_manager = ConfigTypeManager(self.es, 'configs')
 
     def get_backup(self, user_id, backup_id=None, offset=0, limit=10, search={}):
         return self.backup_manager.search(user_id,
@@ -191,5 +208,38 @@ class ElasticSearchEngine(object):
     def delete_client(self, user_id, client_id):
         return self.client_manager.delete(user_id, client_id)
 
+    def add_config(self, user_id, user_name, doc):
+        config_doc = ConfigDoc(user_id, user_name, doc)
+        config_id = config_doc.config_id
 
+        def insert_config(doc):
+            # raises only on severe engine errors
+            try:
+                res = self.es.index(index=self.index, doc_type='configs',
+                                    body=doc)
+            except Exception as e:
+                raise exceptions.StorageEngineError(
+                    message='index operation failed',
+                    resp_body={'engine exception': '{0}'.format(e)})
+            return res['created']
 
+        if not insert_config(config_doc.serialize()):
+            raise exceptions.StorageEngineError(
+                message='index operation failed',
+                resp_body={'config_id': config_id})
+
+        logging.info('Config file indexed, config_id: {0}'.
+                     format(config_id))
+
+        return config_id
+
+    def delete_config(self, user_id, config_id):
+        return self.config_manager.delete(user_id, config_id)
+
+    def get_config(self, user_id, config_id=None,
+                   offset=0, limit=10, search={}):
+        return self.config_manager.search(user_id,
+                                          config_id,
+                                          search=search,
+                                          offset=offset,
+                                          limit=limit)

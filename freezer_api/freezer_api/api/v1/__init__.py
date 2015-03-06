@@ -21,6 +21,7 @@ Hudson (tjh@cryptsoft.com).
 
 from freezer_api.api.v1 import backups
 from freezer_api.api.v1 import clients
+from freezer_api.api.v1 import configs
 from freezer_api.api.v1 import homedoc
 
 VERSION = {
@@ -53,4 +54,9 @@ def public_endpoints(storage_driver):
         ('/clients/{client_id}',
          clients.ClientsResource(storage_driver)),
 
+        ('/configs',
+         configs.ConfigsCollectionResource(storage_driver)),
+
+        ('/configs/{config_id}',
+         configs.ConfigsResource(storage_driver))
     ]
