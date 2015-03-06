@@ -60,3 +60,18 @@ class AuthFailure(ApiClientException):
 class MetadataUpdateFailure(ApiClientException):
     def __init__(self, r=''):
         super(self.__class__, self).__init__(r)
+
+class AuthFailure(Exception):
+    message = "Authentication Error: %reason"
+
+
+class ConfigCreationFailure(Exception):
+    message = "Config file creation failed: %reason"
+
+
+class ConfigGetFailure(Exception):
+    message = "Config file read failed: %reason"
+
+
+class ConfigDeleteFailure(Exception):
+    message = "Config file deletion failed: %reason"
