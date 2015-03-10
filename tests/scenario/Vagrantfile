@@ -1,0 +1,30 @@
+#ENV['VAGRANT_DEFAULT_PROVIDER'] = 'libvirt'
+
+Vagrant.configure("2") do |config|
+  config.vm.provider "virtualbox" do |vb|
+    vb.gui = false
+    vb.memory = 2048
+    vb.cpus = 2
+  end
+
+  config.vm.provider "libvirt" do |lbv|
+    lbv.memory = 2048
+    lbv.cpus = 2
+  end
+
+  config.vm.define "freezer-vm" do |machine|
+    machine.vm.box = "trusty64"
+    #machine.vm.network "private_network", ip: "10.20.30.40"
+    #machine.vm.network "forwarded_port", guest: 5000, host: 5000
+    #machine.vm.network "forwarded_port", guest: 35357, host: 35357
+
+    # Finally, let's provision it by running a script. You can also run
+    # puppet, chef, ansible, and others. Check the Vagrant website for
+    # details.
+    machine.vm.provision :shell, path: "vagrant-scripts/fix-proxy.sh", args: "<PROXY>", keep_color: true
+    machine.vm.provision :shell, path: "vagrant-scripts/deploy-devstack.sh", args: "", keep_color: true
+    machine.vm.provision :shell, path: "vagrant-scripts/test-swift.sh", args: "", keep_color: true
+    #machine.vm.provision :shell, path: "vagrant-scripts/deploy-freezer.sh", args: "<PROXY>", keep_color: true
+    machine.vm.provision :shell, path: "run_scenarios.sh", args: "", keep_color: true
+  end
+end
