@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "9a80dd14_63a3999e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 14159
+      },
+      "writtenOn": "2015-03-12T12:44:50Z",
+      "side": 1,
+      "message": "maybe the long option should be:\n\n--config-file",
+      "revId": "660895de40b06783b16a50fdae73786f660e64f4",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9a80dd14_0ab75287",
         "filename": "freezer.conf.sample",
         "patchSetId": 1
@@ -19,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "9a80dd14_a8556ec7",
+        "filename": "freezer.conf.sample",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 14159
+      },
+      "writtenOn": "2015-03-12T12:44:50Z",
+      "side": 1,
+      "message": "yes, I thinks this is just for the first iteration which will include only the basic configuration file support.",
+      "parentUuid": "9a80dd14_0ab75287",
+      "revId": "660895de40b06783b16a50fdae73786f660e64f4",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9a80dd14_ca4a9a82",
         "filename": "freezer.conf.sample",
         "patchSetId": 1
@@ -30,6 +65,24 @@
       "writtenOn": "2015-03-12T11:49:15Z",
       "side": 1,
       "message": "Not sure if restores belong in the configuration file. A restore is usually a one-time event. Having it in the configuration file means this gets repeated every time freezer runs.",
+      "revId": "660895de40b06783b16a50fdae73786f660e64f4",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a80dd14_c3ec45f6",
+        "filename": "freezer.conf.sample",
+        "patchSetId": 1
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 14159
+      },
+      "writtenOn": "2015-03-12T12:44:50Z",
+      "side": 1,
+      "message": "Yes, seems awkward but:\n\n1) having restore action not supported in the config-file seems like missing something. You don\u0027t have to use it, but it adds flexibility.\nFlexibility will increase when we add scheduling and/or conditional execution of jobs.\n\n2) when freezer will have its configuration pushed/deployed (from the API for example), the config-file will be the usual way -if not \"the only way\"- to give instructions to the freezer client. If you want it to do a restore, that action needs to be supported in the config-file.",
+      "parentUuid": "9a80dd14_ca4a9a82",
       "revId": "660895de40b06783b16a50fdae73786f660e64f4",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
