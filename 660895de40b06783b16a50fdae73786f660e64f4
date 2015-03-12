@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9a80dd14_0ab75287",
+        "filename": "freezer.conf.sample",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 14028
+      },
+      "writtenOn": "2015-03-12T11:49:15Z",
+      "side": 1,
+      "message": "We also need a way to specify when a backup should happen. Something like:\n\nstart_date \u003d \n\nrepeat \u003d daily | weekly | monthly",
+      "revId": "660895de40b06783b16a50fdae73786f660e64f4",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a80dd14_ca4a9a82",
+        "filename": "freezer.conf.sample",
+        "patchSetId": 1
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 14028
+      },
+      "writtenOn": "2015-03-12T11:49:15Z",
+      "side": 1,
+      "message": "Not sure if restores belong in the configuration file. A restore is usually a one-time event. Having it in the configuration file means this gets repeated every time freezer runs.",
+      "revId": "660895de40b06783b16a50fdae73786f660e64f4",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
