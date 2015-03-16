@@ -1,7 +1,7 @@
 #!/usr/bin/env python
 
 from freezer.utils import (
-    gen_manifest_meta, validate_all_args, validate_any_args,
+    gen_manifest_meta, validate_all_args,
     sort_backup_list, create_dir, get_match_backup,
     get_newest_backup, get_rel_oldest_backup, get_abs_oldest_backup,
     eval_restart_backup, set_backup_level,
@@ -10,10 +10,7 @@ from freezer.utils import (
 
 from freezer import utils
 import pytest
-import argparse
-import os
 import datetime
-import re
 from commons import *
 
 
@@ -50,16 +47,6 @@ class TestUtils:
         assert validate_all_args(elements1) is True
         assert validate_all_args(elements2) is False
         pytest.raises(Exception, validate_all_args, elements3)
-
-    def test_validate_any_args(self):
-
-        elements1 = ['test1', 'test2', 'test3']
-        elements2 = [None, None, False, None]
-        elements3 = None
-
-        assert validate_any_args(elements1) is True
-        assert validate_any_args(elements2) is False
-        pytest.raises(Exception, validate_any_args, elements3)
 
     def test_sort_backup_list(self):
 

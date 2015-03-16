@@ -38,9 +38,6 @@ class FakeValidate:
     def validate_all_args_false(self, *args, **kwargs):
         return False
 
-    def validate_any_args_false(self, *args, **kwargs):
-        return False
-
 
 class FakeLogging:
 

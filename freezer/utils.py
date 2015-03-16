@@ -1,4 +1,4 @@
-'''
+"""
 Copyright 2014 Hewlett-Packard
 
 Licensed under the Apache License, Version 2.0 (the "License");
@@ -19,7 +19,7 @@ Hudson (tjh@cryptsoft.com).
 ========================================================================
 
 Freezer general utils functions
-'''
+"""
 
 import logging
 import os
@@ -116,39 +116,16 @@ def gen_manifest_meta(
 
 
 def validate_all_args(required_list):
-    '''
-    Ensure ALL the elements of required_list are True. raise ValueError
-    Exception otherwise
-    '''
+    """
+    Returns True iff ALL the elements of required_list are True.
+    Raises Exception if required_list is not iterable.
+    """
 
     try:
-        for element in required_list:
-            if not element:
-                return False
+        return all(required_list)
     except Exception as error:
         raise Exception('validate_all_args: {0} {1}'
                         .format(required_list, error))
-
-    return True
-
-
-def validate_any_args(required_list):
-    '''
-    Ensure ANY of the elements of required_list are True. raise Exception
-    Exception otherwise
-    '''
-
-    try:
-        for element in required_list:
-            if element:
-                return True
-    except Exception as error:
-        err = "[*] Error: validate_any_args: {0} {1}".format(
-            required_list, error)
-        logging.exception(err)
-        raise Exception(err)
-
-    return False
 
 
 def sort_backup_list(backup_opt_dict):
@@ -216,34 +193,26 @@ def get_match_backup(backup_opt_dict):
 
 
 def get_newest_backup(backup_opt_dict):
-    '''
+    """
     Return from backup_opt_dict.remote_match_backup, the newest backup
     matching the provided backup name and hostname of the node where
     freezer is executed. It correspond to the previous backup executed.
     NOTE: If backup has no tar_metadata, no newest backup is returned.
-    '''
+    """
 
-    if not backup_opt_dict.remote_match_backup:
-        return backup_opt_dict
+    if backup_opt_dict.remote_match_backup:
+        hostname = backup_opt_dict.hostname
+        # Sort remote backup list using timestamp in reverse order,
+        # that is from the newest to the oldest executed backup
+        sorted_backups_list = sort_backup_list(backup_opt_dict)
+        pattern = r'^{0}_({1})_(\d+)_\d+?$'.format(hostname, backup_opt_dict.backup_name)
+        matched_obj = next(
+            (x for x in sorted_backups_list if re.search(pattern, x, re.I)), None)
 
-    backup_timestamp = 0
-    hostname = backup_opt_dict.hostname
-    # Sort remote backup list using timestamp in reverse order,
-    # that is from the newest to the oldest executed backup
-    sorted_backups_list = sort_backup_list(backup_opt_dict)
-    for remote_obj in sorted_backups_list:
-        obj_name_match = re.search(r'^{0}_({1})_(\d+)_\d+?$'.format(
-            hostname, backup_opt_dict.backup_name), remote_obj, re.I)
-        if not obj_name_match:
-            continue
-        remote_obj_timestamp = int(obj_name_match.group(2))
-        if remote_obj_timestamp > backup_timestamp:
-            backup_timestamp = remote_obj_timestamp
-            break
-
-    tar_metadata_obj = 'tar_metadata_{0}'.format(remote_obj)
-    if tar_metadata_obj in sorted_backups_list:
-        backup_opt_dict.remote_newest_backup = remote_obj
+        if matched_obj:
+            tar_metadata_obj = 'tar_metadata_{0}'.format(matched_obj)
+            if tar_metadata_obj in sorted_backups_list:
+                backup_opt_dict.remote_newest_backup = matched_obj
 
     return backup_opt_dict
 
