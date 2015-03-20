@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9a80dd14_d7badabe",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 14786
+      },
+      "writtenOn": "2015-03-20T11:43:54Z",
+      "side": 1,
+      "message": "Add a bug URL in the message",
+      "revId": "b9cd60152ce6bc15b4a1ec28f864c2c9b461c75c",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a80dd14_d793ba4c",
+        "filename": "freezer/utils.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 14786
+      },
+      "writtenOn": "2015-03-20T11:43:54Z",
+      "side": 1,
+      "message": "I like simple things so this looks much better",
+      "revId": "b9cd60152ce6bc15b4a1ec28f864c2c9b461c75c",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
