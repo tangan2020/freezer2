@@ -965,3 +965,41 @@ class FakeJob:
 
 def fake_create_job(conf):
     return FakeJob(conf)
+
+
+class FakeVss:
+
+    def __init__(self):
+        return None
+
+    @classmethod
+    def vss_create_shadow_copy(self, volume):
+        return 'ShadowID: XXXXXXXX-XXXX-XXXX-XXXX-XXXXXXXXXXXX'
+
+    @classmethod
+    def vss_create_shadow_copy_error(self, volume):
+        return 'ShadowID: XXXXXXXX-XXXX-XXXX-XXXX-XXXXXXXXXXXX', 'error'
+
+    @classmethod
+    def vss_get_shadow_copy(self, shadow_id):
+        return 'Shadow Copy Volume: XXXXXXXX-XXXX-XXXX-XXXX-XXXXXXXXXXXX'
+
+    @classmethod
+    def vss_get_shadow_copy_error(self, shadow_id):
+        return 'Shadow Copy Volume: XXXXXXXX-XXXX-XXXX-XXXX-XXXXXXXXXXXX', ''
+
+    @classmethod
+    def vss_delete_shadow_copy(self, shadow_id):
+        return True
+
+    @classmethod
+    def vss_delete_shadow_copy_error(self, shadow_id):
+        return '', 'error'
+
+
+class FakeDisableFileSystemRedirection:
+    def __enter__(self):
+        return ''
+
+    def __exit__(self, type, value, traceback):
+        return ''
