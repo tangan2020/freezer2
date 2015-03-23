@@ -3,6 +3,7 @@ python-keystoneclient>=0.8.0
 docutils>=0.8.1
 pymysql
 pymongo
+pycrypto==2.6.1
 
 [testing]
 pytest
