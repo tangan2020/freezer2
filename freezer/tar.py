@@ -22,11 +22,14 @@ Freezer Tar related functions
 """
 
 from freezer.utils import (
-    validate_all_args, add_host_name_ts_level, create_dir)
+    validate_all_args, add_host_name_ts_level, create_dir, metadata,
+    FileStream)
 from freezer.swift import object_to_file
+from freezer.winutils import (write_metadata, to_tuple)
 
 import os
 import logging
+import tarfile
 import subprocess
 import time
 import sys
@@ -250,3 +253,149 @@ def tar_backup(opt_dict, tar_command, backup_queue):
     if len(tar_chunk) < opt_dict.max_seg_size:
         backup_queue.put(
             ({("%08d" % file_chunk_index): tar_chunk}))
+
+
+def tar_backup_(opt_dict, backup_queue):
+    """
+    """
+    file_read_limit = 0
+    file_chunk_index = 00000000
+    tar_chunk = b''
+    for file_block in tar_stream(opt_dict.src_file, opt_dict,
+                                 exclude_files=opt_dict.exclude):
+        tar_chunk += file_block
+        file_read_limit += len(file_block)
+        if file_read_limit >= opt_dict.max_seg_size:
+            backup_queue.put(
+                ({("%08d" % file_chunk_index): tar_chunk}))
+            file_chunk_index += 1
+            tar_chunk = b''
+            file_read_limit = 0
+
+    # Upload segments smaller then opt_dict.max_seg_size
+    if len(tar_chunk) < opt_dict.max_seg_size:
+        backup_queue.put(
+            ({("%08d" % file_chunk_index): tar_chunk}))
+
+
+def _stream_tar(in_file, tar, opt_dict, buf_size=1048576):
+    try:
+        stat = os.stat(in_file)
+        tar_info = tarfile.TarInfo(in_file)
+        tar_info.uid = stat.st_uid
+        tar_info.gid = stat.st_gid
+        tar_info.size = stat.st_size
+        tar_info.mtime = stat.st_mtime
+        tar_info.mode = stat.st_mode
+        tar_info.ctime = stat.st_ctime
+        tar.addfile(tar_info)
+
+        # TODO: don't store this on memory
+        opt_dict.meta_data['files'][in_file] = {
+            'uid': stat.st_uid,
+            'gid': stat.st_gid,
+            'size': stat.st_size,
+            'mtime': stat.st_mtime,
+            'ctime': stat.st_ctime,
+            'mode': stat.st_mode
+        }
+
+        yield
+
+        in_fp = open(in_file, 'rb')
+
+        while True:
+            s = in_fp.read(buf_size)
+
+            if s:
+                tar.fileobj.write(s)
+
+                yield
+
+            if len(s) < buf_size:
+                blocks, remainder = divmod(tar_info.size,
+                                           tarfile.BLOCKSIZE)
+
+                if remainder > 0:
+                    tar.fileobj.write(tarfile.NUL *
+                                      (tarfile.BLOCKSIZE - remainder))
+
+                    yield
+
+                    blocks += 1
+
+                tar.offset += blocks * tarfile.BLOCKSIZE
+                break
+
+        yield
+        in_fp.close()
+
+    except (OSError, IOError):
+        opt_dict.meta_data['broken_links'].append(in_file)
+        logging.error('[*] Error processing file {0}'.format(in_file))
+
+
+def tar_stream(path_or_file, opt_dict, exclude_dirs=[], exclude_files=()):
+    # Change che current working directory to op_dict.src_file
+    try:
+        os.chdir(os.path.normpath(opt_dict.src_file.strip()))
+    except Exception as error:
+        raise Exception('failed to chdir to {0} with error {1}'.format(
+            opt_dict.src_file, error))
+
+    opt_dict.meta_data = metadata(opt_dict.absolute_path,
+                                  opt_dict.src_file)
+
+    if exclude_files:
+        exclude_files = to_tuple(opt_dict.exclude)
+    else:
+        exclude_files = ()
+
+    total_size = 0
+
+    streaming = FileStream()
+    tar = tarfile.TarFile.open(mode='w:', fileobj=streaming)
+
+    # check if the path_or_file is a file
+    if os.path.isfile(path_or_file):
+        for i in _stream_tar(path_or_file, tar, opt_dict):
+            s = streaming.pop()
+            if s:
+                yield s
+    else:
+        # if the path_or_file is a path,
+        # iterate on the top dir to exclude directories and files
+        for root, dirs, files in os.walk('.', topdown=True):
+            dirs[:] = [d for d in dirs if d not in exclude_dirs]
+            files[:] = [f for f in files if not f.endswith(exclude_files)]
+            for dir_ in dirs:
+                opt_dict.meta_data['directories'].\
+                    append(os.path.join(root, dir_))
+
+            for file_ in files:
+                file_ = os.path.join(root, file_)
+                total_size += os.path.getsize(file_)
+                for i in _stream_tar(file_, tar, opt_dict):
+                    s = streaming.pop()
+                    if s:
+                        yield s
+    tar.close()
+
+    # process metadata
+    opt_dict.meta_data['meta']['broken_links_tot'] = \
+        len(opt_dict.meta_data['broken_links'])
+
+    opt_dict.meta_data['meta']['total_files'] = \
+        len(opt_dict.meta_data['files'])
+
+    opt_dict.meta_data['meta']['total_directories'] = \
+        len(opt_dict.meta_data['directories'])
+
+    opt_dict.meta_data['meta']['backup_size_uncompressed'] = total_size
+
+    opt_dict.meta_data['meta']['backup_size_compressed'] = total_size
+
+    logging.info("[*] Backup session metrics: {0}".format(opt_dict.meta_data))
+
+    write_metadata(os.path.join(opt_dict.workdir, opt_dict.meta_data_file),
+                   opt_dict.meta_data)

@@ -26,6 +26,11 @@ import os
 import argparse
 import logging
 import distutils.spawn as distspawn
+import socket
+
+from freezer.winutils import is_windows
+from os.path import expanduser
+home = expanduser("~")
 
 
 def alter_proxy(args_dict):
@@ -192,17 +197,33 @@ def backup_arguments():
         password = <mysqlpass>
         port     = <db-port>''',
         dest='mysql_conf_file', default=False)
-    arg_parser.add_argument(
-        '--log-file', action='store',
-        help='Set log file. By default logs to /var/log/freezer.log'
-             'If that file is not writable, freezer tries to log'
-             'to ~/.freezer/freezer.log',
-        dest='log_file', default=None)
-    arg_parser.add_argument(
-        '--exclude', action='store', help="Exclude files,\
-        given as a PATTERN.Ex: --exclude '*.log' will exclude any file with \
-        name ending with .log. Default no exclude", dest='exclude',
-        default=False)
+    if is_windows():
+        arg_parser.add_argument(
+            '--log-file', action='store',
+            help='Set log file. By default logs to ~/freezer.log',
+            dest='log_file', default=os.path.join(home,
+                                                  '.freezer',
+                                                  'freezer.log'))
+    else:
+        arg_parser.add_argument(
+            '--log-file', action='store',
+            help='Set log file. By default logs to /var/log/freezer.log'
+                 'If that file is not writable, freezer tries to log'
+                 'to ~/.freezer/freezer.log',
+            dest='log_file', default=None)
+    if is_windows():
+        arg_parser.add_argument(
+            '--exclude', action='store', help="Exclude files ending with a \
+            given pattern .Ex: --exclude '.log' will exclude any file \
+            with name ending with .log. For directories it should end with \\\
+            Ex. LogFolder\\. Default no exclude", dest='exclude',
+            default=False)
+    else:
+        arg_parser.add_argument(
+            '--exclude', action='store', help="Exclude files,\
+            given as a PATTERN.Ex: --exclude '*.log' will exclude any file \
+            with name ending with .log. Default no exclude", dest='exclude',
+            default=False)
     arg_parser.add_argument(
         '--dereference-symlink', choices=['none', 'soft', 'hard', 'all'],
         help=(
@@ -273,6 +294,17 @@ def backup_arguments():
         '--dry-run', action='store_true',
         help=('Do everything except writing or removing objects'),
         dest='dry_run', default=False)
+    arg_parser.add_argument(
+        '--sql-server-conf', action='store',
+        help='''Set the SQL Server configuration file where freezer retrieve
+        the sql server instance.
+        Following is an example of config file:
+        instance = <db-instance>''',
+        dest='sql_server_config', default=False)
+    arg_parser.add_argument(
+        '--volume', action='store',
+        help='Create a snapshot of the specified volume',
+        dest='volume', default=False)
 
     backup_args = arg_parser.parse_args()
     # Set additional namespace attributes
@@ -281,7 +313,7 @@ def backup_arguments():
     backup_args.__dict__['remote_obj_list'] = []
     backup_args.__dict__['remote_newest_backup'] = u''
     # Set default workdir to ~/.freezer
-    backup_args.__dict__['workdir'] = os.path.expanduser(u'~/.freezer')
+    backup_args.__dict__['workdir'] = os.path.join(home, '.freezer')
     # Create a new namespace attribute for container_segments
     backup_args.__dict__['container_segments'] = u'{0}_segments'.format(
         backup_args.container)
@@ -299,7 +331,7 @@ def backup_arguments():
 
     # If hostname is not set, hostname of the current node will be used
     if not backup_args.hostname:
-        backup_args.__dict__['hostname'] = os.uname()[1]
+        backup_args.__dict__['hostname'] = socket.gethostname()
     backup_args.__dict__['manifest_meta_dict'] = {}
     backup_args.__dict__['curr_backup_level'] = ''
     backup_args.__dict__['manifest_meta_dict'] = ''
@@ -333,7 +365,19 @@ def backup_arguments():
     # MySQLdb object
     backup_args.__dict__['mysql_db_inst'] = ''
 
+    # SQL Server object
+    backup_args.__dict__['sql_server_instance'] = ''
+
+    # Windows volume
+    backup_args.__dict__['shadow'] = ''
+    backup_args.__dict__['shadow_path'] = ''
+    backup_args.__dict__['file_name'] = ''
+
+    backup_args.__dict__['meta_data'] = {}
+    backup_args.__dict__['meta_data_file'] = ''
+    backup_args.__dict__['absolute_path'] = ''
+
     # Freezer version
-    backup_args.__dict__['__version__'] = '1.1.2'
+    backup_args.__dict__['__version__'] = '1.1.3'
 
     return backup_args, arg_parser
