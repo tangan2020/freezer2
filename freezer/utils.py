@@ -27,6 +27,12 @@ import time
 import datetime
 import re
 import subprocess
+import gzip
+from StringIO import StringIO
+from collections import OrderedDict
+from Crypto.Cipher import AES
+from Crypto import Random
+import hashlib
 
 
 def gen_manifest_meta(
@@ -551,3 +557,65 @@ def get_mount_from_path(path):
         mount_point_path = os.path.dirname(mount_point_path)
 
     return mount_point_path
+
+
+def create_subprocess(cmd):
+    """
+    Create a new subprocess in the OS
+    :param cmd: command to execute in the subprocess
+    :return: the output and errors of the subprocess
+    """
+    process = subprocess.Popen(cmd,
+                               stdin=subprocess.PIPE,
+                               stdout=subprocess.PIPE,
+                               stderr=subprocess.PIPE)
+    return process.communicate()
+
+
+def metadata(real_path, snapshot_path):
+    """
+    Create a dictionary to process the metadata for the backup
+    :param real_path: The path of the backup on the file system
+    :param snapshot_path: The path of the backup on the snapshot path
+    :return:
+    """
+    files_meta = {
+        'files': OrderedDict(),  # relative paths
+        'directories': [],
+        'meta': {
+            'broken_links_tot': '',
+            'total_files': '',
+            'total_directories': '',
+            'backup_size_uncompressed': '',
+            'backup_size_compressed': ''},
+        'real_path': real_path,
+        'snapshot_path': snapshot_path,
+        'broken_links': []}
+    return files_meta
+
+
+class FileStream(object):
+    """File object to work with data as a stream in tar files"""
+
+    def __init__(self):
+        self.buffer = StringIO()
+        self.offset = 0
+
+    def write(self, s):
+        gzip_ = gzip.GzipFile(mode='wb',
+                              fileobj=self.buffer,
+                              compresslevel=7)
+        gzip_.write(s)
+        gzip_.close()
+
+    def close(self):
+        self.buffer.close()
+
+    def tell(self):
+        return self.offset
+
+    def pop(self):
+        s = self.buffer.getvalue()
+        self.buffer.close()
+        self.buffer = StringIO()
+        return s
