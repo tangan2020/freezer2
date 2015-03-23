@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1a6ced46_ea508d60",
+        "filename": "horizon_web_ui/freezer/api/api.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 15358
+      },
+      "writtenOn": "2015-03-23T10:46:07Z",
+      "side": 1,
+      "message": "Probably move it to config file",
+      "revId": "124babd315d3d72ab0ce5d17c1791b5a606d16ff",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a6ced46_ca0bd129",
+        "filename": "horizon_web_ui/freezer/api/api.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 15358
+      },
+      "writtenOn": "2015-03-23T10:46:07Z",
+      "side": 1,
+      "message": "Probably it will be better to create additional class (let\u0027s call this class State)\nand place backups and restores to this class. And place private methods like _get_dummy_backups to this class.",
+      "revId": "124babd315d3d72ab0ce5d17c1791b5a606d16ff",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a6ced46_9ea67ac0",
+        "filename": "horizon_web_ui/freezer/configurations/tests.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 15358
+      },
+      "writtenOn": "2015-03-23T10:46:07Z",
+      "side": 1,
+      "message": "boilerplate",
+      "revId": "124babd315d3d72ab0ce5d17c1791b5a606d16ff",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
