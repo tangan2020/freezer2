@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1a6ced46_9b4bdfaf",
+        "filename": "tests/scenario/backup_scenario.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 15358
+      },
+      "writtenOn": "2015-03-23T15:10:16Z",
+      "side": 1,
+      "message": "Could you use triple double-quoted doc strings, please?\n\nhttps://www.python.org/dev/peps/pep-0257/",
+      "revId": "7d14b92b097b0f5bd900e9c970eb3c411886c23d",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a6ced46_bb8fbb22",
+        "filename": "tests/scenario/backup_scenario.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 15358
+      },
+      "writtenOn": "2015-03-23T15:10:16Z",
+      "side": 1,
+      "message": "Could you please change tab to whitespaces",
+      "revId": "7d14b92b097b0f5bd900e9c970eb3c411886c23d",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a6ced46_bb825b50",
+        "filename": "tests/scenario/run-local.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 15358
+      },
+      "writtenOn": "2015-03-23T15:10:16Z",
+      "side": 1,
+      "message": "unused import of sys",
+      "revId": "7d14b92b097b0f5bd900e9c970eb3c411886c23d",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a6ced46_5bda4779",
+        "filename": "tests/scenario/run-local.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 15358
+      },
+      "writtenOn": "2015-03-23T15:10:16Z",
+      "side": 1,
+      "message": "you should close open file or you will keep open file descriptor",
+      "revId": "7d14b92b097b0f5bd900e9c970eb3c411886c23d",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a6ced46_dba0f7f6",
+        "filename": "tests/scenario/run-local.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 15358
+      },
+      "writtenOn": "2015-03-23T15:10:16Z",
+      "side": 1,
+      "message": "If you place line \u003d line.strip before this line, you could have here\n\nif \u0027 \u0027 not in line:",
+      "revId": "7d14b92b097b0f5bd900e9c970eb3c411886c23d",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a6ced46_5b10874e",
+        "filename": "tests/scenario/run-local.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 15358
+      },
+      "writtenOn": "2015-03-23T15:10:16Z",
+      "side": 1,
+      "message": "place this line to 12 line",
+      "revId": "7d14b92b097b0f5bd900e9c970eb3c411886c23d",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
