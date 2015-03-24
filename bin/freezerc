@@ -30,9 +30,9 @@ Freezer offer the following features:
 [*] Flexible Incremental backup policy
 '''
 
-from freezer.main import freezer_main
-from freezer.arguments import backup_arguments
-from freezer.utils import create_dir
+from main import freezer_main
+from arguments import backup_arguments
+from utils import create_dir
 
 import os
 import subprocess
