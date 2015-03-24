@@ -82,6 +82,9 @@ setup(
         'python-keystoneclient>=0.7.0',
         'pymysql',
         'pymongo',
+	'falcon',
+	'keystonemiddleware',
+	'elasticsearch',
         'docutils>=0.8.1'],
     extras_require={
         'testing': ['pytest', 'flake8'],
