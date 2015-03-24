@@ -339,6 +339,11 @@ def get_client(backup_opt_dict):
 
     options = SwiftOptions.create_from_dict(os.environ)
 
+    if backup_opt_dict.upload_limit > -1 or backup_opt_dict.download_limit > - 1:
+        from bandwidth import monkeypath_socket_bandwidth
+        monkeypath_socket_bandwidth(backup_opt_dict.download_limit, backup_opt_dict.upload_limit)
+
+
     backup_opt_dict.sw_connector = swiftclient.client.Connection(
         authurl=options.auth_url,
         user=options.user_name, key=options.password,
