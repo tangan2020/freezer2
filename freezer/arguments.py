@@ -273,6 +273,14 @@ def backup_arguments():
         '--dry-run', action='store_true',
         help=('Do everything except writing or removing objects'),
         dest='dry_run', default=False)
+    arg_parser.add_argument(
+        '--upload-limit', action='store',
+        help='Upload bandwidth limit in Bytes per sec', type=int,
+        default=-1)
+    arg_parser.add_argument(
+        '--download-limit', action='store',
+        help='Download bandwidth limit in Bytes per sec', type=int,
+        default=-1)
 
     backup_args = arg_parser.parse_args()
     # Set additional namespace attributes
