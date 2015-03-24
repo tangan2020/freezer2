@@ -677,6 +677,8 @@ class BackupOpt1:
         self.insecure = True
         self.auth_version = 2
         self.dry_run = False
+        self.upload_limit = -1
+        self.download_limit = -1
 
 class FakeMySQLdb:
 
