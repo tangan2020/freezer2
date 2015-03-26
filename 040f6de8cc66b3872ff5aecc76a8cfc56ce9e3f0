@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fa963961_77ff1235",
+        "filename": "freezer/backup.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 15358
+      },
+      "writtenOn": "2015-03-26T17:11:17Z",
+      "side": 1,
+      "message": "Can we add some library to parse config file?\nBecause now it looks through the file and looks for \"instance\" in line.\nBut how about \n\nany_param\u003d\"my instance is good\"\ninstance\u003dactual instance",
+      "revId": "040f6de8cc66b3872ff5aecc76a8cfc56ce9e3f0",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa963961_89371ae3",
+        "filename": "freezer/tar.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 15358
+      },
+      "writtenOn": "2015-03-26T17:11:17Z",
+      "side": 1,
+      "message": "should it be just 0?",
+      "revId": "040f6de8cc66b3872ff5aecc76a8cfc56ce9e3f0",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa963961_e957c6c8",
+        "filename": "freezer/utils.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 595,
+      "author": {
+        "id": 15358
+      },
+      "writtenOn": "2015-03-26T17:11:17Z",
+      "side": 1,
+      "message": "probably we should place it to finally section",
+      "revId": "040f6de8cc66b3872ff5aecc76a8cfc56ce9e3f0",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa963961_5db66c3e",
+        "filename": "freezer/winutils.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 15358
+      },
+      "writtenOn": "2015-03-26T17:11:17Z",
+      "side": 1,
+      "message": "return sys.platform \u003d\u003d \u0027win32\u0027",
+      "revId": "040f6de8cc66b3872ff5aecc76a8cfc56ce9e3f0",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
