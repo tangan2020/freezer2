@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "da9b358b_fd108b50",
+        "filename": "freezer_api/api/v1/backups.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 15358
+      },
+      "writtenOn": "2015-03-30T10:00:16Z",
+      "side": 1,
+      "message": "I would prefer to return 200 and json:\n\n{\n  error: {\n    code:\n    message:\n  }\n}\n\nAnd for valid object something like that:\n\n{\n  message: {}\n}\n\nIf I get 404 I have no idea what was wrong. Probably some changes in API, probably something wrong with the server. But if I get valid json, with expected error code (for example backup was deleted) I can process it.",
+      "revId": "751d38a499fbac6b8bdeaeb971986d7c45786138",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "da9b358b_bdb6833b",
+        "filename": "freezer_api/api/v1/backups.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 15358
+      },
+      "writtenOn": "2015-03-30T10:00:16Z",
+      "side": 1,
+      "message": "Same as above",
+      "revId": "751d38a499fbac6b8bdeaeb971986d7c45786138",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "da9b358b_7deebb23",
+        "filename": "freezer_api/storage/driver.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 15358
+      },
+      "writtenOn": "2015-03-30T10:00:16Z",
+      "side": 1,
+      "message": "404 -\u003e 500",
+      "revId": "751d38a499fbac6b8bdeaeb971986d7c45786138",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "da9b358b_1dde8f6d",
+        "filename": "freezer_api/storage/driver.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 15358
+      },
+      "writtenOn": "2015-03-30T10:00:16Z",
+      "side": 1,
+      "message": "500",
+      "revId": "751d38a499fbac6b8bdeaeb971986d7c45786138",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
