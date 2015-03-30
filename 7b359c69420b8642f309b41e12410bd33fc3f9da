@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "da9b358b_66098395",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 14
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 11151
+      },
+      "writtenOn": "2015-03-30T14:07:03Z",
+      "side": 1,
+      "message": "Please try to use the commit messages accordin the openstack guide:\n\n- https://wiki.openstack.org/wiki/GitCommitMessages\n\nIt would be s/LAUNCHPAD/Implements/",
+      "revId": "7b359c69420b8642f309b41e12410bd33fc3f9da",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "da9b358b_b2d0ea54",
         "filename": "freezer/main.py",
         "patchSetId": 14
