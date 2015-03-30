@@ -37,27 +37,32 @@ class BackupScenarioFS(unittest.TestCase):
     def create_tmp_tree(self, path):
         """
         freezer_test_XXXXXX
-                          |-dir_foo
-                          |       |-dir_bar
-                          |       |       |
-                          |       |       |-hello.lock
-                          |       |       |-foo
-                          |       |       |-bar
-                          |       |       |-foobar
-                          |       |
-                          |       |-hello.lock
-                          |       |-foo
-                          |       |-bar
-                          |       |-foobar
-                          |
-                          |-hello.lock
-                          |-foo
-                          |-bar
-                          |-foobar
+            <tmp_files>
+            ...........
+            dir_foo
+                <tmp_files>
+                ...........
+                dir_bar
+                    <tmp_files>
+                    ...........
+                    dir_foobar
+                        <tmp_files>
+                        ...........
+                        dir_barfoo
+                            <tmp_files>
+                            ...........
+                            dir_foofoo
+                                <tmp_files>
+                                ...........
+                                dir_barbar
+                                    <tmp_files>
+                                    ...........
         """
         dir_path = copy(path)
-        tmp_files = ['foo', 'bar', 'foobar', 'hello.lock']
-        tmp_dirs = ['', 'dir_foo', 'dir_bar']
+        #tmp_files = ['foo', 'bar', 'foobar', 'barfoo', 'foofoo', 'barbar', 'hello.lock']
+        #tmp_dirs = ['', 'dir_foo', 'dir_bar', 'dir_foobar', 'dir_barfoo', 'dir_foofoo', 'dir_barbar']
+        tmp_files = ['foo']
+        tmp_dirs = ['']
         self.tmp_files = []
         for fd in tmp_dirs:
             if fd:
@@ -82,6 +87,8 @@ class BackupScenarioFS(unittest.TestCase):
         return hash_obj.hexdigest()
 
     def snap_tmp_tree_sha1(self, file_list):
+        """
+        """
         hash_dict = {}
         for file_name in file_list:
             if os.path.isfile(file_name):
@@ -92,20 +99,26 @@ class BackupScenarioFS(unittest.TestCase):
         """
         Delete and modify random files from the tree file structure
         """
-        # Delete 4 file
+        # Delete some file
         tmp_files = copy(tmp_files)
-        for nfile in range(4):
+        counter = 0
+        while (counter < 0):
             fn = random.choice(tmp_files)
-            os.unlink(fn)
-            tmp_files.remove(fn)
-            self.tmp_deleted.append(fn)
-        # Change the content of 3 files
-        for nfile in range(3):
+            if fn not in self.tmp_deleted:
+                os.unlink(fn)
+                self.tmp_deleted.append(fn)
+                counter += 1
+        # Change the content of a couple files
+        counter = 0
+        while (counter < 1):
+            remaining = list()
             fn = random.choice(tmp_files)
-            f = open(fn, 'w')
-            f.write('foofoo\n')
-            f.close()
-            self.tmp_modified.append(fn)
+            if fn not in self.tmp_deleted:
+                f = open(fn, 'w')
+                f.write('text changed {}\n'.format(uuid.uuid4()))
+                f.close()
+                self.tmp_modified.append(fn)
+                counter += 1
 
     def setUp(self):
         self.tmp_files = []
@@ -264,6 +277,119 @@ class BackupScenarioFS(unittest.TestCase):
             else:
                 self.assertTrue(os.path.isfile(key))
                 self.assertEqual(key + fdict_before[key], key + fdict_after[key])
+
+    def test_lvm_incremental_level30(self):
+        """
+        Incremental LVM snapshots filesystem backup
+
+        freezerc --action backup
+                 --lvm-srcvol /dev/freezer-test1-volgroup/freezer-test1-vol
+                 --lvm-dirmount /tmp/freezer-test-lvm-snapshot
+                 --lvm-volgroup freezer-test1-volgroup
+                 --lvm-snapsize 1M
+                 --file-to-backup /mnt/freezer-test-lvm/lvm_test_XXXX/
+                 --container UUID
+                 --exclude "\*.lock"
+                 --backup-name UUID
+                 --max-level 30
+        """
+        # Set arguments
+        lvm_path = '/mnt/freezer-test-lvm'
+        self.tmp_path = tempfile.mkdtemp(prefix='lvm_test_', dir=lvm_path)
+        self.create_tmp_tree(self.tmp_path)
+        max_level = 5
+        test_args = {
+            #'proxy' : '',
+            'action' : 'backup',
+            'lvm_srcvol' : '/dev/freezer-test1-volgroup/freezer-test1-vol',
+            'lvm_dirmount' : '/tmp/freezer-test-lvm-snapshot',
+            'lvm_volgroup' : 'freezer-test1-volgroup',
+            'lvm_snapsize' : '1M',
+            #'exclude' : '*.lock',
+            'src_file' : copy(self.tmp_path),
+            'backup_name' : str(uuid.uuid4()),
+            'container' : str(uuid.uuid4()),
+            'max_backup_level' : max_level
+        }
+        (backup_args, _) = arguments.backup_arguments(test_args)
+        # Make sure default value for MODE is filesystem
+        self.assertEqual(backup_args.mode, 'fs')
+        # Check that if not explicitly defined the MAX-BACKUP is set properly
+        self.assertEqual(backup_args.max_backup_level, max_level)
+        print '\n#### BACKUP_NAME:', backup_args.backup_name
+        print '\n#### CONTAINER:', backup_args.container
+
+        fdict_before = []
+        i = 0
+        while len(fdict_before) < max_level:
+            fdict_before.append(
+                self.snap_tmp_tree_sha1(self.tmp_files)
+                )
+            main.freezer_main(backup_args)
+            print '\n*** BEFORE BACKUP LEVEL', i, '***'
+            print open(self.tmp_path + os.path.sep + 'foo', 'r').read()
+            self.damage_tmp_tree(self.tmp_files)
+            time.sleep(5)
+            i += 1
+
+        backup_args = swift.get_container_content(backup_args)
+        # Filter only the container names from all other data
+        name_list = [item['name'] for item in backup_args.remote_obj_list]
+        counter = 0
+        while counter < max_level:
+            found_objects = [obj for obj in name_list if obj.endswith('_%s' % counter)]
+            objects_str = ' '.join(found_objects)
+            print '\n', objects_str
+            self.assertEqual('%s(%s)' % (objects_str,
+                len(found_objects)), objects_str + '(2)')
+            found_objects = sorted(found_objects)
+            self.assertEqual(found_objects[1], found_objects[0][-len(found_objects[1]):])
+            counter += 1
+
+        i = -1
+        for j in range(max_level):
+            print '\n::::::::::::::::::::::', j, '::::::::::::::::::::::::'
+            for i in range(max_level):
+                restore_level = i #random.randint(0, max_level)
+                restore_epoch = re.findall('(\d{10}?)_%s' % restore_level , ' '.join(name_list))[0]
+                restore_epoch = int(restore_epoch) + 1
+                restore_date = time.strftime('%Y-%m-%dT%H:%M:%S',
+                    time.localtime(int(restore_epoch))
+                    )
+                print '>>>>>>>>>', restore_level, restore_epoch, restore_date
+                #print '\nCMD: ls -l %s' % self.tmp_path
+                #print os.system('ls -l ' + self.tmp_path)
+                os.unlink(self.tmp_path + os.path.sep + 'foo')
+                #print '\nCMD: ls -l %s' % self.tmp_path
+                #print os.system('ls -l ' + self.tmp_path)
+                # Restore arguments
+                test_args = {
+                    #'proxy' : '',
+                    'action' : 'restore',
+                    'restore_abs_path' : copy(self.tmp_path),
+                    'backup_name' : copy(backup_args.backup_name),
+                    'container' : copy(backup_args.container),
+                    'restore_from_date' : restore_date
+                }
+                (restore_args, _) = arguments.backup_arguments(test_args)
+                self.assertEqual(restore_args.mode, 'fs')
+                # Call RESTORE on Freezer code base
+                main.freezer_main(restore_args)
+                fdict_after = self.snap_tmp_tree_sha1(self.tmp_files)
+                if len(fdict_after) != len(fdict_before[j]):
+                    print '%%%%% File count do not match'
+                    continue
+                # Check if cout of all original files match recovered files
+                # plus the number of deleted .LOCK files which were not restored
+                for key in fdict_before[j]:
+                    self.assertTrue(os.path.isfile(key))
+                    if key + fdict_before[j][key] == key + fdict_after[key]:
+                        print '\nRESTORED:', key, fdict_after[key], 'OK'
+                        print '\nEXPECTED:', key, fdict_before[j][key], 'OK'
+                    else:
+                        print '\nRESTORED', key, fdict_after[key], 'FAIL'
+                        print '\nEXPECTED', key, fdict_before[j][key], 'FAIL'
+
 
 if __name__ == '__main__':
     unittest.main()
