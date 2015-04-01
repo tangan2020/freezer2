@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "da9b358b_05613205",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 11
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 11151
+      },
+      "writtenOn": "2015-04-01T12:37:37Z",
+      "side": 1,
+      "message": "Please add some more information in the descriptions.",
+      "revId": "658e3b769da744460177bc4e6e1c03088751a0a5",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "da9b358b_8565421f",
         "filename": "/COMMIT_MSG",
         "patchSetId": 11
