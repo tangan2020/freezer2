@@ -151,7 +151,7 @@ def backup_mode_fs(backup_opt_dict, time_stamp, manifest_meta_dict):
 
     try:
 
-        if is_windows():
+        if False: #is_windows():
             # Create a shadow copy.
             # Create a shadow copy.
             backup_opt_dict.shadow_path, backup_opt_dict.shadow = \
@@ -176,8 +176,8 @@ def backup_mode_fs(backup_opt_dict, time_stamp, manifest_meta_dict):
 
         if is_windows():
             backup_opt_dict.absolute_path = backup_opt_dict.src_file
-            backup_opt_dict.src_file = use_shadow(backup_opt_dict.src_file,
-                                                  backup_opt_dict.volume)
+            #backup_opt_dict.src_file = use_shadow(backup_opt_dict.src_file,
+            #                                      backup_opt_dict.volume)
 
             tar_backup_stream = multiprocessing.Process(
                 target=backup_stream, args=(
@@ -249,9 +249,10 @@ def backup_mode_fs(backup_opt_dict, time_stamp, manifest_meta_dict):
 
     finally:
         if is_windows():
+            pass
             # Delete the shadow copy after the backup
-            vss_delete_shadow_copy(backup_opt_dict.shadow,
-                                   backup_opt_dict.volume)
+            #vss_delete_shadow_copy(backup_opt_dict.shadow,
+            #                       backup_opt_dict.volume)
         else:
             # Unmount and remove lvm snapshot volume
             lvm_snap_remove(backup_opt_dict)

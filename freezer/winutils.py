@@ -32,7 +32,7 @@ def is_windows():
     """
     :return: True if the running platform is windows
     """
-    return True if sys.platform == 'win32' else False
+    return True #if sys.platform == 'win32' else False
 
 
 class DisableFileSystemRedirection:
@@ -42,7 +42,7 @@ class DisableFileSystemRedirection:
     version (C:/Windows/SysWow64), if you really do need to access the
     contents of System32, you need to disable the file system redirector first.
     """
-    if is_windows():
+    if False: #is_windows():
         _disable = ctypes.windll.kernel32.Wow64DisableWow64FsRedirection
         _revert = ctypes.windll.kernel32.Wow64RevertWow64FsRedirection
     else:
@@ -51,7 +51,7 @@ class DisableFileSystemRedirection:
 
     def __enter__(self):
         self.old_value = ctypes.c_long()
-        self.success = self._disable(ctypes.byref(self.old_value))
+        self.success = True #self._disable(ctypes.byref(self.old_value))
 
     def __exit__(self, type, value, traceback):
         if self.success:

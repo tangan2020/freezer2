@@ -33,6 +33,17 @@ import re
 import datetime
 import time
 
+#try:
+#    from cStringIO import StringIO
+#except ImportError:
+from StringIO import StringIO
+import tarfile
+import pwd
+import grp
+import shutil
+import stat
+import getpass
+
 
 def restore_fs(backup_opt_dict):
     '''
@@ -142,20 +153,251 @@ def restore_fs_sort_obj(backup_opt_dict):
         process_stream.start()
 
         write_pipe.close()
-        # Start the tar pipe consumer process
-        tar_stream = multiprocessing.Process(
-            target=tar_restore, args=(backup_opt_dict, read_pipe))
-        tar_stream.daemon = True
-        tar_stream.start()
-        read_pipe.close()
-        process_stream.join()
-        tar_stream.join()
 
-        if tar_stream.exitcode:
-            raise Exception('failed to restore file')
+        # If platofrm is Windows or Cygwin
+        if True:
+
+            # Instantiate pipes and start process to unzip data in stream
+            pipe_write_guzip, pipe_read_guzip = multiprocessing.Pipe()
+            tar_gunzip_stream_proc = multiprocessing.Process(
+                target=tar_gunzip_to_stream, args=(read_pipe, pipe_write_guzip,))
+            tar_gunzip_stream_proc.daemon = True
+            tar_gunzip_stream_proc.start()
+
+            # Instantiate pipes and start process read data from
+            # pipe that contain unzipped data an write files to the disk
+            #pipe_write_guzip.close()
+            #read_pipe.close()
+            pipe_write_untar, pipe_read_untar = multiprocessing.Pipe()
+            tar_stream_proc = multiprocessing.Process(
+                target=tar_from_stream_to_disk,
+                args=(pipe_read_untar, backup_opt_dict.restore_abs_path,))
+            tar_stream_proc.daemon = True
+            tar_stream_proc.start()
+            # Read unzipped data from pipe and put the data in the pipe
+            # used by the process that will write files to the disk
+            while True:
+                try:
+                    unzipped_data_chunk = pipe_read_guzip.recv_bytes()
+                except EOFError:
+                    print "END OF STREAM FROM GUNZIP"
+                    break
+                print unzipped_data_chunk
+                offset = 0
+                len_unzipped_data_chunk = len(unzipped_data_chunk)
+                while len_unzipped_data_chunk > offset:
+                    offset += tarfile.BLOCKSIZE
+                    try:
+                        pipe_write_untar.send_bytes(unzipped_data_chunk, offset, tarfile.BLOCKSIZE)
+                    except ValueError:
+                        pipe_write_untar.send_bytes(unzipped_data_chunk[offset:])
+                        break
+
+            #pipe_write_untar.send_bytes('')
+            pipe_write_untar.close()
+            pipe_read_guzip.close()
+            tar_gunzip_stream_proc.join()
+            tar_stream_proc.join()
+            process_stream.join()
+
+
+        else:
+##########################
+            # Start the tar pipe consumer process
+            tar_stream = multiprocessing.Process(
+                target=tar_restore, args=(backup_opt_dict, read_pipe))
+            tar_stream.daemon = True
+            tar_stream.start()
+            read_pipe.close()
+            process_stream.join()
+            tar_stream.join()
+
+
+            if tar_stream.exitcode:
+                raise Exception('failed to restore file')
 
     logging.info(
         '[*] Restore execution successfully executed for backup name {0},\
             from container {1}, into directory {2}'.format(
             backup_opt_dict.backup_name, backup_opt_dict.container,
             backup_opt_dict.restore_abs_path))
+
+
+def tar_gunzip_to_stream(read_pipe, pipe_write_gunzip):
+    """
+
+    :param read_pipe:
+    :param pipe_write_gunzip:
+    :return:
+    """
+
+    import zlib
+    gunzip_obj = zlib.decompressobj(16+zlib.MAX_WBITS)
+
+    #null_block_count = 0
+    while True:
+        try:
+            data_chunk = read_pipe.recv_bytes()
+            data = gunzip_obj.decompress(data_chunk)
+            print "data from gunzip: {0}".format(data)
+        except EOFError:
+            #pipe_write_gunzip.send_bytes('')
+            #read_pipe.close()
+            pipe_write_gunzip.close()
+            break
+
+        pipe_write_gunzip.send_bytes(data)
+
+
+def set_inode(uname, gname, mtime, name):
+    """
+
+    :param uname:
+    :param gname:
+    :param mtime:
+    :param name:
+    :return:
+    """
+
+    try:
+        current_uid = pwd.getpwnam(uname).pw_uid
+        current_gid = grp.getgrnam(gname).gr_gid
+        os.chown(name, current_uid, current_gid)
+        os.utime(name, (mtime, mtime))
+    except (OSError, IOError):
+        try:
+            current_uid = pwd.getpwnam(getpass.getuser()).pw_uid
+            current_gid = grp.getgrnam(getpass.getuser()).gr_gid
+            os.chown(name, current_uid, current_gid)
+            os.utime(name, (mtime, mtime))
+        except (OSError, IOError) as err:
+            raise Exception(err)
+
+
+def make_file(size, file_path, stream_pipe):
+    """
+
+    :param size:
+    :param file_path:
+    :param stream_pipe:
+    :return:
+    """
+
+    n_of_blocks = (size // tarfile.BLOCKSIZE) + 1
+    fd_curr_file = open(file_path, 'wb')
+
+    for n in range(n_of_blocks):
+        fd_curr_file.write(tarfile.nts(stream_pipe.recv_bytes()))
+
+    fd_curr_file.close()
+
+
+def tar_from_stream_to_disk(pipe_from_gunzip, restore_path):
+    """
+
+    :param pipe_read:
+    :param restore_path:
+    :return:
+    """
+
+    if os.path.isdir(restore_path):
+        os.chdir(restore_path)
+    else:
+        raise Exception('[*] Error Restore path does not exist')
+
+    null_block_count = 0
+    while True:
+        try:
+            buff = pipe_from_gunzip.recv_bytes()
+        except (IOError, EOFError):
+            #pipe_from_gunzip.close()
+            break
+
+        #if not buff:
+        #    #pipe_read.close()
+        #    continue
+
+        if re.search('^\0+$', buff):
+            null_block_count += 1
+            if null_block_count >= 2:
+                print "NULL BLOCK MATCH"
+                pipe_from_gunzip.close()
+                break
+            continue
+
+        name = tarfile.nts(buff[0:100])
+        mode = tarfile.nti(buff[100:108])
+        uid = tarfile.nti(buff[108:116])
+        gid = tarfile.nti(buff[116:124])
+        size = tarfile.nti(buff[124:136])
+        mtime = tarfile.nti(buff[136:148])
+        typeflag = buff[156:157]
+        linkname = tarfile.nts(buff[157:257])
+        magic = tarfile.nts(buff[257:263])
+        version = tarfile.nts(buff[263:265])
+        uname = tarfile.nts(buff[265:297])
+        gname = tarfile.nts(buff[297:329])
+        prefix = tarfile.nts(buff[345:500])
+
+        if re.search('\w', prefix):
+            name = '{0}/{1}'.format(prefix, name)
+
+        print ("\n\nname: {0}\nmode: {1}\nuid: {2}\ngid: {3}\nsize: {4}\n"
+               "mtime: {5}\ntypeflag: {6}\nlinkname: {7}\n"
+               "uname: {8}\ngname: {9}\nprefix: {10}\nmagic: {11}, version: {12}".format(
+            name, mode, uid, gid, size, mtime,
+            typeflag, linkname, uname, gname, prefix, magic, version))
+
+        #if name in ('./', '..', '.'):
+        #    continue
+
+        if os.path.isdir(name):
+            shutil.rmtree(name)
+        elif os.path.exists(name):
+            os.unlink(name)
+
+        if typeflag in tarfile.REGULAR_TYPES:
+            size = tarfile.nti(buff[124:136])
+            make_file(size, name, pipe_from_gunzip)
+
+        elif typeflag == tarfile.DIRTYPE:
+            try:
+                os.makedirs(name, mode)
+            except Exception as error:
+                raise Exception('[*] Error: {0}'.format(error))
+
+        elif typeflag == tarfile.BLKTYPE:
+            mode |= stat.S_IFBLK
+            devmajor = tarfile.nti(buff[329:337])
+            devminor = tarfile.nti(buff[337:345])
+            try:
+                new_dev = os.makedev(devmajor, devminor)
+                os.mknod(name, mode, new_dev)
+            except (OSError, IOError):
+                pass
+
+        elif typeflag == tarfile.CHRTYPE:
+            mode |= stat.S_IFCHR
+            devmajor = tarfile.nti(buff[329:337])
+            devminor = tarfile.nti(buff[337:345])
+            try:
+                new_dev = os.makedev(devmajor, devminor)
+                os.mknod(name, mode, new_dev)
+            except (OSError, IOError):
+                pass
+
+        elif typeflag == tarfile.FIFOTYPE:
+            os.mkfifo(name)
+
+        elif typeflag == tarfile.LNKTYPE:
+            link_name = tarfile.nts(buff[157:257])
+            os.link(link_name, name)
+        elif typeflag == tarfile.SYMTYPE:
+            link_name = tarfile.nts(buff[157:257])
+            os.symlink(link_name, name)
+        else:
+            size = tarfile.nti(buff[124:136])
+            make_file(size, name, pipe_from_gunzip)
+
+        if typeflag is not tarfile.SYMTYPE:
+            set_inode(uname, gname, mtime, name)

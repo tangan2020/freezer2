@@ -27,12 +27,25 @@ from freezer.utils import (
 from freezer.swift import object_to_file
 from freezer.winutils import (write_metadata, to_tuple)
 
+try:
+    from cStringIO import StringIO
+except ImportError:
+    from StringIO import StringIO
+
+import re
+import tarfile
+import pwd
+import grp
+import shutil
+import stat
+import gzip
+import multiprocessing
 import os
 import logging
-import tarfile
 import subprocess
 import time
 import sys
+
 
 
 def tar_restore_args_valid(backup_opt_dict):
@@ -49,53 +62,219 @@ def tar_restore_args_valid(backup_opt_dict):
     return valid_args
 
 
-def tar_restore(backup_opt_dict, read_pipe):
+def tar_gunzip_to_stream(read_pipe, pipe_write_gunzip):
     """
-    Restore the provided file into backup_opt_dict.restore_abs_path
+
+    :param read_pipe:
+    :param pipe_write_gunzip:
+    :return:
+    """
+
+    string_io_tar = StringIO()
+    fd_tar_gzip = gzip.GzipFile(mode='rb', fileobj=string_io_tar)
+    while True:
+        try:
+            string_io_tar.write(read_pipe.recv_bytes())
+        except EOFError:
+            pipe_write_gunzip.send_bytes('')
+            read_pipe.close()
+            pipe_write_gunzip.close()
+
+        pipe_write_gunzip.send_bytes(fd_tar_gzip.read())
+
+
+def set_inode(uname, gname, mtime, name):
+    """
+
+    :param uname:
+    :param gname:
+    :param mtime:
+    :param name:
+    :return:
+    """
+
+    try:
+        current_uid = pwd.getpwnam(uname).pw_uid
+        current_gid = grp.getgrnam(gname).gr_gid
+        os.chown(name, current_uid, current_gid)
+        os.utime(name, (mtime, mtime))
+    except Exception:
+        current_uid = pwd.getpwnam(getpass.getuser()).pw_uid
+        current_gid = grp.getgrnam(getpass.getuser()).gr_gid
+        os.chown(name, current_uid, current_gid)
+        os.utime(name, (mtime, mtime))
+    except Exception as err:
+        raise Exception(err)
+
+
+def make_file(size, file_path, stream_pipe):
+    """
+
+    :param size:
+    :param file_path:
+    :param stream_pipe:
+    :return:
+    """
+    n_of_blocks = (size // tarfile.BLOCKSIZE) + 1
+    fd_curr_file = open(file_path, 'wb')
+
+    for n in range(n_of_blocks):
+        fd_curr_file.write(stream_pipe.recv_bytes())
+    fd_curr_file.close()
+
+
+def tar_from_stream_to_disk(pipe_read, restore_path):
+    """
+
+    :param pipe_read:
+    :param restore_path:
+    :return:
+    """
+
+    if os.path.isdir(restore_path):
+        os.chdir(restore_path)
+    else:
+        raise Exception('[*] Error Restore path does not exist')
+
+    null_block_count = 0
+    while True:
+        buff = pipe_read.recv_bytes()
+
+        if not buff:
+            break
+
+        if re.search('^\0+$', buff):
+            null_block_count += 1
+            if null_block_count >= 2:
+                break
+            continue
+
+        name = tarfile.nts(buff[0:100])
+        mode = tarfile.nti(buff[100:108])
+        uid = tarfile.nti(buff[108:116])
+        gid = tarfile.nti(buff[116:124])
+        size = tarfile.nti(buff[124:136])
+        mtime = tarfile.nti(buff[136:148])
+        typeflag = buff[156:157]
+        linkname = tarfile.nts(buff[157:257])
+        magic = tarfile.nts(buff[257:263])
+        version = tarfile.nts(buff[263:265])
+        uname = tarfile.nts(buff[265:297])
+        gname = tarfile.nts(buff[297:329])
+        prefix = tarfile.nts(buff[345:500])
+
+        if re.search('\w', prefix):
+            name = '{0}/{1}'.format(prefix, name)
+
+        print ("\n\nname: {0}\nmode: {1}\nuid: {2}\ngid: {3}\nsize: {4}\n"
+               "mtime: {5}\ntypeflag: {6}\nlinkname: {7}\n"
+               "uname: {8}\ngname: {9}\nprefix: {10}\nmagic: {11}, version: {12}".format(
+            name, mode, uid, gid, size, mtime,
+            typeflag, linkname, uname, gname, prefix, magic, version))
+
+        if os.path.isdir(name):
+            shutil.rmtree(name)
+        elif os.path.exists(name):
+            os.unlink(name)
+
+        if typeflag in tarfile.REGULAR_TYPES:
+            size = tarfile.nti(buff[124:136])
+            make_file(size, name, pipe_read)
+
+        elif typeflag == tarfile.DIRTYPE:
+            try:
+                os.makedirs(name, mode)
+            except Exception as error:
+                raise Exception('[*] Error: {0}'.format(error))
+
+        elif typeflag == tarfile.BLKTYPE:
+            mode |= stat.S_IFBLK
+            devmajor = tarfile.nti(buff[329:337])
+            devminor = tarfile.nti(buff[337:345])
+            try:
+                new_dev = os.makedev(devmajor, devminor)
+                os.mknod(name, mode, new_dev)
+            except (OSError, IOError):
+                pass
+
+        elif typeflag == tarfile.CHRTYPE:
+            mode |= stat.S_IFCHR
+            devmajor = tarfile.nti(buff[329:337])
+            devminor = tarfile.nti(buff[337:345])
+            try:
+                new_dev = os.makedev(devmajor, devminor)
+                os.mknod(name, mode, new_dev)
+            except (OSError, IOError):
+                pass
+
+        elif typeflag == tarfile.FIFOTYPE:
+            os.mkfifo(name)
+
+        elif typeflag == tarfile.LNKTYPE:
+            link_name = tarfile.nts(buff[157:257])
+            os.link(link_name, name)
+        elif typeflag == tarfile.SYMTYPE:
+            link_name = tarfile.nts(buff[157:257])
+            os.symlink(link_name, name)
+        else:
+            size = tarfile.nti(buff[124:136])
+            make_file(size, name, pipe_read)
+
+        if typeflag is not tarfile.SYMTYPE:
+            set_inode(uname, gname, mtime, name)
+
+
+def tar_restore(backup_opt_dict, read_pipe):
+    """Restore the provided file into backup_opt_dict.restore_abs_path
     Decrypt the file if backup_opt_dict.encrypt_pass_file key is provided
+
+    :param backup_opt_dict:
+    :param read_pipe:
+    :return:
     """
 
     if not tar_restore_args_valid(backup_opt_dict):
         sys.exit(1)
 
-    if backup_opt_dict.dry_run:
-        tar_cmd = ' {0} -z --incremental --list  \
-            --ignore-zeros --warning=none'.format(
-            backup_opt_dict.tar_path)
-    else:
-        tar_cmd = ' {0} -z --incremental --extract  \
-            --unlink-first --ignore-zeros --warning=none --overwrite \
-            --directory {1} '.format(
-            backup_opt_dict.tar_path, backup_opt_dict.restore_abs_path)
+    if sys.platform.startswith('linux'):
+        if backup_opt_dict.dry_run:
+            tar_cmd = ' {0} -z --incremental --list  \
+                --ignore-zeros --warning=none'.format(
+                backup_opt_dict.tar_path)
+        else:
+            tar_cmd = ' {0} -z --incremental --extract  \
+                --unlink-first --ignore-zeros --warning=none --overwrite \
+                --directory {1} '.format(
+                backup_opt_dict.tar_path, backup_opt_dict.restore_abs_path)
 
-    # Check if encryption file is provided and set the openssl decrypt
-    # command accordingly
-    if backup_opt_dict.encrypt_pass_file:
-        openssl_cmd = " {0} enc -d -aes-256-cfb -pass file:{1}".format(
-            backup_opt_dict.openssl_path,
-            backup_opt_dict.encrypt_pass_file)
-        tar_cmd = ' {0} | {1} '.format(openssl_cmd, tar_cmd)
+        # Check if encryption file is provided and set the openssl decrypt
+        # command accordingly
+        if backup_opt_dict.encrypt_pass_file:
+            openssl_cmd = " {0} enc -d -aes-256-cfb -pass file:{1}".format(
+                backup_opt_dict.openssl_path,
+                backup_opt_dict.encrypt_pass_file)
+            tar_cmd = ' {0} | {1} '.format(openssl_cmd, tar_cmd)
 
-    tar_cmd_proc = subprocess.Popen(
-        tar_cmd, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
-        stderr=subprocess.PIPE, shell=True,
-        executable=backup_opt_dict.bash_path)
+        tar_cmd_proc = subprocess.Popen(
+            tar_cmd, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE, shell=True,
+            executable=backup_opt_dict.bash_path)
 
-    # Start loop reading the pipe and pass the data to the tar std input.
-    # If EOFError exception is raised, the loop end the std err will be
-    # checked for errors.
-    try:
-        while True:
-            tar_cmd_proc.stdin.write(read_pipe.recv_bytes())
-    except EOFError:
-        logging.info(
-            '[*] Pipe closed as EOF reached. Data transmitted succesfully.')
+        # Start loop reading the pipe and pass the data to the tar std input.
+        # If EOFError exception is raised, the loop end the std err will be
+        # checked for errors.
+        try:
+            while True:
+                tar_cmd_proc.stdin.write(read_pipe.recv_bytes())
+        except EOFError:
+            logging.info(
+                '[*] Pipe closed as EOF reached. Data transmitted succesfully.')
 
-    tar_err = tar_cmd_proc.communicate()[1]
+        tar_err = tar_cmd_proc.communicate()[1]
 
-    if 'error' in tar_err.lower():
-        logging.exception('[*] Restore error: {0}'.format(tar_err))
-        sys.exit(1)
+        if 'error' in tar_err.lower():
+            logging.exception('[*] Restore error: {0}'.format(tar_err))
+            sys.exit(1)
 
 
 def tar_incremental(
