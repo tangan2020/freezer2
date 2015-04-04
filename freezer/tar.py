@@ -27,12 +27,25 @@ from freezer.utils import (
 from freezer.swift import object_to_file
 from freezer.winutils import (write_metadata, to_tuple)
 
+try:
+    from cStringIO import StringIO
+except ImportError:
+    from StringIO import StringIO
+
+import re
+import tarfile
+import pwd
+import grp
+import shutil
+import stat
+import gzip
+import multiprocessing
 import os
 import logging
-import tarfile
 import subprocess
 import time
 import sys
+
 
 
 def tar_restore_args_valid(backup_opt_dict):
@@ -50,52 +63,56 @@ def tar_restore_args_valid(backup_opt_dict):
 
 
 def tar_restore(backup_opt_dict, read_pipe):
-    """
-    Restore the provided file into backup_opt_dict.restore_abs_path
+    """Restore the provided file into backup_opt_dict.restore_abs_path
     Decrypt the file if backup_opt_dict.encrypt_pass_file key is provided
+
+    :param backup_opt_dict:
+    :param read_pipe:
+    :return:
     """
 
     if not tar_restore_args_valid(backup_opt_dict):
         sys.exit(1)
 
-    if backup_opt_dict.dry_run:
-        tar_cmd = ' {0} -z --incremental --list  \
-            --ignore-zeros --warning=none'.format(
-            backup_opt_dict.tar_path)
-    else:
-        tar_cmd = ' {0} -z --incremental --extract  \
-            --unlink-first --ignore-zeros --warning=none --overwrite \
-            --directory {1} '.format(
-            backup_opt_dict.tar_path, backup_opt_dict.restore_abs_path)
+    if sys.platform.startswith('linux'):
+        if backup_opt_dict.dry_run:
+            tar_cmd = ' {0} -z --incremental --list  \
+                --ignore-zeros --warning=none'.format(
+                backup_opt_dict.tar_path)
+        else:
+            tar_cmd = ' {0} -z --incremental --extract  \
+                --unlink-first --ignore-zeros --warning=none --overwrite \
+                --directory {1} '.format(
+                backup_opt_dict.tar_path, backup_opt_dict.restore_abs_path)
 
-    # Check if encryption file is provided and set the openssl decrypt
-    # command accordingly
-    if backup_opt_dict.encrypt_pass_file:
-        openssl_cmd = " {0} enc -d -aes-256-cfb -pass file:{1}".format(
-            backup_opt_dict.openssl_path,
-            backup_opt_dict.encrypt_pass_file)
-        tar_cmd = ' {0} | {1} '.format(openssl_cmd, tar_cmd)
+        # Check if encryption file is provided and set the openssl decrypt
+        # command accordingly
+        if backup_opt_dict.encrypt_pass_file:
+            openssl_cmd = " {0} enc -d -aes-256-cfb -pass file:{1}".format(
+                backup_opt_dict.openssl_path,
+                backup_opt_dict.encrypt_pass_file)
+            tar_cmd = ' {0} | {1} '.format(openssl_cmd, tar_cmd)
 
-    tar_cmd_proc = subprocess.Popen(
-        tar_cmd, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
-        stderr=subprocess.PIPE, shell=True,
-        executable=backup_opt_dict.bash_path)
+        tar_cmd_proc = subprocess.Popen(
+            tar_cmd, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE, shell=True,
+            executable=backup_opt_dict.bash_path)
 
-    # Start loop reading the pipe and pass the data to the tar std input.
-    # If EOFError exception is raised, the loop end the std err will be
-    # checked for errors.
-    try:
-        while True:
-            tar_cmd_proc.stdin.write(read_pipe.recv_bytes())
-    except EOFError:
-        logging.info(
-            '[*] Pipe closed as EOF reached. Data transmitted succesfully.')
+        # Start loop reading the pipe and pass the data to the tar std input.
+        # If EOFError exception is raised, the loop end the std err will be
+        # checked for errors.
+        try:
+            while True:
+                tar_cmd_proc.stdin.write(read_pipe.recv_bytes())
+        except EOFError:
+            logging.info(
+                '[*] Pipe closed as EOF reached. Data transmitted succesfully.')
 
-    tar_err = tar_cmd_proc.communicate()[1]
+        tar_err = tar_cmd_proc.communicate()[1]
 
-    if 'error' in tar_err.lower():
-        logging.exception('[*] Restore error: {0}'.format(tar_err))
-        sys.exit(1)
+        if 'error' in tar_err.lower():
+            logging.exception('[*] Restore error: {0}'.format(tar_err))
+            sys.exit(1)
 
 
 def tar_incremental(
@@ -375,8 +392,8 @@ def tar_stream(path_or_file, opt_dict, exclude_dirs=[], exclude_files=()):
         exclude_files = ()
 
     streaming = FileStream()
-    tar = tarfile.TarFile.open(mode='w:', fileobj=streaming)
-
+    tar = tarfile.TarFile.open(mode='w|', fileobj=streaming)
+    fd_compressed = open('/tmp/compressed_tar.tgz', 'w')
     # check if the path_or_file is a file
     if os.path.isfile(path_or_file):
         total_size = os.path.getsize(path_or_file)
@@ -402,6 +419,7 @@ def tar_stream(path_or_file, opt_dict, exclude_dirs=[], exclude_files=()):
                     s = streaming.pop()
                     if s:
                         total_compressed_size += len(s)
+                        fd_compressed.write(s)
                         yield s
     tar.close()
 
