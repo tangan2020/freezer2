@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9aa53dc9_ed0655cd",
+        "filename": "freezer/apiclient/client.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 15358
+      },
+      "writtenOn": "2015-04-08T14:01:50Z",
+      "side": 1,
+      "message": "If parameter like endpoint is non optional, why we provide incorrect default value?",
+      "revId": "20af18da600a572a047a94ee8080d12394aad721",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9aa53dc9_edef7585",
+        "filename": "freezer_api/freezer_api/storage/simpledict.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 15358
+      },
+      "writtenOn": "2015-04-08T14:01:50Z",
+      "side": 1,
+      "message": "return [v for (k, v) in self._map.iteritems() if k[0] \u003d\u003d user_id]",
+      "revId": "20af18da600a572a047a94ee8080d12394aad721",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9aa53dc9_0d9059eb",
+        "filename": "freezer_api/setup.cfg",
+        "patchSetId": 9
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 15358
+      },
+      "writtenOn": "2015-04-08T14:01:50Z",
+      "side": 1,
+      "message": "\u0027, at the end",
+      "revId": "20af18da600a572a047a94ee8080d12394aad721",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9aa53dc9_4dad4130",
+        "filename": "freezer_api/setup.cfg",
+        "patchSetId": 9
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 15358
+      },
+      "writtenOn": "2015-04-08T14:01:50Z",
+      "side": 1,
+      "message": "different order than in author list",
+      "revId": "20af18da600a572a047a94ee8080d12394aad721",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
