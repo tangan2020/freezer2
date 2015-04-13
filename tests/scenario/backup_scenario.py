@@ -26,6 +26,8 @@ import tempfile
 import shutil
 import random
 import hashlib
+import string
+import time
 from copy import copy
 
 lib_path = os.path.abspath(os.path.join('..', '..'))
@@ -70,6 +72,7 @@ class BackupScenarioFS(unittest.TestCase):
                     handle.close()
                 self.tmp_files.append(file_path)
 
+
     def hashfile(self, filepath):
         """
         Get GIT style sha1 hash for a file
@@ -81,12 +84,18 @@ class BackupScenarioFS(unittest.TestCase):
             hash_obj.update(handle.read())
         return hash_obj.hexdigest()
 
+
     def snap_tmp_tree_sha1(self, file_list):
+        """
+        Creates dictionary with absolute paths as keys and SHA1 Git
+        style hashes as values. Takes list of absolute file paths.
+        """
         hash_dict = {}
         for file_name in file_list:
             if os.path.isfile(file_name):
                 hash_dict[file_name] = self.hashfile(file_name)
         return hash_dict
+
 
     def damage_tmp_tree(self, tmp_files):
         """
@@ -105,7 +114,22 @@ class BackupScenarioFS(unittest.TestCase):
             f = open(fn, 'w')
             f.write('foofoo\n')
             f.close()
+
             self.tmp_modified.append(fn)
+
+
+    def create_big_file(self, file_path, size):
+        """
+        Create test text file with random data and
+        configurable size
+        """
+        buf = list(string.printable)
+        with open(file_path, 'w') as handle:
+            for i in range(size//len(buf)):
+                random.shuffle(buf)
+                handle.write('%s' % ''.join(buf))
+            handle.close()
+
 
     def setUp(self):
         self.tmp_files = []
@@ -137,6 +161,7 @@ class BackupScenarioFS(unittest.TestCase):
             else:
                 self.assertTrue(os.path.isfile(key))
                 self.assertEqual(key + dict_1[key], key + dict_2[key])
+
 
     def test_no_lvm_level0(self):
         """
@@ -182,6 +207,7 @@ class BackupScenarioFS(unittest.TestCase):
         for key in self.tmp_files:
             self.assertTrue(os.path.isfile(key))
             self.assertEqual(key + fdict_before[key], key + fdict_after[key])
+
 
     def test_lvm_level0(self):
         """
@@ -264,6 +290,78 @@ class BackupScenarioFS(unittest.TestCase):
             else:
                 self.assertTrue(os.path.isfile(key))
                 self.assertEqual(key + fdict_before[key], key + fdict_after[key])
+
+
+    def test_bandwith_limit(self):
+        """
+        Freezer upload/download speed limit test. We set a fixed 512KB/s speed and
+        try to backup (upload) 1MB file na restore (download) the backup. Each of
+        those action on avarage should not take more than 2s or less than 3s
+        2s < EXEC_TIME < 3s. Without throttle it is normaly about 0.4s.
+
+        freezerc --action backup
+                 --path-to-backup /tmp/freezer_test_XXXX
+                 --backup-name UUID
+                 --container UUID
+                 --upload-limit 524288
+
+        freezerc --action restore
+                 --path-to-backup /tmp/freezer_test_XXXX
+                 --backup-name UUID
+                 --container UUID
+                 --download-limit 524288
+        """
+        # print '\nWorking in:', self.tmp_path
+        # Set 512KB/s connection limit
+        speed_limit_bytes = 512 * 1024
+        time_low = 2
+        abs_file_name = self.tmp_path + os.path.sep + 'limitfoo'
+        # Create 1MB test text file with random data
+        self.create_big_file(abs_file_name, 2 * speed_limit_bytes)
+        # Freezer CLI for backup argument dictionary
+        test_args = {
+            'action' : 'backup',
+            'src_file' : copy(self.tmp_path),
+            'backup_name' : str(uuid.uuid4()),
+            'container' : str(uuid.uuid4()),
+            'upload_limit' : speed_limit_bytes
+        }
+        (backup_args, _) = arguments.backup_arguments(test_args)
+        self.assertEqual(backup_args.mode, 'fs')
+        self.assertEqual(backup_args.max_backup_level, 0)
+        start_time = time.time()
+        # Call Freezer CLI backup
+        main.freezer_main(backup_args)
+        end_time = time.time()
+        # Calculate backup time in sec
+        upload_time = end_time - start_time
+        # print "\nUpload time: %g seconds" % upload_time
+        # Test that time is longer than the theoretical 2 sec
+        self.assertTrue(time_low < upload_time)
+        # Delete test file
+        os.unlink(abs_file_name)
+        # Build dictionary for Freezer CLI restore
+        test_args = {
+            'action' : 'restore',
+            'restore_abs_path' : copy(self.tmp_path),
+            'backup_name' : copy(backup_args.backup_name),
+            'container' : copy(backup_args.container),
+            'download_limit' : speed_limit_bytes
+        }
+        (restore_args, _) = arguments.backup_arguments(test_args)
+        self.assertEqual(backup_args.mode, 'fs')
+        start_time = time.time()
+        # Call the actual Freezer CLI restore
+        main.freezer_main(restore_args)
+        end_time = time.time()
+        self.assertTrue(os.path.isfile(abs_file_name))
+        # Calculate restore time in sec
+        download_time = end_time - start_time
+        # print "Download time: %g seconds" % download_time
+        # sys.stdout.flush()
+        # Test that time is longer than the theoretical 2 sec
+        self.assertTrue(time_low < download_time)
+
 
 if __name__ == '__main__':
     unittest.main()
