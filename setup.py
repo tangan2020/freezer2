@@ -92,5 +92,21 @@ setup(
             'freezerc=freezer.main:freezer_main'
         ]
     },
-    data_files=[('freezer/scripts', ['freezer/scripts/vss.ps1'])]
+    data_files=[('freezer/scripts', ['freezer/scripts/vss.ps1']),
+                ('freezer/binaries', ['freezer/binaries/bunzip2.exe']),
+                ('freezer/binaries', ['freezer/binaries/bzip2_LICENSE']),
+                ('freezer/binaries', ['freezer/binaries/bzcat.exe']),
+                ('freezer/binaries', ['freezer/binaries/bzip2.exe']),
+                ('freezer/binaries', ['freezer/binaries/bzip2_LICENSE']),
+                ('freezer/binaries', ['freezer/binaries/bzip2recover.exe']),
+                ('freezer/binaries', ['freezer/binaries/find.exe']),
+                ('freezer/binaries', ['freezer/binaries/find_LICENSE']),
+                ('freezer/binaries', ['freezer/binaries/gzip.exe']),
+                ('freezer/binaries', ['freezer/binaries/gzip_LICENSE']),
+                ('freezer/binaries', ['freezer/binaries/tar.exe']),
+                ('freezer/binaries', ['freezer/binaries/cygwin1.dll']),
+                ('freezer/binaries', ['freezer/binaries/cygwin_LICENSE']),
+                ('freezer/binaries', ['freezer/binaries/cygintl-8.dll']),
+                ('freezer/binaries', ['freezer/binaries/cygiconv-2.dll']),
+                ('freezer/binaries', ['freezer/binaries/cygbz2-1.dll'])]
 )
