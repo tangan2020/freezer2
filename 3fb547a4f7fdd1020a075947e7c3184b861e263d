@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7aaa499b_2302f36f",
+        "filename": "tests/scenario/backup_scenario.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 15358
+      },
+      "writtenOn": "2015-04-15T10:21:49Z",
+      "side": 1,
+      "message": "Place name_list ... to a function and avoid copy-paste\n\n        name_list \u003d []\n        while backup_args[\u0027container\u0027] not in name_list:\n            ns_backup_args \u003d main.freezer_main(backup_args)\n            ns_backup_args \u003d swift.get_container_content(ns_backup_args)\n            name_list \u003d [item[\u0027name\u0027] for item in ns_backup_args.containers_list]\n            time.sleep(1)",
+      "revId": "3fb547a4f7fdd1020a075947e7c3184b861e263d",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7aaa499b_23867313",
+        "filename": "tests/scenario/backup_scenario.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 15358
+      },
+      "writtenOn": "2015-04-15T10:21:49Z",
+      "side": 1,
+      "message": "you should import time first",
+      "revId": "3fb547a4f7fdd1020a075947e7c3184b861e263d",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
