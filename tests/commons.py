@@ -504,6 +504,69 @@ class Lvm:
         return False
 
 
+class FakeIdObject:
+    def __init__(self, id):
+        self.id = id
+        self.status = "available"
+        self.size = 10
+
+
+class FakeCinderClient:
+    def __init__(self):
+        self.volumes = FakeCinderClient.Volumes()
+        self.volume_snapshots = FakeCinderClient.VolumeSnapshot
+
+    class Volumes:
+        def __init__(self):
+            pass
+
+        @staticmethod
+        def get(id):
+            return FakeIdObject("5")
+
+        @staticmethod
+        def create(size, snapshot_id):
+            return FakeIdObject("2")
+
+        @staticmethod
+        def upload_to_image(volume, force, image_name,
+                            container_format, disk_format):
+            pass
+
+        @staticmethod
+        def delete(volume):
+            pass
+
+    class VolumeSnapshot:
+        def __init__(self):
+            pass
+
+        @staticmethod
+        def create(volume_id, display_name, force):
+            return FakeIdObject("10")
+
+        @staticmethod
+        def delete(snapshot):
+            pass
+
+
+class FakeGlanceClient:
+    def __init__(self):
+        self.images = FakeGlanceClient.Images()
+
+    class Images:
+        def __init__(self):
+            pass
+
+        @staticmethod
+        def data(image):
+            return "abc"
+
+        @staticmethod
+        def delete(image):
+            pass
+
+
 class FakeSwiftClient:
 
     def __init__(self):
@@ -705,6 +768,7 @@ class BackupOpt1:
         self.upload_limit = -1
         self.download_limit = -1
         self.sql_server_instance = 'Sql Server'
+        self.volume_id = ''
 
 
 class FakeMySQLdb:
