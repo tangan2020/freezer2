@@ -84,9 +84,9 @@ def backup_arguments(args_dict={}):
         on Swift", dest='backup_name', default=False)
     arg_parser.add_argument(
         '-m', '--mode', action='store',
-        help="Set the technology to back from. Options are, fs (filesystem),\
-        mongo (MongoDB), mysql (MySQL), sqlserver (SQL Server)\
-        Default set to fs", dest='mode',
+        help="""Set the technology to back from. Options are, fs (filesystem),
+        mongo (MongoDB), mysql (MySQL), sqlserver (SQL Server), cinder
+        Default set to fs""", dest='mode',
         default='fs')
     arg_parser.add_argument(
         '-C', '--container', action='store',
@@ -295,6 +295,11 @@ def backup_arguments(args_dict={}):
         dest='upload_limit',
         type=utils.human2bytes,
         default=-1)
+    arg_parser.add_argument(
+        "--volume-id", action='store',
+        help='''Id of volume for backup''',
+        dest="volume_id",
+        default='')
     arg_parser.add_argument(
         '--download-limit', action='store',
         help='''Download bandwidth limit in Bytes per sec.

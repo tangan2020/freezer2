@@ -23,6 +23,10 @@ Freezer restore modes related functions
 
 from freezer.tar import tar_restore
 from freezer.swift import object_to_stream
+from freezer import swift
+from clients.glance import glance
+from clients.cinder import cinder
+from clients.glance import FileLikeObject
 from freezer.utils import (
     validate_all_args, get_match_backup, sort_backup_list)
 
@@ -159,3 +163,24 @@ def restore_fs_sort_obj(backup_opt_dict):
             from container {1}, into directory {2}'.format(
             backup_opt_dict.backup_name, backup_opt_dict.container,
             backup_opt_dict.restore_abs_path))
+
+
+def restore_cinder(backup_opt_dict):
+    """
+    1) Define swift directory
+    2) Download and upload to glance
+    3) Create volume from glance
+    4) Delete
+    :param backup_opt_dict: global dictionary with params
+    """
+    volume_id = backup_opt_dict.volume_id
+    container = backup_opt_dict.container
+    connector = backup_opt_dict.sw_connector
+    info, backups = connector.get_container(container, path=volume_id)
+    backup = sorted(map(lambda x: x["name"].rsplit("/", 1)[-1], backups))[-1]
+    stream = connector.get_object(
+        backup_opt_dict.container, backup,
+        resp_chunk_size=swift.RESP_CHUNK_SIZE)[1]
+    image = glance.images.create()
+    glance.images.update(image, data=FileLikeObject(stream))
+    cinder.volumes.create(image.min_disk, imageRef=image)

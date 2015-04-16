@@ -253,3 +253,12 @@ def tar_backup(opt_dict, tar_command, backup_queue):
     if len(tar_chunk) < opt_dict.max_seg_size:
         backup_queue.put(
             ({("%08d" % file_chunk_index): tar_chunk}))
+
+
+def tar_stream():
+    pass
+
+def encode_stream(stream, destination):
+    pass
+
+
