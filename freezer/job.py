@@ -118,6 +118,9 @@ class BackupJob(Job):
         elif self.conf.mode == 'sqlserver':
             backup.backup_mode_sql_server(
                 self.conf, self.time_stamp, manifest_meta_dict)
+        elif self.conf.mode == 'cinder':
+            backup.backup_mode_cinder(
+                self.conf, self.time_stamp)
         else:
             raise ValueError('Please provide a valid backup mode')
 
@@ -137,7 +140,10 @@ class RestoreJob(Job):
         # Get the object list of the remote containers and store it in the
         # same dict passes as argument under the dict.remote_obj_list namespace
         self.conf = swift.get_container_content(self.conf)
-        restore.restore_fs(self.conf)
+        if self.conf.mode == "cinder":
+            restore.restore_cinder(self.conf)
+        else:
+            restore.restore_fs(self.conf)
 
 
 class AdminJob(Job):

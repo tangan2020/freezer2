@@ -31,6 +31,8 @@ from freezer.vss import start_sql_server
 from freezer.vss import stop_sql_server
 from freezer.winutils import use_shadow
 from freezer.winutils import is_windows
+from clients.cinder import get_image_stream
+from freezer import swift
 
 import multiprocessing
 import logging
@@ -140,6 +142,22 @@ def backup_mode_mongo(backup_opt_dict, time_stamp, manifest_meta_dict):
         logging.warning('[*] localhost {0} is not Master/Primary,\
         exiting...'.format(local_hostname))
         return True
+
+
+def backup_mode_cinder(backup_opt_dict, time_stamp):
+    """
+    Implements cinder backup:
+        1) Gets a stream of the image from glance
+        2) Stores resulted image to the swift as multipart object
+
+    :param backup_opt_dict: global dict with variables
+    :param time_stamp: timestamp of snapshot
+    """
+    volume_id = backup_opt_dict.volume_id
+    # stream = cinder.get_image_stream(volume_id)
+    stream = get_image_stream(volume_id)
+    package = "{0}/{1}".format(volume_id, time_stamp)
+    swift.add_stream(backup_opt_dict, stream, package)
 
 
 def backup_mode_fs(backup_opt_dict, time_stamp, manifest_meta_dict):
