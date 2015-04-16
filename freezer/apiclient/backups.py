@@ -29,8 +29,11 @@ class BackupsManager(object):
 
     def __init__(self, client):
         self.client = client
-        self.endpoint = self.client.endpoint + 'backups/'
-        self.headers = {'X-Auth-Token': client.token}
+        self.endpoint = self.client.api_endpoint + '/v1/backups/'
+
+    @property
+    def headers(self):
+        return {'X-Auth-Token': self.client.auth_token}
 
     def create(self, backup_metadata, username=None, tenant_name=None):
         r = requests.post(self.endpoint,

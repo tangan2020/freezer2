@@ -44,3 +44,7 @@ class MetadataGetFailure(FreezerClientException):
 
 class MetadataDeleteFailure(FreezerClientException):
     message = "Metadata deletion failed: %reason"
+
+
+class AuthFailure(FreezerClientException):
+    message = "Authentication Error: %reason"
