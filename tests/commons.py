@@ -504,6 +504,78 @@ class Lvm:
         return False
 
 
+class FakeIdObject:
+    def __init__(self, id):
+        self.id = id
+        self.status = "available"
+        self.size = 10
+        self.min_disk = 10
+
+
+class FakeCinderClient:
+    def __init__(self):
+        self.volumes = FakeCinderClient.Volumes()
+        self.volume_snapshots = FakeCinderClient.VolumeSnapshot
+
+    class Volumes:
+        def __init__(self):
+            pass
+
+        @staticmethod
+        def get(id):
+            return FakeIdObject("5")
+
+        @staticmethod
+        def create(size, snapshot_id=None, imageRef=None):
+            return FakeIdObject("2")
+
+        @staticmethod
+        def upload_to_image(volume, force, image_name,
+                            container_format, disk_format):
+            pass
+
+        @staticmethod
+        def delete(volume):
+            pass
+
+    class VolumeSnapshot:
+        def __init__(self):
+            pass
+
+        @staticmethod
+        def create(volume_id, display_name, force):
+            return FakeIdObject("10")
+
+        @staticmethod
+        def delete(snapshot):
+            pass
+
+
+class FakeGlanceClient:
+    def __init__(self):
+        self.images = FakeGlanceClient.Images()
+
+    class Images:
+        def __init__(self):
+            pass
+
+        @staticmethod
+        def data(image):
+            return "abc"
+
+        @staticmethod
+        def delete(image):
+            pass
+
+        @staticmethod
+        def create():
+            return FakeIdObject("10")
+
+        @staticmethod
+        def update(image, data):
+            pass
+
+
 class FakeSwiftClient:
 
     def __init__(self):
@@ -539,6 +611,11 @@ class FakeSwiftClient:
 
             def get_container(self, container, *args, **kwargs):
                 if container == 'freezer_segments':
+                    return ({'container_metadata': True}, [
+                        {'bytes': 251, 'last_modified': '2015-03-09T10:37:01.701170', 'hash': '9a8cbdb30c226d11bf7849f3d48831b9', 'name': 'hostname_backup_name_1234567890_0/1234567890/67108864/00000000', 'content_type': 'application/octet-stream'},
+                        {'bytes': 632, 'last_modified': '2015-03-09T11:54:27.860730', 'hash': 'd657a4035d0dcc18deaf9bfd2a3d0ebf', 'name': 'hostname_backup_name_1234567891_1/1234567891/67108864/00000000', 'content_type': 'application/octet-stream'}
+                    ])
+                elif container == "test-container" and 'path' in kwargs:
                     return ({'container_metadata': True}, [
                         {'bytes': 251, 'last_modified': '2015-03-09T10:37:01.701170', 'hash': '9a8cbdb30c226d11bf7849f3d48831b9', 'name': 'hostname_backup_name_1234567890_0/1234567890/67108864/00000000', 'content_type': 'application/octet-stream'},
                         {'bytes': 632, 'last_modified': '2015-03-09T11:54:27.860730', 'hash': 'd657a4035d0dcc18deaf9bfd2a3d0ebf', 'name': 'hostname_backup_name_1234567891_1/1234567891/67108864/00000000', 'content_type': 'application/octet-stream'}
@@ -705,6 +782,7 @@ class BackupOpt1:
         self.upload_limit = -1
         self.download_limit = -1
         self.sql_server_instance = 'Sql Server'
+        self.volume_id = ''
 
 
 class FakeMySQLdb:
