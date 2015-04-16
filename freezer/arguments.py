@@ -296,6 +296,11 @@ def backup_arguments(args_dict={}):
         type=utils.human2bytes,
         default=-1)
     arg_parser.add_argument(
+        "--volume-id", action='store',
+        help='Id of cinder volume for backup',
+        dest="volume_id",
+        default='')
+    arg_parser.add_argument(
         '--download-limit', action='store',
         help='''Download bandwidth limit in Bytes per sec.
         Can be invoked with dimensions (10K, 120M, 10G).''',
