@@ -22,11 +22,15 @@ Hudson (tjh@cryptsoft.com).
 """
 
 from commons import fake_create_job
+from commons import FakeSys
 
 from freezer.main import freezer_main
 from freezer import job
 
+import sys
+
 
 def test_freezer_main(monkeypatch):
     monkeypatch.setattr(job, 'create_job', fake_create_job)
+    monkeypatch.setattr(sys, 'argv', FakeSys.fake_sys_argv())
     assert freezer_main() is None
