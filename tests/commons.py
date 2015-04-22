@@ -1068,3 +1068,10 @@ def fake_create_subprocess(cmd):
 
 def fake_create_subprocess2(cmd):
     return True, 'Error'
+
+
+class FakeSys():
+
+    @staticmethod
+    def fake_sys_argv():
+        return [1, 2, 3]
