@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bab921fb_56d06f53",
+        "filename": "tests/test_main.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 11151
+      },
+      "writtenOn": "2015-04-23T10:15:06Z",
+      "side": 1,
+      "message": "This test cover only the case where sys.argv contains more then 2 items.\nSo the following lines are never executed from main.py\n\n    if len(sys.argv) \u003c 2:\n        arg_parse.print_help()\n        sys.exit(1)\n\nPlease add one more test to have coverage also for those lines.\n\nThanls",
+      "revId": "8ba55698bf2d90deb1272501ae303a41fe0f6ca8",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
