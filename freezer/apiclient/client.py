@@ -30,6 +30,7 @@ if os.path.exists(os.path.join(possible_topdir, 'freezer', '__init__.py')):
 import keystoneclient
 
 from freezer.apiclient.backups import BackupsManager
+from freezer.apiclient.registration import RegistrationManager
 
 
 class Client(object):
@@ -63,3 +64,4 @@ class Client(object):
                 auth_url=auth_url)
             self.token = kc.auth_token
         self.backups = BackupsManager(self)
+        self.registration = RegistrationManager(self)
