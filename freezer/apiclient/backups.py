@@ -29,7 +29,7 @@ class BackupsManager(object):
 
     def __init__(self, client):
         self.client = client
-        self.endpoint = self.client.api_endpoint + '/v1/backups/'
+        self.endpoint = self.client.endpoint + '/v1/backups/'
 
     @property
     def headers(self):

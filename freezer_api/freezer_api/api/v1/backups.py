@@ -21,6 +21,7 @@ Hudson (tjh@cryptsoft.com).
 
 import falcon
 from freezer_api.common import exceptions
+import logging
 
 
 class BackupsCollectionResource(object):
@@ -31,9 +32,13 @@ class BackupsCollectionResource(object):
         self.db = storage_driver
 
     def on_get(self, req, resp):
-        # GET /v1/backups(?limit,marker)     Lists backups
+        # GET /v1/backups(?limit,offset)     Lists backups
         user_id = req.get_header('X-User-ID')
-        obj_list = self.db.get_backup_list(user_id=user_id)
+        offset = req.get_param_as_int('offset') or 0
+        limit = req.get_param_as_int('limit') or 10
+        search = req.context.get('doc', {})
+        obj_list = self.db.get_backup(user_id=user_id, offset=offset,
+                                      limit=limit, search=search)
         req.context['result'] = {'backups': obj_list}
 
     def on_post(self, req, resp):
@@ -47,7 +52,7 @@ class BackupsCollectionResource(object):
         user_name = req.get_header('X-User-Name')
         user_id = req.get_header('X-User-ID')
         backup_id = self.db.add_backup(
-            user_id=user_id, user_name=user_name, data=doc)
+            user_id=user_id, user_name=user_name, doc=doc)
         resp.status = falcon.HTTP_201
         req.context['result'] = {'backup_id': backup_id}
 
@@ -63,7 +68,10 @@ class BackupsResource(object):
         # GET /v1/backups/{backup_id}     Get backup details
         user_id = req.get_header('X-User-ID')
         obj = self.db.get_backup(user_id=user_id, backup_id=backup_id)
-        req.context['result'] = obj
+        if obj:
+            req.context['result'] = obj
+        else:
+            resp.status = falcon.HTTP_404
 
     def on_delete(self, req, resp, backup_id):
         # DELETE /v1/backups/{backup_id}     Deletes the specified backup
