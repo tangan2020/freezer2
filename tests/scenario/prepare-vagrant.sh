@@ -19,16 +19,41 @@
 # Hudson (tjh@cryptsoft.com).
 # ========================================================================
 
-if [ "X$(python -mplatform | grep Ubuntu)" == "X" ]; then
-    echo "Only Ubunu support!";
+DISTRO="PKG"
+ARCH="i686"
+
+if [ "X$(which yum)" != "X" ]; then
+    DISTRO="RPM"
+elif [ "X$(which apt-get)" != "X" ]; then
+    DISTRO="DEB"
+fi
+
+if [ "$(uname -m)" == "x86_64" ]; then
+    ARCH="x86_64"
+fi
+
+#DISTRO="PKG"
+echo $DISTRO
+echo $ARCH
+
+if [[ ${DISTRO} != "RPM" && ${DISTRO} != "DEB" || ${ARCH} != "x86_64" ]]; then
+    echo "Only DEB or RPM based x86_64 support!";
     exit 1;
 fi
 
+### Download Vagrant 1.7.2 ###
 if [ ! -e /usr/bin/vagrant ]; then
-    ### Download Vagrant 1.7.2 ###
-    wget https://dl.bintray.com/mitchellh/vagrant/vagrant_1.7.2_x86_64.deb || exit 1;
-    sudo dpkg -i vagrant*.deb || exit 1;
+    if [ "X${DISTRO}" == "XDEB" ]; then
+        # DEB support
+        wget https://dl.bintray.com/mitchellh/vagrant/vagrant_1.7.2_x86_64.deb || exit 1;
+        sudo dpkg -i vagrant*.deb || exit 1;
+    else
+        # RPM support
+        wget https://dl.bintray.com/mitchellh/vagrant/vagrant_1.7.2_x86_64.rpm || exit 1;
+        sudo yum install -y vagrant*.rpm || exit 1;
+    fi
 fi
+
 sudo apt-get -y install virtualbox || exit 1;
 
 ### VAGRANT LIBVIRT ###
