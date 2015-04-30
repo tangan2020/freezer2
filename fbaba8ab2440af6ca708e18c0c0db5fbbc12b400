@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3acd31a7_df600138",
+        "filename": "freezer_api/freezer_api/api/v1/clients.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 14028
+      },
+      "writtenOn": "2015-04-30T17:09:49Z",
+      "side": 1,
+      "message": "What happens if the client already exists?",
+      "revId": "fbaba8ab2440af6ca708e18c0c0db5fbbc12b400",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}

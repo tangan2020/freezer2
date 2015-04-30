@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3acd31a7_7f032d74",
+        "filename": "freezer_api/freezer_api/storage/simpledict.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 14028
+      },
+      "writtenOn": "2015-04-30T17:09:49Z",
+      "side": 0,
+      "message": "It\u0027s 2015 now :-)",
+      "revId": "bbb2994124a829f94e4b26796e89454cb0eee9cb",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
