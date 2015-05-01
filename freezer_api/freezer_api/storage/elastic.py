@@ -1,5 +1,5 @@
 """
-Copyright 2014 Hewlett-Packard
+Copyright 2015 Hewlett-Packard
 
 Licensed under the Apache License, Version 2.0 (the "License");
 you may not use this file except in compliance with the License.
@@ -43,7 +43,26 @@ class TypeManager:
     @staticmethod
     def get_search_query(user_id, doc_id, search={}):
         base_filter = TypeManager.get_base_search_filter(user_id, search)
-        return {"filter": {"bool": {"must": base_filter}}}
+        query_filter = {"filter": {"bool": {"must": base_filter}}}
+        return {'query': {'filtered': query_filter}}
+
+    def get(self, user_id, doc_id):
+        try:
+            res = self.es.get(index=self.index, doc_type=self.doc_type,
+                                 id=doc_id)
+        except elasticsearch.TransportError:
+            raise exceptions.DocumentNotFound(
+                message='get operation failed, document not found',
+                resp_body={'doc_id': doc_id})
+        except Exception as e:
+            raise exceptions.StorageEngineError(
+                message='get operation failed',
+                resp_body={'engine exception': '{0}'.format(e)})
+        if res.get('found', False):
+            doc = res['_source']
+            if doc.get('user_id', -1) == user_id:
+                return doc
+        return None
 
     def search(self, user_id, doc_id, search={}, offset=0, limit=10):
         try:
@@ -62,10 +81,10 @@ class TypeManager:
         hit_list = res['hits']['hits']
         return [x['_source'] for x in hit_list]
 
-    def insert(self, doc):
+    def insert(self, doc, doc_id=None):
         try:
             res = self.es.index(index=self.index, doc_type=self.doc_type,
-                                body=doc)
+                                body=doc, id=doc_id)
         except Exception as e:
             raise exceptions.StorageEngineError(
                 message='index operation failed',
@@ -109,7 +128,8 @@ class BackupTypeManager(TypeManager):
             base_filter.append(
                 {"range": {"timestamp": {"lte": int(search['time_before'])}}}
             )
-        return {"filter": {"bool": {"must": base_filter}}}
+        query_filter = {"filter": {"bool": {"must": base_filter}}}
+        return {'query': {'filtered': query_filter}}
 
 
 class ClientTypeManager(TypeManager):
@@ -121,7 +141,36 @@ class ClientTypeManager(TypeManager):
         base_filter = TypeManager.get_base_search_filter(user_id, search)
         if doc_id is not None:
             base_filter.append({"term": {"client_id": doc_id}})
-        return {"filter": {"bool": {"must": base_filter}}}
+        query_filter = {"filter": {"bool": {"must": base_filter}}}
+        return {'query': {'filtered': query_filter}}
+
+
+class ActionTypeManager(TypeManager):
+    def __init__(self, es, doc_type, index='freezer'):
+        TypeManager.__init__(self, es, doc_type, index=index)
+
+    @staticmethod
+    def get_search_query(user_id, doc_id, search={}):
+        base_filter = TypeManager.get_base_search_filter(user_id, search)
+        if doc_id is not None:
+            base_filter.append({"term": {"action_id": doc_id}})
+        query_filter = {"filter": {"bool": {"must": base_filter}}}
+        return {'query': {'filtered': query_filter}}
+
+    def update(self, action_id, action_doc):
+        update_doc = {"doc": action_doc}
+        try:
+            res = self.es.update(index=self.index, doc_type=self.doc_type,
+                                 id=action_id, body=update_doc)
+        except elasticsearch.TransportError:
+            raise exceptions.DocumentNotFound(
+                message='update operation failed, document not found',
+                resp_body={'action_id': action_id})
+        except Exception as e:
+            raise exceptions.StorageEngineError(
+                message='update operation failed',
+                resp_body={'engine exception': '{0}'.format(e)})
+        return res['_version']
 
 
 class ElasticSearchEngine(object):
@@ -132,6 +181,7 @@ class ElasticSearchEngine(object):
         logging.info('Using Elasticsearch host {0}'.format(hosts))
         self.backup_manager = BackupTypeManager(self.es, 'backups')
         self.client_manager = ClientTypeManager(self.es, 'clients')
+        self.action_manager = ActionTypeManager(self.es, 'actions')
 
     def get_backup(self, user_id, backup_id=None, offset=0, limit=10, search={}):
         return self.backup_manager.search(user_id,
@@ -191,5 +241,48 @@ class ElasticSearchEngine(object):
     def delete_client(self, user_id, client_id):
         return self.client_manager.delete(user_id, client_id)
 
+    def get_action(self, user_id, action_id=None, offset=0, limit=10, search={}):
+        return self.action_manager.search(user_id,
+                                          action_id,
+                                          search=search,
+                                          offset=offset,
+                                          limit=limit)
+
+    def add_action(self, user_id, doc):
+        action_id = doc.get('action_id', None)
+        if action_id is None:
+            raise exceptions.BadDataFormat(message='Missing action id')
+        action_doc = {'action': doc,
+                      'user_id': user_id}
+        if not self.action_manager.insert(action_doc, action_id):
+            raise exceptions.StorageEngineError(
+                message='index operation failed',
+                resp_body={'action_id': action_id})
+        logging.info('Action registered, action_id: {0}'.
+                     format(action_id))
+        return action_id
+
+    def delete_action(self, user_id, action_id):
+        return self.action_manager.delete(user_id, action_id)
+
+    def update_action(self, user_id, action_id, patch):
+        if 'action_id' in patch:
+            raise exceptions.BadDataFormat(
+                message='patch action id not allowed',
+                resp_body={'action_id': action_id})
+        action_doc = self.action_manager.get(user_id, action_id)
+        if not action_doc:
+            raise exceptions.DocumentNotFound(
+                message='patch action failed, document not found',
+                resp_body={'action_id': action_id})
+        action_doc['action'].update(patch)
+        version = self.action_manager.update(action_id, action_doc)
+        if not version:
+            raise exceptions.StorageEngineError(
+                message='patch operation failed',
+                resp_body={'action_id': action_id})
+        logging.info('Action updated to version {0}, action_id: {1}'.
+                     format(version, action_id))
+        return version
 
 

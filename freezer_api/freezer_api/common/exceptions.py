@@ -67,8 +67,17 @@ class StorageEngineError(FreezerAPIException):
         req.context['result'] = ex.resp_body
 
 
+class DocumentNotFound(FreezerAPIException):
+    @staticmethod
+    def handle(ex, req, resp, params):
+        resp.status = falcon.HTTP_404
+        ex.resp_body.update({'error': 'document not found'})
+        req.context['result'] = ex.resp_body
+
+
 exception_handlers_catalog = [
     BadDataFormat,
     DocumentExists,
-    StorageEngineError
+    StorageEngineError,
+    DocumentNotFound
 ]
