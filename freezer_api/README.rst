@@ -103,6 +103,16 @@ GET    /v1/clients/{freezerc_id}     Get client details
 UPDATE /v1/clients/{freezerc_id}     Updates the specified client information
 DELETE /v1/clients/{freezerc_id}     Deletes the specified client information
 
+
+Configuration files
+-------------------
+GET    /v1/configs(?limit,marker)     Lists configurations
+POST   /v1/configs                    Creates config entry
+
+GET    /v1/configs/{config_id}        Get configuration details
+DELETE /v1/configs/{config_id}        Delete a configuration file
+UPDATE /v1/configs/{config_id}        Updates the specified file
+
 Data Structures
 ===============
 
@@ -174,4 +184,24 @@ client_type :=
 {
   "client" : client_info document,
   "user_id": string,    # owner of the information (OS X-User-Id, keystone provided, added by api)
+}
+
+
+Configuration file structure
+----------------------------
+{
+    "name": name,
+    "container_name": string,
+    "src_file": string,
+    "levels": int,
+    "optimize": string,
+    "compression": string,
+    "encryption_password": string,
+    "instances": list,
+    "start_datetime": int,
+    "repeat": string,
+    "exclude": string,
+    "log_file": string,
+    "proxy": string,
+    "max_priority": bool
 }
