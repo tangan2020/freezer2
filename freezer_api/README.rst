@@ -103,6 +103,16 @@ GET    /v1/clients/{freezerc_id}     Get client details
 UPDATE /v1/clients/{freezerc_id}     Updates the specified client information
 DELETE /v1/clients/{freezerc_id}     Deletes the specified client information
 
+
+Configuration files
+-------------------
+GET    /v1/configs(?limit,marker)     Lists configurations
+POST   /v1/configs                    Creates config entry
+
+GET    /v1/configs/{config_id}        Get configuration details
+DELETE /v1/configs/{config_id}        Delete a configuration file
+UPDATE /v1/configs/{config_id}        Updates the specified file
+
 Data Structures
 ===============
 
@@ -142,9 +152,10 @@ The api wraps backup_metadata dictionary with some additional information.
 It stores and returns the information provided in this form:
 
 {
-  "backup_id": string         #  container_hostname_backupname_timestamp_level
+  "backup_id": string         # container_hostname_backupname_timestamp_level
   "user_id": string,          # owner of the backup metadata (OS X-User-Id, keystone provided)
   "user_name": string         # owner of the backup metadata (OS X-User-Name, keystone provided)
+  "client_id": string         # actually a concatenation "tenant-id_hostname"
 
   "backup_metadata": {        #--- actual backup_metadata provided
     "container": string,
@@ -174,4 +185,24 @@ client_type :=
 {
   "client" : client_info document,
   "user_id": string,    # owner of the information (OS X-User-Id, keystone provided, added by api)
+}
+
+
+Configuration file structure
+----------------------------
+{
+    "name": name,
+    "container_name": string,
+    "src_file": string,
+    "levels": int,
+    "optimize": string,
+    "compression": string,
+    "encryption_password": string,
+    "instances": list,
+    "start_datetime": int,
+    "repeat": string,
+    "exclude": string,
+    "log_file": string,
+    "proxy": string,
+    "max_priority": bool
 }
