@@ -34,3 +34,15 @@ class MetadataDeleteFailure(Exception):
 
 class AuthFailure(Exception):
     message = "Authentication Error: %reason"
+
+
+class ConfigCreationFailure(Exception):
+    message = "Config file creation failed: %reason"
+
+
+class ConfigGetFailure(Exception):
+    message = "Config file read failed: %reason"
+
+
+class ConfigDeleteFailure(Exception):
+    message = "Config file deletion failed: %reason"
