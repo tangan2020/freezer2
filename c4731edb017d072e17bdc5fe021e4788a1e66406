@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7a016987_886e9a2d",
+        "filename": "freezer/backup.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 14123
+      },
+      "writtenOn": "2015-05-18T09:41:32Z",
+      "side": 1,
+      "message": "create_clients param lacks an explanation",
+      "revId": "c4731edb017d072e17bdc5fe021e4788a1e66406",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7a016987_7e59cafd",
+        "filename": "freezer/restore.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 14123
+      },
+      "writtenOn": "2015-05-18T09:41:32Z",
+      "side": 1,
+      "message": "create_clients lacks documentation",
+      "revId": "c4731edb017d072e17bdc5fe021e4788a1e66406",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7a016987_deff9ea8",
+        "filename": "freezer/restore.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 14123
+      },
+      "writtenOn": "2015-05-18T09:41:32Z",
+      "side": 1,
+      "message": "using a variable for 1073741824 could help in reading code",
+      "revId": "c4731edb017d072e17bdc5fe021e4788a1e66406",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
