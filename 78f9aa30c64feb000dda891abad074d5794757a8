@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7a016987_ebaf2128",
+        "filename": "freezer/cinder.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 11151
+      },
+      "writtenOn": "2015-05-19T10:26:16Z",
+      "side": 1,
+      "message": "Please add the document string with a brief description of what the function does. Would be good to have it in al the functions. Thanks",
+      "revId": "78f9aa30c64feb000dda891abad074d5794757a8",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
