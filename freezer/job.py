@@ -105,8 +105,8 @@ class BackupJob(Job):
             self.conf, manifest_meta_dict)
 
         self.conf.manifest_meta_dict = manifest_meta_dict
-        if self.conf.volume_id:
-            backup.backup_mode_cinder(
+        if self.conf.volume_id and not self.conf.mode:
+            backup.backup_cinder(
                 self.conf, self.start_time.timestamp)
         elif self.conf.mode == 'fs':
             backup.backup_mode_fs(
