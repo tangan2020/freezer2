@@ -147,7 +147,7 @@ def backup_mode_mongo(backup_opt_dict, time_stamp, manifest_meta_dict):
         return True
 
 
-def backup_mode_cinder(backup_dict, time_stamp, create_clients=True):
+def backup_cinder(backup_dict, time_stamp, create_clients=True):
     """
     Implements cinder backup:
         1) Gets a stream of the image from glance
@@ -183,6 +183,10 @@ def backup_mode_fs(backup_opt_dict, time_stamp, manifest_meta_dict):
     """
 
     logging.info('[*] File System backup is being executed...')
+
+    if backup_opt_dict.volume_id:
+        backup_cinder(backup_opt_dict, time_stamp, manifest_meta_dict)
+        return
 
     try:
 
