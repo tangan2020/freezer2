@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7a016987_7a3e4529",
+        "filename": "README.rst",
+        "patchSetId": 19
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 11151
+      },
+      "writtenOn": "2015-05-20T09:34:05Z",
+      "side": 1,
+      "message": "Execute cinder backup or restore?",
+      "revId": "2d5ee5dfea76fb088e31119582c4851157e595c3",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
