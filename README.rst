@@ -212,6 +212,22 @@ Execute a mysql backup with cinder::
    --backup-name mysql-ops002
    --volume-id 3ad7a62f-217a-48cd-a861-43ec0a04a78b
 
+Nova backups
+
+To make a nova backup you should provide instance-id parameter in arguments.
+Freezer doesn't do any additional checks and assumes that making backup
+of that instance will be sufficient to restore your data in future.
+
+Execute a nova backup::
+    $ freezerc --instance-id 3ad7a62f-217a-48cd-a861-43ec0a04a78b
+
+Execute a mysql backup with nova::
+
+   $ freezerc --mysql-conf /root/.freezer/freezer-mysql.conf
+   --container freezer_mysql-backup-prod --mode mysql
+   --backup-name mysql-ops002
+   --instance-id 3ad7a62f-217a-48cd-a861-43ec0a04a78b
+
 All the freezerc activities are logged into /var/log/freezer.log.
 
 Restore
@@ -278,6 +294,12 @@ existing content run next command:
 
 Execute a cinder restore::
     $ freezerc --action restore --volume-id 3ad7a62f-217a-48cd-a861-43ec0a04a78b
+
+Nova restore currently creates an instance with content of saved one, but the
+ip address of vm will be different as well as it's id.
+
+Execute a nova restore::
+    $ freezerc --action restore --instance-id 3ad7a62f-217a-48cd-a861-43ec0a04a78b
 
 Architecture
 ============
