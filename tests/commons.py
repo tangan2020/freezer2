@@ -11,7 +11,6 @@ import pymysql as MySQLdb
 import pymongo
 import re
 from collections import OrderedDict
-import __builtin__
 from glanceclient.common.utils import IterableWithLength
 from freezer.utils import OpenstackOptions
 
@@ -577,11 +576,11 @@ class FakeGlanceClient:
 class FakeSwiftClient:
 
     def __init__(self):
-        return None
+        pass
 
     class client:
         def __init__(self):
-            return None
+            pass
 
         class Connection:
             def __init__(self, key=True, os_options=True, auth_version=True, user=True, authurl=True, tenant_name=True, retries=True, insecure=True):
@@ -780,13 +779,21 @@ class BackupOpt1:
         self.download_limit = -1
         self.sql_server_instance = 'Sql Server'
         self.volume_id = ''
+        self.instance_id = ''
         self.options = OpenstackOptions.create_from_dict(os.environ)
+        from freezer.osclients import ClientManager
+        from mock import Mock
+        self.client_manager = ClientManager(None, False, -1, -1, 2, False)
+        self.client_manager.get_swift = Mock(
+            return_value=FakeSwiftClient().client.Connection())
+        self.client_manager.get_glance = Mock(return_value=FakeGlanceClient())
+        self.client_manager.get_cinder = Mock(return_value=FakeCinderClient())
 
 
 class FakeMySQLdb:
 
     def __init__(self):
-        return None
+        pass
 
     def __call__(self, *args, **kwargs):
         return self
@@ -1001,9 +1008,6 @@ class FakeSwift:
     def fake_get_containers_list2(self, backup_opt):
         backup_opt.list_containers = None
         backup_opt.list_objects = None
-        return backup_opt
-
-    def fake_get_client(self, backup_opt):
         return backup_opt
 
     def fake_show_containers(self, backup_opt):
