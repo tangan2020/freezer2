@@ -19,6 +19,7 @@ Hudson (tjh@cryptsoft.com).
 ========================================================================
 """
 
+import datetime
 import falcon
 from freezer_api.common import exceptions
 
@@ -47,6 +48,11 @@ class ClientsCollectionResource(object):
             raise exceptions.BadDataFormat(
                 message='Missing request body')
         user_id = req.get_header('X-User-ID')
+        now = datetime.datetime.now().isoformat()
+        doc.update({
+            'registration_datetime': now,
+            'last_access_datetime': now
+        })
         client_id = self.db.add_client(
             user_id=user_id, doc=doc)
         resp.status = falcon.HTTP_201

@@ -76,6 +76,16 @@ def backup_arguments(args_dict={}):
             " and other admin actions. Default backup."),
         dest='action', default='backup')
     arg_parser.add_argument(
+        '--desc', action='store',
+        help=('User provided description currently supported only for '
+              'registration'),
+        dest='description',
+        default='')
+    arg_parser.add_argument(
+        '--register', action='store_true',
+        help='Register the client onto the freezer api service',
+        dest='register', default=False)
+    arg_parser.add_argument(
         '-F', '--path-to-backup', '--file-to-backup', action='store',
         help="The file or directory you want to back up to Swift",
         dest='src_file', default=False)

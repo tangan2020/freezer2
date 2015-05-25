@@ -50,6 +50,10 @@ class BackupsCollectionResource(object):
                 message='Missing request body')
         user_name = req.get_header('X-User-Name')
         user_id = req.get_header('X-User-ID')
+
+        self.db.add_client(
+            user_id=user_id, doc=doc)
+
         backup_id = self.db.add_backup(
             user_id=user_id, user_name=user_name, doc=doc)
         resp.status = falcon.HTTP_201

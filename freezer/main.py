@@ -24,6 +24,9 @@ Freezer main execution function
 from freezer import job
 from freezer.arguments import backup_arguments
 from freezer.utils import create_dir
+from freezer.apiclient import client
+from freezer.apiclient import exceptions
+
 import os
 import subprocess
 import logging
@@ -37,6 +40,16 @@ logging.basicConfig(
     filename=backup_args.log_file,
     level=logging.INFO,
     format='%(asctime)s %(name)s %(levelname)s %(message)s')
+
+
+def fail(exit_code, e, do_log=True, quiet=True):
+    """ Catch the exceptions and write it to log """
+    msg = '[*] Critical Error: {0}\n'.format(e)
+    if not quiet:
+        sys.stderr.write(msg)
+    if do_log:
+        logging.critical(msg)
+    sys.exit(exit_code)
 
 
 def freezer_main(args={}):
@@ -91,15 +104,6 @@ def freezer_main(args={}):
         except Exception as priority_error:
             logging.warning('[*] Priority: {0}'.format(priority_error))
 
-    def fail(exit_code, e, do_log=True):
-        """ Catch the exceptions and write it to log """
-        msg = '[*] Critical Error: {0}\n'.format(e)
-        if not backup_args.quiet:
-            sys.stderr.write(msg)
-        if do_log:
-            logging.critical(msg)
-        sys.exit(exit_code)
-
     # Alternative aruments provision useful to run Freezer without
     # command line e.g. functional testing
     if args:
@@ -115,7 +119,7 @@ def freezer_main(args={}):
     try:
         log_file_name = configure_log_file_using_defaults()
     except Exception as err:
-        fail(1, err, do_log=False)
+        fail(1, err, do_log=False, quiet=backup_args.quiet)
 
     if not backup_args.quiet:
         logging.info('log file at {0}'.format(log_file_name))
@@ -124,6 +128,20 @@ def freezer_main(args={}):
         set_max_process_priority()
 
     freezer_job = job.create_job(backup_args)
+
+    try:
+        api_client = client.Client(
+            username=backup_args.options.user_name,
+            password=backup_args.options.password,
+            tenant_name=backup_args.options.tenant_name,
+            endpoint='http://127.0.0.1:9090',
+            auth_url=backup_args.options.auth_url)
+        freezer_job.set_api_client(api_client)
+    except exceptions.AuthFailure:
+        logging.warning(
+            ("[*] Freezer API endpoint not available. "
+             "Storing metadata on media storage only."))
+
     freezer_job.execute()
 
     return backup_args

@@ -64,5 +64,5 @@ class BackupMetadataDoc:
         return '{0}_{1}_{2}'.format(
             self.backup_set_id,
             self.data['timestamp'],
-            self.data['level']
+            self.data['current_level']
         )

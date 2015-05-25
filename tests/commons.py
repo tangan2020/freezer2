@@ -1089,6 +1089,9 @@ class FakeJob:
     def __init__(self, conf_dict):
         self.conf = conf_dict
 
+    def set_api_client(self, client):
+        pass
+
     def execute(self):
         return
 

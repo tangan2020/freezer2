@@ -25,11 +25,16 @@ from freezer import backup
 from freezer import restore
 
 import logging
+import sys
 
 
 class Job:
     def __init__(self, conf_dict):
         self.conf = conf_dict
+        self.api_client = None
+
+    def set_api_client(self, client):
+        self.api_client = client
 
     def execute(self):
         logging.info('[*] Action not implemented')
@@ -77,6 +82,38 @@ class InfoJob(Job):
 
 
 class BackupJob(Job):
+
+    def get_backup_metadata(self):
+        metadata = {
+            'client_id': self.api_client.client_id,
+            'container': self.conf.container,
+            'host_name': self.conf.hostname,
+            'backup_name': self.conf.backup_name,
+            'timestamp': self.conf.time_stamp,
+            'current_level': self.conf.curr_backup_level,
+            'backup_session': -1,
+            'max_level': self.conf.max_backup_level,
+            'mode': self.conf.mode,
+            'fs_real_path': self.conf.lvm_auto_snap or self.conf.src_file,
+            'vol_snap_path':
+                self.conf.src_file if self.conf.lvm_auto_snap else '',
+            'total_broken_links': 0,
+            'total_fs_files': 0,
+            'total_directories': 0,
+            'backup_size_uncompressed': 0,
+            'backup_size_compressed': 0,
+            'total_backup_session_size': 0,
+            'compression_alg': 'gzip',
+            'encrypted': False,
+            'client_os': sys.platform,
+            'broken_links': [],
+            'excluded_files': [],
+            'backup_type': 'tar',
+            'storage_media': 'swift',
+            'client_version': self.conf.__version__
+        }
+        return metadata
+
     @Job.executemethod
     def execute(self):
         containers = swift.check_container_existance(self.conf)
@@ -120,6 +157,9 @@ class BackupJob(Job):
         else:
             raise ValueError('Please provide a valid backup mode')
 
+        if self.api_client:
+            self.api_client.backups.create(self.get_backup_metadata())
+
 
 class RestoreJob(Job):
     @Job.executemethod
@@ -143,10 +183,24 @@ class RestoreJob(Job):
 
 
 class AdminJob(Job):
+
+    def get_client_info(self):
+        client_info = {
+            'client_id': self.api_client.client_id,
+            'host_name': self.conf.hostname,
+            'description': self.conf.description,
+            'config_id': ''
+        }
+        return client_info
+
     @Job.executemethod
     def execute(self):
-        self.conf = swift.get_container_content(self.conf)
-        swift.remove_obj_older_than(self.conf)
+        # remove
+        if self.conf.remove_from_date or self.conf.remove_older_than:
+            self.conf = swift.get_container_content(self.conf)
+            swift.remove_obj_older_than(self.conf)
+        elif self.conf.register:
+            self.api_client.registration.create(self.get_client_info())
 
 
 def create_job(conf):
@@ -157,5 +211,6 @@ def create_job(conf):
     if conf.action == 'info':
         return InfoJob(conf)
     if conf.action == 'admin':
+
         return AdminJob(conf)
     raise Exception('Action "{0}" not supported'.format(conf.action))

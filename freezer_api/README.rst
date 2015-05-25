@@ -177,6 +177,8 @@ client_info:=
   "hostname": string
   "description": string
   "config_id": string   # configuration in use by the client
+  "registration_datetime": "2015-04-03T12:14:07"
+  "last_access_datetime": "2015-04-03T12:14:07"
 }
 
 

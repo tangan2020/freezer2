@@ -33,6 +33,7 @@ from freezer.apiclient.backups import BackupsManager
 from freezer.apiclient.registration import RegistrationManager
 from freezer.apiclient.actions import ActionManager
 import exceptions
+import socket
 
 
 class Client(object):
@@ -57,6 +58,10 @@ class Client(object):
         self.backups = BackupsManager(self)
         self.registration = RegistrationManager(self)
         self.actions = ActionManager(self)
+
+    @property
+    def client_id(self):
+        return '{0}_{1}'.format(self.auth.project_id, socket.gethostname())
 
     def _update_api_endpoint(self):
         services = self.auth.services.list()
