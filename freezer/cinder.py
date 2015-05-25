@@ -21,32 +21,9 @@ Hudson (tjh@cryptsoft.com).
 Freezer functions to interact with OpenStack Swift client and server
 """
 
-from cinderclient.v1 import client as ciclient
 import time
-from glance import ReSizeStream
+from utils import ReSizeStream
 import logging
-from freezer.bandwidth import monkeypatch_socket_bandwidth
-
-
-def cinder(backup_opt_dict):
-    """
-    Creates cinder client and attached it ot the dictionary
-    :param backup_opt_dict: Dictionary with configuration
-    :return: Dictionary with attached cinder client
-    """
-    options = backup_opt_dict.options
-
-    monkeypatch_socket_bandwidth(backup_opt_dict)
-
-    backup_opt_dict.cinder = ciclient.Client(
-        username=options.user_name,
-        api_key=options.password,
-        project_id=options.tenant_name,
-        auth_url=options.auth_url,
-        region_name=options.region_name,
-        insecure=backup_opt_dict.insecure,
-        service_type="volume")
-    return backup_opt_dict
 
 
 def provide_snapshot(backup_dict, volume, snapshot_name):
@@ -57,7 +34,7 @@ def provide_snapshot(backup_dict, volume, snapshot_name):
     :param snapshot_name: name of snapshot
     :return: snapshot object
     """
-    volume_snapshots = backup_dict.cinder.volume_snapshots
+    volume_snapshots = backup_dict.client_manager.get_cinder().volume_snapshots
     snapshot = volume_snapshots.create(volume_id=volume.id,
                                        display_name=snapshot_name,
                                        force=True)
@@ -82,14 +59,15 @@ def do_copy_volume(backup_dict, snapshot):
     :param snapshot: provided snapshot
     :return: created volume
     """
-    volume = backup_dict.cinder.volumes.create(
+    cinder = backup_dict.client_manager.get_cinder()
+    volume = cinder.volumes.create(
         size=snapshot.size,
         snapshot_id=snapshot.id)
 
     while volume.status != "available":
         try:
             logging.info("[*] Volume copy status: " + volume.status)
-            volume = backup_dict.cinder.volumes.get(volume.id)
+            volume = cinder.volumes.get(volume.id)
             time.sleep(5)
         except Exception as e:
             logging.info(e)
@@ -105,7 +83,8 @@ def make_glance_image(backup_dict, image_volume_name, copy_volume):
     :param copy_volume: volume to make an image
     :return: Glance image object
     """
-    volumes = backup_dict.cinder.volumes
+    cinder = backup_dict.client_manager.get_cinder()
+    volumes = cinder.volumes
     return volumes.upload_to_image(volume=copy_volume,
                                    force=True,
                                    image_name=image_volume_name,
@@ -120,7 +99,8 @@ def clean_snapshot(backup_dict, snapshot):
     :param snapshot: snapshot name
     """
     logging.info("[*] Deleting existed snapshot: " + snapshot.id)
-    backup_dict.cinder.volume_snapshots.delete(snapshot)
+    cinder = backup_dict.client_manager.get_cinder()
+    cinder.volume_snapshots.delete(snapshot)
 
 
 def download_image(backup_dict, image):
@@ -130,5 +110,6 @@ def download_image(backup_dict, image):
     :param image: Image object for downloading
     :return: stream of image data
     """
-    stream = backup_dict.glance.images.data(image)
+    glance = backup_dict.client_manager.get_glance()
+    stream = glance.images.data(image)
     return ReSizeStream(stream, len(stream), 1000000)
