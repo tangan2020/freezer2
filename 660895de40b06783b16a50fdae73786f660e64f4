@@ -86,6 +86,24 @@
       "revId": "660895de40b06783b16a50fdae73786f660e64f4",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7a016987_0882c300",
+        "filename": "freezer.conf.sample",
+        "patchSetId": 1
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 16527
+      },
+      "writtenOn": "2015-05-27T12:48:46Z",
+      "side": 1,
+      "message": "perhaps the restore config should be in a separate file and the main config will just indicate the location of that file?",
+      "parentUuid": "9a80dd14_c3ec45f6",
+      "revId": "660895de40b06783b16a50fdae73786f660e64f4",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
     }
   ]
 }
