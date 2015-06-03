@@ -31,7 +31,7 @@ class ConfigureWorkflowView(workflows.WorkflowView):
     workflow_class = configure_workflow.ConfigureBackups
 
     def get_object(self, *args, **kwargs):
-        config_id = self.kwargs['name']
+        config_id = self.kwargs['backup_name']
         try:
             return freezer_api.configuration_get(self.request, config_id)[0]
         except Exception:
@@ -40,17 +40,18 @@ class ConfigureWorkflowView(workflows.WorkflowView):
             exceptions.handle(self.request, msg, redirect=redirect)
 
     def is_update(self):
-        return 'name' in self.kwargs and bool(self.kwargs['name'])
+        return 'backup_name' in self.kwargs and \
+               bool(self.kwargs['backup_name'])
 
     def get_initial(self):
         initial = super(ConfigureWorkflowView, self).get_initial()
         if self.is_update():
             initial.update({'original_name': None})
             config = self.get_object()
-            initial['name'] = config.name
-            initial['container_name'] = config.container_name
+            initial['backup_name'] = config.backup_name
+            initial['container'] = config.container
             initial['config_id'] = config.config_id
-            initial['src_file'] = config.src_file
+            initial['path_to_backup'] = config.path_to_backup
             initial['levels'] = config.levels
             initial['optimize'] = config.optimize
             initial['compression'] = config.compression
