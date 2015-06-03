@@ -20,37 +20,38 @@ from horizon import workflows
 from horizon import browsers
 from horizon import exceptions
 import horizon_web_ui.freezer_ui.api.api as freezer_api
-import horizon_web_ui.freezer_ui.configurations.browsers as project_browsers
+import horizon_web_ui.freezer_ui.jobs.browsers as project_browsers
 import workflows.configure as configure_workflow
 
 
 LOG = logging.getLogger(__name__)
 
 
-class ConfigureWorkflowView(workflows.WorkflowView):
-    workflow_class = configure_workflow.ConfigureBackups
+class JobWorkflowView(workflows.WorkflowView):
+    workflow_class = configure_workflow.ConfigureJob
 
     def get_object(self, *args, **kwargs):
-        config_id = self.kwargs['name']
+        config_id = self.kwargs['backup_name']
         try:
-            return freezer_api.configuration_get(self.request, config_id)[0]
+            return freezer_api.job_get(self.request, config_id)[0]
         except Exception:
             redirect = reverse("horizon:freezer_ui:configurations:index")
             msg = _('Unable to retrieve details.')
             exceptions.handle(self.request, msg, redirect=redirect)
 
     def is_update(self):
-        return 'name' in self.kwargs and bool(self.kwargs['name'])
+        return 'backup_name' in self.kwargs and \
+               bool(self.kwargs['backup_name'])
 
     def get_initial(self):
-        initial = super(ConfigureWorkflowView, self).get_initial()
+        initial = super(JobWorkflowView, self).get_initial()
         if self.is_update():
             initial.update({'original_name': None})
             config = self.get_object()
-            initial['name'] = config.name
-            initial['container_name'] = config.container_name
+            initial['backup_name'] = config.backup_name
+            initial['container'] = config.container
             initial['config_id'] = config.config_id
-            initial['src_file'] = config.src_file
+            initial['path_to_backup'] = config.path_to_backup
             initial['levels'] = config.levels
             initial['optimize'] = config.optimize
             initial['compression'] = config.compression
@@ -68,27 +69,27 @@ class ConfigureWorkflowView(workflows.WorkflowView):
         return initial
 
 
-class BackupConfigsView(browsers.ResourceBrowserView):
+class JobsView(browsers.ResourceBrowserView):
     browser_class = project_browsers.ContainerBrowser
-    template_name = "freezer_ui/configurations/browser.html"
+    template_name = "freezer_ui/jobs/browser.html"
 
-    def get_backup_configuration_data(self):
-        configurations = []
+    def get_jobs_data(self):
+        jobs = []
         try:
-            configurations = freezer_api.configuration_list(self.request)
+            jobs = freezer_api.job_list(self.request)
         except Exception:
-            msg = _('Unable to retrieve configuration file list.')
+            msg = _('Unable to retrieve job file list.')
             exceptions.handle(self.request, msg)
-        return configurations
+        return jobs
 
     def get_clients_data(self):
-        configuration = []
+        job = []
         try:
-            if self.kwargs['config_id']:
-                configuration = freezer_api.clients_in_config(
-                    self.request, self.kwargs['config_id'])
+            if self.kwargs['job_id']:
+                job = freezer_api.clients_in_job(
+                    self.request, self.kwargs['job_id'])
 
         except Exception:
-            msg = _('Unable to retrieve instances for this configuration.')
+            msg = _('Unable to retrieve instances for this job.')
             exceptions.handle(self.request, msg)
-        return configuration
+        return job
