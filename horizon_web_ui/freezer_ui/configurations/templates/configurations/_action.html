@@ -1,0 +1,69 @@
+{% load i18n horizon humanize %}
+
+{% block help_message %}
+{% endblock %}
+
+<!-- Jquery code to hide freezer inputs -->
+<script>
+  $(document).ready(function(){
+
+    /* Launch Jobs workflow */
+
+    // Update the inputs according freezer action
+
+    $("#id_action").change(function() {
+        if ($("#id_action").val() == 'backup') {
+            // horizon.alert('error', 'x');
+            $("#id_get_object").closest(".form-group").hide();
+            $("#id_remove_older_than").closest(".form-group").hide();
+            $("#id_remove_from_date").closest(".form-group").hide();
+            $("#id_mysql_conf").closest(".form-group").hide();
+            $("#id_restore_abs_path").closest(".form-group").hide();
+            $("#id_restore_from_host").closest(".form-group").hide();
+            $("#id_volume_id").closest(".form-group").hide();
+            $("#id_instance_id").closest(".form-group").hide();
+            $("#id_download_limit").closest(".form-group").hide();
+            $("#id_sql_server_conf").closest(".form-group").hide();
+            $("#id_vssadmin").closest(".form-group").hide();
+
+        }
+        else if ($("#id_action").val() == 'restore') {
+
+		}
+        else if ($("#id_action").val() == 'admin') {
+
+		}
+        else if ($("#id_action").val() == 'info') {
+
+		}
+        else  {
+
+		}
+
+
+	});
+
+    // Update the inputs if the job will run on windows
+
+	$("#id_is_windows").click(function() {
+        if ($("#id_is_windows").is(":checked")) {
+            $("#id_vssadmin").closest(".form-group").show();
+        }
+        else {
+            $("#id_vssadmin").closest(".form-group").hide();
+        }
+    });
+
+    // Update the inputs depending on the mode
+
+    $("#id_mode").change(function() {
+        if ($("#id_mode").val() == 'mysql') {
+            $("#id_mysql_conf").closest(".form-group").show();
+        }
+        else if ($("#id_mode").val() == 'mssql') {
+            $("#id_sql_server_conf").closest(".form-group").show();
+        }
+    });
+
+});
+</script>

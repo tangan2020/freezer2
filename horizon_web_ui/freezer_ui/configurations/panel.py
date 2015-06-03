@@ -17,7 +17,7 @@ from horizon_web_ui.freezer_ui import dashboard
 
 
 class BackupConfigsPanel(horizon.Panel):
-    name = _("Configurations")
+    name = _("Jobs")
     slug = "configurations"
 
 
