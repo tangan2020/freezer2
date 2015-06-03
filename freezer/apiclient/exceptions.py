@@ -80,3 +80,8 @@ class ConfigDeleteFailure(ApiClientException):
 class ConfigUpdateFailure(ApiClientException):
     def __init__(self, r=''):
         super(self.__class__, self).__init__(r)
+
+
+class OverviewGetFailure(ApiClientException):
+    def __init__(self, r=''):
+        super(self.__class__, self).__init__(r)

@@ -24,6 +24,7 @@ from freezer_api.api.v1 import clients
 from freezer_api.api.v1 import actions
 from freezer_api.api.v1 import configs
 from freezer_api.api.v1 import homedoc
+from freezer_api.api.v1 import overview
 
 VERSION = {
     'id': '1',
@@ -65,5 +66,8 @@ def public_endpoints(storage_driver):
          configs.ConfigsCollectionResource(storage_driver)),
 
         ('/configs/{config_id}',
-         configs.ConfigsResource(storage_driver))
+         configs.ConfigsResource(storage_driver)),
+
+        ('/overview',
+         overview.ConfigsCollectionResource(storage_driver)),
     ]

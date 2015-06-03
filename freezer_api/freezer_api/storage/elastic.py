@@ -202,6 +202,14 @@ class ConfigTypeManager(TypeManager):
         return version
 
 
+class OverviewTypeManager(TypeManager):
+    def __init__(self, es, doc_type, index='freezer'):
+        TypeManager.__init__(self, es, doc_type, index=index)
+
+    def get(self):
+        pass
+
+
 class ElasticSearchEngine(object):
 
     def __init__(self, hosts, index='freezer'):
@@ -212,6 +220,7 @@ class ElasticSearchEngine(object):
         self.client_manager = ClientTypeManager(self.es, 'clients')
         self.action_manager = ActionTypeManager(self.es, 'actions')
         self.config_manager = ConfigTypeManager(self.es, 'configs')
+        self.overview_manager = ConfigTypeManager(self.es, 'overview')
 
     def get_backup(self, user_id, backup_id=None, offset=0, limit=10, search={}):
         return self.backup_manager.search(user_id,
@@ -351,3 +360,6 @@ class ElasticSearchEngine(object):
         logging.info('Configuration file {0} updated to version {1}'.
                      format(config_id, version))
         return version
+
+    def get_overview(self, user_id, offset=0, limit=10, search={}):
+        pass
