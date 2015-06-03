@@ -28,7 +28,7 @@ urlpatterns = patterns(
         views.ConfigureWorkflowView.as_view(),
         name='create'),
 
-    url(r'^configure/(?P<name>[^/]+)?$',
+    url(r'^configure/(?P<backup_name>[^/]+)?$',
         views.ConfigureWorkflowView.as_view(),
         name='configure'),
 )
