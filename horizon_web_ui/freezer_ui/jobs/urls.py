@@ -10,15 +10,25 @@
 #  License for the specific language governing permissions and limitations
 #  under the License.
 
-from django.utils.translation import ugettext_lazy as _
+from django.conf.urls import patterns
+from django.conf.urls import url
 
-import horizon
-from horizon_web_ui.freezer_ui import dashboard
-
-
-class BackupConfigsPanel(horizon.Panel):
-    name = _("Configurations")
-    slug = "configurations"
+from horizon_web_ui.freezer_ui.jobs import views
 
 
-dashboard.Freezer.register(BackupConfigsPanel)
+urlpatterns = patterns(
+    '',
+    # url(r'^$', views.BackupConfigsView.as_view(), name='test'),
+
+    url(r'^(?P<job_id>[^/]+)?$',
+        views.JobsView.as_view(),
+        name='index'),
+
+    url(r'^create/$',
+        views.JobWorkflowView.as_view(),
+        name='create'),
+
+    url(r'^configure/(?P<backup_name>[^/]+)?$',
+        views.JobWorkflowView.as_view(),
+        name='configure'),
+)
