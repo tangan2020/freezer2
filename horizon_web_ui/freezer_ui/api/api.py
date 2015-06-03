@@ -106,8 +106,8 @@ def _freezerclient(request):
         endpoint=settings.FREEZER_API_URL)
 
 
-def configuration_create(request, name=None, container_name=None,
-                         src_file=None, levels=None, optimize=None,
+def configuration_create(request, backup_name=None, container=None,
+                         path_to_backup=None, levels=None, optimize=None,
                          compression=None, encryption_password=None,
                          clients=[], start_datetime=None, interval=None,
                          exclude=None, log_file=None, proxy=None,
@@ -115,9 +115,9 @@ def configuration_create(request, name=None, container_name=None,
     """Create a new configuration file """
 
     data = {
-        "name": name,
-        "container_name": container_name,
-        "src_file": src_file,
+        "backup_name": backup_name,
+        "container": container,
+        "path_to_backup": path_to_backup,
         "levels": levels,
         "optimize": optimize,
         "compression": compression,
@@ -133,18 +133,18 @@ def configuration_create(request, name=None, container_name=None,
     return _freezerclient(request).configs.create(data)
 
 
-def configuration_update(request, config_id=None, name=None,
-                         src_file=None, levels=None, optimize=None,
+def configuration_update(request, config_id=None, backup_name=None,
+                         path_to_backup=None, levels=None, optimize=None,
                          compression=None, encryption_password=None,
                          clients=[], start_datetime=None, interval=None,
                          exclude=None, log_file=None, proxy=None,
-                         max_priority=False, container_name=None,):
+                         max_priority=False, container=None,):
 
     """Update a new configuration file """
     data = {
-        "name": name,
-        "container_name": container_name,
-        "src_file": src_file,
+        "backup_name": backup_name,
+        "container": container,
+        "path_to_backup": path_to_backup,
         "levels": levels,
         "optimize": optimize,
         "compression": compression,
@@ -167,7 +167,7 @@ def configuration_delete(request, obj_id):
 def configuration_clone(request, config_id):
     config_file = _freezerclient(request).configs.get(config_id)
     data = config_file[0]['config_file']
-    data['name'] = '{0}_clone'.format(data['name'])
+    data['backup_name'] = '{0}_clone'.format(data['backup_name'])
     return _freezerclient(request).configs.create(data)
 
 

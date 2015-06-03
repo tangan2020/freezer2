@@ -29,16 +29,21 @@ import horizon_web_ui.freezer_ui.api.api as freezer_api
 LOG = logging.getLogger(__name__)
 
 
-class BackupConfigurationAction(workflows.Action):
+class ActionConfigurationAction(workflows.Action):
+
+    action = forms.ChoiceField(
+        help_text="Set the action to be taken",
+        required=True)
+
     original_name = forms.CharField(
         widget=forms.HiddenInput(),
         required=False)
 
-    name = forms.CharField(
-        label=_("Configuration Name"),
+    backup_name = forms.CharField(
+        label=_("Configuration/Backup Name"),
         required=True)
 
-    container_name = forms.CharField(
+    container = forms.CharField(
         label=_("Swift Container Name"),
         required=True)
 
@@ -46,32 +51,37 @@ class BackupConfigurationAction(workflows.Action):
         help_text="Choose what you want to backup",
         required=True)
 
-    src_file = forms.CharField(
+    path_to_backup = forms.CharField(
         label=_("Source File/Directory"),
-        help_text="The file or directory you want to back up to Swift",
+        help_text="The file or directory you want to back up.",
         required=True)
 
     def populate_mode_choices(self, request, context):
         return [
             ('fs', _("File system")),
-            ('snapshot', _("Snapshot")),
             ('mongo', _("MongoDB")),
             ('mysql', _("MySQL")),
             ('mssql', _("Microsoft SQL Server")),
-            ('elastic', _("ElasticSearch")),
-            ('postgres', _("Postgres")),
+        ]
+
+    def populate_action_choices(self, request, context):
+        return [
+            ('backup', _("Backup")),
+            ('restore', _("Restore")),
+            ('admin', _("Admin")),
+            ('info', _("Info"))
         ]
 
     class Meta(object):
-        name = _("Backup")
+        name = _("Settings")
 
 
-class BackupConfiguration(workflows.Step):
-    action_class = BackupConfigurationAction
+class ActionConfiguration(workflows.Step):
+    action_class = ActionConfigurationAction
     contributes = ('mode',
-                   'name',
-                   'container_name',
-                   'src_file',
+                   'backup_name',
+                   'container',
+                   'path_to_backup',
                    'original_name')
 
 
@@ -91,15 +101,15 @@ class OptionsConfigurationAction(workflows.Action):
 
     optimize = forms.ChoiceField(
         choices=[('speed', _("Speed (tar)")),
-                 ('bandwith', "Bandwith/Space (rsync)")],
+                 ('bandwidth', "Bandwidth/Space (rsync)")],
         help_text="",
         label='Optimize for...',
         required=False)
 
     compression = forms.ChoiceField(
-        choices=[('gzip', _("Minimum Compression (GZip/Zip)")),
-                 ('bzip', _("Medium Compression (BZip2")),
-                 ('xz', _("Maximum Compression (XZ)"))],
+        choices=[('gzip', _("Minimum Compression (GZip/Zip)"))],
+                 # ('bzip', _("Medium Compression (BZip2")),
+                 # ('xz', _("Maximum Compression (XZ)"))],
         help_text="",
         label='Compression Level',
         required=False)
@@ -242,8 +252,14 @@ class AdvancedConfigurationAction(workflows.Action):
         widget=forms.CheckboxInput(),
         required=False)
 
+    quiet = forms.BooleanField(
+        label=_("Quiet"),
+        help_text="Suppress error messages",
+        widget=forms.CheckboxInput(),
+        required=False)
+
     class Meta(object):
-        name = _("Advanced Configuration")
+        name = _("Advanced")
 
 
 class AdvancedConfiguration(workflows.Step):
@@ -254,18 +270,42 @@ class AdvancedConfiguration(workflows.Step):
                    'max_priority')
 
 
+class SnapshotConfigurationAction(workflows.Action):
+
+    class Meta(object):
+        name = _("Snapshot")
+
+
+class SnapshotConfiguration(workflows.Step):
+    action_class = SnapshotConfigurationAction
+    contributes = ()
+
+
+class CredentialsConfigurationAction(workflows.Action):
+
+    class Meta(object):
+        name = _("Credentials")
+
+
+class CredentialsConfiguration(workflows.Step):
+    action_class = CredentialsConfigurationAction
+    contributes = ()
+
+
 class ConfigureBackups(workflows.Workflow):
-    slug = "configuration"
-    name = _("Configuration")
+    slug = "job"
+    name = _("Job")
     finalize_button_name = _("Save")
-    success_message = _('Configuration file saved correctly.')
-    failure_message = _('Unable to save configuration file.')
+    success_message = _('Job file saved correctly.')
+    failure_message = _('Unable to save job file.')
     success_url = "horizon:freezer_ui:configurations:index"
 
-    default_steps = (BackupConfiguration,
+    default_steps = (ActionConfiguration,
                      OptionsConfiguration,
                      ClientsConfiguration,
                      SchedulingConfiguration,
+                     # SnapshotConfiguration,  # snapshot could be included in options
+                     # CredentialsConfiguration,  # should we handle this?
                      AdvancedConfiguration)
 
     @sensitive_variables('encryption_password',
@@ -275,9 +315,9 @@ class ConfigureBackups(workflows.Workflow):
             if context['original_name'] == '':
                 freezer_api.configuration_create(
                     request,
-                    name=context['name'],
-                    container_name=context['container_name'],
-                    src_file=context['src_file'],
+                    backup_name=context['backup_name'],
+                    container=context['container'],
+                    path_to_backup=context['path_to_backup'],
                     levels=context['levels'],  # if empty save 0 not null
                     optimize=context['optimize'],
                     compression=context['compression'],
@@ -294,9 +334,9 @@ class ConfigureBackups(workflows.Workflow):
                 freezer_api.configuration_update(
                     request,
                     config_id=context['original_name'],
-                    name=context['name'],
-                    container_name=context['container_name'],
-                    src_file=context['src_file'],
+                    backup_name=context['backup_name'],
+                    container=context['container'],
+                    path_to_backup=context['path_to_backup'],
                     levels=context['levels'],  # if empty save 0 not null
                     optimize=context['optimize'],
                     compression=context['compression'],
