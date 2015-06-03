@@ -89,7 +89,7 @@ class CloneConfig(tables.Action):
     name = "clone"
     verbose_name = _("Clone")
     # classes = ("ajax-modal",)
-    help_text = _("Clone and edit a configuration file")
+    help_text = _("Clone and edit a job file")
 
     def single(self, table, request, obj_id):
         freezer_api.configuration_clone(request, obj_id)
@@ -103,7 +103,7 @@ class EditConfig(tables.LinkAction):
 
     def get_link_url(self, datum=None):
         return reverse("horizon:freezer_ui:configurations:configure",
-                       kwargs={'name': datum.config_id})
+                       kwargs={'backup_name': datum.config_id})
 
 
 def get_backup_configs_link(backup_config):
@@ -113,15 +113,15 @@ def get_backup_configs_link(backup_config):
 
 class CreateConfig(tables.LinkAction):
     name = "create"
-    verbose_name = _("Create Configuration")
+    verbose_name = _("Create Job")
     url = "horizon:freezer_ui:configurations:create"
     classes = ("ajax-modal",)
     icon = "plus"
 
 
 class BackupConfigsTable(tables.DataTable):
-    name = tables.Column("name", link=get_backup_configs_link,
-                         verbose_name=_("Configuration Name"))
+    backup_name = tables.Column("backup_name", link=get_backup_configs_link,
+                                verbose_name=_("Job Name"))
 
     def get_object_id(self, backup_config):
         return backup_config.id

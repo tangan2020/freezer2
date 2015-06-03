@@ -18,7 +18,7 @@ from horizon_web_ui.freezer_ui import dashboard
 
 
 class ActionsPanel(horizon.Panel):
-    name = _("Jobs")
+    name = _("Jobs History")
     slug = "actions"
 
 
