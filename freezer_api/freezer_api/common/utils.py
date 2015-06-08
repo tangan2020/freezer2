@@ -55,7 +55,7 @@ class BackupMetadataDoc:
     def backup_set_id(self):
         return '{0}_{1}_{2}'.format(
             self.data['container'],
-            self.data['host_name'],
+            self.data['hostname'],
             self.data['backup_name']
         )
 
@@ -63,8 +63,8 @@ class BackupMetadataDoc:
     def backup_id(self):
         return '{0}_{1}_{2}'.format(
             self.backup_set_id,
-            self.data['timestamp'],
-            self.data['level']
+            self.data['time_stamp'],
+            self.data['curr_backup_level']
         )
 
 

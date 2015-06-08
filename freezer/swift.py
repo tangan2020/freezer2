@@ -338,7 +338,6 @@ def add_chunk(client_manager, container_segments, package_name, content):
                 content_type='application/octet-stream',
                 content_length=len(content))
             logging.info('[*] Data successfully uploaded!')
-            print '[*] Data successfully uploaded!'
             break
         except Exception as error:
             logging.info('[*] Retrying to upload file chunk index: {0}'.format(

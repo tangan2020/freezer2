@@ -355,8 +355,8 @@ while year,month,day are ignored, if provided
     "time_ended":   0,
     "status":  "stop",
     "event": "start"
-    "schedule_period" : "daily"
-    "schedule_time": "2015-06-02T16:20:00"
+    "schedule_interval" : "1 day"
+    "schedule_start_date" : "2015-06-02T16:20:00"
   },
   "job_id": "blabla",
   "client_id": "blabla",
