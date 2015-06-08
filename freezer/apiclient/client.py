@@ -26,6 +26,7 @@ from openstackclient.identity import client as os_client
 from backups import BackupsManager
 from registration import RegistrationManager
 from jobs import JobManager
+from actions import ActionManager
 
 import exceptions
 
@@ -64,6 +65,7 @@ class Client(object):
         self.backups = BackupsManager(self)
         self.registration = RegistrationManager(self)
         self.jobs = JobManager(self)
+        self.actions = ActionManager(self)
 
     @cached_property
     def endpoint(self):
