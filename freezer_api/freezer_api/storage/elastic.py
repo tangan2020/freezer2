@@ -23,6 +23,7 @@ import elasticsearch
 import logging
 from freezer_api.common.utils import BackupMetadataDoc
 from freezer_api.common.utils import JobDoc
+from freezer_api.common.utils import ActionDoc
 from freezer_api.common import exceptions
 
 
@@ -168,6 +169,34 @@ class JobTypeManager(TypeManager):
         return version
 
 
+class ActionTypeManager(TypeManager):
+    def __init__(self, es, doc_type, index='freezer'):
+        TypeManager.__init__(self, es, doc_type, index=index)
+
+    @staticmethod
+    def get_search_query(user_id, doc_id, search={}):
+        base_filter = TypeManager.get_base_search_filter(user_id, search)
+        if doc_id is not None:
+            base_filter.append({"term": {"action_id": doc_id}})
+        query_filter = {"filter": {"bool": {"must": base_filter}}}
+        return {'query': {'filtered': query_filter}}
+
+    def update(self, action_id, action_update_doc):
+        update_doc = {"doc": action_update_doc}
+        try:
+            res = self.es.update(index=self.index, doc_type=self.doc_type,
+                                 id=action_id, body=update_doc)
+            version = res['_version']
+        except elasticsearch.TransportError:
+            raise exceptions.DocumentNotFound(
+                message='Unable to find action to update '
+                        'with id {0} '.format(action_id))
+        except Exception:
+            raise exceptions.StorageEngineError(
+                message='Unable to update action with id {0}'.format(action_id))
+        return version
+
+
 class ElasticSearchEngine(object):
 
     def __init__(self, hosts, index='freezer'):
@@ -177,6 +206,7 @@ class ElasticSearchEngine(object):
         self.backup_manager = BackupTypeManager(self.es, 'backups')
         self.client_manager = ClientTypeManager(self.es, 'clients')
         self.job_manager = JobTypeManager(self.es, 'jobs')
+        self.action_manager = ActionTypeManager(self.es, 'actions')
 
     def get_backup(self, user_id, backup_id=None,
                    offset=0, limit=10, search={}):
@@ -277,4 +307,53 @@ class ElasticSearchEngine(object):
         else:
             logging.info('Job {0} replaced with version {1}'.
                          format(job_id, version))
+        return version
+
+    def get_action(self, user_id, action_id):
+        return self.action_manager.get(user_id, action_id)
+
+    def search_action(self, user_id, offset=0, limit=10, search={}):
+        return self.action_manager.search(user_id,
+                                          search=search,
+                                          offset=offset,
+                                          limit=limit)
+
+    def add_action(self, user_id, doc):
+        actiondoc = ActionDoc.create(doc, user_id)
+        action_id = actiondoc['action_id']
+        self.action_manager.insert(actiondoc, action_id)
+        logging.info('Action registered, action id: {0}'.
+                     format(action_id))
+        return action_id
+
+    def delete_action(self, user_id, action_id):
+        return self.action_manager.delete(user_id, action_id)
+
+    def update_action(self, user_id, action_id, patch_doc):
+        valid_patch = ActionDoc.create_patch(patch_doc)
+
+        # check that document exists
+        assert (self.action_manager.get(user_id, action_id))
+
+        version = self.action_manager.update(action_id, valid_patch)
+        logging.info('Action {0} updated to version {1}'.
+                     format(action_id, version))
+        return version
+
+    def replace_action(self, user_id, action_id, doc):
+        # check that no document exists with
+        # same action_id and different user_id
+        try:
+            self.action_manager.get(user_id, action_id)
+        except exceptions.DocumentNotFound:
+            pass
+
+        valid_doc = ActionDoc.update(doc, user_id, action_id)
+
+        (created, version) = self.action_manager.insert(valid_doc, action_id)
+        if created:
+            logging.info('Action {0} created'.format(action_id, version))
+        else:
+            logging.info('Action {0} replaced with version {1}'.
+                         format(action_id, version))
         return version

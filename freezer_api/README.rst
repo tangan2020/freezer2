@@ -201,8 +201,8 @@ Scheduling information enables future/recurrent execution of jobs
 
 +---------------------+
 | Job                 |
-|                     |   job_action      +-------------------+
-|  +job_id            +------------------>| job action dict   |
+|                     |   job_actions     +-------------------+
+|  +job_id            +------------------>| list of actions   |
 |  +client_id         |                   +-------------------+
 |  +user_id           |
 |  +description       |  job_schedule
@@ -223,15 +223,33 @@ job document structure:
   "description":  string
 }
 
-"job_action": {
-{
-  "action" :      string
-  "mode" :        string
-  "src_file" :    string
-  "backup_name" : string
-  "container" :   string
-  ...
-}
+"job_actions":
+    [
+        {
+            "freezer_action" :
+                {
+                    "action" :      string
+                    "mode" :        string
+                    "src_file" :    string
+                    "backup_name" : string
+                    "container" :   string
+                    ...
+                },
+            "mandatory": False,
+            "max_retries": 3,
+            "max_retry_interval": 60
+        },
+        {
+            "freezer_action" :
+                {
+                    ...
+                },
+            "mandatory": False,
+            "max_retries": 3,
+            "max_retry_interval": 60
+
+        }
+    ]
 
 "job_schedule": {
   "time_created":    int  (timestamp)
@@ -284,8 +302,8 @@ cron-like scheduling
 
 
 
-example backup job_action
-"job_action": {
+example backup freezer_action
+"freezer_action": {
   "action" : "backup"
   "mode" : "fs"
   "src_file" : "/home/tylerdurden/project_mayhem"
@@ -301,8 +319,8 @@ example backup job_action
   "max_cpu_priority" : false
 }
 
-example restore job_action
-"job_action": {
+example restore freezer_action
+"freezer_action": {
   "action": "restore"
   "restore-abs-path": "/home/tylerdurden/project_mayhem"
   "container" : "my_backup_container"
@@ -316,25 +334,57 @@ example scheduled backup job
 job will be executed once at the provided datetime
 
 "job": {
-  "job_action": {
-      "action" : "backup",
-      "mode" : "fs",
-      "src_file" : "/home/tylerdurden/project_mayhem",
-      "backup_name" : "project_mayhem_backup",
-      "container" : "my_backup_container",
-  }
-  "job_schedule": {
-    "time_created": 1234,
-    "time_started": 1234,
-    "time_ended":   0,
-    "status":  "scheduled",
-    "schedule_date": "2015-06-02T16:20:00"
-  }
-  "job_id": "blabla",
-  "client_id": "blabla",
-  "user_id": "blabla",
-  "description": "scheduled one shot",
+    "job_actions":
+        [
+            {
+                "freezer_action":
+                    {
+                        "action" : "backup",
+                        "mode" : "fs",
+                        "src_file" : "/home/tylerdurden/project_mayhem",
+                        "backup_name" : "project_mayhem_backup",
+                        "container" : "my_backup_container",
+                    }
+                "exit_status": "fail|success"
+                "max_retries": int,
+                "max_retries_interval": secs,
+                "mandatory": bool
+            },
+            {
+                action
+                ...
+            },
+            {
+                action
+                ...
+            }
+        ],
+    "job_schedule":
+        {
+            "time_created": 1234,
+            "time_started": 1234,
+            "time_ended":   0,
+            "status":  "stop | scheduled | running",
+            "schedule_date": "2015-06-02T16:20:00",
+            "session_id": string (uuid created by the api ?)
+            "session_tag": int
+        }
+    "job_id": "blabla",
+    "client_id": "blabla",
+    "user_id": "blabla",
+    "description": "scheduled one shot",
 }
+
+
+"session": {
+  "session_id": string uuid
+  "tag": int
+  "name": string
+  "schedule": {
+     scheduling information, same as job
+  }
+  job_id_list: [ ]  # list of job_id part of the session
+
 
 
 new job, in stop status, with pending start request
@@ -342,77 +392,65 @@ job will be executed daily at the provided hour:min:sec
 while year,month,day are ignored, if provided
 
 "job": {
-  "job_action": {
-      "action" : "backup"
-      "mode" : "fs"
-      "src_file" : "/home/tylerdurden/project_mayhem"
-      "backup_name" : "project_mayhem_backup"
-      "container" : "my_backup_container"
-  },
-  "job_schedule": {
-    "time_created": 1234,
-    "time_started": 1234,
-    "time_ended":   0,
-    "status":  "stop",
-    "event": "start"
-    "schedule_period" : "daily"
-    "schedule_time": "2015-06-02T16:20:00"
-  },
-  "job_id": "blabla",
-  "client_id": "blabla",
-  "user_id": "blabla",
-  "description": "daily backup",
+    "job_actions":
+        [ ... ],
+    "job_schedule":
+        {
+            "time_created": 1234,
+            "time_started": 1234,
+            "time_ended":   0,
+
+            "status":  "stop",
+            "event": "start"
+            "schedule_interval" : "1 day"
+            "schedule_start_date" : "2015-06-02T16:20:00"
+        },
+    "job_id": "blabla",
+    "client_id": "blabla",
+    "user_id": "blabla",
+    "description": "daily backup",
 }
 
 
 multiple scheduling choices allowed
 "job": {
-  "job_action": {
-      "action" : "backup"
-      "mode" : "fs"
-      "src_file" : "/home/tylerdurden/project_mayhem"
-      "backup_name" : "project_mayhem_backup"
-      "container" : "my_backup_container"
-  }
-  "job_schedule": {
-    "time_created": 1234,
-    "time_started": 1234,
-    "time_ended":   0,
-    "status":  "scheduled"
-    "schedule_month" : "1-6, 9-12"
-    "schedule_day" : "mon, wed, fri"
-    "schedule_hour": "03"
-    "schedule_minute": "25"
-  }
-  "job_id": "blabla",
-  "client_id": "blabla",
-  "user_id": "blabla",
-  "description": "daily backup",
+    "job_actions":
+        [ ... ],
+    "job_schedule":
+        {
+            "time_created": 1234,
+            "time_started": 1234,
+            "time_ended":   0,
+            "status":  "scheduled"
+            "schedule_month" : "1-6, 9-12"
+            "schedule_day" : "mon, wed, fri"
+            "schedule_hour": "03"
+            "schedule_minute": "25"
+        }
+    "job_id": "blabla",
+    "client_id": "blabla",
+    "user_id": "blabla",
+    "description": "daily backup",
 }
 
 
 Finished job with result:
 "job": {
-  "job_action": {
-      "action" : "backup"
-      "mode" : "fs"
-      "src_file" : "/home/tylerdurden/project_mayhem"
-      "backup_name" : "project_mayhem_backup"
-      "container" : "my_backup_container"
-  },
-  "job_schedule": {
-    "time_created": 1234,
-    "time_started": 1234,
-    "time_ended":   4321,
-    "status":  "stop",
-    "event": "",
-    "result": "success",
-    "schedule_time": "2015-06-02T16:20:00"
-  },
-  "job_id": "blabla",
-  "client_id": "blabla",
-  "user_id": "blabla",
-  "description": "one shot job",
+    "job_actions": [ ... ],
+    "job_schedule":
+        {
+            "time_created": 1234,
+            "time_started": 1234,
+            "time_ended":   4321,
+            "status":  "stop",
+            "event": "",
+            "result": "success",
+            "schedule_time": "2015-06-02T16:20:00"
+        },
+    "job_id": "blabla",
+    "client_id": "blabla",
+    "user_id": "blabla",
+    "description": "one shot job",
 }
 
 
