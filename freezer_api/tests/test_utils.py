@@ -20,10 +20,13 @@ Hudson (tjh@cryptsoft.com).
 ========================================================================
 """
 
-
 import unittest
+from mock import Mock, patch
+
 from freezer_api.common import utils
 
+from freezer_api.common.exceptions import *
+from common import *
 
 DATA_backup_metadata = {
     "container": "freezer_container",
@@ -109,3 +112,63 @@ class TestBackupMetadataDoc(unittest.TestCase):
         self.assertEqual(self.backup_metadata.backup_id, DATA_backup_id)
         self.backup_metadata.data['container'] = 'different'
         self.assertNotEqual(self.backup_metadata.backup_id, DATA_backup_id)
+
+
+
+class TestJobDoc(unittest.TestCase):
+
+    def test_validate_ok_when_data_ok(self):
+        job_doc = fake_job_0.copy()
+        res = utils.JobDoc.validate(job_doc)
+        self.assertIsNone(res)
+
+    def test_validate_raises_when_doc_has_no_jobid(self):
+        job_doc = fake_job_0.copy()
+        job_doc.pop('job_id')
+        self.assertRaises(BadDataFormat, utils.JobDoc.validate, job_doc)
+
+    def test_validate_raises_when_doc_has_no_userid(self):
+        job_doc = fake_job_0.copy()
+        job_doc.pop('job_id')
+        self.assertRaises(BadDataFormat, utils.JobDoc.validate, job_doc)
+
+    def test_createpatch_pops_jobid_and_userid(self):
+        job_doc = fake_job_0.copy()
+        res_doc = utils.JobDoc.create_patch(job_doc)
+        self.assertFalse('job_id' in res_doc)
+        self.assertFalse('user_id' in res_doc)
+
+    @patch('freezer_api.common.utils.uuid')
+    @patch('freezer_api.common.utils.time')
+    def test_create_inserts_correct_uuid_and_timecreated(self, mock_time, mock_uuid):
+        mock_time.time.return_value = 1433611337
+        mock_uuid.uuid4.return_value = mock_uuid
+        mock_uuid.hex = 'hotforteacher'
+        job_doc = fake_job_0.copy()
+        res_doc = utils.JobDoc.create(job_doc, 'dude')
+        self.assertEqual(res_doc['job_schedule']['time_created'], 1433611337)
+        self.assertEqual(res_doc['job_schedule']['time_started'], -1)
+        self.assertEqual(res_doc['job_schedule']['time_ended'], -1)
+        self.assertEqual(res_doc['job_schedule']['status'], 'stop')
+        self.assertEqual(res_doc['user_id'], 'dude')
+        self.assertEqual(res_doc['job_id'], 'hotforteacher')
+
+    @patch('freezer_api.common.utils.uuid')
+    @patch('freezer_api.common.utils.time')
+    def test_create_raises_BadDataFormat_when_isvalid_fails(self, mock_time, mock_uuid):
+        mock_time.time.return_value = 1433611337
+        mock_uuid.uuid4.return_value = mock_uuid
+        mock_uuid.hex = 'hotforteacher'
+
+        job_doc = fake_job_0.copy()
+
+        #utils.JobDoc.is_valid = Mock()
+        #utils.JobDoc.is_valid.return_value = False
+
+        res_doc = utils.JobDoc.create(job_doc, 'dude')
+
+        #res_doc = utils.JobDoc.create(job_doc, 'dude')
+
+        #self.assertRaises(BadDataFormat, utils.JobDoc.create, job_doc, 'dude')
+
+
