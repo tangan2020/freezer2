@@ -1,5 +1,5 @@
 """
-Copyright 2014 Hewlett-Packard
+Copyright 2015 Hewlett-Packard
 
 Licensed under the Apache License, Version 2.0 (the "License");
 you may not use this file except in compliance with the License.
@@ -23,65 +23,68 @@ import falcon
 from freezer_api.common import exceptions
 
 
-class ConfigsCollectionResource(object):
+class JobsCollectionResource(object):
     """
-    Handler for endpoint: /v1/configs
+    Handler for endpoint: /v1/jobs
     """
-
     def __init__(self, storage_driver):
         self.db = storage_driver
 
     def on_get(self, req, resp):
-        user_id = req.get_header('X-User-ID') or ''
-        offset = req.get_param('offset') or ''
+        # GET /v1/jobs(?limit,offset)     Lists jobs
+        user_id = req.get_header('X-User-ID')
+        offset = req.get_param_as_int('offset') or 0
         limit = req.get_param_as_int('limit') or 10
         search = req.context.get('doc', {})
-        obj_list = self.db.get_config(user_id=user_id, offset=offset,
+        obj_list = self.db.search_job(user_id=user_id, offset=offset,
                                       limit=limit, search=search)
-        req.context['result'] = {'configs': obj_list}
+        req.context['result'] = {'jobs': obj_list}
 
     def on_post(self, req, resp):
+        # POST /v1/jobs    Creates job entry
         try:
             doc = req.context['doc']
         except KeyError:
             raise exceptions.BadDataFormat(
-                message='Missing request body',
-                resp_body={'error': 'missing request body'})
+                message='Missing request body')
 
-        user_name = req.get_header('X-User-Name')
         user_id = req.get_header('X-User-ID')
-        config_id = self.db.add_config(
-            user_id=user_id, user_name=user_name, doc=doc)
+        job_id = self.db.add_job(user_id=user_id, doc=doc)
         resp.status = falcon.HTTP_201
-        req.context['result'] = {'config_id': config_id}
+        req.context['result'] = {'job_id': job_id}
 
 
-class ConfigsResource(object):
+class JobsResource(object):
     """
-    Handler for endpoint: /v1/configs/{config_id}
+    Handler for endpoint: /v1/jobs/{job_id}
     """
+
     def __init__(self, storage_driver):
         self.db = storage_driver
 
-    def on_get(self, req, resp, config_id):
-        user_id = req.get_header('X-User-ID')
-        obj = self.db.get_config(user_id=user_id, config_id=config_id)
-        req.context['result'] = obj
+    def on_get(self, req, resp, job_id):
+        # GET /v1/jobs/{job_id}     retrieves the specified job
+        # search in body
+        user_id = req.get_header('X-User-ID') or ''
+        obj = self.db.get_job(user_id=user_id, job_id=job_id)
+        if obj:
+            req.context['result'] = obj
+        else:
+            resp.status = falcon.HTTP_404
 
-    def on_delete(self, req, resp, config_id):
+    def on_delete(self, req, resp, job_id):
+        # DELETE /v1/jobs/{job_id}     Deletes the specified job
         user_id = req.get_header('X-User-ID')
-        self.db.delete_config(
-            user_id=user_id, config_id=config_id)
-        req.context['result'] = {'config_id': config_id}
+        self.db.delete_job(user_id=user_id, job_id=job_id)
+        req.context['result'] = {'job_id': job_id}
         resp.status = falcon.HTTP_204
 
-    def on_patch(self, req, resp, config_id):
-        # PATCH /v1/configs/{config_id}
+    def on_patch(self, req, resp, job_id):
+        # PATCH /v1/jobs/{job_id}     updates the specified job
         user_id = req.get_header('X-User-ID') or ''
-        patch = req.context.get('doc', {})
-        new_version = self.db.update_config(user_id=user_id,
-                                            config_id=config_id,
-                                            patch=patch)
-        req.context['result'] = {'config_id': config_id,
-                                 'patch': patch,
+        doc = req.context.get('doc', {})
+        new_version = self.db.update_job(user_id=user_id,
+                                         job_id=job_id,
+                                         patch_doc=doc)
+        req.context['result'] = {'job_id': job_id,
                                  'version': new_version}
