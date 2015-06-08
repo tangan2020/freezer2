@@ -59,7 +59,8 @@ class Client(object):
         self.tenant_name = tenant_name
         self.password = password
         self.auth_url = auth_url
-        self._endpoint = endpoint
+        if endpoint:
+            self.endpoint = endpoint
         self.session = session
         self.backups = BackupsManager(self)
         self.registration = RegistrationManager(self)
