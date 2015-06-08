@@ -30,10 +30,10 @@ from common import *
 
 DATA_backup_metadata = {
     "container": "freezer_container",
-    "host_name": "alpha",
+    "hostname": "alpha",
     "backup_name": "important_data_backup",
-    "timestamp": 12341234,
-    "level": 0,
+    "time_stamp": 12341234,
+    "curr_backup_level": 0,
     "backup_session": 12341234,
     "max_level": 5,
     "mode" : "fs",
@@ -65,10 +65,10 @@ DATA_wrapped_backup_metadata = {
     'backup_id': DATA_backup_id,
     'backup_medatada': {
         "container": "freezer_container",
-        "host_name": "alpha",
+        "hostname": "alpha",
         "backup_name": "important_data_backup",
-        "timestamp": 12341234,
-        "level": 0,
+        "time_stamp": 12341234,
+        "curr_backup_level": 0,
         "backup_session": 12341234,
         "max_level": 5,
         "mode": "fs",

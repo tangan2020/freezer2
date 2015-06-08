@@ -210,3 +210,6 @@ job_patch_schema = {
     },
     "additionalProperties": False
 }
+
+action_schema = {}
+action_patch_schema = {}
