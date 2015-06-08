@@ -1,0 +1,10 @@
+oslo.config
+keystonemiddleware
+jsonschema
+elasticsearch
+falcon>=0.2.0
+
+[testing]
+pytest
+flake8
+mock
