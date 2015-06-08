@@ -21,81 +21,75 @@ Hudson (tjh@cryptsoft.com).
 
 import json
 import requests
-from freezer.apiclient import exceptions
+
+import exceptions
 
 
-class ActionManager(object):
+class JobManager(object):
 
     def __init__(self, client):
         self.client = client
-        self.endpoint = self.client.endpoint + '/v1/actions/'
+        self.endpoint = self.client.endpoint + '/v1/jobs/'
 
     @property
     def headers(self):
         return {'X-Auth-Token': self.client.auth_token}
 
     def create(self, doc):
+        doc['client_id'] = doc.get('client_id', '') or self.client.client_id
         r = requests.post(self.endpoint,
                           data=json.dumps(doc),
                           headers=self.headers)
         if r.status_code != 201:
-            raise exceptions.MetadataCreationFailure(
-                "[*] Error {0}: {1}".format(r.status_code, r.text))
-        action_id = r.json()['action_id']
-        return action_id
+            raise exceptions.ApiClientException(r)
+        job_id = r.json()['job_id']
+        return job_id
 
-    def delete(self, action_id):
-        endpoint = self.endpoint + action_id
+    def delete(self, job_id):
+        endpoint = self.endpoint + job_id
         r = requests.delete(endpoint, headers=self.headers)
         if r.status_code != 204:
-            raise exceptions.MetadataDeleteFailure(
-                "[*] Error {0}".format(r.status_code))
+            raise exceptions.ApiClientException(r)
 
-    def list(self, limit=10, offset=0, search=None):
-        """
-        Retrieves a list of action info structures
-
-        :param limit: number of result to return (optional, default 10)
-        :param offset: order of first document (optional, default 0)
-        :param search: structured query (optional)
-                       can contain:
-                       * "match": list of {field, value}
-                       Example:
-                       { "match": [
-                               {"description": "some search text here"},
-                               {"backup_name": "mydata"},
-                               ...
-                             ],
-                       }
-        """
+    def list_all(self, limit=10, offset=0, search=None):
         data = json.dumps(search) if search else None
         query = {'limit': int(limit), 'offset': int(offset)}
         r = requests.get(self.endpoint, headers=self.headers,
                          params=query, data=data)
         if r.status_code != 200:
-            raise exceptions.MetadataGetFailure(
-                "[*] Error {0}: {1}".format(r.status_code, r.text))
-        return r.json()['actions']
+            raise exceptions.ApiClientException(r)
+        return r.json()['jobs']
 
-    def get(self, action_id):
-        endpoint = self.endpoint + action_id
+    def list(self, limit=10, offset=0, search={}, client_id=None):
+        client_id = client_id or self.client.client_id
+        new_search = search.copy()
+        new_search['match'] = search.get('match', [])
+        new_search['match'].append({'client_id': client_id})
+        return self.list_all(limit, offset, new_search)
+
+    def get(self, job_id):
+        endpoint = self.endpoint + job_id
         r = requests.get(endpoint, headers=self.headers)
         if r.status_code == 200:
             return r.json()
         if r.status_code == 404:
             return None
-        raise exceptions.MetadataGetFailure(
-            "[*] Error {0}".format(r.status_code))
+        raise exceptions.ApiClientException(r)
 
-    def update(self, action_id, update_doc):
-        endpoint = self.endpoint + action_id
+    def update(self, job_id, update_doc):
+        endpoint = self.endpoint + job_id
         r = requests.patch(endpoint,
                            headers=self.headers,
                            data=json.dumps(update_doc))
         if r.status_code != 200:
-            raise exceptions.MetadataUpdateFailure(
-                "[*] Error {0}: {1}".format(r.status_code, r.text))
+            raise exceptions.ApiClientException(r)
         return r.json()['version']
 
-    def set_status(self, action_id, new_status):
-        return self.update(action_id, {'status': new_status})
+    def start_job(self, job_id):
+        return self.update(job_id, {'job_schedule': {'event': 'start'}})
+
+    def stop_job(self, job_id):
+        return self.update(job_id, {'job_schedule': {'event': 'stop'}})
+
+    def abort_job(self, job_id):
+        return self.update(job_id, {'job_schedule': {'event': 'abort'}})
