@@ -23,6 +23,8 @@ import elasticsearch
 import logging
 from freezer_api.common.utils import BackupMetadataDoc
 from freezer_api.common.utils import JobDoc
+from freezer_api.common.utils import ActionDoc
+from freezer_api.common.utils import SessionDoc
 from freezer_api.common import exceptions
 
 
@@ -38,7 +40,8 @@ class TypeManager:
         base_filter = [user_id_filter]
         match_list = [{"match": m} for m in search.get('match', [])]
         match_not_list = [{"match": m} for m in search.get('match_not', [])]
-        base_filter.append({"query": {"bool": {"must": match_list, "must_not": match_not_list}}})
+        base_filter.append({"query": {"bool": {"must": match_list,
+                                               "must_not": match_not_list}}})
         return base_filter
 
     @staticmethod
@@ -65,6 +68,8 @@ class TypeManager:
                 message='Get operation failed: {0}'.format(e))
         if doc['user_id'] != user_id:
             raise exceptions.AccessForbidden("Document access forbidden")
+        if '_version' in res:
+            doc['_version'] = res['_version']
         return doc
 
     def search(self, user_id, doc_id=None, search={}, offset=0, limit=10):
@@ -82,11 +87,17 @@ class TypeManager:
         return [x['_source'] for x in hit_list]
 
     def insert(self, doc, doc_id=None):
+        version = doc.pop('_version', 0)
         try:
             res = self.es.index(index=self.index, doc_type=self.doc_type,
-                                body=doc, id=doc_id)
+                                body=doc, id=doc_id, version=version)
             created = res['created']
             version = res['_version']
+        except elasticsearch.TransportError as e:
+            if e.status_code == 409:
+                raise exceptions.DocumentExists(message=e.error)
+            raise exceptions.StorageEngineError(
+                message='index operation failed {0}'.format(e))
         except Exception as e:
             raise exceptions.StorageEngineError(
                 message='index operation failed {0}'.format(e))
@@ -153,18 +164,88 @@ class JobTypeManager(TypeManager):
         return {'query': {'filtered': query_filter}}
 
     def update(self, job_id, job_update_doc):
+        version = job_update_doc.pop('_version', 0)
         update_doc = {"doc": job_update_doc}
         try:
             res = self.es.update(index=self.index, doc_type=self.doc_type,
-                                 id=job_id, body=update_doc)
+                                 id=job_id, body=update_doc, version=version)
             version = res['_version']
-        except elasticsearch.TransportError:
+        except elasticsearch.TransportError as e:
+            if e.status_code == 409:
+                raise exceptions.DocumentExists(message=e.error)
             raise exceptions.DocumentNotFound(
                 message='Unable to find job to update '
-                        'with id {0} '.format(job_id))
+                        'with id {0}. {1}'.format(job_id, e))
         except Exception:
             raise exceptions.StorageEngineError(
                 message='Unable to update job with id {0}'.format(job_id))
+        return version
+
+
+class ActionTypeManager(TypeManager):
+    def __init__(self, es, doc_type, index='freezer'):
+        TypeManager.__init__(self, es, doc_type, index=index)
+
+    @staticmethod
+    def get_search_query(user_id, doc_id, search={}):
+        base_filter = TypeManager.get_base_search_filter(user_id, search)
+        if doc_id is not None:
+            base_filter.append({"term": {"action_id": doc_id}})
+        query_filter = {"filter": {"bool": {"must": base_filter}}}
+        return {'query': {'filtered': query_filter}}
+
+    def update(self, action_id, action_update_doc):
+        version = action_update_doc.pop('_version', 0)
+        update_doc = {"doc": action_update_doc}
+        try:
+            res = self.es.update(index=self.index, doc_type=self.doc_type,
+                                 id=action_id, body=update_doc,
+                                 version=version)
+            version = res['_version']
+        except elasticsearch.TransportError as e:
+            if e.status_code == 409:
+                raise exceptions.DocumentExists(message=e.error)
+            raise exceptions.DocumentNotFound(
+                message='Unable to find action to update '
+                        'with id {0} '.format(action_id))
+        except Exception:
+            raise exceptions.StorageEngineError(
+                message='Unable to update action with'
+                        ' id {0}'.format(action_id))
+        return version
+
+
+class SessionTypeManager(TypeManager):
+    def __init__(self, es, doc_type, index='freezer'):
+        TypeManager.__init__(self, es, doc_type, index=index)
+
+    @staticmethod
+    def get_search_query(user_id, doc_id, search={}):
+        base_filter = TypeManager.get_base_search_filter(user_id, search)
+        if doc_id is not None:
+            base_filter.append({"term": {"session_id": doc_id}})
+        query_filter = {"filter": {"bool": {"must": base_filter}}}
+        return {'query': {'filtered': query_filter}}
+
+    def update(self, session_id, session_update_doc):
+        version = session_update_doc.pop('_version', 0)
+        update_doc = {"doc": session_update_doc}
+        try:
+            res = self.es.update(index=self.index, doc_type=self.doc_type,
+                                 id=session_id, body=update_doc,
+                                 version=version)
+            version = res['_version']
+        except elasticsearch.TransportError as e:
+            if e.status_code == 409:
+                raise exceptions.DocumentExists(message=e.error)
+            raise exceptions.DocumentNotFound(
+                message='Unable to update session {0}. '
+                        '{1}'.format(session_id, e))
+
+        except Exception:
+            raise exceptions.StorageEngineError(
+                message='Unable to update session with '
+                        'id {0}'.format(session_id))
         return version
 
 
@@ -177,6 +258,8 @@ class ElasticSearchEngine(object):
         self.backup_manager = BackupTypeManager(self.es, 'backups')
         self.client_manager = ClientTypeManager(self.es, 'clients')
         self.job_manager = JobTypeManager(self.es, 'jobs')
+        self.action_manager = ActionTypeManager(self.es, 'actions')
+        self.session_manager = SessionTypeManager(self.es, 'sessions')
 
     def get_backup(self, user_id, backup_id=None,
                    offset=0, limit=10, search={}):
@@ -277,4 +360,102 @@ class ElasticSearchEngine(object):
         else:
             logging.info('Job {0} replaced with version {1}'.
                          format(job_id, version))
+        return version
+
+    def get_action(self, user_id, action_id):
+        return self.action_manager.get(user_id, action_id)
+
+    def search_action(self, user_id, offset=0, limit=10, search={}):
+        return self.action_manager.search(user_id,
+                                          search=search,
+                                          offset=offset,
+                                          limit=limit)
+
+    def add_action(self, user_id, doc):
+        actiondoc = ActionDoc.create(doc, user_id)
+        action_id = actiondoc['action_id']
+        self.action_manager.insert(actiondoc, action_id)
+        logging.info('Action registered, action id: {0}'.
+                     format(action_id))
+        return action_id
+
+    def delete_action(self, user_id, action_id):
+        return self.action_manager.delete(user_id, action_id)
+
+    def update_action(self, user_id, action_id, patch_doc):
+        valid_patch = ActionDoc.create_patch(patch_doc)
+
+        # check that document exists
+        assert (self.action_manager.get(user_id, action_id))
+
+        version = self.action_manager.update(action_id, valid_patch)
+        logging.info('Action {0} updated to version {1}'.
+                     format(action_id, version))
+        return version
+
+    def replace_action(self, user_id, action_id, doc):
+        # check that no document exists with
+        # same action_id and different user_id
+        try:
+            self.action_manager.get(user_id, action_id)
+        except exceptions.DocumentNotFound:
+            pass
+
+        valid_doc = ActionDoc.update(doc, user_id, action_id)
+
+        (created, version) = self.action_manager.insert(valid_doc, action_id)
+        if created:
+            logging.info('Action {0} created'.format(action_id, version))
+        else:
+            logging.info('Action {0} replaced with version {1}'.
+                         format(action_id, version))
+        return version
+
+    def get_session(self, user_id, session_id):
+        return self.session_manager.get(user_id, session_id)
+
+    def search_session(self, user_id, offset=0, limit=10, search={}):
+        return self.session_manager.search(user_id,
+                                           search=search,
+                                           offset=offset,
+                                           limit=limit)
+
+    def add_session(self, user_id, doc):
+        session_doc = SessionDoc.create(doc, user_id)
+        session_id = session_doc['session_id']
+        self.session_manager.insert(session_doc, session_id)
+        logging.info('Session registered, session id: {0}'.
+                     format(session_id))
+        return session_id
+
+    def delete_session(self, user_id, session_id):
+        return self.session_manager.delete(user_id, session_id)
+
+    def update_session(self, user_id, session_id, patch_doc):
+        valid_patch = SessionDoc.create_patch(patch_doc)
+
+        # check that document exists
+        assert (self.session_manager.get(user_id, session_id))
+
+        version = self.session_manager.update(session_id, valid_patch)
+        logging.info('Session {0} updated to version {1}'.
+                     format(session_id, version))
+        return version
+
+    def replace_session(self, user_id, session_id, doc):
+        # check that no document exists with
+        # same session_id and different user_id
+        try:
+            self.session_manager.get(user_id, session_id)
+        except exceptions.DocumentNotFound:
+            pass
+
+        valid_doc = SessionDoc.update(doc, user_id, session_id)
+
+        (created, version) = self.session_manager.insert(valid_doc, session_id)
+        if created:
+            logging.info('Session {0} created'.format(session_id))
+        else:
+            logging.info('Session {0} replaced with version {1}'.
+                         format(session_id, version))
         return version
