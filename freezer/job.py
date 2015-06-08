@@ -36,6 +36,9 @@ class Job:
     def execute(self):
         logging.info('[*] Action not implemented')
 
+    def get_metadata(self):
+        return None
+
     @staticmethod
     def executemethod(func):
         def wrapper(self):
@@ -129,6 +132,20 @@ class BackupJob(Job):
                 self.conf, self.time_stamp, manifest_meta_dict)
         else:
             raise ValueError('Please provide a valid backup mode')
+
+    def get_metadata(self):
+        metadata = {}
+        fields = ['action', 'always_level', 'backup_media', 'backup_name',
+                  'container', 'container_segments', 'curr_backup_level',
+                  'dry_run', 'hostname', 'path_to_backup', 'max_level',
+                  'mode', 'meta_data_file', 'lvm_auto_snap', 'lvm_dirmount',
+                  'lvm_snapname', 'lvm_snapsize', 'lvm_srcvol',
+                  'lvm_volgroup', 'backup_name', 'hostname', 'time_stamp',
+                  'curr_backup_level']
+
+        for field_name in fields:
+            metadata[field_name] = self.conf.__dict__.get(field_name, '')
+        return metadata
 
 
 class RestoreJob(Job):
