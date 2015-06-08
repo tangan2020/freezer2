@@ -31,15 +31,15 @@ import os
 import subprocess
 import logging
 import sys
-
+import json
 # Initialize backup options
 (backup_args, arg_parse) = backup_arguments()
 
 # Configure logging
-logging.basicConfig(
-    filename=backup_args.log_file,
-    level=logging.INFO,
-    format='%(asctime)s %(name)s %(levelname)s %(message)s')
+# logging.basicConfig(
+#     filename=backup_args.log_file,
+#     level=logging.INFO,
+#     format='%(asctime)s %(name)s %(levelname)s %(message)s')
 
 
 def freezer_main(args={}):
@@ -130,6 +130,11 @@ def freezer_main(args={}):
 
     freezer_job = job.create_job(backup_args)
     freezer_job.execute()
+
+    if backup_args.metadata_out == '-':
+        metadata = freezer_job.get_metadata()
+        if metadata:
+            sys.stdout.write(json.dumps(metadata))
 
     return backup_args
 
