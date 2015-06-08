@@ -23,6 +23,7 @@ Hudson (tjh@cryptsoft.com).
 import falcon
 import logging
 
+
 class FreezerAPIException(falcon.HTTPError):
     """
     Base Freezer API Exception
