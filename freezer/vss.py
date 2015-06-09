@@ -107,29 +107,3 @@ def vss_delete_shadow_copy(shadow_id, volume):
                      format(shadow_id))
 
         return True
-
-
-def stop_sql_server(backup_opt_dict):
-    """ Stop a SQL Server instance to perform the backup of the db files """
-
-    logging.info('[*] Stopping SQL Server for backup')
-    with DisableFileSystemRedirection():
-        cmd = 'net stop "SQL Server ({0})"'\
-            .format(backup_opt_dict.sql_server_instance)
-        (out, err) = create_subprocess(cmd)
-        if err != '':
-            raise Exception('[*] Error while stopping SQL Server,'
-                            ', error {0}'.format(err))
-
-
-def start_sql_server(backup_opt_dict):
-    """ Start the SQL Server instance after the backup is completed """
-
-    with DisableFileSystemRedirection():
-        cmd = 'net start "SQL Server ({0})"'\
-            .format(backup_opt_dict.sql_server_instance)
-        (out, err) = create_subprocess(cmd)
-        if err != '':
-            raise Exception('[*] Error while starting SQL Server'
-                            ', error {0}'.format(err))
-        logging.info('[*] SQL Server back to normal')
