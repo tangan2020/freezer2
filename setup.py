@@ -81,7 +81,7 @@ setup(
     install_requires=[
         'python-swiftclient>=1.6.0',
         'python-keystoneclient>=0.7.0',
-        'python-cinderclient',
+        'python-cinderclient>=1.2.1',
         'python-glanceclient',
         'python-novaclient',
         'pymysql',

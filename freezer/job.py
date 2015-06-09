@@ -146,9 +146,12 @@ class RestoreJob(Job):
         # Get the object list of the remote containers and store it in the
         # same dict passes as argument under the dict.remote_obj_list namespace
         self.conf = swift.get_container_content(self.conf)
-        if self.conf.volume_id or self.conf.instance_id:
+        if self.conf.cinder or self.conf.nova or self.conf.cinder_native:
             res = RestoreOs(self.conf.client_manager, self.conf.container)
-            if self.conf.volume_id:
+            if self.conf.cinder:
+                res.restore_cinder_by_glance(self.conf.restore_from_date,
+                                             self.conf.cinder)
+            elif self.conf.cinder_native:
                 res.restore_cinder(self.conf.restore_from_date,
                                    self.conf.volume_id)
             else:
