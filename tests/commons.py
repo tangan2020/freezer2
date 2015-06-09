@@ -32,18 +32,6 @@ class FakeTime:
         return True
 
 
-class FakeValidate:
-
-    def __init__(self):
-        return None
-
-    def validate_all_args_false(self, *args, **kwargs):
-        return False
-
-    def validate_any_args_false(self, *args, **kwargs):
-        return False
-
-
 class FakeLogging:
 
     def __init__(self):

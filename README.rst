@@ -456,6 +456,39 @@ The hostname of the node where the Freezer perform the backup. This meta
 data is important to identify a backup with a specific node, thus avoid
 possible confusion and associate backup to the wrong node.
 
+Nova and Cinder Backups
+-----------------------
+
+If our data is stored on cinder volume or nova instance disk, we can implement
+file backup using nova snapshots or volume backups.
+
+Nova backups:
+
+If you provide instance_id argument in parameters freezer assume that all
+necessary data is located on instance disk and it can be successfully stored
+using nova snapshot mechanism.
+
+For example if we want to store our mysql located on instance disk, we
+will execute the same actions like in case of lvm or tar snapshots, but
+we will invoke nova snapshot instead of lvm or tar.
+
+After that we will place snapshot to swift container as dynamic large object.
+
+container/%instance_id%/%timestamp% <- large object with metadata
+container_segments/%instance_id%/%timestamp%/segments...
+
+Restore will create an snapshot from stored data and restore an instance from
+this snapshot. Instance will have different id and old instance should be
+terminated manually.
+
+
+Cinder backups:
+
+Cinder has it's own mechanism for backups and freezer supports it. But it also
+allows create a glance image from volume and upload to swift.
+
+To use standard cinder backups please provide --cinder argument.
+
 
 Miscellanea
 -----------

@@ -27,6 +27,8 @@ import logging
 import re
 import datetime
 
+from osclients import ClientManager
+from utils import OpenstackOptions
 from freezer.tar import tar_restore
 from freezer.swift import object_to_stream
 from freezer.utils import (validate_all_args, get_match_backup,
@@ -191,6 +193,22 @@ class RestoreOs:
         return stream[0], image
 
     def restore_cinder(self, restore_from_date, volume_id):
+        """
+        Restoring cinder backup using
+        :param volume_id:
+        :return:
+        """
+        cinder = self.client_manager.get_cinder()
+        backups = cinder.backups.findall(volume_id=volume_id,
+                                         status='available')
+        backups = filter(lambda x: x.created_at >= restore_from_date, backups)
+        if not backups:
+            logging.error("no available backups for cinder volume")
+        else:
+            backup = min(backups, key=lambda x: x.created_at)
+            cinder.restores.restore(backup_id=backup.id)
+
+    def restore_cinder_by_glance(self, restore_from_date, volume_id):
         """
         1) Define swift directory
         2) Download and upload to glance
