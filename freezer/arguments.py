@@ -355,15 +355,20 @@ def backup_arguments(args_dict={}):
         type=utils.human2bytes,
         default=-1)
     arg_parser.add_argument(
-        "--volume-id", action='store',
+        "--cinder", action='store',
         help='Id of cinder volume for backup',
-        dest="volume_id",
+        dest="cinder",
         default='')
     arg_parser.add_argument(
-        "--instance-id", action='store',
+        "--nova", action='store',
         help='Id of nova instance for backup',
-        dest="instance_id",
+        dest="nova",
         default='')
+    arg_parser.add_argument(
+        "--cinder-native", action='store',
+        help='Create backup using standard cinder backup mechanism',
+        dest="cinder_native",
+        default=False)
     arg_parser.add_argument(
         '--download-limit', action='store',
         help='''Download bandwidth limit in Bytes per sec.
@@ -482,7 +487,6 @@ def backup_arguments(args_dict={}):
     # Freezer version
     backup_args.__dict__['__version__'] = '1.1.3'
 
-    backup_args.__dict__['options'] = \
-        OpenstackOptions.create_from_dict(os.environ)
+    backup_args.__dict__['options'] = OpenstackOptions.create_from_env()
 
     return backup_args, arg_parser
