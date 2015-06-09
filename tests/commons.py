@@ -32,18 +32,6 @@ class FakeTime:
         return True
 
 
-class FakeValidate:
-
-    def __init__(self):
-        return None
-
-    def validate_all_args_false(self, *args, **kwargs):
-        return False
-
-    def validate_any_args_false(self, *args, **kwargs):
-        return False
-
-
 class FakeLogging:
 
     def __init__(self):
@@ -510,7 +498,7 @@ class FakeSubProcess6:
 
 class Lvm:
     def __init__(self):
-        return None
+        pass
 
     def lvm_snap_remove(self, opt1=True):
         return True
@@ -525,12 +513,24 @@ class FakeIdObject:
         self.status = "available"
         self.size = 10
         self.min_disk = 10
+        self.created_at = 1234
 
 
 class FakeCinderClient:
     def __init__(self):
         self.volumes = FakeCinderClient.Volumes()
         self.volume_snapshots = FakeCinderClient.VolumeSnapshot
+        self.backups = FakeCinderClient.Backups()
+
+    class Backups:
+        def __init__(self):
+            pass
+
+        def create(self, id, container, name, desription):
+            pass
+
+        def findall(self, **kwargs):
+            return [FakeIdObject(4)]
 
     class Volumes:
         def __init__(self):

@@ -148,9 +148,12 @@ class RestoreJob(Job):
         self.conf = swift.get_container_content(self.conf)
         if self.conf.volume_id or self.conf.instance_id:
             res = RestoreOs(self.conf.client_manager, self.conf.container)
-            if self.conf.volume_id:
+            if self.conf.volume_id and self.cinder:
                 res.restore_cinder(self.conf.restore_from_date,
                                    self.conf.volume_id)
+            elif self.conf.volume_id:
+                res.restore_cinder_by_glance(self.conf.restore_from_date,
+                                             self.conf.volume_id)
             else:
                 res.restore_nova(self.conf.restore_from_date,
                                  self.conf.instance_id)
