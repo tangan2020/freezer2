@@ -82,7 +82,7 @@ setup(
         'python-swiftclient>=1.6.0',
         'python-keystoneclient>=0.7.0',
         'python-cinderclient',
-        'python-glanceclient',
+        'python-glanceclient==1.2.1',
         'python-novaclient',
         'pymysql',
         'pymongo',

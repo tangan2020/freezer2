@@ -45,7 +45,7 @@ class TestSwift:
         monkeypatch.setattr(logging, 'exception', fakelogging.exception)
         monkeypatch.setattr(logging, 'error', fakelogging.error)
 
-        assert create_containers(backup_opt) is True
+        create_containers(backup_opt)
 
     def test_show_containers(self, monkeypatch):
 
@@ -273,7 +273,7 @@ class TestSwift:
         monkeypatch.setattr(logging, 'error', fakelogging.error)
 
         file_name_abs_path = '/tmp/test-abs-file-path'
-        assert object_to_file(backup_opt, file_name_abs_path) is True
+        object_to_file(backup_opt, file_name_abs_path)
 
         backup_opt = BackupOpt1()
         backup_opt.container = None
