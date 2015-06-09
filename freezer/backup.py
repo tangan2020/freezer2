@@ -63,7 +63,10 @@ def backup_mode_sql_server(backup_opt_dict, time_stamp, manifest_meta_dict):
         stop_sql_server(backup_opt_dict)
         backup_mode_fs(backup_opt_dict, time_stamp, manifest_meta_dict)
     finally:
-        start_sql_server(backup_opt_dict)
+        if not backup_opt_dict.vss:
+            # if vss is false, wait until the backup is complete
+            # to start sql server again
+            start_sql_server(backup_opt_dict)
 
 
 def backup_mode_mysql(backup_opt_dict, time_stamp, manifest_meta_dict):
@@ -237,10 +240,14 @@ def backup_mode_fs(backup_opt_dict, time_stamp, manifest_meta_dict):
     try:
 
         if is_windows():
-            # Create a shadow copy.
-            # Create a shadow copy.
-            backup_opt_dict.shadow_path, backup_opt_dict.shadow = \
-                vss_create_shadow_copy(backup_opt_dict.volume)
+            if backup_opt_dict.vss:
+                # Create a shadow copy.
+                backup_opt_dict.shadow_path, backup_opt_dict.shadow = \
+                    vss_create_shadow_copy(backup_opt_dict.volume)
+
+                # execute this after the snapshot creation
+                if backup_opt_dict.mode == 'sqlserver':
+                    start_sql_server(backup_opt_dict)
 
         else:
             # If lvm_auto_snap is true, the volume group and volume name will
