@@ -383,14 +383,14 @@ client_id = 12344321
 user_id = qwerty
 description = scheduled one shot
 
-[job.action]
+[job_action]
 action = backup
 mode = fs
 src_file = /home/tylerdurden/project_mayhem
 backup_name = project_mayhem_backup
 container = my_backup_container
 
-[job.schedule]
+[job_schedule]
 time_created = 1234
 time_started = 1234
 time_ended =
