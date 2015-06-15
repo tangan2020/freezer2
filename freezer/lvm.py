@@ -46,8 +46,8 @@ def lvm_eval(backup_opt_dict):
         backup_opt_dict.lvm_dirmount]
 
     if not validate_all_args(required_list):
-        logging.warning('[*] Required lvm options not set. The backup will \
-            execute without lvm snapshot.')
+        logging.warning('[*] Required lvm options not set. The backup will '
+            'execute without lvm snapshot.')
         return False
 
     # Create lvm_dirmount dir if it doesn't exists and write action in logs

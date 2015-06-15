@@ -45,7 +45,8 @@ Ubuntu / Debian
 
 Swift client and Keystone client::
 
-    $ sudo apt-get install -y python-swiftclient python-keystoneclient
+    $ sudo apt-get install -y python-dev
+    $ sudo easy_install -U pip
 
 MongoDB backup::
 
@@ -130,7 +131,7 @@ Backup
 
 The most simple backup execution is a direct file system backup::
 
-    $ sudo freezerc --file-to-backup /data/dir/to/backup
+    $ sudo -E freezerc --file-to-backup /data/dir/to/backup \
     --container freezer_new-data-backup --backup-name my-backup-name
 
     * On windows (need admin rights)*

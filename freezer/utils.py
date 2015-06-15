@@ -531,8 +531,8 @@ def check_backup_and_tar_meta_existence(backup_opt_dict):
              'content not available. Level 0 backup is being executed '))
         return dict()
 
-    logging.info("[*] Retrieving backup name {0} on container \
-    {1}".format(
+    logging.info("[*] Retrieving backup name {0} on container"
+    " {1}".format(
         backup_opt_dict.backup_name.lower(), backup_opt_dict.container))
     backup_opt_dict = get_match_backup(backup_opt_dict)
     backup_opt_dict = get_newest_backup(backup_opt_dict)
