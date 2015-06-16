@@ -2,17 +2,16 @@
 
 from freezer.utils import (
     gen_manifest_meta, validate_all_args, validate_any_args,
-    sort_backup_list, create_dir, get_match_backup,
-    get_newest_backup, get_rel_oldest_backup, get_abs_oldest_backup,
-    eval_restart_backup, set_backup_level,
-    get_vol_fs_type, check_backup_and_tar_meta_existence,
-    add_host_name_ts_level, get_mount_from_path, human2bytes, DateTime,
-    date_to_timestamp)
+    sort_backup_list, create_dir, get_vol_fs_type, add_host_name_ts_level,
+    get_mount_from_path, human2bytes, DateTime, date_to_timestamp)
 
-from freezer import utils
+from freezer.swift import (get_match_backup,
+                           get_newest_backup,get_rel_oldest_backup,
+                           eval_restart_backup, set_backup_level,
+                           check_backup_and_tar_meta_existence)
+from freezer import swift
 import pytest
 import datetime
-import time
 from commons import *
 
 
@@ -62,7 +61,7 @@ class TestUtils:
 
     def test_sort_backup_list(self):
 
-        sorted_backups = sort_backup_list(BackupOpt1())
+        sorted_backups = sort_backup_list(BackupOpt1().remote_match_backup)
 
         sort_params = map(
             lambda x: map(lambda y: int(y), x.rsplit('_', 2)[-2:]),
@@ -76,7 +75,6 @@ class TestUtils:
             assert not (backup_time == max_time and level > max_level)
             max_time = backup_time
             max_level = level
-
 
     def test_create_dir(self, monkeypatch):
 
@@ -96,53 +94,29 @@ class TestUtils:
 
         backup_opt = BackupOpt1()
 
-        backup_opt = get_match_backup(backup_opt)
-        assert len(backup_opt.remote_match_backup) > 0
-
-        backup_opt.__dict__['backup_name'] = ''
-        pytest.raises(Exception, get_match_backup, backup_opt)
+        assert len(get_match_backup(backup_opt.backup_name,
+                                    backup_opt.hostname,
+                                    [{'name': 'test-hostname_test-backup-name_1234567_0'}])) > 0
 
     def test_get_newest_backup(self, monkeypatch):
 
         backup_opt = BackupOpt1()
-        backup_opt = get_newest_backup(backup_opt)
-        assert len(backup_opt.remote_newest_backup) > 0
+        assert len(get_newest_backup(backup_opt)) > 0
 
         backup_opt = BackupOpt1()
         backup_opt.__dict__['remote_match_backup'] = ''
-        backup_opt = get_newest_backup(backup_opt)
-        assert backup_opt.remote_match_backup is not True
+        assert get_newest_backup(backup_opt) is not True
 
         backup_opt = BackupOpt1()
         fakere2 = FakeRe2()
         monkeypatch.setattr(re, 'search', fakere2.search)
-        backup_opt = get_newest_backup(backup_opt)
-        assert backup_opt.remote_match_backup is not True
+        assert get_newest_backup(backup_opt) is not True
 
     def test_get_rel_oldest_backup(self):
-
-        backup_opt = BackupOpt1()
-        backup_opt = get_rel_oldest_backup(backup_opt)
-        assert len(backup_opt.remote_rel_oldest) > 0
-
-        backup_opt.__dict__['backup_name'] = ''
-        pytest.raises(Exception, get_rel_oldest_backup, backup_opt)
-
-    def test_get_abs_oldest_backup(self):
-
-        backup_opt = BackupOpt1()
-        backup_opt.__dict__['remote_match_backup'] = []
-        backup_opt = get_abs_oldest_backup(backup_opt)
-        assert len(backup_opt.remote_abs_oldest) == 0
-
-        backup_opt = BackupOpt1()
-        backup_opt.__dict__['remote_match_backup'] = backup_opt.remote_obj_list
-        backup_opt = get_abs_oldest_backup(backup_opt)
-        assert len(backup_opt.remote_abs_oldest) > 0
-
-        backup_opt = BackupOpt1()
-        backup_opt.__dict__['backup_name'] = ''
-        pytest.raises(Exception, get_abs_oldest_backup, backup_opt)
+        remote_rel_oldest = get_rel_oldest_backup("test-hostname",
+                                                  "test-backup-name",
+                                                  [{"name": "test-hostname_test-backup-name_1234569_0"}])
+        assert len(remote_rel_oldest) > 0
 
     def test_eval_restart_backup(self, monkeypatch):
 
@@ -153,18 +127,13 @@ class TestUtils:
         assert eval_restart_backup(backup_opt) is False
 
         backup_opt = BackupOpt1()
-        fake_get_rel_oldest_backup = Fakeget_rel_oldest_backup()
-        monkeypatch.setattr(utils, 'get_rel_oldest_backup', fake_get_rel_oldest_backup)
         assert eval_restart_backup(backup_opt) is False
 
         backup_opt = BackupOpt1()
-        fake_get_rel_oldest_backup2 = Fakeget_rel_oldest_backup2()
-        monkeypatch.setattr(utils, 'get_rel_oldest_backup', fake_get_rel_oldest_backup2)
         fakere2 = FakeRe2()
         monkeypatch.setattr(re, 'search', fakere2.search)
         assert eval_restart_backup(backup_opt) is not None
         #pytest.raises(Exception, eval_restart_backup, backup_opt)
-
 
     def test_set_backup_level(self):
 
@@ -232,16 +201,14 @@ class TestUtils:
         backup_opt.__dict__['backup_name'] = None
         assert type(check_backup_and_tar_meta_existence(backup_opt)) is dict
 
-        fakeswiftclient = FakeSwiftClient()
         backup_opt = BackupOpt1()
         assert type(check_backup_and_tar_meta_existence(backup_opt)) is dict
 
         fake_get_newest_backup = Fakeget_newest_backup()
-        monkeypatch.setattr(utils, 'get_newest_backup', fake_get_newest_backup)
+        monkeypatch.setattr(swift, 'get_newest_backup', fake_get_newest_backup)
         assert type(check_backup_and_tar_meta_existence(backup_opt)) is dict
 
     def test_add_host_name_ts_level(self):
-
         backup_opt = BackupOpt1()
         backup_opt.__dict__['backup_name'] = False
         pytest.raises(Exception, add_host_name_ts_level, backup_opt)
