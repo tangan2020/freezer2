@@ -813,6 +813,8 @@ class BackupOpt1:
         nova_client = MagicMock()
 
         self.client_manager.get_nova = Mock(return_value=nova_client)
+        self.pre_exec = None
+        self.post_exec = None
 
 
 class FakeMySQLdb:
