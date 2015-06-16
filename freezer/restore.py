@@ -1,4 +1,4 @@
-'''
+"""
 Copyright 2014 Hewlett-Packard
 
 Licensed under the Apache License, Version 2.0 (the "License");
@@ -19,7 +19,7 @@ Hudson (tjh@cryptsoft.com).
 ========================================================================
 
 Freezer restore modes related functions
-'''
+"""
 
 import multiprocessing
 import os
@@ -28,13 +28,14 @@ import re
 import datetime
 
 from freezer.tar import tar_restore
-from freezer.swift import object_to_stream
-from freezer.utils import (validate_all_args, get_match_backup,
-                           sort_backup_list, date_to_timestamp, ReSizeStream)
+from freezer import swift
+from freezer.swift import (object_to_stream, get_match_backup)
+from freezer.utils import (validate_all_args, sort_backup_list,
+                           date_to_timestamp, ReSizeStream)
 
 
 def restore_fs(backup_opt_dict):
-    '''
+    """
     Restore data from swift server to your local node. Data will be restored
     in the directory specified in backup_opt_dict.restore_abs_path. The
     object specified with the --get-object option will be downloaded from
@@ -46,12 +47,11 @@ def restore_fs(backup_opt_dict):
     the full restore will be executed. Please remember to stop any service
     that require access to the data before to start the restore execution
     and to start the service at the end of the restore execution
-    '''
+    """
 
     # List of mandatory values
     required_list = [
         os.path.exists(backup_opt_dict.restore_abs_path),
-        backup_opt_dict.remote_obj_list,
         backup_opt_dict.container,
         backup_opt_dict.backup_name
     ]
@@ -76,7 +76,11 @@ def restore_fs(backup_opt_dict):
         backup_opt_dict.hostname = backup_opt_dict.restore_from_host
 
     # Check if there's a backup matching. If not raise Exception
-    backup_opt_dict = get_match_backup(backup_opt_dict)
+    remote_obj_list = swift.get_container_content(
+        backup_opt_dict.client_manager,
+        backup_opt_dict.container)
+
+    backup_opt_dict = get_match_backup(backup_opt_dict, remote_obj_list)
     if not backup_opt_dict.remote_match_backup:
         raise ValueError('No backup found matching for '
                          'backup name: {0}, hostname: {1}'
