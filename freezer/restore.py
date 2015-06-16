@@ -51,7 +51,6 @@ def restore_fs(backup_opt_dict):
     # List of mandatory values
     required_list = [
         os.path.exists(backup_opt_dict.restore_abs_path),
-        backup_opt_dict.remote_obj_list,
         backup_opt_dict.container,
         backup_opt_dict.backup_name
     ]

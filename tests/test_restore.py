@@ -61,8 +61,8 @@ class TestRestore:
         monkeypatch.setattr(
             freezer.utils, 'get_match_backup', fake_get_match_backup)
         backup_opt = BackupOpt1()
-        backup_opt.remote_obj_list = [{'name': 'tsdfgsdfs',
-            'last_modified': 'testdate'}]
+        # backup_opt.remote_obj_list = [{'name': 'tsdfgsdfs',
+        #     'last_modified': 'testdate'}]
         backup_opt.remote_match_backup = []
         pytest.raises(ValueError, restore_fs, backup_opt)
 

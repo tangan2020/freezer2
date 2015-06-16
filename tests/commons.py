@@ -600,7 +600,9 @@ class FakeSwiftClient:
             def __init__(self, key=True, os_options=True, auth_version=True, user=True, authurl=True, tenant_name=True, retries=True, insecure=True):
                 self.num_try = 0
 
-            def put_object(self, opt1=True, opt2=True, opt3=True, opt4=True, opt5=True, headers=True, content_length=True, content_type=True):
+            def put_object(self, container, obj, contents, content_length=None,
+                   etag=None, chunk_size=None, content_type=None,
+                   headers=None, query_string=None, response_dict=None):
                 return True
 
             def head_object(self, container_name='', object_name=''):
@@ -634,7 +636,12 @@ class FakeSwiftClient:
                     return [{}, []]
 
             def get_account(self, *args, **kwargs):
-                return True, [{'name': 'test-container'}, {'name': 'test-container-segments'}]
+                return True, [{'name': 'test-container',
+                               'bytes': 200000,
+                               'count': 1000},
+                              {'name': 'test-container-segments',
+                               'bytes': 300000,
+                               'count': 656}]
 
             def get_object(self, *args, **kwargs):
                 return [{'x-object-meta-length': "123",
@@ -744,7 +751,6 @@ class BackupOpt1:
         self.remove_older_than = '0'
         self.max_segment_size = '0'
         self.time_stamp = 123456789
-        self.container_segments = 'test-container-segments'
         self.container = 'test-container'
         self.workdir = '/tmp'
         self.upload = 'true'
@@ -767,17 +773,17 @@ class BackupOpt1:
             'tar_metadata_test-hostname_test-backup-name_1234569_2',
             'tar_metadata_test-hostname_test-backup-name_1234568_1',
             'tar_metadata_test-hostname_test-backup-name_1234567_0']
-        self.remote_obj_list = [
-            {'name': 'test-hostname_test-backup-name_1234567_0',
-                'last_modified': 'testdate'},
-            {'name': 'test-hostname_test-backup-name_1234567_1',
-                'last_modified': 'testdate'},
-            {'name': 'test-hostname_test-backup-name_1234567_2',
-                'last_modified': 'testdate'},
-            {'name': 'tar_metadata_test-hostname_test-backup-name_1234567_2',
-                'last_modified': 'testdate'},
-            {'name': 'test-hostname-test-backup-name-asdfa-asdfasdf',
-                'last_modified': 'testdate'}]
+        # self.remote_obj_list = [
+        #     {'name': 'test-hostname_test-backup-name_1234567_0',
+        #         'last_modified': 'testdate'},
+        #     {'name': 'test-hostname_test-backup-name_1234567_1',
+        #         'last_modified': 'testdate'},
+        #     {'name': 'test-hostname_test-backup-name_1234567_2',
+        #         'last_modified': 'testdate'},
+        #     {'name': 'tar_metadata_test-hostname_test-backup-name_1234567_2',
+        #         'last_modified': 'testdate'},
+        #     {'name': 'test-hostname-test-backup-name-asdfa-asdfasdf',
+        #         'last_modified': 'testdate'}]
         self.remote_objects = []
         self.restore_abs_path = '/tmp'
         self.containers_list = [
@@ -1016,18 +1022,7 @@ def fake_restore_fs_sort_obj(*args, **kwargs):
 class FakeSwift:
 
     def __init__(self):
-        return None
-
-    def fake_get_containers_list(self, backup_opt):
-        return backup_opt
-
-    def fake_get_containers_list1(self, backup_opt):
-        return backup_opt
-
-    def fake_get_containers_list2(self, backup_opt):
-        backup_opt.list_containers = None
-        backup_opt.list_objects = None
-        return backup_opt
+        pass
 
     def fake_show_containers(self, backup_opt):
         return True
@@ -1040,13 +1035,6 @@ class FakeSwift:
 
     def fake_check_container_existance1(self, *args, **kwargs):
         return {'main_container': False, 'container_segments': False}
-
-    def fake_get_containers_list3(self, backup_opt):
-        return backup_opt
-
-    def fake_get_containers_list4(self, backup_opt):
-        backup_opt.containers_list = []
-        return backup_opt
 
     def fake_get_container_content(self, backup_opt):
         return backup_opt
