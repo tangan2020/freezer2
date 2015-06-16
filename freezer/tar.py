@@ -141,8 +141,8 @@ def tar_incremental(
             backup_opt_dict.workdir, tar_meta)
         tar_meta_abs = "{0}/{1}".format(backup_opt_dict.workdir, tar_meta)
         try:
-            object_to_file(
-                backup_opt_dict, tar_meta_abs)
+            object_to_file(backup_opt_dict.client_manager,
+                           backup_opt_dict.container, tar_meta_abs)
         except Exception:
             logging.warning(
                 '[*] Tar metadata {0} not found. Executing level 0 backup\
