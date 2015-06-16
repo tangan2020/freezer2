@@ -94,7 +94,7 @@ def freezer_main(args={}):
         except Exception as priority_error:
             logging.warning('[*] Priority: {0}'.format(priority_error))
 
-    # Alternative aruments provision useful to run Freezer without
+    # Alternative arguments provision useful to run Freezer without
     # command line e.g. functional testing
     if args:
         backup_args.__dict__.update(args)
@@ -128,8 +128,25 @@ def freezer_main(args={}):
     backup_args.__dict__['storage'] = SwiftStorage(backup_args.client_manager,
                                                    backup_args.container)
 
+    if backup_args.pre_exec:
+        try:
+            pre_freezer_job = job.PreExecJob(backup_args)
+            pre_freezer_job.execute()
+        except Exception as err:
+            if not (backup_args.force_action):
+                fail(1, err, do_log=False)
+
     freezer_job = job.create_job(backup_args)
-    freezer_job.execute()
+    main_action = False
+    try:
+        main_action = freezer_job.execute()
+    except Exception as err:
+        if not backup_args.post_exec or not (backup_args.force_post):
+            fail(1, err, do_log=False)
+    if backup_args.post_exec:
+        if main_action or backup_args.force_post:
+            post_freezer_job = job.PostExecJob(backup_args)
+            post_freezer_job.execute()
 
     return backup_args
 
