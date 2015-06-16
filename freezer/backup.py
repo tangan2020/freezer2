@@ -27,9 +27,8 @@ from os.path import expanduser
 import time
 
 from freezer.lvm import lvm_snap, lvm_snap_remove, get_lvm_info
-from freezer.osclients import ClientManager
 from freezer.tar import tar_backup, gen_tar_command
-from freezer.swift import add_object, manifest_upload
+from freezer.swift import add_object
 from freezer.utils import gen_manifest_meta, add_host_name_ts_level
 from freezer.vss import vss_create_shadow_copy
 from freezer.vss import vss_delete_shadow_copy
@@ -176,7 +175,6 @@ def backup_nova(backup_dict, time_stamp):
     headers = {"x-object-meta-name": instance._info['name'],
                "x-object-meta-tenant_id": instance._info['tenant_id']}
     swift.add_stream(backup_dict.client_manager,
-                     backup_dict.container_segments,
                      backup_dict.container, stream, package, headers)
     logging.info("[*] Deleting temporary image")
     glance.images.delete(image)
@@ -209,7 +207,6 @@ def backup_cinder(backup_dict, time_stamp):
     logging.info("[*] Uploading image to swift")
     headers = {}
     swift.add_stream(backup_dict.client_manager,
-                     backup_dict.container_segments,
                      backup_dict.container, stream, package, headers=headers)
     logging.info("[*] Deleting temporary snapshot")
     client_manager.clean_snapshot(snapshot)
@@ -305,7 +302,6 @@ def backup_mode_fs(backup_opt_dict, time_stamp, manifest_meta_dict):
             tar_meta_prev) = gen_manifest_meta(
                 backup_opt_dict, manifest_meta_dict, meta_data_backup_file)
 
-        manifest_file = u''
         meta_data_abs_path = os.path.join(backup_opt_dict.workdir,
                                           tar_meta_prev)
 
@@ -313,14 +309,7 @@ def backup_mode_fs(backup_opt_dict, time_stamp, manifest_meta_dict):
         if backup_opt_dict.upload:
             # Request a new auth client in case the current token
             # is expired before uploading tar meta data or the swift manifest
-            backup_opt_dict.client_manger = ClientManager(
-                backup_opt_dict.options,
-                backup_opt_dict.insecure,
-                backup_opt_dict.download_limit,
-                backup_opt_dict.upload_limit,
-                backup_opt_dict.os_auth_ver,
-                backup_opt_dict.dry_run
-            )
+            backup_opt_dict.client_manger.get_swift()
 
             if not backup_opt_dict.no_incremental:
                 # Upload tar incremental meta data file and remove it
@@ -334,9 +323,8 @@ def backup_mode_fs(backup_opt_dict, time_stamp, manifest_meta_dict):
                 logging.info('[*] Removing tar meta data file: {0}'.format(
                     meta_data_abs_path))
                 os.remove(meta_data_abs_path)
-            # Upload manifest to swift
-            manifest_upload(
-                manifest_file, backup_opt_dict, file_name, manifest_meta_dict)
+            backup_opt_dict.storage.upload_manifest(file_name,
+                                                    manifest_meta_dict)
 
     finally:
         if is_windows():

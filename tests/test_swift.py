@@ -22,10 +22,10 @@ Hudson (tjh@cryptsoft.com).
 """
 
 from commons import *
+from freezer.storages.swiftstorage import SwiftStorage
 from freezer.swift import (create_containers, show_containers,
     show_objects, remove_obj_older_than, get_container_content,
-    check_container_existance,
-    manifest_upload, add_object, get_containers_list,
+    check_container_existence, add_object,
     object_to_file, object_to_stream, _remove_object, remove_object)
 import os
 import logging
@@ -58,10 +58,7 @@ class TestSwift:
         monkeypatch.setattr(logging, 'error', fakelogging.error)
 
         backup_opt.__dict__['list_containers'] = True
-        assert show_containers(backup_opt) is True
-
-        backup_opt.__dict__['list_containers'] = False
-        assert show_containers(backup_opt) is False
+        show_containers(backup_opt.containers_list)
 
     def test_show_objects(self, monkeypatch):
 
@@ -81,7 +78,6 @@ class TestSwift:
 
         backup_opt.__dict__['list_objects'] = False
         assert show_objects(backup_opt) is False
-
 
     def test__remove_object(self, monkeypatch):
         backup_opt = BackupOpt1()
@@ -106,7 +102,6 @@ class TestSwift:
         fakeswclient.num_try = 60
         pytest.raises(Exception, _remove_object, fakeclient, 'container', 'obj_name')
 
-
     def test_remove_object(self, monkeypatch):
         backup_opt = BackupOpt1()
         fakelogging = FakeLogging()
@@ -123,7 +118,6 @@ class TestSwift:
         monkeypatch.setattr(time, 'sleep', faketime.sleep)
 
         assert remove_object(fakeswclient, 'freezer_segments', 'has_segments') is None
-
 
     def test_remove_obj_older_than(self, monkeypatch):
 
@@ -174,13 +168,10 @@ class TestSwift:
         monkeypatch.setattr(logging, 'exception', fakelogging.exception)
         monkeypatch.setattr(logging, 'error', fakelogging.error)
 
-        assert get_container_content(backup_opt) is not False
-        assert get_container_content(backup_opt) is not None
-
-        backup_opt = BackupOpt1()
-        backup_opt.container = False
-        pytest.raises(Exception, get_container_content, backup_opt)
-
+        assert get_container_content(backup_opt.client_manager,
+                                     backup_opt.container) is not False
+        assert get_container_content(backup_opt.client_manager,
+                                     backup_opt.container) is not None
 
     def test_check_container_existance(self, monkeypatch):
 
@@ -192,16 +183,13 @@ class TestSwift:
         monkeypatch.setattr(logging, 'exception', fakelogging.exception)
         monkeypatch.setattr(logging, 'error', fakelogging.error)
 
-        assert type(check_container_existance(backup_opt)) is dict
-
-        backup_opt = BackupOpt1()
-        backup_opt.container_segments = None
-        pytest.raises(Exception, check_container_existance, backup_opt)
+        assert type(check_container_existence(backup_opt.client_manager,
+                                              backup_opt.container)) is dict
 
         backup_opt = BackupOpt1()
         backup_opt.container = 'test-abcd'
-        backup_opt.container_segments = 'test-abcd-segments'
-        assert type(check_container_existance(backup_opt)) is dict
+        assert type(check_container_existence(backup_opt.client_manager,
+                                              backup_opt.container)) is dict
 
     def test_manifest_upload(self, monkeypatch):
 
@@ -213,17 +201,15 @@ class TestSwift:
         monkeypatch.setattr(logging, 'exception', fakelogging.exception)
         monkeypatch.setattr(logging, 'error', fakelogging.error)
 
-        manifest_file = 'test-manifest-file'
         file_prefix = '000000'
         manifest_meta_dict = {'x-object-manifest': 'test-x-object'}
+        storage = SwiftStorage(backup_opt.client_manager, backup_opt.container)
 
-        assert manifest_upload(
-            manifest_file, backup_opt,
-            file_prefix, manifest_meta_dict) is None
+        assert storage.upload_manifest(file_prefix, manifest_meta_dict) is None
 
         manifest_meta_dict = {}
         pytest.raises(
-            Exception, manifest_upload, manifest_file, backup_opt,
+            Exception, storage.upload_manifest,
             file_prefix, manifest_meta_dict)
 
     def test_add_object(self, monkeypatch):
@@ -248,19 +234,6 @@ class TestSwift:
 
         pytest.raises(SystemExit, add_object, backup_opt, backup_queue,
                       absolute_file_path, time_stamp)
-
-    def test_get_containers_list(self, monkeypatch):
-
-        backup_opt = BackupOpt1()
-        fakelogging = FakeLogging()
-
-        monkeypatch.setattr(logging, 'critical', fakelogging.critical)
-        monkeypatch.setattr(logging, 'warning', fakelogging.warning)
-        monkeypatch.setattr(logging, 'exception', fakelogging.exception)
-        monkeypatch.setattr(logging, 'error', fakelogging.error)
-
-        assert isinstance(get_containers_list(backup_opt), BackupOpt1) is True
-
 
     def test_object_to_file(self, monkeypatch):
 

@@ -20,14 +20,14 @@ Hudson (tjh@cryptsoft.com).
 
 Freezer functions to interact with OpenStack Swift client and server
 """
+from freezer.storages.swiftstorage import SwiftStorage
 
 from freezer.utils import (
     validate_all_args, get_match_backup,
-    sort_backup_list, DateTime)
+    sort_backup_list, DateTime, segments_name)
 import os
 import json
 import re
-from copy import deepcopy
 import time
 import logging
 import sys
@@ -51,24 +51,21 @@ def create_containers(backup_opt):
     sw_connector.put_container(backup_opt.container)
 
     # Create segments container
+    container_segments = segments_name(backup_opt.container)
     logging.warning(
-        "[*] Creating container segments: {0}".format(
-            backup_opt.container_segments))
-    sw_connector.put_container(backup_opt.container_segments)
+        "[*] Creating container segments: {0}".format(container_segments))
+    sw_connector.put_container(container_segments)
 
     return True
 
 
-def show_containers(backup_opt_dict):
+def show_containers(containers_list):
     """
     Print remote containers in sorted order
     """
 
-    if not backup_opt_dict.list_containers:
-        return False
-
     ordered_container = {}
-    for container in backup_opt_dict.containers_list:
+    for container in containers_list:
         ordered_container['container_name'] = container['name']
         size = '{0}'.format((int(container['bytes']) / 1024) / 1024)
         if size == '0':
@@ -78,7 +75,6 @@ def show_containers(backup_opt_dict):
         print json.dumps(
             ordered_container, indent=4,
             separators=(',', ': '), sort_keys=True)
-    return True
 
 
 def show_objects(backup_opt_dict):
@@ -215,103 +211,61 @@ def remove_obj_older_than(backup_opt_dict):
                             incremental_dep_flag = False
 
 
-def get_container_content(backup_opt_dict):
+def get_container_content(client_manager, container):
     """
     Download the list of object of the provided container
     and print them out as container meta-data and container object list
     """
 
-    if not backup_opt_dict.container:
-        raise Exception('please provide a valid container name')
-
-    sw_connector = backup_opt_dict.client_manager.get_swift()
+    sw_connector = client_manager.get_swift()
     try:
-        backup_opt_dict.remote_obj_list = \
-            sw_connector.get_container(backup_opt_dict.container)[1]
-        return backup_opt_dict
+        return sw_connector.get_container(container)[1]
     except Exception as error:
         raise Exception('[*] Error: get_object_list: {0}'.format(error))
 
 
-def check_container_existance(backup_opt_dict):
+def check_container_existence(client_manager, container):
     """
     Check if the provided container is already available on Swift.
     The verification is done by exact matching between the provided container
     name and the whole list of container available for the swift account.
     """
 
-    required_list = [
-        backup_opt_dict.container_segments,
-        backup_opt_dict.container]
+    logging.info("[*] Retrieving container {0}".format(container))
+    sw_connector = client_manager.get_swift()
+    containers_list = [c['name'] for c in sw_connector.get_account()[1]]
+    container_segments = segments_name(container)
 
-    if not validate_all_args(required_list):
-        raise Exception('please provide the following arg: --container')
+    has_container = container in containers_list
 
-    logging.info(
-        "[*] Retrieving container {0}".format(backup_opt_dict.container))
-    sw_connector = backup_opt_dict.client_manager.get_swift()
-    containers_list = sw_connector.get_account()[1]
-
-    match_container = [
-        container_object['name'] for container_object in containers_list
-        if container_object['name'] == backup_opt_dict.container]
-    match_container_seg = [
-        container_object['name'] for container_object in containers_list
-        if container_object['name'] == backup_opt_dict.container_segments]
-
-    # Initialize container dict
-    containers = {'main_container': False, 'container_segments': False}
-
-    if not match_container:
+    if has_container:
+        logging.info("[*] Container {0} found!".format(container))
+    else:
         logging.warning("[*] No such container {0} available... ".format(
-            backup_opt_dict.container))
-    else:
-        logging.info(
-            "[*] Container {0} found!".format(backup_opt_dict.container))
-        containers['main_container'] = True
+            container))
 
-    if not match_container_seg:
-        logging.warning(
-            "[*] No segments container {0} available...".format(
-                backup_opt_dict.container_segments))
-    else:
+    has_segments = container_segments in containers_list
+
+    if has_segments:
         logging.info("[*] Container Segments {0} found!".format(
-            backup_opt_dict.container_segments))
-        containers['container_segments'] = True
+            container_segments))
+    else:
+        logging.warning("[*] No segments container {0} available...".format(
+            container_segments))
 
-    return containers
-
-
-def manifest_upload(
-        manifest_file, backup_opt_dict, file_prefix, manifest_meta_dict):
-    """
-    Upload Manifest to manage segments in Swift
-    """
-
-    if not manifest_meta_dict:
-        raise Exception('Manifest Meta dictionary not available')
-
-    sw_connector = backup_opt_dict.client_manager.get_swift()
-    tmp_manifest_meta = dict()
-    for key, value in manifest_meta_dict.items():
-        if key.startswith('x-object-meta'):
-            tmp_manifest_meta[key] = value
-    manifest_meta_dict = deepcopy(tmp_manifest_meta)
-    header = manifest_meta_dict
-    manifest_meta_dict['x-object-manifest'] = u'{0}/{1}'.format(
-        backup_opt_dict.container_segments.strip(), file_prefix.strip())
-    logging.info('[*] Uploading Swift Manifest: {0}'.format(header))
-    sw_connector.put_object(
-        backup_opt_dict.container, file_prefix, manifest_file, headers=header)
-    logging.info('[*] Manifest successfully uploaded!')
+    return {'main_container': has_container,
+            'container_segments': has_segments}
 
 
-def add_stream(client_manager, container_segments, container, stream,
+def add_stream(client_manager, container, stream,
                package_name, headers=None):
     i = 0
+    container_segments = segments_name(container)
+    swift_storage = SwiftStorage(client_manager, container)
+
     for el in stream:
-        add_chunk(client_manager, container_segments,
-                  "{0}/{1}".format(package_name, "%08d" % i), el)
+        swift_storage.upload_chunk("{0}/{1}".format(package_name, "%08d" % i),
+                                   el)
         i += 1
     if not headers:
         headers = {}
@@ -321,37 +275,6 @@ def add_stream(client_manager, container_segments, container, stream,
 
     swift = client_manager.get_swift()
     swift.put_object(container, package_name, "", headers=headers)
-
-
-def add_chunk(client_manager, container_segments, package_name, content):
-    # If for some reason the swift client object is not available anymore
-    # an exception is generated and a new client object is initialized/
-    # If the exception happens for 10 consecutive times for a total of
-    # 1 hour, then the program will exit with an Exception.
-    count = 0
-    while True:
-        try:
-            logging.info(
-                '[*] Uploading file chunk index: {0}'.format(
-                    package_name))
-            client_manager.get_swift().put_object(
-                container_segments,
-                package_name, content,
-                content_type='application/octet-stream',
-                content_length=len(content))
-            logging.info('[*] Data successfully uploaded!')
-            print '[*] Data successfully uploaded!'
-            break
-        except Exception as error:
-            logging.info('[*] Retrying to upload file chunk index: {0}'.format(
-                package_name))
-            time.sleep(60)
-            client_manager.create_swift()
-            count += 1
-            if count == 10:
-                logging.critical('[*] Error: add_object: {0}'
-                                 .format(error))
-                sys.exit(1)
 
 
 def add_object(
@@ -373,6 +296,9 @@ def add_object(
         logging.exception(err_msg)
         sys.exit(1)
 
+    swift_storage = SwiftStorage(backup_opt_dict.client_manager,
+                                 backup_opt_dict.container)
+
     while True:
         package_name = absolute_file_path.split('/')[-1]
         file_chunk_index, file_chunk = backup_queue.get().popitem()
@@ -381,22 +307,7 @@ def add_object(
         package_name = u'{0}/{1}/{2}/{3}'.format(
             package_name, time_stamp,
             backup_opt_dict.max_segment_size, file_chunk_index)
-        add_chunk(backup_opt_dict.client_manager,
-                  backup_opt_dict.container_segments,
-                  package_name, file_chunk)
-
-
-def get_containers_list(backup_opt_dict):
-    """
-    Get a list and information of all the available containers
-    """
-
-    try:
-        sw_connector = backup_opt_dict.client_manager.get_swift()
-        backup_opt_dict.containers_list = sw_connector.get_account()[1]
-        return backup_opt_dict
-    except Exception as error:
-        raise Exception('Get containers list error: {0}'.format(error))
+        swift_storage.upload_chunk(package_name, file_chunk)
 
 
 def object_to_file(backup_opt_dict, file_name_abs_path):

@@ -1,4 +1,4 @@
-'''
+"""
 Copyright 2014 Hewlett-Packard
 
 Licensed under the Apache License, Version 2.0 (the "License");
@@ -19,7 +19,7 @@ Hudson (tjh@cryptsoft.com).
 ========================================================================
 
 Freezer general utils functions
-'''
+"""
 
 import logging
 import os
@@ -137,7 +137,7 @@ def gen_manifest_meta(
         # in Swift, matching with hostname and backup name
         # the last existing file can be extracted from the timestamp
         manifest_meta_dict['x-object-meta-container-segments'] = \
-            backup_opt_dict.container_segments
+            segments_name(backup_opt_dict.container)
 
         # Set the restart_always_level value to n days. According
         # to the following option, when the always_level is set
@@ -653,6 +653,12 @@ def date_to_timestamp(date):
     opt_backup_date = datetime.datetime.strptime(date, fmt)
     return int(time.mktime(opt_backup_date.timetuple()))
 
+def segments_name(container):
+    """
+    Create a new namespace attribute for container_segments
+    :param container: name of swift container
+    """
+    return u'{0}_segments'.format(container)
 
 class Bunch:
     def __init__(self, **kwds):
