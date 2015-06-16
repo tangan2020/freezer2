@@ -23,6 +23,7 @@ from freezer import swift
 from freezer import utils
 from freezer import backup
 from freezer import restore
+from freezer import script
 from freezer.osclients import ClientManager
 
 import logging
@@ -165,6 +166,34 @@ class AdminJob(Job):
         swift.remove_obj_older_than(self.conf)
 
 
+class PreExecJob(Job):
+    @Job.executemethod
+    def execute(self):
+        logging.info('[*] Pre exec job....')
+        if self.conf.pre_exec is not None:
+            logging.info('[*] Executing Pre exec job....')
+            script.execute(self.conf.pre_exec)
+        else:
+            logging.warning(
+                '[*] No pre-exec info info options were set. Exiting.')
+            return False
+        return True
+
+
+class PostExecJob(Job):
+    @Job.executemethod
+    def execute(self):
+        logging.info('[*] Post exec job....')
+        if self.conf.post_exec is not None:
+            logging.info('[*] Executing Post exec job....')
+            script.execute(self.conf.post_exec)
+        else:
+            logging.warning(
+                '[*] No post-exec info info options were set. Exiting.')
+            return False
+        return True
+
+
 def create_job(conf):
     if conf.action == 'backup':
         return BackupJob(conf)
@@ -174,4 +203,8 @@ def create_job(conf):
         return InfoJob(conf)
     if conf.action == 'admin':
         return AdminJob(conf)
+    if conf.action == 'pre_exec':
+        return PreExecJob(conf)
+    if conf.action == 'post_exec':
+        return PostExecJob(conf)
     raise Exception('Action "{0}" not supported'.format(conf.action))
