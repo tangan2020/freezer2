@@ -64,7 +64,8 @@ DEFAULT_PARAMS = {
     'restore_abs_path': False, 'log_file': None,
     'upload': True, 'mode': 'fs', 'action': 'backup',
     'vssadmin': True, 'shadow': '', 'shadow_path': '',
-    'windows_volume': ''
+    'windows_volume': '', 'pre_exec': None,
+    'force_action': False, 'post_exec': None, 'force_post': False
 }
 
 
@@ -132,7 +133,8 @@ def backup_arguments(args_dict={}):
         help=(
             "Set the action to be taken. backup and restore are"
             " self explanatory, info is used to retrieve info from the"
-            " storage media, while admin is used to delete old backups"
+            " storage media, pre_exec is used to execute a script before"
+            " Freezer, while admin is used to delete old backups"
             " and other admin actions. Default backup."),
         dest='action', default='backup')
     arg_parser.add_argument(
@@ -313,7 +315,7 @@ def backup_arguments(args_dict={}):
         Restore Default False.''', dest='restore_from_host', default=False)
     arg_parser.add_argument(
         '--restore-from-date', action='store',
-        help='''Set the absolute path where you want your data restored.
+        help='''Set the absolute path where you want your force_postdata restored.
         Please provide datetime in format "YYYY-MM-DDThh:mm:ss"
         i.e. "1979-10-03T23:23:23". Make sure the "T" is between date and time
         Default False.''', dest='restore_from_date', default=False)
@@ -390,6 +392,22 @@ def backup_arguments(args_dict={}):
         help='''Create a backup using a snapshot on windows
         using vssadmin. Options are: True and False, default is True''',
         dest='vssadmin', default=True)
+    arg_parser.add_argument(
+        '--pre-exec', action='store',
+        help='Pre Freezer execution script',
+        dest='pre_exec', default=None)
+    arg_parser.add_argument(
+        '--force-action', action='store',
+        help='Force execution of action when pre exection failed',
+        dest='force_action', default=False)
+    arg_parser.add_argument(
+        '--post-exec', action='store',
+        help='Post Freezer execution script',
+        dest='post_exec', default=None)
+    arg_parser.add_argument(
+        '--force-post', action='store',
+        help='Force execution of post script execution when action failed',
+        dest='force_post', default=False)
 
     arg_parser.set_defaults(**defaults)
     backup_args = arg_parser.parse_args()
