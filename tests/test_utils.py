@@ -12,7 +12,6 @@ from freezer.utils import (
 from freezer import utils
 import pytest
 import datetime
-import time
 from commons import *
 
 
@@ -136,7 +135,7 @@ class TestUtils:
         assert len(backup_opt.remote_abs_oldest) == 0
 
         backup_opt = BackupOpt1()
-        backup_opt.__dict__['remote_match_backup'] = backup_opt.remote_obj_list
+        # backup_opt.__dict__['remote_match_backup'] = backup_opt.remote_obj_list
         backup_opt = get_abs_oldest_backup(backup_opt)
         assert len(backup_opt.remote_abs_oldest) > 0
 
