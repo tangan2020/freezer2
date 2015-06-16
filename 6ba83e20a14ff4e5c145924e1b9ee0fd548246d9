@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fa32b979_021d9bbc",
+        "filename": "freezer_api/etc/freezer-api.conf",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 14509
+      },
+      "writtenOn": "2015-06-16T15:06:25Z",
+      "side": 1,
+      "message": "Change to FREEZER_PWD like in the README.md",
+      "revId": "6ba83e20a14ff4e5c145924e1b9ee0fd548246d9",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
