@@ -21,15 +21,20 @@ Hudson (tjh@cryptsoft.com).
 
 """
 
-from commons import fake_create_job
+from commons import fake_create_job, fake_create_job1, fake_create_job2
 from commons import FakeSys
 from commons import BackupOpt1
+from commons import FakeSwift
+from commons import FakeSwiftClient, FakeSwiftClient1
 
 from freezer.main import freezer_main
-from freezer import job
-
+from freezer import job, swift
+import swiftclient
+from mock import patch, Mock
 import pytest
 import sys
+
+from __builtin__ import True
 
 
 def test_freezer_main(monkeypatch):
@@ -42,3 +47,4 @@ def test_freezer_main(monkeypatch):
     monkeypatch.setattr(job, 'create_job', fake_create_job)
     monkeypatch.setattr(sys, 'argv', FakeSys.fake_sys_argv())
     assert freezer_main() is not None
+
