@@ -23,15 +23,17 @@ Hudson (tjh@cryptsoft.com).
 
 from commons import *
 from freezer import (
-    swift, restore, utils, backup)
-
-from freezer.job import Job, InfoJob, AdminJob, BackupJob, RestoreJob, create_job
+    swift, restore, utils, backup, pre_post_exec)
+from freezer.job import (
+    Job, InfoJob, AdminJob, BackupJob, RestoreJob, PreExecJob, PostExecJob, create_job)
 import logging
-
+from mock import patch, Mock
 import pytest
+import unittest
 
 
 class TestJob:
+        
 
     def do_monkeypatch(self, monkeypatch):
         fakelogging = FakeLogging()
@@ -118,7 +120,7 @@ class TestBackupJob(TestJob):
         assert job.execute() is None
 
     def test_execute_backup_mysql(self, monkeypatch):
-        self.do_monkeypatch(monkeypatch)
+        self. do_monkeypatch(monkeypatch)
         monkeypatch.setattr(utils, 'set_backup_level', self.fakeutils.fake_set_backup_level)
         monkeypatch.setattr(swift, 'get_container_content', self.fakeswift.fake_get_container_content)
         monkeypatch.setattr(backup, 'backup_mode_mysql', self.fakebackup.fake_backup_mode_mysql)
@@ -172,6 +174,85 @@ class TestAdminJob(TestJob):
         assert job.execute() is None
 
 
+class TestExecJob(TestJob):
+
+    def setUp(self):
+        #init mock_popen
+        self.popen=patch('freezer.script.subprocess.Popen')
+        self.mock_popen=self.popen.start()
+        self.mock_popen.return_value = Mock()
+        self.mock_popen.return_value.communicate = Mock()
+        self.mock_popen.return_value.communicate.return_value = ['some stderr']
+        
+
+    def tearDown(self):
+        self.popen.stop()
+
+
+class TestPreExecJob(TestExecJob):
+
+    def test_execute_nothing_to_do(self, monkeypatch):
+        self.do_monkeypatch(monkeypatch)
+        backup_opt = BackupOpt1()
+        job = PreExecJob(backup_opt)
+        assert job.execute() is False
+
+
+    def test_execute_script(self, monkeypatch):
+        self.setUp()
+        self.do_monkeypatch(monkeypatch)
+        self.mock_popen.return_value.returncode = 0
+        backup_opt = BackupOpt1()
+        backup_opt.pre_exec='echo test'
+        job = PreExecJob(backup_opt)  
+        assert job.execute() is True
+        self.tearDown()
+
+
+    def test_execute_raise(self, monkeypatch):
+        self.setUp()
+        self.do_monkeypatch(monkeypatch)
+        popen=patch('freezer.script.subprocess.Popen')
+        self.mock_popen.return_value.returncode = 1
+        backup_opt = BackupOpt1()
+        backup_opt.pre_exec='echo test'
+        job = PreExecJob(backup_opt)
+        pytest.raises(Exception, job.execute)
+        self.tearDown()
+
+
+class TestPostExecJob(TestExecJob):
+
+    def test_execute_nothing_to_do(self, monkeypatch):
+        self.do_monkeypatch(monkeypatch)
+        backup_opt = BackupOpt1()
+        job = PostExecJob(backup_opt)
+        assert job.execute() is False
+
+
+    def test_execute_script(self, monkeypatch):
+        self.setUp()
+        self.do_monkeypatch(monkeypatch)
+        self.mock_popen.return_value.returncode = 0
+        backup_opt = BackupOpt1()
+        backup_opt.post_exec='echo test'
+        job = PostExecJob(backup_opt)  
+        assert job.execute() is True
+        self.tearDown()
+
+
+    def test_execute_raise(self, monkeypatch):
+        self.setUp()
+        self.do_monkeypatch(monkeypatch)
+        popen=patch('freezer.script.subprocess.Popen')
+        self.mock_popen.return_value.returncode = 1
+        backup_opt = BackupOpt1()
+        backup_opt.post_exec='echo test'
+        job = PostExecJob(backup_opt)
+        pytest.raises(Exception, job.execute)
+        self.tearDown()
+
+
 def test_create_job():
     backup_opt = BackupOpt1()
     backup_opt.action = None
@@ -193,3 +274,10 @@ def test_create_job():
     job = create_job(backup_opt)
     assert isinstance(job, AdminJob)
 
+    backup_opt.action = 'pre_exec'
+    job = create_job(backup_opt)
+    assert isinstance(job, PreExecJob)
+    
+    backup_opt.action = 'post_exec'
+    job = create_job(backup_opt)
+    assert isinstance(job, PostExecJob)
