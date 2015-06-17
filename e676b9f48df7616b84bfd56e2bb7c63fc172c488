@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fa32b979_3aed2ab7",
+        "filename": "freezer/apiclient/client.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 2039
+      },
+      "writtenOn": "2015-06-17T17:43:53Z",
+      "side": 1,
+      "message": "self.endpoint can get hidden with the if statement",
+      "revId": "e676b9f48df7616b84bfd56e2bb7c63fc172c488",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
