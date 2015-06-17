@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fa32b979_772756ca",
+        "filename": "freezer/arguments.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 11151
+      },
+      "writtenOn": "2015-06-17T14:42:40Z",
+      "side": 1,
+      "message": "This is now a Constant. it should be DEFAULT_PARAMS and placed before functions/classes definitions",
+      "revId": "6016e8160ea61da422ada358f274f818d1c15e73",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa32b979_f7836654",
+        "filename": "freezer/arguments.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 494,
+      "author": {
+        "id": 11151
+      },
+      "writtenOn": "2015-06-17T14:42:40Z",
+      "side": 1,
+      "message": "This naming convention is going to clash with the rsync - tar backup type being implemented on:\n\n- https://review.openstack.org/#/c/159804/27/freezer/arguments.py\n\nThe current naming convention for this is \u0027mode\u0027. We could refactor and use backup_mode, if this would be the case, on an independend refactor commit.",
+      "revId": "6016e8160ea61da422ada358f274f818d1c15e73",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa32b979_62e23231",
+        "filename": "freezer/backup.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 11151
+      },
+      "writtenOn": "2015-06-17T14:42:40Z",
+      "side": 1,
+      "message": "where is instantiated the backup object?",
+      "revId": "6016e8160ea61da422ada358f274f818d1c15e73",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa32b979_579a526f",
+        "filename": "freezer/backup.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 11151
+      },
+      "writtenOn": "2015-06-17T14:42:40Z",
+      "side": 1,
+      "message": "backup_type clash with:\n\n- https://review.openstack.org/#/c/159804/27/freezer/arguments.py",
+      "revId": "6016e8160ea61da422ada358f274f818d1c15e73",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa32b979_027b26f6",
+        "filename": "freezer/job.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 11151
+      },
+      "writtenOn": "2015-06-17T14:42:40Z",
+      "side": 1,
+      "message": "This may clash with:\n\n- https://review.openstack.org/#/c/159804/27/freezer/arguments.py",
+      "revId": "6016e8160ea61da422ada358f274f818d1c15e73",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa32b979_229c2a0e",
+        "filename": "freezer/restore.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 11151
+      },
+      "writtenOn": "2015-06-17T14:42:40Z",
+      "side": 1,
+      "message": "lambda is deprecated, please refactor using list comprehention",
+      "revId": "6016e8160ea61da422ada358f274f818d1c15e73",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
