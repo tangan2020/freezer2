@@ -59,11 +59,11 @@ class Restore(tables.Action):
         return True
 
 
-class DeleteConfig(tables.DeleteAction):
+class DeleteJob(tables.DeleteAction):
     name = "delete"
     classes = ("btn-danger",)
     icon = "remove"
-    help_text = _("Delete configurations are not recoverable.")
+    help_text = _("Delete jobs is not recoverable.")
 
     @staticmethod
     def action_present(count):
@@ -82,64 +82,64 @@ class DeleteConfig(tables.DeleteAction):
         )
 
     def delete(self, request, obj_id):
-        return freezer_api.configuration_delete(request, obj_id)
+        return freezer_api.job_delete(request, obj_id)
 
 
-class CloneConfig(tables.Action):
+class CloneJob(tables.Action):
     name = "clone"
     verbose_name = _("Clone")
     # classes = ("ajax-modal",)
-    help_text = _("Clone and edit a configuration file")
+    help_text = _("Clone and edit a job file")
 
     def single(self, table, request, obj_id):
-        freezer_api.configuration_clone(request, obj_id)
-        return shortcuts.redirect('horizon:freezer_ui:configurations:index')
+        freezer_api.job_clone(request, obj_id)
+        return shortcuts.redirect('horizon:freezer_ui:jobs:index')
 
 
-class EditConfig(tables.LinkAction):
+class EditJob(tables.LinkAction):
     name = "edit"
     verbose_name = _("Edit")
     classes = ("ajax-modal",)
 
     def get_link_url(self, datum=None):
-        return reverse("horizon:freezer_ui:configurations:configure",
-                       kwargs={'name': datum.config_id})
+        return reverse("horizon:freezer_ui:jobs:configure",
+                       kwargs={'backup_name': datum.job_id})
 
 
 def get_backup_configs_link(backup_config):
-    return reverse('horizon:freezer_ui:configurations:index',
-                   kwargs={'config_id': backup_config.config_id})
+    return reverse('horizon:freezer_ui:jobs:index',
+                   kwargs={'job_id': backup_config.job_id})
 
 
-class CreateConfig(tables.LinkAction):
+class CreateJob(tables.LinkAction):
     name = "create"
-    verbose_name = _("Create Configuration")
-    url = "horizon:freezer_ui:configurations:create"
+    verbose_name = _("Create Job")
+    url = "horizon:freezer_ui:jobs:create"
     classes = ("ajax-modal",)
     icon = "plus"
 
 
-class BackupConfigsTable(tables.DataTable):
-    name = tables.Column("name", link=get_backup_configs_link,
-                         verbose_name=_("Configuration Name"))
+class JobsTable(tables.DataTable):
+    backup_name = tables.Column("backup_name", link=get_backup_configs_link,
+                                verbose_name=_("Job Name"))
 
     def get_object_id(self, backup_config):
         return backup_config.id
 
     class Meta(object):
-        name = "backup_configuration"
-        verbose_name = _("Backup Configurations")
-        table_actions = (CreateConfig,)
+        name = "jobs"
+        verbose_name = _("Jobs")
+        table_actions = (CreateJob,)
         footer = False
         multi_select = False
-        row_actions = (EditConfig,
-                       CloneConfig,
-                       DeleteConfig, )
+        row_actions = (EditJob,
+                       CloneJob,
+                       DeleteJob, )
 
 
 class ObjectFilterAction(tables.FilterAction):
     def allowed(self, request, datum):
-        return bool(self.table.kwargs['config_id'])
+        return bool(self.table.kwargs['job_id'])
 
 
 class InstancesTable(tables.DataTable):
