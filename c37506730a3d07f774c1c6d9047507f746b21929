@@ -1,0 +1,208 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fa32b979_edada3e9",
+        "filename": "freezer_api/freezer_api/cmd/db_init.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 11151
+      },
+      "writtenOn": "2015-06-18T12:51:34Z",
+      "side": 1,
+      "message": "Invalid constant name",
+      "revId": "c37506730a3d07f774c1c6d9047507f746b21929",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa32b979_6d6433b8",
+        "filename": "freezer_api/freezer_api/cmd/db_init.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 11151
+      },
+      "writtenOn": "2015-06-18T12:51:34Z",
+      "side": 1,
+      "message": "Redefining name \u0027host_url\u0027 from outer scope (line 203), please use a different var name",
+      "revId": "c37506730a3d07f774c1c6d9047507f746b21929",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa32b979_cd753f64",
+        "filename": "freezer_api/freezer_api/cmd/db_init.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 11151
+      },
+      "writtenOn": "2015-06-18T12:51:34Z",
+      "side": 1,
+      "message": "Redefining name \u0027index\u0027 from outer scope (line 203) please use a different var name",
+      "revId": "c37506730a3d07f774c1c6d9047507f746b21929",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa32b979_8d6bb784",
+        "filename": "freezer_api/freezer_api/cmd/db_init.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 11151
+      },
+      "writtenOn": "2015-06-18T12:51:34Z",
+      "side": 1,
+      "message": "Redefining name \u0027mappings_data\u0027 from outer scope (line 212) please use a different var name",
+      "revId": "c37506730a3d07f774c1c6d9047507f746b21929",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa32b979_4d2fef3e",
+        "filename": "freezer_api/freezer_api/cmd/db_init.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 11151
+      },
+      "writtenOn": "2015-06-18T12:51:34Z",
+      "side": 1,
+      "message": "Redefining name \u0027mappings_data\u0027 from outer scope (line 212) please use a different var name",
+      "revId": "c37506730a3d07f774c1c6d9047507f746b21929",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa32b979_cda69fad",
+        "filename": "freezer_api/freezer_api/cmd/db_init.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 11151
+      },
+      "writtenOn": "2015-06-18T12:51:34Z",
+      "side": 1,
+      "message": "E128 continuation line under-indented for visual indent\n                   \"body contains mapping (omitted)\".format(url))",
+      "revId": "c37506730a3d07f774c1c6d9047507f746b21929",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa32b979_cd3d3fc5",
+        "filename": "freezer_api/freezer_api/cmd/db_init.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 11151
+      },
+      "writtenOn": "2015-06-18T12:51:34Z",
+      "side": 1,
+      "message": "One space after comma",
+      "revId": "c37506730a3d07f774c1c6d9047507f746b21929",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa32b979_ad455b43",
+        "filename": "freezer_api/freezer_api/cmd/db_init.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 11151
+      },
+      "writtenOn": "2015-06-18T12:51:34Z",
+      "side": 1,
+      "message": "One space after comma",
+      "revId": "c37506730a3d07f774c1c6d9047507f746b21929",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa32b979_8d6177d5",
+        "filename": "freezer_api/freezer_api/cmd/db_init.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 11151
+      },
+      "writtenOn": "2015-06-18T12:51:34Z",
+      "side": 1,
+      "message": "One space after comma",
+      "revId": "c37506730a3d07f774c1c6d9047507f746b21929",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa32b979_8d197724",
+        "filename": "freezer_api/freezer_api/cmd/db_init.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 11151
+      },
+      "writtenOn": "2015-06-18T12:51:34Z",
+      "side": 1,
+      "message": "Redefining name \u0027index\u0027 from outer scope (line 203) please use a different var name",
+      "revId": "c37506730a3d07f774c1c6d9047507f746b21929",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa32b979_ede5a308",
+        "filename": "freezer_api/freezer_api/cmd/db_init.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 11151
+      },
+      "writtenOn": "2015-06-18T12:51:34Z",
+      "side": 1,
+      "message": "Redefining name \u0027args\u0027 from outer scope",
+      "revId": "c37506730a3d07f774c1c6d9047507f746b21929",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa32b979_edccc38a",
+        "filename": "freezer_api/freezer_api/cmd/db_init.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 11151
+      },
+      "writtenOn": "2015-06-18T12:51:34Z",
+      "side": 1,
+      "message": "Can we add the specific exception?",
+      "revId": "c37506730a3d07f774c1c6d9047507f746b21929",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
