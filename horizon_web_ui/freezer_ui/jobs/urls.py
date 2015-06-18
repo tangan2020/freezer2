@@ -13,10 +13,25 @@
 from django.conf.urls import patterns
 from django.conf.urls import url
 
-from horizon_web_ui.freezer_ui.overview import views
+from horizon_web_ui.freezer_ui.jobs import views
 
 
 urlpatterns = patterns(
     '',
-    url(r'^$', views.IndexView.as_view(), name='index'),
+
+    url(r'^(?P<job_id>[^/]+)?$',
+        views.JobsView.as_view(),
+        name='index'),
+
+    url(r'^create/$',
+        views.JobWorkflowView.as_view(),
+        name='create'),
+
+    url(r'^create_action/(?P<job_id>[^/]+)?$',
+        views.ActionWorkflowView.as_view(),
+        name='create_action'),
+
+    url(r'^configure/(?P<backup_name>[^/]+)?$',
+        views.JobWorkflowView.as_view(),
+        name='configure'),
 )
