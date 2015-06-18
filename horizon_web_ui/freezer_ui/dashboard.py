@@ -15,17 +15,18 @@ from django.utils.translation import ugettext_lazy as _
 import horizon
 
 
-class Mygroup(horizon.PanelGroup):
-    slug = "mygroup"
+class FreezerDR(horizon.PanelGroup):
+    slug = "freezerdr"
     name = _("Freezer")
-    panels = ('overview', 'configurations', 'backups', 'actions')
+    # panels = ('overview', 'clients', 'jobs', 'backups', 'actions')
+    panels = ('jobs', )
 
 
 class Freezer(horizon.Dashboard):
     name = _("Backup Restore DR")
     slug = "freezer_ui"
-    panels = (Mygroup,)
-    default_panel = 'overview'
+    panels = (FreezerDR,)
+    default_panel = 'jobs'
 
 
 horizon.register(Freezer)

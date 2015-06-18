@@ -52,19 +52,19 @@ class Dict2Object(object):
 
 
 class Action(Dict2Object):
-    nested_dict = 'job'
+    nested_dict = 'job_action'
 
     @property
     def id(self):
-        return self.action_id
+        return self.job_id
 
 
-class Configuration(Dict2Object):
-    nested_dict = 'config_file'
+class Job(Dict2Object):
+    nested_dict = 'job_action'
 
     @property
     def id(self):
-        return self.config_id
+        return self.job_id
 
 
 class Backup(Dict2Object):
@@ -87,12 +87,16 @@ class Client(Dict2Object):
         return self.client_id
 
 
-class ConfigClient(object):
+class Schedule(object):
 
-    def __init__(self, name, last_backup):
-        self.id = name
-        self.name = name
-        self.last_backup = last_backup
+    def __init__(self, job_id, status, result):
+        self.id = job_id
+        self.status = status
+        self.result = result
+
+
+def create_dict_action(**kwargs):
+    return {k: v for k, v in kwargs.items() if v}
 
 
 @memoized
@@ -106,101 +110,191 @@ def _freezerclient(request):
         endpoint=settings.FREEZER_API_URL)
 
 
-def configuration_create(request, name=None, container_name=None,
-                         src_file=None, levels=None, optimize=None,
-                         compression=None, encryption_password=None,
-                         clients=[], start_datetime=None, interval=None,
-                         exclude=None, log_file=None, proxy=None,
-                         max_priority=False):
-    """Create a new configuration file """
+def job_create(request, backup_name=False, action='backup',
+               container='freezer_backups', mode='fs',
+               path_to_backup=False, optimize=False,
+               compression=False, encryption_password=False,
+               client_id=None, start_datetime=None, interval=None,
+               exclude=False, log_file=None, proxy=False,
+               max_priority=False, description=False,
+               client_os='', mysql_conf=False, sql_server_conf=False,
+               upload=True, vssadmin=False, lvm_auto_snap=False,
+               lvm_srcvol=False, lvm_snapname=False,
+               lvm_snapsize=False, lvm_dirmount=False,
+               lvm_volgroup=False, get_object=False, dst_file=False,
+               remove_older_than=False, restore_abs_path=False,
+               restore_from_host=False, restore_from_date=False,
+               insecure=False, os_auth_ver=2, dry_run=False,
+               upload_limit=-1, cinder_vol_id=False, nova_inst_id=False,
+               download_limit=-1, max_segment_size=67108864,
+               hostname=False, no_incremental=False,
+               max_level=False, always_level=False,
+               restart_always_level=False,
+               dereference_symlink=None, quiet=False, tag=None,
+               job_name=None):
+    """Create a new job file """
+    job_action = create_dict_action(backup_name=backup_name, action=action,
+                                    container=container, mode=mode,
+                                    path_to_backup=path_to_backup,
+                                    optimize=optimize, compression=compression,
+                                    encryption_password=encryption_password,
+                                    exclude=exclude,
+                                    log_file=log_file, proxy=proxy,
+                                    max_priority=max_priority, os=os,
+                                    mysql_conf=mysql_conf,
+                                    sql_server_conf=sql_server_conf,
+                                    upload=upload, vssadmin=vssadmin,
+                                    lvm_auto_snap=lvm_auto_snap,
+                                    lvm_srcvol=lvm_srcvol,
+                                    lvm_snapname=lvm_snapname,
+                                    lvm_snapsize=lvm_snapsize,
+                                    lvm_dirmount=lvm_dirmount,
+                                    lvm_volgroup=lvm_volgroup,
+                                    get_object=get_object, dst_file=dst_file,
+                                    remove_older_than=remove_older_than,
+                                    restore_abs_path=restore_abs_path,
+                                    restore_from_host=restore_from_host,
+                                    restore_from_date=restore_from_date,
+                                    insecure=insecure,
+                                    os_auth_ver=os_auth_ver,
+                                    dry_run=dry_run,
+                                    upload_limit=upload_limit,
+                                    cinder_vol_id=cinder_vol_id,
+                                    nova_inst_id=nova_inst_id,
+                                    download_limit=download_limit,
+                                    max_segment_size=max_segment_size,
+                                    hostname=hostname,
+                                    no_incremental=no_incremental,
+                                    max_level=max_level,
+                                    always_level=always_level,
+                                    restart_always_level=restart_always_level,
+                                    dereference_symlink=dereference_symlink,
+                                    quiet=quiet, tag=tag, client_os=client_os)
 
-    data = {
-        "name": name,
-        "container_name": container_name,
-        "src_file": src_file,
-        "levels": levels,
-        "optimize": optimize,
-        "compression": compression,
-        "encryption_password": encryption_password,
-        "clients": clients,
-        "start_datetime": start_datetime,
-        "interval": interval,
-        "exclude": exclude,
-        "log_file": log_file,
-        "proxy": proxy,
-        "max_priority": max_priority
+    job_schedule = create_dict_action(schedule_start_date=start_datetime,
+                                      schedule_interval=interval)
+    job = {
+        'job_action': job_action,
+        'job_schedule': job_schedule,
+        'description': description,
+        'client_id': client_id,
+        # 'job_name': job_name
     }
-    return _freezerclient(request).configs.create(data)
+    return _freezerclient(request).jobs.create(job)
 
 
-def configuration_update(request, config_id=None, name=None,
-                         src_file=None, levels=None, optimize=None,
-                         compression=None, encryption_password=None,
-                         clients=[], start_datetime=None, interval=None,
-                         exclude=None, log_file=None, proxy=None,
-                         max_priority=False, container_name=None,):
+def job_update(request, job_id=None, backup_name=False,
+               container='freezer_backups', mode='fs',
+               path_to_backup=False, optimize=False,  action='',
+               compression=False, encryption_password=False,
+               client_id=None, start_datetime=False, interval=False,
+               exclude=False, log_file=None, proxy=False,
+               max_priority=False, description=False,
+               client_os='', mysql_conf=False, sql_server_conf=False,
+               upload=True, vssadmin=False, lvm_auto_snap=False,
+               lvm_srcvol=False, lvm_snapname=False,
+               lvm_snapsize=False, lvm_dirmount=False,
+               lvm_volgroup=False, get_object=False, dst_file=False,
+               remove_older_than=False, restore_abs_path=False,
+               restore_from_host=False, restore_from_date=False,
+               insecure=False, os_auth_ver=2, dry_run=False,
+               upload_limit=-1, cinder_vol_id='', nova_inst_id='',
+               download_limit=-1, max_segment_size=67108864,
+               hostname=False, no_incremental=False,
+               max_level=False, always_level=False,
+               restart_always_level=False,
+               dereference_symlink=None, quiet=False,
+               tag=None, job_name=None):
 
     """Update a new configuration file """
-    data = {
-        "name": name,
-        "container_name": container_name,
-        "src_file": src_file,
-        "levels": levels,
-        "optimize": optimize,
-        "compression": compression,
-        "encryption_password": encryption_password,
-        "clients": clients,
-        "start_datetime": start_datetime,
-        "interval": interval,
-        "exclude": exclude,
-        "log_file": log_file,
-        "proxy": proxy,
-        "max_priority": max_priority
+    job_action = create_dict_action(backup_name=backup_name, action=action,
+                                    container=container, mode=mode,
+                                    path_to_backup=path_to_backup,
+                                    optimize=optimize, compression=compression,
+                                    encryption_password=encryption_password,
+                                    exclude=exclude,
+                                    log_file=log_file, proxy=proxy,
+                                    max_priority=max_priority, os=os,
+                                    mysql_conf=mysql_conf,
+                                    sql_server_conf=sql_server_conf,
+                                    upload=upload, vssadmin=vssadmin,
+                                    lvm_auto_snap=lvm_auto_snap,
+                                    lvm_srcvol=lvm_srcvol,
+                                    lvm_snapname=lvm_snapname,
+                                    lvm_snapsize=lvm_snapsize,
+                                    lvm_dirmount=lvm_dirmount,
+                                    lvm_volgroup=lvm_volgroup,
+                                    get_object=get_object, dst_file=dst_file,
+                                    remove_older_than=remove_older_than,
+                                    restore_abs_path=restore_abs_path,
+                                    restore_from_host=restore_from_host,
+                                    restore_from_date=restore_from_date,
+                                    insecure=insecure,
+                                    os_auth_ver=os_auth_ver,
+                                    dry_run=dry_run,
+                                    upload_limit=upload_limit,
+                                    cinder_vol_id=cinder_vol_id,
+                                    nova_inst_id=nova_inst_id,
+                                    download_limit=download_limit,
+                                    max_segment_size=max_segment_size,
+                                    hostname=hostname,
+                                    no_incremental=no_incremental,
+                                    max_level=max_level,
+                                    always_level=always_level,
+                                    restart_always_level=restart_always_level,
+                                    dereference_symlink=dereference_symlink,
+                                    quiet=quiet, tag=tag, client_os=client_os)
+
+    job_schedule = create_dict_action(schedule_start_date=start_datetime,
+                                      schedule_interval=interval)
+    job = {
+        'job_action': job_action,
+        'job_schedule': job_schedule,
+        'description': description,
+        'client_id': client_id,
+        # 'job_name': job_name
     }
-    return _freezerclient(request).configs.update(config_id, data)
+    return _freezerclient(request).jobs.update(job_id, job)
 
 
-def configuration_delete(request, obj_id):
-    return _freezerclient(request).configs.delete(obj_id)
+def job_delete(request, obj_id):
+    return _freezerclient(request).jobs.delete(obj_id)
 
 
-def configuration_clone(request, config_id):
-    config_file = _freezerclient(request).configs.get(config_id)
-    data = config_file[0]['config_file']
-    data['name'] = '{0}_clone'.format(data['name'])
-    return _freezerclient(request).configs.create(data)
+def job_clone(request, job_id):
+    job_file = _freezerclient(request).jobs.get(job_id)
+    data = job_file
+    data['job_action']['backup_name'] = \
+        '{0}_clone'.format(data['job_action']['backup_name'])
+    data.pop('job_id', None)
+    return _freezerclient(request).jobs.create(data)
 
 
-def configuration_get(request, config_id):
-    config_file = _freezerclient(request).configs.get(config_id)
-    if config_file:
-        return [Configuration(data) for data in config_file]
+def job_get(request, job_id):
+    job_file = _freezerclient(request).jobs.get(job_id)
+    if job_file:
+        job_item = [job_file]
+        job = [Job(data) for data in job_item]
+        return job
     return []
 
 
-def configuration_list(request):
-    configurations = _freezerclient(request).configs.list()
-    configurations = [Configuration(data) for data in configurations]
-    return configurations
+def job_list(request):
+    jobs = _freezerclient(request).jobs.list_all()
+    jobs = [Job(data) for data in jobs]
+    return jobs
 
 
-def clients_in_config(request, config_id):
-    configuration = configuration_get(request, config_id)
-    clients = []
-    last_backup = None
-    clients_dict = [c.get_dict() for c in configuration]
-    for client in clients_dict:
-        for client_id in client['config_file']['clients']:
-            backups, has_more = backups_list(request, text_match=client_id)
-            backups = [Backup(data) for data in backups]
-            backups = [b.get_dict() for b in backups]
-            for backup in backups:
-                last_backup = backup.data_dict['backup_metadata']['timestamp']
-            clients.append(ConfigClient(client_id, last_backup))
-    return clients
+def clients_in_job(request, job_id):
+    job = job_get(request, job_id)
+    schedule_dict = [j.get_dict() for j in job]
+    schedule = schedule_dict[0]['job_schedule']
+    return [Schedule(job_id,
+                     schedule['status'],
+                     schedule['result'])]
 
 
-def client_list(request, limit=20):
+def client_list(request, limit=100):
     clients = _freezerclient(request).registration.list(limit=limit)
     clients = [Client(client) for client in clients]
     return clients
@@ -271,13 +365,13 @@ def restore_action_create(request,
         "client_id": destination_client_id
     }
 
-    c.actions.create(action)
+    c.jobs.create(action)
 
 
 def actions_list(request, offset=0):
     page_size = utils.get_page_size(request)
 
-    actions = _freezerclient(request).actions.list(
+    actions = _freezerclient(request).jobs.list_all(
         limit=page_size + 1,
         offset=offset)
 
@@ -288,6 +382,10 @@ def actions_list(request, offset=0):
         has_more = False
 
     # Wrap data in object for easier handling
-    actions = [Action(data['action']) for data in actions]
+    actions = [Action(data) for data in actions]
 
     return actions, has_more
+
+
+def overview_get(request):
+    return _freezerclient(request).overview.get()
