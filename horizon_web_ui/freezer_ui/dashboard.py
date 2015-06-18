@@ -18,7 +18,7 @@ import horizon
 class Mygroup(horizon.PanelGroup):
     slug = "mygroup"
     name = _("Freezer")
-    panels = ('overview', 'configurations', 'backups', 'actions')
+    panels = ('overview', 'jobs', 'backups', 'actions')
 
 
 class Freezer(horizon.Dashboard):

@@ -60,11 +60,11 @@ class Action(Dict2Object):
 
 
 class Configuration(Dict2Object):
-    nested_dict = 'config_file'
+    nested_dict = 'job_file'
 
     @property
     def id(self):
-        return self.config_id
+        return self.job_id
 
 
 class Backup(Dict2Object):
@@ -106,46 +106,115 @@ def _freezerclient(request):
         endpoint=settings.FREEZER_API_URL)
 
 
-def configuration_create(request, name=None, container_name=None,
-                         src_file=None, levels=None, optimize=None,
-                         compression=None, encryption_password=None,
-                         clients=[], start_datetime=None, interval=None,
-                         exclude=None, log_file=None, proxy=None,
-                         max_priority=False):
+def job_create(request, backup_name=False, action='backup',
+               container='freezer_backups', mode='fs',
+               path_to_backup=False, optimize=False,
+               compression=False, encryption_password=False,
+               clients=[], start_datetime=False, interval=False,
+               exclude=False, log_file=None, proxy=False,
+               max_priority=False, continuous=False,
+               os='', mysql_conf=False, sql_server_conf=False,
+               upload=True, vssadmin=False, lvm_auto_snap=False,
+               lvm_srcvol=False, lvm_snapname=False,
+               lvm_snapsize=False, lvm_dirmount=False,
+               lvm_volgroup=False, get_object=False, dst_file=False,
+               remove_older_than=False, restore_abs_path=False,
+               restore_from_host=False, restore_from_date=False,
+               insecure=False, os_auth_ver=2, dry_run=False,
+               upload_limit=-1, volume_id='', instance_id='',
+               download_limit=-1, max_segment_size=67108864,
+               hostname=False, no_incremental=False,
+               max_level=False, always_level=False,
+               restart_always_level=False,
+               dereference_symlink=None, quiet=False):
     """Create a new configuration file """
 
-    data = {
-        "name": name,
-        "container_name": container_name,
-        "src_file": src_file,
-        "levels": levels,
-        "optimize": optimize,
-        "compression": compression,
-        "encryption_password": encryption_password,
-        "clients": clients,
-        "start_datetime": start_datetime,
-        "interval": interval,
-        "exclude": exclude,
-        "log_file": log_file,
-        "proxy": proxy,
-        "max_priority": max_priority
+    job = {
+        'job_action': {
+            "action": action,
+            "backup_name": backup_name,
+            "container": container,
+            "path_to_backup": path_to_backup,
+            "optimize": optimize,
+            "compression": compression,
+            "encryption_password": encryption_password,
+            "exclude": exclude,
+            "log_file": log_file,
+            "proxy": proxy,
+            "max_priority": max_priority,
+            "os": os,
+            "mode": mode,
+            "mysql_conf": mysql_conf,
+            "sql_server_conf": sql_server_conf,
+            "upload": upload,
+            "vssadmin": vssadmin,
+            "lvm_auto_snap": lvm_auto_snap,
+            "lvm_srcvol": lvm_srcvol,
+            "lvm_snapname": lvm_snapname,
+            "lvm_snapsize": lvm_snapsize,
+            "lvm_dirmount": lvm_dirmount,
+            "lvm_volgroup": lvm_volgroup,
+            "get_object": get_object,
+            "dst_file": dst_file,
+            "remove_older_than": remove_older_than,
+            "restore_abs_path": restore_abs_path,
+            "restore_from_host": restore_from_host,
+            "restore_from_date": restore_from_date,
+            "insecure": insecure,
+            "os_auth_ver": os_auth_ver,
+            "dry_run": dry_run,
+            "upload_limit": upload_limit,
+            "volume_id": volume_id,
+            "instance_id": instance_id,
+            "download_limit": download_limit,
+            "max_segment_size": max_segment_size,
+            "hostname": hostname,
+            "no_incremental": no_incremental,
+            "max_level": max_level,
+            "always_level": always_level,
+            "restart_always_level": restart_always_level,
+            "dereference_symlink": dereference_symlink,
+            "quiet": quiet,
+        },
+        'job_schedule': {
+            "schedule_date": '2015-06-02T16:20:00',  # start_datetime,
+            "schedule_interval": 'continuous',  # interval,
+            # "continuous": continuous,
+        },
+        'description': '',
+        'client_id': 'test_client',
+        # "clients": clients,
     }
-    return _freezerclient(request).configs.create(data)
+    return _freezerclient(request).jobs.create(job)
 
 
-def configuration_update(request, config_id=None, name=None,
-                         src_file=None, levels=None, optimize=None,
-                         compression=None, encryption_password=None,
-                         clients=[], start_datetime=None, interval=None,
-                         exclude=None, log_file=None, proxy=None,
-                         max_priority=False, container_name=None,):
+def job_update(request, job_id=None, backup_name=False,
+               container='freezer_backups', mode='fs',
+               path_to_backup=False, optimize=False,
+               compression=False, encryption_password=False,
+               clients=[], start_datetime=False, interval=False,
+               exclude=False, log_file=None, proxy=False,
+               max_priority=False, continuous=False,
+               os='', mysql_conf=False, sql_server_conf=False,
+               upload=True, vssadmin=False, lvm_auto_snap=False,
+               lvm_srcvol=False, lvm_snapname=False,
+               lvm_snapsize=False, lvm_dirmount=False,
+               lvm_volgroup=False, get_object=False, dst_file=False,
+               remove_older_than=False, restore_abs_path=False,
+               restore_from_host=False, restore_from_date=False,
+               insecure=False, os_auth_ver=2, dry_run=False,
+               upload_limit=-1, volume_id='', instance_id='',
+               download_limit=-1, max_segment_size=67108864,
+               hostname=False, no_incremental=False,
+               max_level=False, always_level=False,
+               restart_always_level=False,
+               dereference_symlink=None, quiet=False):
 
     """Update a new configuration file """
     data = {
-        "name": name,
-        "container_name": container_name,
-        "src_file": src_file,
-        "levels": levels,
+        "backup_name": backup_name,
+        "container": container,
+        "path_to_backup": path_to_backup,
         "optimize": optimize,
         "compression": compression,
         "encryption_password": encryption_password,
@@ -155,42 +224,76 @@ def configuration_update(request, config_id=None, name=None,
         "exclude": exclude,
         "log_file": log_file,
         "proxy": proxy,
-        "max_priority": max_priority
+        "max_priority": max_priority,
+        "continuous": continuous,
+        "os": os,
+        "mode": mode,
+        "mysql_conf": mysql_conf,
+        "sql_server_conf": sql_server_conf,
+        "upload": upload,
+        "vssadmin": vssadmin,
+        "lvm_auto_snap": lvm_auto_snap,
+        "lvm_srcvol": lvm_srcvol,
+        "lvm_snapname": lvm_snapname,
+        "lvm_snapsize": lvm_snapsize,
+        "lvm_dirmount": lvm_dirmount,
+        "lvm_volgroup": lvm_volgroup,
+        "get_object": get_object,
+        "dst_file": dst_file,
+        "remove_older_than": remove_older_than,
+        "restore_abs_path": restore_abs_path,
+        "restore_from_host": restore_from_host,
+        "restore_from_date": restore_from_date,
+        "insecure": insecure,
+        "os_auth_ver": os_auth_ver,
+        "dry_run": dry_run,
+        "upload_limit": upload_limit,
+        "volume_id": volume_id,
+        "instance_id": instance_id,
+        "download_limit": download_limit,
+        "max_segment_size": max_segment_size,
+        "hostname": hostname,
+        "no_incremental": no_incremental,
+        "max_level": max_level,
+        "always_level": always_level,
+        "restart_always_level": restart_always_level,
+        "dereference_symlink": dereference_symlink,
+        "quiet": quiet,
     }
-    return _freezerclient(request).configs.update(config_id, data)
+    return _freezerclient(request).jobs.update(job_id, data)
 
 
-def configuration_delete(request, obj_id):
-    return _freezerclient(request).configs.delete(obj_id)
+def job_delete(request, obj_id):
+    return _freezerclient(request).jobs.delete(obj_id)
 
 
-def configuration_clone(request, config_id):
-    config_file = _freezerclient(request).configs.get(config_id)
-    data = config_file[0]['config_file']
-    data['name'] = '{0}_clone'.format(data['name'])
-    return _freezerclient(request).configs.create(data)
+def job_clone(request, job_id):
+    config_file = _freezerclient(request).jobs.get(job_id)
+    data = config_file[0]['job_file']
+    data['backup_name'] = '{0}_clone'.format(data['backup_name'])
+    return _freezerclient(request).jobs.create(data)
 
 
-def configuration_get(request, config_id):
-    config_file = _freezerclient(request).configs.get(config_id)
+def job_get(request, job_id):
+    config_file = _freezerclient(request).jobs.get(job_id)
     if config_file:
         return [Configuration(data) for data in config_file]
     return []
 
 
-def configuration_list(request):
-    configurations = _freezerclient(request).configs.list()
+def job_list(request):
+    configurations = _freezerclient(request).jobs.list()
     configurations = [Configuration(data) for data in configurations]
     return configurations
 
 
-def clients_in_config(request, config_id):
-    configuration = configuration_get(request, config_id)
+def clients_in_job(request, job_id):
+    configuration = job_get(request, job_id)
     clients = []
     last_backup = None
     clients_dict = [c.get_dict() for c in configuration]
     for client in clients_dict:
-        for client_id in client['config_file']['clients']:
+        for client_id in client['job_file']['clients']:
             backups, has_more = backups_list(request, text_match=client_id)
             backups = [Backup(data) for data in backups]
             backups = [b.get_dict() for b in backups]
@@ -291,3 +394,7 @@ def actions_list(request, offset=0):
     actions = [Action(data['action']) for data in actions]
 
     return actions, has_more
+
+
+def overview_get(request):
+    return _freezerclient(request).overview.get()
