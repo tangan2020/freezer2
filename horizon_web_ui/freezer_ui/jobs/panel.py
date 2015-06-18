@@ -16,9 +16,9 @@ import horizon
 from horizon_web_ui.freezer_ui import dashboard
 
 
-class BackupConfigsPanel(horizon.Panel):
-    name = _("Configurations")
-    slug = "configurations"
+class JobsPanel(horizon.Panel):
+    name = _("Jobs")
+    slug = "jobs"
 
 
-dashboard.Freezer.register(BackupConfigsPanel)
+dashboard.Freezer.register(JobsPanel)

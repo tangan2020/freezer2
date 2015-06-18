@@ -13,20 +13,20 @@
 # limitations under the License.
 
 
-class Configuration(object):
+class Job(object):
     def __init__(self, data_dict):
         self.data_dict = data_dict
 
     @property
     def id(self):
-        return self.config_id
+        return self.job_id
 
     def __getattr__(self, attr):
         """Make data_dict fields available via class interface """
         if attr in self.data_dict:
             return self.data_dict[attr]
-        elif attr in self.data_dict['config_file']:
-            return self.data_dict['config_file'][attr]
+        elif attr in self.data_dict['job_file']:
+            return self.data_dict['job_file'][attr]
         else:
             return object.__getattribute__(self, attr)
 

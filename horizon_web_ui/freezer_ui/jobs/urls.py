@@ -1,8 +1,8 @@
 # Licensed under the Apache License, Version 2.0 (the "License"); you may
-# not use this file except in compliance with the License. You may obtain
-# a copy of the License at
+#  not use this file except in compliance with the License. You may obtain
+#  a copy of the License at
 #
-# http://www.apache.org/licenses/LICENSE-2.0
+#       http://www.apache.org/licenses/LICENSE-2.0
 #
 #  Unless required by applicable law or agreed to in writing, software
 #  distributed under the License is distributed on an "AS IS" BASIS, WITHOUT
@@ -13,10 +13,21 @@
 from django.conf.urls import patterns
 from django.conf.urls import url
 
-from horizon_web_ui.freezer_ui.actions import views
+from horizon_web_ui.freezer_ui.jobs import views
 
 
 urlpatterns = patterns(
     '',
-    url(r'^$', views.IndexView.as_view(), name='index'),
+
+    url(r'^(?P<job_id>[^/]+)?$',
+        views.JobsView.as_view(),
+        name='index'),
+
+    url(r'^create/$',
+        views.JobWorkflowView.as_view(),
+        name='create'),
+
+    url(r'^configure/(?P<backup_name>[^/]+)?$',
+        views.JobWorkflowView.as_view(),
+        name='configure'),
 )
