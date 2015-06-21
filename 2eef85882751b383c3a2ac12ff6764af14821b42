@@ -1,0 +1,174 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fa32b979_6037fce3",
+        "filename": "freezer/arguments.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 11151
+      },
+      "writtenOn": "2015-06-21T17:15:04Z",
+      "side": 1,
+      "message": "Not sure we should manage {pre, post}_exec as action. \n\nIf this would be the case we need to modify the line 131 as per:\n\n\u0027--action\u0027, choices\u003d[\u0027backup\u0027, \u0027restore\u0027, \u0027info\u0027, \u0027admin\u0027, pre_exec, post_exec],",
+      "revId": "2eef85882751b383c3a2ac12ff6764af14821b42",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa32b979_a05bc42d",
+        "filename": "freezer/arguments.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 398,
+      "author": {
+        "id": 11151
+      },
+      "writtenOn": "2015-06-21T17:15:04Z",
+      "side": 1,
+      "message": "What do you think about something like:\n\nExecute the script before the action {backup, restore, admin, info} execution",
+      "revId": "2eef85882751b383c3a2ac12ff6764af14821b42",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa32b979_40419838",
+        "filename": "freezer/arguments.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 406,
+      "author": {
+        "id": 11151
+      },
+      "writtenOn": "2015-06-21T17:15:04Z",
+      "side": 1,
+      "message": "What do you think about something like:\n\nExecute the script after the action {backup, restore, admin, info} execution",
+      "revId": "2eef85882751b383c3a2ac12ff6764af14821b42",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa32b979_00f150cd",
+        "filename": "freezer/job.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 11151
+      },
+      "writtenOn": "2015-06-21T17:15:04Z",
+      "side": 1,
+      "message": "script is a too generic name. Probably we could use something like  pre_post_exec.py? Only a thought, we don\u0027t have to use necessarily that.",
+      "revId": "2eef85882751b383c3a2ac12ff6764af14821b42",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa32b979_e078ec91",
+        "filename": "freezer/job.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 11151
+      },
+      "writtenOn": "2015-06-21T17:15:04Z",
+      "side": 1,
+      "message": "this is not wrong, but as a general advice, wouldn\u0027t be more readable something like:\n\nif self.conf.pre_exec:\n   .....",
+      "revId": "2eef85882751b383c3a2ac12ff6764af14821b42",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa32b979_806d60ce",
+        "filename": "freezer/job.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 11151
+      },
+      "writtenOn": "2015-06-21T17:15:04Z",
+      "side": 1,
+      "message": "Same apply here.",
+      "revId": "2eef85882751b383c3a2ac12ff6764af14821b42",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa32b979_a0e18400",
+        "filename": "freezer/job.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 11151
+      },
+      "writtenOn": "2015-06-21T17:15:04Z",
+      "side": 1,
+      "message": "We should check if there\u0027s any advantage, managing pre_exec and post_exec as action, or just use this functionality when calling the existing actions {backup, restore, admin, info}",
+      "revId": "2eef85882751b383c3a2ac12ff6764af14821b42",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa32b979_80a48008",
+        "filename": "freezer/main.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 11151
+      },
+      "writtenOn": "2015-06-21T17:15:04Z",
+      "side": 1,
+      "message": "if backup_args.pre_exec:",
+      "revId": "2eef85882751b383c3a2ac12ff6764af14821b42",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa32b979_40af58e3",
+        "filename": "freezer/main.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 11151
+      },
+      "writtenOn": "2015-06-21T17:15:04Z",
+      "side": 1,
+      "message": "if backup_args.post_exec:",
+      "revId": "2eef85882751b383c3a2ac12ff6764af14821b42",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa32b979_60acdced",
+        "filename": "freezer/script.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 11151
+      },
+      "writtenOn": "2015-06-21T17:15:04Z",
+      "side": 1,
+      "message": "if not input:\n....",
+      "revId": "2eef85882751b383c3a2ac12ff6764af14821b42",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
