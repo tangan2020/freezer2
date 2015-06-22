@@ -1,0 +1,123 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fa32b979_ae264714",
+        "filename": "freezer/arguments.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 11151
+      },
+      "writtenOn": "2015-06-22T11:37:30Z",
+      "side": 1,
+      "message": "\u0027lvm_snapperm\u0027: \u0027ro\u0027",
+      "revId": "bbabd7bbb01cdcce395e1d708ef290a9f5829a66",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa32b979_ee344f4b",
+        "filename": "freezer/arguments.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 11151
+      },
+      "writtenOn": "2015-06-22T11:37:30Z",
+      "side": 1,
+      "message": "This arg should accect only two opt as:\n\nchoices\u003d[\u0027ro\u0027, \u0027rw\u0027]",
+      "revId": "bbabd7bbb01cdcce395e1d708ef290a9f5829a66",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa32b979_8e44a3b7",
+        "filename": "freezer/arguments.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 11151
+      },
+      "writtenOn": "2015-06-22T11:37:30Z",
+      "side": 1,
+      "message": "default\u003d\u0027ro\u0027",
+      "revId": "bbabd7bbb01cdcce395e1d708ef290a9f5829a66",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa32b979_8e8ee3ce",
+        "filename": "freezer/lvm.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 11151
+      },
+      "writtenOn": "2015-06-22T11:37:30Z",
+      "side": 1,
+      "message": "This should probably be something like:\n\nif backup_opt_dict.lvm_snapperm not in (\u0027ro\u0027, \u0027rw):\n    raise Valuerror(\u0027[*] Error: Please set a valid mount option for lvm snapshot: {}\u0027.format( backup_opt_dict.lvm_snapperm))\n\nmount_options \u003d \u0027-o {}\u0027.format(backup_opt_dict.lvm_snapperm)",
+      "revId": "bbabd7bbb01cdcce395e1d708ef290a9f5829a66",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa32b979_4e7c5beb",
+        "filename": "freezer/lvm.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 11151
+      },
+      "writtenOn": "2015-06-22T11:37:30Z",
+      "side": 1,
+      "message": "white space on blank line",
+      "revId": "bbabd7bbb01cdcce395e1d708ef290a9f5829a66",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa32b979_8e726310",
+        "filename": "freezer/lvm.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 11151
+      },
+      "writtenOn": "2015-06-22T11:37:30Z",
+      "side": 1,
+      "message": "if ....\nelse.. is unnecessary here",
+      "revId": "bbabd7bbb01cdcce395e1d708ef290a9f5829a66",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa32b979_2e79d7fc",
+        "filename": "freezer/lvm.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 11151
+      },
+      "writtenOn": "2015-06-22T11:37:30Z",
+      "side": 1,
+      "message": "white spaces on blank line",
+      "revId": "bbabd7bbb01cdcce395e1d708ef290a9f5829a66",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
