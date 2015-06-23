@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fa32b979_b5665ab9",
+        "filename": "freezer_api/freezer_api/cmd/api.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 11151
+      },
+      "writtenOn": "2015-06-23T13:19:26Z",
+      "side": 1,
+      "message": "Should this be hardcoded?",
+      "revId": "9410ed2baa113a7982d97a60013f7a6a1772470c",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa32b979_758e922f",
+        "filename": "horizon_web_ui/freezer_ui/clients/views.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 11151
+      },
+      "writtenOn": "2015-06-23T13:19:26Z",
+      "side": 1,
+      "message": "white spaces in blank line",
+      "revId": "9410ed2baa113a7982d97a60013f7a6a1772470c",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa32b979_78c0c950",
+        "filename": "horizon_web_ui/freezer_ui/jobs/urls.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 11151
+      },
+      "writtenOn": "2015-06-23T13:19:26Z",
+      "side": 1,
+      "message": "If this is not needed, can we remove it?",
+      "revId": "9410ed2baa113a7982d97a60013f7a6a1772470c",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa32b979_d8555550",
+        "filename": "horizon_web_ui/freezer_ui/jobs/views.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 11151
+      },
+      "writtenOn": "2015-06-23T13:19:26Z",
+      "side": 1,
+      "message": "Here why not doing something like:\n\nd \u003d job.get_dict()\n\nd[\u0027original_name\u0027] \u003d d.get(\u0027job_id\u0027, None)\n\nreturn d\n\nRemove from line 52 to line 101",
+      "revId": "9410ed2baa113a7982d97a60013f7a6a1772470c",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
