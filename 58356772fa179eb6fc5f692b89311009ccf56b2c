@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fa32b979_481de860",
+        "filename": "freezer/arguments.py",
+        "patchSetId": 22
+      },
+      "lineNbr": 423,
+      "author": {
+        "id": 15358
+      },
+      "writtenOn": "2015-06-23T16:23:09Z",
+      "side": 0,
+      "message": "I removed container_segments because it is aways {container_segments}",
+      "revId": "58356772fa179eb6fc5f692b89311009ccf56b2c",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa32b979_a88ef42b",
+        "filename": "freezer/job.py",
+        "patchSetId": 22
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 15358
+      },
+      "writtenOn": "2015-06-23T16:23:09Z",
+      "side": 0,
+      "message": "we have no check_container_existance anymore, because it is swift specific, I place this code to pluggable storage prepare() method",
+      "revId": "58356772fa179eb6fc5f692b89311009ccf56b2c",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa32b979_4896483f",
+        "filename": "freezer/job.py",
+        "patchSetId": 22
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 15358
+      },
+      "writtenOn": "2015-06-23T16:23:09Z",
+      "side": 0,
+      "message": "For SSH, we have no get_container_content.",
+      "revId": "58356772fa179eb6fc5f692b89311009ccf56b2c",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa32b979_48ce482e",
+        "filename": "freezer/tar.py",
+        "patchSetId": 22
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 15358
+      },
+      "writtenOn": "2015-06-23T16:23:09Z",
+      "side": 0,
+      "message": "went to backup_fs",
+      "revId": "58356772fa179eb6fc5f692b89311009ccf56b2c",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}

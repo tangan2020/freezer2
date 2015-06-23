@@ -1,0 +1,225 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fa32b979_0815a03e",
+        "filename": "freezer/arguments.py",
+        "patchSetId": 22
+      },
+      "lineNbr": 409,
+      "author": {
+        "id": 15358
+      },
+      "writtenOn": "2015-06-23T16:23:09Z",
+      "side": 1,
+      "message": "I removed container_segments from backup_args because it is always {container}_segments. So I just put this method to utils",
+      "revId": "c213c2eadecbefb0480432b060bace4692fdbd5a",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa32b979_a83d9490",
+        "filename": "freezer/backup.py",
+        "patchSetId": 22
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 15358
+      },
+      "writtenOn": "2015-06-23T16:23:09Z",
+      "side": 1,
+      "message": "The idea behind this changes is:\nwe have here communication with swift for incremental update.\nWe must place it to pluggable storage instead.\nSecond - before this change generation of tar_command was intermingle with creation directories, access to swift, but tar command will be the same for any storage, but actions will be storage specific.",
+      "revId": "c213c2eadecbefb0480432b060bace4692fdbd5a",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa32b979_a8a114fa",
+        "filename": "freezer/backup.py",
+        "patchSetId": 22
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 15358
+      },
+      "writtenOn": "2015-06-23T16:23:09Z",
+      "side": 1,
+      "message": "Now we have easy to test TarCommandBuilder",
+      "revId": "c213c2eadecbefb0480432b060bace4692fdbd5a",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa32b979_c85258de",
+        "filename": "freezer/backup.py",
+        "patchSetId": 22
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 15358
+      },
+      "writtenOn": "2015-06-23T16:23:09Z",
+      "side": 1,
+      "message": "This should go to pluggable storage",
+      "revId": "c213c2eadecbefb0480432b060bace4692fdbd5a",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa32b979_28718476",
+        "filename": "freezer/backup.py",
+        "patchSetId": 22
+      },
+      "lineNbr": 355,
+      "author": {
+        "id": 15358
+      },
+      "writtenOn": "2015-06-23T16:23:09Z",
+      "side": 1,
+      "message": "Using storage add_object instead of swift one",
+      "revId": "c213c2eadecbefb0480432b060bace4692fdbd5a",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa32b979_086a80b3",
+        "filename": "freezer/backup.py",
+        "patchSetId": 22
+      },
+      "lineNbr": 394,
+      "author": {
+        "id": 15358
+      },
+      "writtenOn": "2015-06-23T16:23:09Z",
+      "side": 1,
+      "message": "Instead of swift.manifest_upload now we have pluggable manifest method",
+      "revId": "c213c2eadecbefb0480432b060bace4692fdbd5a",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa32b979_4823a858",
+        "filename": "freezer/job.py",
+        "patchSetId": 22
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 15358
+      },
+      "writtenOn": "2015-06-23T16:23:09Z",
+      "side": 1,
+      "message": "get_container returns existing swift connection if we have one,\nelse creates and return new",
+      "revId": "c213c2eadecbefb0480432b060bace4692fdbd5a",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa32b979_c8c5785c",
+        "filename": "freezer/job.py",
+        "patchSetId": 22
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 15358
+      },
+      "writtenOn": "2015-06-23T16:23:09Z",
+      "side": 1,
+      "message": "Check_container_existance is swift specific, for SSH we have no containers - so we want to check is storage ready",
+      "revId": "c213c2eadecbefb0480432b060bace4692fdbd5a",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa32b979_68b22ce7",
+        "filename": "freezer/main.py",
+        "patchSetId": 22
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 15358
+      },
+      "writtenOn": "2015-06-23T16:23:09Z",
+      "side": 1,
+      "message": "creation of pluggable storage. We will have here different implementations:\nSshStorage, SwiftStorage, S3Storage and will choose an implementation by arguments",
+      "revId": "c213c2eadecbefb0480432b060bace4692fdbd5a",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa32b979_c8efb8af",
+        "filename": "freezer/restore.py",
+        "patchSetId": 22
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 15358
+      },
+      "writtenOn": "2015-06-23T16:23:09Z",
+      "side": 1,
+      "message": "We should place this code to pluggable storage in next commit",
+      "revId": "c213c2eadecbefb0480432b060bace4692fdbd5a",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa32b979_28250408",
+        "filename": "freezer/swift.py",
+        "patchSetId": 22
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 15358
+      },
+      "writtenOn": "2015-06-23T16:23:09Z",
+      "side": 1,
+      "message": "these methods are from utils to prevent cyclic imports",
+      "revId": "c213c2eadecbefb0480432b060bace4692fdbd5a",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa32b979_c84b38b0",
+        "filename": "freezer/tar.py",
+        "patchSetId": 22
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 15358
+      },
+      "writtenOn": "2015-06-23T16:23:09Z",
+      "side": 1,
+      "message": "I would prefer to create tar command by Builder pattern. It is much easier to test now. I can see which parameters are we now support and how we set up them",
+      "revId": "c213c2eadecbefb0480432b060bace4692fdbd5a",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa32b979_28dae4e8",
+        "filename": "freezer/utils.py",
+        "patchSetId": 22
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 15358
+      },
+      "writtenOn": "2015-06-23T16:23:09Z",
+      "side": 1,
+      "message": "went to swift.py to prevent cyclic imports",
+      "revId": "c213c2eadecbefb0480432b060bace4692fdbd5a",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
