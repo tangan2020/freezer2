@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fa32b979_08ee9921",
+        "filename": "freezer/restore.py",
+        "patchSetId": 24
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 11151
+      },
+      "writtenOn": "2015-06-25T14:27:24Z",
+      "side": 1,
+      "message": "Please use the previous import and make sure the calls are consistent in the code",
+      "revId": "b61f6b447d5fb67f0c45de94b8278274d8423901",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa32b979_c8f3d107",
+        "filename": "freezer/restore.py",
+        "patchSetId": 24
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 11151
+      },
+      "writtenOn": "2015-06-25T14:27:24Z",
+      "side": 1,
+      "message": "Please remove the following if it\u0027s not needed",
+      "revId": "b61f6b447d5fb67f0c45de94b8278274d8423901",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa32b979_08945934",
+        "filename": "freezer/swift.py",
+        "patchSetId": 24
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 11151
+      },
+      "writtenOn": "2015-06-25T14:27:24Z",
+      "side": 1,
+      "message": "Please check if stream is an iterator or a binary string. Just to be sure :)",
+      "revId": "b61f6b447d5fb67f0c45de94b8278274d8423901",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
