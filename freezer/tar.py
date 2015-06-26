@@ -170,7 +170,17 @@ def gen_tar_command(
         raise Exception('Error: path-to-backup does not exist')
 
     # Change che current working directory to op_dict.path_to_backup
+    path_to_backup = '.'
+    chdir_path = os.path.expanduser(
+        os.path.normpath(opt_dict.path_to_backup.strip()))
+
     os.chdir(os.path.normpath(opt_dict.path_to_backup.strip()))
+
+    if os.path.isfile(chdir_path):
+        path_to_backup = os.path.basename(chdir_path)
+        chdir_path = os.path.dirname(chdir_path)
+
+    os.chdir(chdir_path)
 
     logging.info('[*] Changing current working directory to: {0} \
     '.format(opt_dict.path_to_backup))
@@ -211,7 +221,7 @@ def gen_tar_command(
             tar_command,
             opt_dict.exclude)
 
-    tar_command = ' {0} . '.format(tar_command)
+    tar_command = ' {0} {1} '.format(tar_command, path_to_backup)
 
     # Encrypt data if passfile is provided
     if opt_dict.encrypt_pass_file:
