@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fa32b979_a15d1f17",
+        "filename": "freezer/lvm.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 11151
+      },
+      "writtenOn": "2015-06-26T10:29:59Z",
+      "side": 1,
+      "message": "The line 139 is net executed by the tests as per:\n- http://logs.openstack.org/06/193606/2/check/gate-freezer-python27/91ee261/console.html\n\nPlease add in the file tests/test_lvm.py, in the function test_lvm_snap something like:\n\n        backup_opt \u003d BackupOpt()\n        backup_opt.lvm_snapperm \u003d False\n        pytest.raises(Exception, lvm_snap, backup_opt)",
+      "revId": "33abed8fb7c8350d84269f6d7b6578263be6eb86",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
