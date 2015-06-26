@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fa32b979_f201b407",
+        "filename": "freezer/arguments.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 12211
+      },
+      "writtenOn": "2015-06-26T13:04:48Z",
+      "side": 1,
+      "message": "Does this need to be \u0027ro\u0027 ?",
+      "revId": "352601cb4eb00e329715f51a67466e8858f15c64",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa32b979_0d12f958",
+        "filename": "tests/test_lvm.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 12211
+      },
+      "writtenOn": "2015-06-26T13:04:48Z",
+      "side": 1,
+      "message": "Please remove white spaces on blank lines",
+      "revId": "352601cb4eb00e329715f51a67466e8858f15c64",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
