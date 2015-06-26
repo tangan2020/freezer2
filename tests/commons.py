@@ -977,6 +977,9 @@ class Os:
     def isdir(cls, directory=True):
         return 'testdir'
 
+    def isfile(cls, directory=True):
+        return True
+
     @classmethod
     def split(cls, directory=True):
         return ['/tmp', '']
