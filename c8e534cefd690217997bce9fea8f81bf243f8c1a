@@ -1,0 +1,191 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ba3cc151_63687ff6",
+        "filename": "freezer/arguments.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 11151
+      },
+      "writtenOn": "2015-06-29T16:08:20Z",
+      "side": 1,
+      "message": "s/pre_exec/exec/",
+      "revId": "c8e534cefd690217997bce9fea8f81bf243f8c1a",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba3cc151_83810392",
+        "filename": "freezer/arguments.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 11151
+      },
+      "writtenOn": "2015-06-29T16:08:20Z",
+      "side": 1,
+      "message": "post_exec not needed",
+      "revId": "c8e534cefd690217997bce9fea8f81bf243f8c1a",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba3cc151_a37e87ac",
+        "filename": "freezer/arguments.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 11151
+      },
+      "writtenOn": "2015-06-29T16:08:20Z",
+      "side": 1,
+      "message": "s/pre_exex/exec/\n\npost_exec not needed",
+      "revId": "c8e534cefd690217997bce9fea8f81bf243f8c1a",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba3cc151_634f1f93",
+        "filename": "freezer/arguments.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 11151
+      },
+      "writtenOn": "2015-06-29T16:08:20Z",
+      "side": 1,
+      "message": "change needs to be reflected here",
+      "revId": "c8e534cefd690217997bce9fea8f81bf243f8c1a",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba3cc151_5e043014",
+        "filename": "freezer/arguments.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 11151
+      },
+      "writtenOn": "2015-06-29T16:08:20Z",
+      "side": 1,
+      "message": "it would be --action exec --command .....\n\n--pre-exec not needed anymore\n\n--post-exec not needed anymore",
+      "revId": "c8e534cefd690217997bce9fea8f81bf243f8c1a",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba3cc151_832fc3a0",
+        "filename": "freezer/arguments.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 417,
+      "author": {
+        "id": 11151
+      },
+      "writtenOn": "2015-06-29T16:08:20Z",
+      "side": 1,
+      "message": "--force-post can be removed",
+      "revId": "c8e534cefd690217997bce9fea8f81bf243f8c1a",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba3cc151_be3a1ccc",
+        "filename": "freezer/job.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 11151
+      },
+      "writtenOn": "2015-06-29T16:08:20Z",
+      "side": 1,
+      "message": "s/self\\.conf\\.pre_exec/self\\.conf\\.command/ or something like that?",
+      "revId": "c8e534cefd690217997bce9fea8f81bf243f8c1a",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba3cc151_7e3494dd",
+        "filename": "freezer/job.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 11151
+      },
+      "writtenOn": "2015-06-29T16:08:20Z",
+      "side": 1,
+      "message": "post exec probable no needed anymore",
+      "revId": "c8e534cefd690217997bce9fea8f81bf243f8c1a",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba3cc151_fe566405",
+        "filename": "freezer/job.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 11151
+      },
+      "writtenOn": "2015-06-29T16:08:20Z",
+      "side": 1,
+      "message": "post exec probably not needed anymore",
+      "revId": "c8e534cefd690217997bce9fea8f81bf243f8c1a",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba3cc151_3e74cc9a",
+        "filename": "freezer/job.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 11151
+      },
+      "writtenOn": "2015-06-29T16:08:20Z",
+      "side": 1,
+      "message": "good",
+      "revId": "c8e534cefd690217997bce9fea8f81bf243f8c1a",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba3cc151_9e5f180e",
+        "filename": "freezer/main.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 11151
+      },
+      "writtenOn": "2015-06-29T16:08:20Z",
+      "side": 1,
+      "message": "needs to be changed to reflect --action exec --command .....",
+      "revId": "c8e534cefd690217997bce9fea8f81bf243f8c1a",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
