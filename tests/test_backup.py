@@ -13,6 +13,7 @@ import pymongo
 import re
 import pytest
 from commons import *
+from mock import patch, Mock
 
 
 class TestBackUP:
