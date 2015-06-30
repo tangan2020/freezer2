@@ -38,7 +38,6 @@ class TarCommandBuilder:
     def __init__(self, path):
         self.dereference = ''
         self.path = path
-        self.level = 0
         self.exclude = None
         self.dereference_mode = {
             'soft': '--dereference',
@@ -47,19 +46,12 @@ class TarCommandBuilder:
             'none': ''
         }
         self.listed_incremental = None
-        self.work_dir = None
         self.exclude = ''
         self.openssl_path = None
         self.encrypt_pass_file = None
 
-    def set_level(self, level):
-        self.level = level
-
-    def set_work_dir(self, work_dir):
-        self.work_dir = work_dir
-
-    def set_listed_incremental(self, path):
-        self.listed_incremental = path
+    def set_listed_incremental(self, absolute_path):
+        self.listed_incremental = absolute_path
 
     def set_exclude(self, exclude):
         self.exclude = exclude
@@ -87,11 +79,9 @@ class TarCommandBuilder:
             path=self.path,
             dereference=self.dereference_mode[self.dereference])
         if self.listed_incremental:
-            tar_command = '{tar_command} --level={level} \
-            --listed-incremental={work_dir}/{listed_incremental}'.format(
+            tar_command = '{tar_command} \
+            --listed-incremental={listed_incremental}'.format(
                 tar_command=tar_command,
-                level=self.level,
-                work_dir=self.work_dir,
                 listed_incremental=self.listed_incremental)
 
         if self.exclude:
@@ -108,6 +98,46 @@ class TarCommandBuilder:
         return ' {0} . '.format(tar_command)
 
 
+class TarCommandRestoreBulder:
+    def __init__(self, tar_path, restore_path):
+        self.dry_run = False
+        self.is_windows = False
+        self.openssl_path = None
+        self.encrypt_pass_file = None
+        self.tar_path = tar_path
+        self.restore_path = restore_path
+
+    def set_dry_run(self):
+        self.dry_run = True
+
+    def set_windows(self):
+        self.is_windows = True
+
+    def set_encryption(self, openssl_path, encrypt_pass_file):
+        self.openssl_path = openssl_path
+        self.encrypt_pass_file = encrypt_pass_file
+
+    def build(self):
+        if self.is_windows:
+            tar_command = '{0} -x -z --incremental --unlink-first ' \
+                          '--ignore-zeros -f - '.format(self.tar_path)
+        elif self.dry_run:
+            tar_command = ' {0} -z --incremental --list  \
+            --ignore-zeros --warning=none'.format(self.tar_path)
+        else:
+            tar_command = ' {0} -z --incremental --extract  \
+            --unlink-first --ignore-zeros --warning=none --overwrite \
+            --directory {1} '.format(self.tar_path, self.restore_path)
+
+        # Check if encryption file is provided and set the openssl decrypt
+        # command accordingly
+        if self.encrypt_pass_file:
+            openssl_cmd = "{openssl_path} enc -aes-256-cfb -pass file:{file}"\
+                .format(openssl_path=self.openssl_path,
+                        file=self.encrypt_pass_file)
+            tar_command = '{0} | {1} '.format(openssl_cmd, tar_command)
+        return tar_command
+
 def tar_restore_args_valid(backup_opt_dict):
     required_list = [
         os.path.exists(backup_opt_dict.restore_abs_path)]
@@ -122,41 +152,18 @@ def tar_restore_args_valid(backup_opt_dict):
     return valid_args
 
 
-def tar_restore(backup_opt_dict, read_pipe):
+def tar_restore(restore_abs_path, tar_command, read_pipe):
     """
     Restore the provided file into backup_opt_dict.restore_abs_path
     Decrypt the file if backup_opt_dict.encrypt_pass_file key is provided
     """
 
-    if not tar_restore_args_valid(backup_opt_dict):
-        sys.exit(1)
-
-    if backup_opt_dict.dry_run:
-        tar_cmd = ' {0} -z --incremental --list  \
-            --ignore-zeros --warning=none'.format(
-            backup_opt_dict.tar_path)
-    else:
-        tar_cmd = ' {0} -z --incremental --extract  \
-            --unlink-first --ignore-zeros --warning=none --overwrite \
-            --directory {1} '.format(
-            backup_opt_dict.tar_path, backup_opt_dict.restore_abs_path)
-
     if is_windows():
         # on windows, chdir to restore path.
-        os.chdir(backup_opt_dict.restore_abs_path)
-        tar_cmd = '{0} -x -z --incremental --unlink-first ' \
-                  '--ignore-zeros -f - '.format(backup_opt_dict.tar_path)
-
-    # Check if encryption file is provided and set the openssl decrypt
-    # command accordingly
-    if backup_opt_dict.encrypt_pass_file:
-        openssl_cmd = " {0} enc -d -aes-256-cfb -pass file:{1}".format(
-            backup_opt_dict.openssl_path,
-            backup_opt_dict.encrypt_pass_file)
-        tar_cmd = '{0} | {1} '.format(openssl_cmd, tar_cmd)
+        os.chdir(restore_abs_path)
 
     tar_cmd_proc = subprocess.Popen(
-        tar_cmd, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
+        tar_command, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
         stderr=subprocess.PIPE, shell=True)
     # Start loop reading the pipe and pass the data to the tar std input.
     # If EOFError exception is raised, the loop end the std err will be
@@ -175,7 +182,7 @@ def tar_restore(backup_opt_dict, read_pipe):
         sys.exit(1)
 
 
-def tar_backup(opt_dict, tar_command, backup_queue):
+def tar_backup(path_to_backup, max_segment_size, tar_command, backup_queue):
     """
     Execute an incremental backup using tar options, specified as
     function arguments
@@ -185,8 +192,7 @@ def tar_backup(opt_dict, tar_command, backup_queue):
     file_chunk_index = 00000000
     tar_chunk = b''
     logging.info(
-        '[*] Archiving and compressing files from {0}'.format(
-            opt_dict.path_to_backup))
+        '[*] Archiving and compressing files from {0}'.format(path_to_backup))
 
     tar_process = subprocess.Popen(
         tar_command, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
@@ -196,7 +202,7 @@ def tar_backup(opt_dict, tar_command, backup_queue):
     for file_block in tar_process.stdout:
         tar_chunk += file_block
         file_read_limit += len(file_block)
-        if file_read_limit >= opt_dict.max_segment_size:
+        if file_read_limit >= max_segment_size:
             backup_queue.put(
                 ({("%08d" % file_chunk_index): tar_chunk}))
             file_chunk_index += 1
@@ -204,6 +210,6 @@ def tar_backup(opt_dict, tar_command, backup_queue):
             file_read_limit = 0
 
     # Upload segments smaller then opt_dict.max_segment_size
-    if len(tar_chunk) < opt_dict.max_segment_size:
+    if len(tar_chunk) < max_segment_size:
         backup_queue.put(
             ({("%08d" % file_chunk_index): tar_chunk}))

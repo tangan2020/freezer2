@@ -1,4 +1,4 @@
-class AbstractStorage(object):
+class Storage(object):
 
     def upload_manifest(self, name, meta_dict):
         """
@@ -31,4 +31,35 @@ class AbstractStorage(object):
         raise NotImplementedError("Should have implemented this")
 
     def ready(self):
+        raise NotImplementedError("Should have implemented this")
+
+    def restore(self, backup, path, tar_command, level):
+        raise NotImplementedError("Should have implemented this")
+
+    def restore_from_date(self, hostname, backup_name, restore_timestamp,
+                          path, tar_command):
+        raise NotImplementedError("Should have implemented this")
+
+
+class Backup(object):
+    """
+    Base class represents backups.
+    We should use it instead of provide backups like a string in our code.
+    Otherwise it will be dependant from format.
+    """
+
+    @property
+    def timestamp(self):
+        raise NotImplementedError("Should have implemented this")
+
+    @property
+    def level(self):
+        raise NotImplementedError("Should have implemented this")
+
+    @property
+    def repr(self):
+        raise NotImplementedError("Should have implemented this")
+
+    @property
+    def latest_update(self):
         raise NotImplementedError("Should have implemented this")

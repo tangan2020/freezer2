@@ -19,7 +19,6 @@ Hudson (tjh@cryptsoft.com).
 ========================================================================
 """
 
-from freezer import swift
 from freezer import utils
 from freezer import backup
 from freezer import restore
@@ -39,7 +38,6 @@ class Job:
     def executemethod(func):
         def wrapper(self):
             self.start_time = utils.DateTime.now()
-            self.conf.time_stamp = self.start_time.timestamp
             logging.info('[*] Job execution Started at: {0}'.
                          format(self.start_time))
 
@@ -64,14 +62,14 @@ class InfoJob(Job):
     @Job.executemethod
     def execute(self):
         if self.conf.list_containers:
-            swift.show_containers(self.conf.containers_list)
+            self.conf.storage.show_containers(self.conf.containers_list)
         elif self.conf.list_objects:
             if not self.conf.storage.ready():
                 logging.critical(
                     '[*] Container {0} not available'.format(
                         self.conf.container))
                 return False
-            swift.show_objects(self.conf)
+            self.conf.storage.show_objects(self.conf)
         else:
             logging.warning(
                 '[*] No retrieving info options were set. Exiting.')
@@ -82,36 +80,15 @@ class InfoJob(Job):
 class BackupJob(Job):
     @Job.executemethod
     def execute(self):
-        self.conf.storage.prepare()
-        if self.conf.no_incremental:
-            if self.conf.max_level or \
-               self.conf.always_level:
-                raise Exception(
-                    'no-incremental option is not compatible '
-                    'with backup level options')
-            manifest_meta_dict = {}
-        else:
-            # Check if a backup exist in swift with same name.
-            # If not, set backup level to 0
-            manifest_meta_dict =\
-                swift.check_backup_and_tar_meta_existence(self.conf)
-
-        (self.conf, manifest_meta_dict) = swift.set_backup_level(
-            self.conf, manifest_meta_dict)
-
-        self.conf.manifest_meta_dict = manifest_meta_dict
         if self.conf.mode == 'fs':
             backup.backup(
-                self.conf, self.start_time.timestamp, manifest_meta_dict)
+                self.conf, self.start_time.timestamp, self.conf.storage)
         elif self.conf.mode == 'mongo':
-            backup.backup_mode_mongo(
-                self.conf, self.start_time.timestamp, manifest_meta_dict)
+            backup.backup_mode_mongo(self.conf, self.start_time.timestamp)
         elif self.conf.mode == 'mysql':
-            backup.backup_mode_mysql(
-                self.conf, self.start_time.timestamp, manifest_meta_dict)
+            backup.backup_mode_mysql(self.conf, self.start_time.timestamp)
         elif self.conf.mode == 'sqlserver':
-            backup.backup_mode_sql_server(
-                self.conf, self.time_stamp, manifest_meta_dict)
+            backup.backup_mode_sql_server(self.conf, self.time_stamp)
         else:
             raise ValueError('Please provide a valid backup mode')
 
@@ -146,7 +123,7 @@ class RestoreJob(Job):
 class AdminJob(Job):
     @Job.executemethod
     def execute(self):
-        swift.remove_obj_older_than(self.conf)
+        self.conf.storage.remove_obj_older_than(self.conf)
 
 
 def create_job(conf):

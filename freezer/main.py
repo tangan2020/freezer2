@@ -25,7 +25,7 @@ from freezer.bandwidth import monkeypatch_socket_bandwidth
 from freezer import job
 from freezer.arguments import backup_arguments
 from freezer.osclients import ClientManager
-from freezer.storages.swiftstorage import SwiftStorage
+from freezer.storages.swift import storage
 from freezer.utils import create_dir
 import os
 import subprocess
@@ -33,6 +33,8 @@ import logging
 import sys
 
 # Initialize backup options
+from freezer.validator import Validator
+
 (backup_args, arg_parse) = backup_arguments()
 
 # Configure logging
@@ -125,8 +127,13 @@ def freezer_main(args={}):
         backup_args.os_auth_ver,
         backup_args.dry_run)
 
-    backup_args.__dict__['storage'] = SwiftStorage(backup_args.client_manager,
-                                                   backup_args.container)
+    backup_args.__dict__['storage'] = storage.SwiftStorage(
+        backup_args.client_manager,
+        backup_args.container,
+        backup_args.work_dir,
+        backup_args.max_segment_size)
+
+    Validator.validate(backup_args)
 
     freezer_job = job.create_job(backup_args)
     freezer_job.execute()

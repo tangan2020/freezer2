@@ -24,7 +24,6 @@ Hudson (tjh@cryptsoft.com).
 from commons import *
 from freezer.restore import (
     restore_fs, restore_fs_sort_obj, RestoreOs)
-from freezer import swift
 import freezer
 import logging
 import pytest
@@ -88,10 +87,7 @@ class TestRestore:
         ros = RestoreOs(backup_opt.client_manager, backup_opt.container)
         ros.restore_cinder(backup_opt.restore_from_date, 34)
 
-
     def test_restore_nova(self):
         backup_opt = BackupOpt1()
         ros = RestoreOs(backup_opt.client_manager, backup_opt.container)
         ros.restore_nova(backup_opt.restore_from_date, 34)
-
-
