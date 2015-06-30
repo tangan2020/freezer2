@@ -1,34 +1,81 @@
-class AbstractStorage(object):
+class Storage(object):
+    """
+    Manifest can be different for different types of storage.
 
-    def upload_manifest(self, name, meta_dict):
+    Each storage should have idea how to work with data.
+
+    For example:
+        Swift can create an empty file with metainformation or can
+        create file with json (For example amount of information exceeds
+        256 bytes (limit for metadata in Swift).
+
+        FileSystem can create a file with information about descriptions,
+        authors and etc.
+
+        Amazon S3 can keep this information in its own manner.
+
+    """
+
+    def ready(self):
+        raise NotImplementedError("Should have implemented this")
+
+    def find(self, hostname, backup_name):
         """
-        Manifest can be different for different types of storage.
+        :rtype: list[Backup]
+        """
+        raise NotImplementedError("Should have implemented this")
 
-        Each storage should have idea how to work with data.
+    def backup(self, path, hostname, backup_name, tar_builder, backup=None):
+        raise NotImplementedError("Should have implemented this")
 
-        For example:
-            Swift can create an empty file with metainformation or can
-            create file with json (For example amount of information exceeds
-            256 bytes (limit for metadata in Swift).
+    def restore(self, backup, path, tar_command, level):
+        raise NotImplementedError("Should have implemented this")
 
-            FileSystem can create a file with information about descriptions,
-            authors and etc.
+    def restore_from_date(self, hostname, backup_name, restore_timestamp,
+                          path, tar_command):
+        raise NotImplementedError("Should have implemented this")
 
-            Amazon S3 can keep this information in its own manner.
+    def remove_older_than(self, remove_older_timestamp, hostname, backup_name):
+        raise NotImplementedError("Should have implemented this")
 
-        :param name: Name of manifest file
-        :type name: str
-        :param meta_dict: Dict with metainformation
-        :type meta_dict: dict
+    def info(self):
+        raise NotImplementedError("Should have implemented this")
+
+class Backup(object):
+    """
+    Base class represents backups.
+    We should use it instead of provide backups like a string in our code.
+    Otherwise it will be dependant from format.
+    """
+
+    @property
+    def timestamp(self):
+        """
+        :rtype: int
         :return:
         """
         raise NotImplementedError("Should have implemented this")
 
-    def upload_chunk(self, content, path):
+    @property
+    def level(self):
         raise NotImplementedError("Should have implemented this")
 
-    def prepare(self):
+    @property
+    def repr(self):
         raise NotImplementedError("Should have implemented this")
 
-    def ready(self):
+    @property
+    def latest_update(self):
+        """
+        :rtype: Backup
+        :return:
+        """
+        raise NotImplementedError("Should have implemented this")
+
+    @property
+    def increments(self):
+        """
+        :rtype: dict[int, Backup]
+        :return:
+        """
         raise NotImplementedError("Should have implemented this")
