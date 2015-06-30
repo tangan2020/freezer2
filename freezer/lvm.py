@@ -40,13 +40,16 @@ def lvm_eval(backup_opt_dict):
     must be set accordingly
     """
 
-    required_list = [
-        backup_opt_dict.lvm_volgroup,
-        backup_opt_dict.lvm_srcvol,
-        backup_opt_dict.lvm_dirmount]
-
-    if not validate_all_args(required_list):
-        logging.warning('[*] Required lvm options not set. The backup will \
+    if not backup_opt_dict.lvm_volgroup:
+        logging.warning('[*] Required lvm_volgroup not set. The backup will \
+            execute without lvm snapshot.')
+        return False
+    if not backup_opt_dict.lvm_srcvol:
+        logging.warning('[*] Required lvm_srcvol not set. The backup will \
+            execute without lvm snapshot.')
+        return False
+    if not backup_opt_dict.lvm_dirmount:
+        logging.warning('[*] Required lvm_dirmount not set. The backup will \
             execute without lvm snapshot.')
         return False
 
@@ -62,6 +65,7 @@ def lvm_snap_remove(backup_opt_dict):
     it will unmount it and then removed
     """
 
+    print("Remove!")
     if not lvm_eval(backup_opt_dict):
         return True
 
@@ -109,7 +113,7 @@ def lvm_snap(backup_opt_dict):
     Implement checks on lvm volumes availability. According to these checks
     we might create an lvm snapshot and mount it or use an existing one
     """
-
+    print "create"
     if lvm_eval(backup_opt_dict) is not True:
         return True
     # Setting lvm snapsize to 5G is not set
@@ -217,9 +221,13 @@ def get_lvm_info(backup_opt_dict):
               and lvm_volgroup with respective values
     """
 
+    print "jopa"
+    print backup_opt_dict.lvm_auto_snap
     mount_point_path = get_mount_from_path(backup_opt_dict.lvm_auto_snap)
+    print "gogogo"
     with open('/proc/mounts', 'r') as mount_fd:
         mount_points = mount_fd.readlines()
+    print "dfdfdf"
 
     for mount_line in mount_points:
         device, mount_path = mount_line.split(' ')[0:2]
@@ -233,6 +241,11 @@ def get_lvm_info(backup_opt_dict):
                 backup_opt_dict.__dict__['lvm_srcvol'] = \
                     u'/dev/{0}/{1}'.format(
                     backup_opt_dict.lvm_volgroup, lvm_srcvol)
-                break
+                print "hh"
+                print backup_opt_dict
+                return backup_opt_dict
 
-    return backup_opt_dict
+    raise Exception("Cannot find {0} in {1}".format(
+        backup_opt_dict.mount_point_path,
+        mount_points
+    ))
