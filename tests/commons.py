@@ -1,7 +1,7 @@
 #!/usr/bin/env python
 from mock import MagicMock
 
-from freezer.backup import backup_mode_mysql, backup_mode_fs, backup_mode_mongo
+from freezer.backup import backup_mode_mysql, backup_mode_mongo
 import freezer
 import swiftclient
 import multiprocessing
@@ -13,7 +13,7 @@ import pymongo
 import re
 from collections import OrderedDict
 from glanceclient.common.utils import IterableWithLength
-from freezer.storages.swiftstorage import SwiftStorage
+from freezer.storages.swift import storage
 from freezer.utils import OpenstackOptions
 
 os.environ['OS_REGION_NAME'] = 'testregion'
@@ -807,7 +807,10 @@ class BackupOpt1:
         self.client_manager.get_swift = Mock(
             return_value=FakeSwiftClient().client.Connection())
         self.client_manager.create_swift = self.client_manager.get_swift
-        self.storage = SwiftStorage(self.client_manager, self.container)
+        self.storage = storage.SwiftStorage(self.client_manager,
+                                            self.container,
+                                            self.work_dir,
+                                            self.max_segment_size)
         self.client_manager.get_glance = Mock(return_value=FakeGlanceClient())
         self.client_manager.get_cinder = Mock(return_value=FakeCinderClient())
         nova_client = MagicMock()

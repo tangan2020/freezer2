@@ -22,10 +22,12 @@ Hudson (tjh@cryptsoft.com).
 """
 
 from commons import *
-from freezer import (
-    swift, restore, backup, exec_cmd)
+from freezer import (restore, backup, exec_cmd)
 from freezer.job import (
     Job, InfoJob, AdminJob, BackupJob, RestoreJob, ExecJob, create_job)
+from freezer import (restore, backup)
+
+from freezer.job import Job, InfoJob, AdminJob, BackupJob, RestoreJob, create_job
 import logging
 from mock import patch, Mock
 import pytest
@@ -66,21 +68,12 @@ class TestInfoJob(TestJob):
         job = InfoJob(backup_opt)
         assert job.execute() is True
 
-    def test_execute_list_objects(self, monkeypatch):
-        self.do_monkeypatch(monkeypatch)
-        monkeypatch.setattr(swift, 'show_containers', self.fakeswift.fake_show_containers)
-        monkeypatch.setattr(swift, 'show_objects', self.fakeswift.fake_show_objects)
-        backup_opt = BackupOpt1()
-        backup_opt.list_objects = True
-        job = InfoJob(backup_opt)
-        assert job.execute() is True
 
 
 class TestBackupJob(TestJob):
 
     def test_execute_backup_fs_incremental(self, monkeypatch):
         self.do_monkeypatch(monkeypatch)
-        monkeypatch.setattr(swift, 'set_backup_level', self.fakeutils.fake_set_backup_level)
         monkeypatch.setattr(backup, 'backup_mode_fs', self.fakebackup.fake_backup_mode_fs)
         backup_opt = BackupOpt1()
         backup_opt.mode = 'fs'
@@ -98,7 +91,6 @@ class TestBackupJob(TestJob):
 
     def test_execute_backup_mongo(self, monkeypatch):
         self.do_monkeypatch(monkeypatch)
-        monkeypatch.setattr(swift, 'set_backup_level', self.fakeutils.fake_set_backup_level)
         monkeypatch.setattr(backup, 'backup_mode_mongo', self.fakebackup.fake_backup_mode_mongo)
         backup_opt = BackupOpt1()
         backup_opt.no_incremental = False
@@ -108,7 +100,6 @@ class TestBackupJob(TestJob):
 
     def test_execute_backup_mysql(self, monkeypatch):
         self.do_monkeypatch(monkeypatch)
-        monkeypatch.setattr(swift, 'set_backup_level', self.fakeutils.fake_set_backup_level)
         monkeypatch.setattr(backup, 'backup_mode_mysql', self.fakebackup.fake_backup_mode_mysql)
         backup_opt = BackupOpt1()
         backup_opt.no_incremental = False
@@ -118,7 +109,6 @@ class TestBackupJob(TestJob):
 
     def test_execute_raise(self, monkeypatch):
         self.do_monkeypatch(monkeypatch)
-        monkeypatch.setattr(swift, 'set_backup_level', self.fakeutils.fake_set_backup_level)
         backup_opt = BackupOpt1()
         backup_opt.no_incremental = False
         backup_opt.mode = None
@@ -140,7 +130,6 @@ class TestRestoreJob(TestJob):
 class TestAdminJob(TestJob):
     def test_execute(self, monkeypatch):
         self.do_monkeypatch(monkeypatch)
-        monkeypatch.setattr(swift, 'remove_obj_older_than', self.fakeswift.remove_obj_older_than)
         backup_opt = BackupOpt1()
         job = AdminJob(backup_opt)
         assert job.execute() is None
