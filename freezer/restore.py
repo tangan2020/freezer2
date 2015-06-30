@@ -21,142 +21,62 @@ Hudson (tjh@cryptsoft.com).
 Freezer restore modes related functions
 """
 
-import multiprocessing
-import os
 import logging
-import re
-import datetime
-
-from freezer.tar import tar_restore
-from freezer import swift
-from freezer.utils import (validate_all_args, sort_backup_list,
-                           date_to_timestamp, ReSizeStream)
+from freezer import winutils
+from freezer import utils
+from freezer import tar
+import os
 
 
-def restore_fs(backup_opt_dict):
+def restore_fs(storage, hostname, backup_name, tar_path, restore_abs_path,
+               dry_run, openssl_path, encrypt_pass_file, restore_timestamp):
     """
-    Restore data from swift server to your local node. Data will be restored
-    in the directory specified in backup_opt_dict.restore_abs_path. The
-    object specified with the --get-object option will be downloaded from
-    the Swift server and will be downloaded inside the parent directory of
-    backup_opt_dict.restore_abs_path. If the object was compressed during
-    backup time, then it is decrypted, decompressed and de-archived to
-    backup_opt_dict.restore_abs_path. Before download the file, the size of
-    the local volume/disk/partition will be computed. If there is enough space
-    the full restore will be executed. Please remember to stop any service
-    that require access to the data before to start the restore execution
-    and to start the service at the end of the restore execution
-    """
-
-    # List of mandatory values
-    required_list = [
-        os.path.exists(backup_opt_dict.restore_abs_path),
-        backup_opt_dict.container,
-        backup_opt_dict.backup_name
-    ]
-
-    # Arguments validation. Raise ValueError is all the arguments are not True
-    if not validate_all_args(required_list):
-        raise ValueError('[*] Error: please provide ALL the following '
-                         'arguments: a valid --restore-abs-path '
-                         '--container --backup-name')
-
-    if not backup_opt_dict.restore_from_date:
-        logging.warning(('[*] Restore date time not available. Setting to '
-                         'current datetime'))
-        backup_opt_dict.restore_from_date = \
-            re.sub(
-                r'^(\S+?) (.+?:\d{,2})\.\d+?$', r'\1T\2',
-                str(datetime.datetime.now()))
-
-    # If restore_from_host is set to local hostname is not set in
-    # backup_opt_dict.restore_from_host
-    if backup_opt_dict.restore_from_host:
-        backup_opt_dict.hostname = backup_opt_dict.restore_from_host
-
-    # Check if there's a backup matching. If not raise Exception
-    remote_obj_list = swift.get_container_content(
-        backup_opt_dict.client_manager,
-        backup_opt_dict.container)
-
-    backup_opt_dict.remote_match_backup = \
-        swift.get_match_backup(backup_opt_dict.backup_name,
-                               backup_opt_dict.hostname,
-                               remote_obj_list)
-    restore_fs_sort_obj(backup_opt_dict)
-
-
-def restore_fs_sort_obj(backup_opt_dict):
-    """
-    Take options dict as argument and sort/remove duplicate elements from
-    backup_opt_dict.remote_match_backup and find the closes backup to the
-    provided from backup_opt_dict.restore_from_date. Once the objects are
-    looped backwards and the level 0 backup is found, along with the other
-    level 1,2,n, is download the object from swift and untar them locally
-    starting from level 0 to level N.
+    :param storage:
+    :type storage: freezer.storage.Storage
+    :param hostname:
+    :type hostname: str
+    :param backup_name:
+    :type backup_name: str
+    :param tar_path:
+    :type tar_path: str
+    :param restore_abs_path:
+    :type restore_abs_path: str
+    :param dry_run:
+    :type dry_run: bool
+    :param openssl_path:
+    :type openssl_path: str
+    :param encrypt_pass_file:
+    :type encrypt_pass_file: str
+    :param restore_timestamp:
+    :type restore_timestamp: int
+    :return:
     """
 
-    # Convert backup_opt_dict.restore_from_date to timestamp
-    opt_backup_timestamp = date_to_timestamp(backup_opt_dict.restore_from_date)
+    # Get the object list of the remote containers and store it in the
+    # same dict passes as argument under the dict.remote_obj_list namespace
 
-    # Sort remote backup list using timestamp in reverse order,
-    # that is from the newest to the oldest executed backup
-    sorted_backups_list = sort_backup_list(backup_opt_dict.remote_match_backup)
-    # Get the closest earlier backup to date set in
-    # backup_opt_dict.restore_from_date
-    closest_backup_list = []
-    for backup_obj in sorted_backups_list:
-        if backup_obj.startswith('tar_metadata'):
-            continue
-        obj_name_match = re.search(
-            r'\S+?_{0}_(\d+)_(\d+?)$'.format(backup_opt_dict.backup_name),
-            backup_obj, re.I)
-        if not obj_name_match:
-            continue
-        # Ensure provided timestamp is bigger then object timestamp
-        if opt_backup_timestamp >= int(obj_name_match.group(1)):
-            closest_backup_list.append(backup_obj)
-            # If level 0 is reached, break the loop as level 0 is the first
-            # backup we want to restore
-            if int(obj_name_match.group(2)) == 0:
-                break
+    builder = tar.TarCommandRestoreBuilder(tar_path, restore_abs_path)
+    if dry_run:
+        builder.set_dry_run()
+    if winutils.is_windows():
+        builder.set_windows()
+        os.chdir(restore_abs_path)
+    if encrypt_pass_file:
+        builder.set_encryption(openssl_path, encrypt_pass_file)
+    backups = [b for b in storage.find(hostname, backup_name)
+               if b.timestamp <= restore_timestamp]
+    restore_backup = max(backups, key=lambda x: x.timestamp)
+    """:type : freezer.storages.storage.Backup"""
 
-    if not closest_backup_list:
-        raise ValueError('No matching backup name {0} found in '
-                         'container {1} for hostname {2}'
-                         .format(backup_opt_dict.backup_name,
-                                 backup_opt_dict.container,
-                                 backup_opt_dict.hostname))
+    latest_update = restore_backup.latest_update
+    level = latest_update.level
+    if latest_update.timestamp > restore_timestamp:
+        for x in range(1, latest_update.level):
+            if latest_update.increments[x].timestamp < restore_timestamp:
+                level = x
 
-    # Backups are looped from the last element of the list going
-    # backwards, as we want to restore starting from the oldest object
-    for backup in closest_backup_list[::-1]:
-        write_pipe, read_pipe = multiprocessing.Pipe()
-        process_stream = multiprocessing.Process(
-            target=swift.object_to_stream, args=(
-                backup_opt_dict.container, backup_opt_dict.client_manager,
-                write_pipe, read_pipe, backup,))
-        process_stream.daemon = True
-        process_stream.start()
-
-        write_pipe.close()
-        # Start the tar pipe consumer process
-        tar_stream = multiprocessing.Process(
-            target=tar_restore, args=(backup_opt_dict, read_pipe))
-        tar_stream.daemon = True
-        tar_stream.start()
-        read_pipe.close()
-        process_stream.join()
-        tar_stream.join()
-
-        if tar_stream.exitcode:
-            raise Exception('failed to restore file')
-
-    logging.info(
-        '[*] Restore execution successfully executed for backup name {0},\
-            from container {1}, into directory {2}'.format(
-            backup_opt_dict.backup_name, backup_opt_dict.container,
-            backup_opt_dict.restore_abs_path))
+    storage.restore(restore_backup, restore_abs_path,
+                    builder.build(), level)
 
 
 class RestoreOs:
@@ -165,7 +85,7 @@ class RestoreOs:
         self.container = container
 
     def _get_backups(self, path, restore_from_date):
-        timestamp = date_to_timestamp(restore_from_date)
+        timestamp = utils.date_to_timestamp(restore_from_date)
         swift = self.client_manager.get_swift()
         info, backups = swift.get_container(self.container, path=path)
         backups = sorted(map(lambda x: int(x["name"].rsplit("/", 1)[-1]),
@@ -187,7 +107,7 @@ class RestoreOs:
         length = int(stream[0]["x-object-meta-length"])
         logging.info("[*] Creation glance image")
         image = glance.images.create(
-            data=ReSizeStream(stream[1], length, 1),
+            data=utils.ReSizeStream(stream[1], length, 1),
             container_format="bare",
             disk_format="raw")
         return stream[0], image

@@ -64,7 +64,7 @@ DEFAULT_PARAMS = {
     'restore_abs_path': False, 'log_file': None,
     'upload': True, 'mode': 'fs', 'action': 'backup',
     'vssadmin': True, 'shadow': '', 'shadow_path': '',
-    'windows_volume': '', 'command': None
+    'windows_volume': '', 'command': None, 'storage_name': 'swift'
 }
 
 
@@ -402,6 +402,12 @@ def backup_arguments(args_dict={}):
         '--command', action='store',
         help='Command executed by exec action',
         dest='command', default=None)
+
+    arg_parser.add_argument(
+        '--storage_name', action='store',
+        choices=['local', 'swift'],
+        help="swift or local storage",
+        dest='storage_name', default='swift')
 
     arg_parser.set_defaults(**defaults)
     backup_args = arg_parser.parse_args()
