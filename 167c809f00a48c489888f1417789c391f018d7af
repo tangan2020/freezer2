@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ba3cc151_0f8ececf",
+        "filename": "horizon_web_ui/README.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 14028
+      },
+      "writtenOn": "2015-07-02T15:07:39Z",
+      "side": 1,
+      "message": "I think this part should be removed. It is not necessary any more now that we have the endpoint discovery.",
+      "revId": "167c809f00a48c489888f1417789c391f018d7af",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba3cc151_122fd188",
+        "filename": "horizon_web_ui/freezer_ui/api/api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 14028
+      },
+      "writtenOn": "2015-07-02T15:07:39Z",
+      "side": 1,
+      "message": "Do we really need this fallback? If yes, we should at least document it somewhere as alternative to the endpoint discovery.",
+      "revId": "167c809f00a48c489888f1417789c391f018d7af",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba3cc151_329a15ba",
+        "filename": "horizon_web_ui/freezer_ui/api/api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 14028
+      },
+      "writtenOn": "2015-07-02T15:07:39Z",
+      "side": 1,
+      "message": "If catalog is None (Which seems to be possible, see line 107) this will throw  the following exception: TypeError: \u0027NoneType\u0027 object is not iterable",
+      "revId": "167c809f00a48c489888f1417789c391f018d7af",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
