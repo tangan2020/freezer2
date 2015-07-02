@@ -31,8 +31,23 @@ To install the horizon web ui you need to do the following::
     # ./run_tests.sh --runserver 0.0.0.0:8000
 
 
-Now a new Tab is available in the dashboard lists on the left, called "Backup
-Restore DR".
+Now a new Tab is available in the dashboard lists on the left, called "Disaster Recovery".
+
+API registration
+================
+keystone user-create --name freezer --pass <pass>
+keystone user-role-add --user freezer --tenant service --role admin
+
+keystone service-create --name Freezer \
+  --type "Disaster Recovery" \
+  --description "Disaster Recovery"
+
+keystone endpoint-create \
+  --service-id <service-id> \
+  --publicurl <api-url> \
+  --internalurl <api-url> \
+  --adminurl <api-url> \
+  --region regionOne
 
 Running the unit tests
 ======================
