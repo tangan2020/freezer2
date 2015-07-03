@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ba3cc151_7adff2d5",
+        "filename": "tests/commons.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 980,
+      "author": {
+        "id": 15358
+      },
+      "writtenOn": "2015-07-03T09:29:54Z",
+      "side": 1,
+      "message": "@classmethod",
+      "revId": "d50e2799ebc7ee4cb10f7bb9f44a42c3179895c8",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
