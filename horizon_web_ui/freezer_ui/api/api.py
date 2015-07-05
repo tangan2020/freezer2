@@ -244,3 +244,35 @@ def client_list(request):
     clients = _freezerclient(request).registration.list()
     clients = [Client(client) for client in clients]
     return clients
+
+
+def add_job_to_session(request, session_id, job_id):
+    """This function will add a job to a session and the API will handle the
+    copy of job information to the session
+    """
+    return _freezerclient(request).sessions.add_job(session_id, job_id)
+
+
+def remove_job_from_session(request, session_id, job_id):
+    """Remove a job from a session will delete the job information but not the
+    job itself
+    """
+    return _freezerclient(request).sessions.remove_job(session_id, job_id)
+
+
+def session_create(request, context):
+    """A session is a group of jobs who share the same scheduling time.
+    """
+    return _freezerclient(request).sessions.create(context)
+
+
+def session_update(request, context):
+    """Update session information
+    """
+    return _freezerclient(request).sessions.update(context, context)
+
+
+def session_delete(request, context):
+    """Delete session from API
+    """
+    return _freezerclient(request).sessions.delete(context)
