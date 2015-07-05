@@ -17,3 +17,11 @@ def create_dict_action(**kwargs):
     None values
     """
     return {k: v for k, v in kwargs.items() if v}
+
+
+class SessionJob(object):
+    def __init__(self, job_id, session_id, client_id, status):
+        self.job_id = job_id
+        self.session_id = session_id
+        self.client_id = client_id
+        self.status = status
