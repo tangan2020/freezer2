@@ -376,12 +376,12 @@ if __name__ == '__main__':
 
     # ---- CONFIGURE ----
     env = {
-        'OS_USERNAME': 'fabuser',
-        'OS_TENANT_NAME': 'fabtenant',
-        'OS_AUTH_URL':'http://192.168.20.2:5000/v2.0/',
+        'OS_USERNAME': 'admin',
+        'OS_TENANT_NAME': 'admin',
+        'OS_AUTH_URL':'http://192.168.1.233:5000/v2.0/',
         'OS_PASSWORD':'quiet'
     }
-    endpoint = args.api_endpoint or 'http://localhost:9090'  # 'http://192.168.20.2:9090'
+    endpoint = args.api_endpoint or 'http://192.168.1.186:9090'  # 'http://192.168.20.2:9090'
     client_id = args.client_id
 
     c = get_client(env, endpoint=endpoint, client_id=client_id)
