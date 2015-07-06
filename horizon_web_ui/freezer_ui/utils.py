@@ -25,3 +25,12 @@ class SessionJob(object):
         self.session_id = session_id
         self.client_id = client_id
         self.status = status
+
+
+def get_only_id(long_id, hostname):
+    """Return a string which is only the first part of the client id
+    """
+    only_id = ''
+    if long_id.endswith(hostname):
+        only_id = long_id[:-len(hostname) - 1]
+    return only_id

@@ -75,12 +75,10 @@ class Backup(Dict2Object):
         return self.backup_id
 
 
-class Client(Dict2Object):
-    nested_dict = 'client'
-
-    @property
-    def id(self):
-        return self.client_id
+class Client(object):
+    def __init__(self, client, hostname):
+        self.client = client
+        self.hostname = hostname
 
 
 class ActionJob(object):
@@ -254,7 +252,8 @@ def action_delete(request, ids):
 
 def client_list(request):
     clients = _freezerclient(request).registration.list()
-    clients = [Client(client) for client in clients]
+    clients = [Client(c['client']['client_id'], c['client']['hostname'])
+               for c in clients]
     return clients
 
 

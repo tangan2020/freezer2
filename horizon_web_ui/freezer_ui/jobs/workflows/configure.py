@@ -29,112 +29,50 @@ import horizon_web_ui.freezer_ui.api.api as freezer_api
 LOG = logging.getLogger(__name__)
 
 
-class ClientsConfigurationAction(workflows.Action):
-
-    client_id = forms.ChoiceField(
-        help_text="Set the client for this job",
-        required=True)
-
-    def populate_client_id_choices(self, request, context):
-        clients = []
-        try:
-            clients = freezer_api.client_list(request)
-        except Exception:
-            exceptions.handle(request, 'Error getting client list')
-
-        client_id = [(c.client_id, c.hostname) for c in clients]
-        client_id.insert(0, ('', 'Select A Client'))
-        return client_id
-
-    class Meta(object):
-        name = _("Clients")
-        slug = "clients"
-
-
-class ClientsConfiguration(workflows.Step):
-    action_class = ClientsConfigurationAction
-    contributes = ('client_id',)
-
-
-class ActionsConfigurationAction(workflows.MembershipAction):
+class ClientsConfigurationAction(workflows.MembershipAction):
     def __init__(self, request, *args, **kwargs):
-        super(ActionsConfigurationAction, self).__init__(request,
+        super(ClientsConfigurationAction, self).__init__(request,
                                                          *args,
                                                          **kwargs)
+        err_msg = _('Unable to retrieve client list.')
 
-        original_name = args[0].get('original_name', None)
+        default_role_name = self.get_default_role_field_name()
+        self.fields[default_role_name] = forms.CharField(required=False)
+        self.fields[default_role_name].initial = 'member'
 
-        err_msg_configured = 'Unable to retrieve list of actions.'
-        err_msg_all = 'Unable to retrieve list of actions.'
-
-        if original_name:
-            default_role_field_name = self.get_default_role_field_name()
-            self.fields[default_role_field_name] = \
-                forms.CharField(required=False,
-                                widget=forms.HiddenInput())
-            self.fields[default_role_field_name].initial = 'member'
-
-            actions = self.get_member_field_name('member')
-            self.fields[actions] = \
-                forms.MultipleChoiceField(required=False,
-                                          widget=forms.HiddenInput())
-        else:
-            default_role_field_name = self.get_default_role_field_name()
-            self.fields[default_role_field_name] = \
-                forms.CharField(required=False)
-            self.fields[default_role_field_name].initial = 'member'
-
-            actions = self.get_member_field_name('member')
-            self.fields[actions] = forms.MultipleChoiceField(required=False)
-
-        all_actions = []
+        all_clients = []
         try:
-            all_actions = freezer_api.action_list(request)
+            all_clients = freezer_api.client_list(request)
         except Exception:
-            exceptions.handle(request, err_msg_all)
+            exceptions.handle(request, err_msg)
+        client_list = [(c.hostname, c.client)
+                       for c in all_clients]
 
-        all_actions = [(a.action_id, a.freezer_action['backup_name'])
-                       for a in all_actions]
+        field_name = self.get_member_field_name('member')
+        self.fields[field_name] = forms.MultipleChoiceField(required=False)
+        self.fields[field_name] = forms.MultipleChoiceField(required=False)
+        self.fields[field_name].choices = client_list
 
-        self.fields[actions].choices = all_actions
-
-        initial_actions = []
-
-        if request.method == 'POST':
-            return
-
-        try:
-            if original_name:
-                configured_actions = \
-                    freezer_api.actions_in_job(request, original_name)
-                initial_actions = [a.action_id for a in configured_actions]
-        except Exception:
-            exceptions.handle(request, err_msg_configured)
-
-        self.fields[actions].initial = initial_actions
-
-    class Meta(object):
-        name = _("Actions")
-        slug = "selected_actions"
-        help_text_template = "freezer_ui/jobs" \
-                             "/_actions.html"
+    class Meta:
+        name = _("Clients")
+        slug = 'selected_clients'
 
 
-class ActionsConfiguration(workflows.UpdateMembersStep):
-    action_class = ActionsConfigurationAction
-    help_text = _(
-        "Select the clients that will be backed up using this configuration.")
-    available_list_title = _("All Actions")
-    members_list_title = _("Selected Actions")
-    no_available_text = _("No actions found.")
-    no_members_text = _("No actions selected.")
+class ClientsConfiguration(workflows.UpdateMembersStep):
+    action_class = ClientsConfigurationAction
+    help_text = _("From here you can add and remove clients to "
+                  "this job from the list of available clients")
+    available_list_title = _("All Clients")
+    members_list_title = _("Available clients")
+    no_available_text = _("No clients found.")
     show_roles = False
-    contributes = ("actions",)
+    contributes = ("clients",)
 
     def contribute(self, data, context):
+        request = self.workflow.request
         if data:
-            member_field_name = self.get_member_field_name('member')
-            context['actions'] = data.get(member_field_name, [])
+            field_name = self.get_member_field_name('member')
+            context["clients"] = request.POST.getlist(field_name)
         return context
 
 
@@ -196,7 +134,7 @@ class SchedulingConfiguration(workflows.Step):
     action_class = SchedulingConfigurationAction
     contributes = ('start_datetime',
                    'interval',
-                   'end_datetime')
+                   'end_datetime',)
 
 
 class InfoConfigurationAction(workflows.Action):
@@ -217,7 +155,7 @@ class InfoConfigurationAction(workflows.Action):
 class InfoConfiguration(workflows.Step):
     action_class = InfoConfigurationAction
     contributes = ('description',
-                   'original_name')
+                   'original_name',)
 
 
 class ConfigureJob(workflows.Workflow):
