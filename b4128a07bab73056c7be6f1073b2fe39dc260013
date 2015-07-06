@@ -1,0 +1,140 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ba3cc151_76d594b7",
+        "filename": "freezer/arguments.py",
+        "patchSetId": 32
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 14123
+      },
+      "writtenOn": "2015-07-06T13:12:47Z",
+      "side": 1,
+      "message": "should be any not Any",
+      "revId": "b4128a07bab73056c7be6f1073b2fe39dc260013",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba3cc151_91fe2204",
+        "filename": "freezer/backup.py",
+        "patchSetId": 32
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 14123
+      },
+      "writtenOn": "2015-07-06T13:12:47Z",
+      "side": 1,
+      "message": "No parameter description",
+      "revId": "b4128a07bab73056c7be6f1073b2fe39dc260013",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba3cc151_f6a68452",
+        "filename": "freezer/backup.py",
+        "patchSetId": 32
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 14123
+      },
+      "writtenOn": "2015-07-06T13:12:47Z",
+      "side": 1,
+      "message": "Comment has:\n1) one spelling error \n2) does not look in sync with code \nI suggest to delete it.",
+      "revId": "b4128a07bab73056c7be6f1073b2fe39dc260013",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba3cc151_3110764e",
+        "filename": "freezer/backup.py",
+        "patchSetId": 32
+      },
+      "lineNbr": 447,
+      "author": {
+        "id": 14123
+      },
+      "writtenOn": "2015-07-06T13:12:47Z",
+      "side": 1,
+      "message": "No parameter/return description",
+      "revId": "b4128a07bab73056c7be6f1073b2fe39dc260013",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba3cc151_31acf6ec",
+        "filename": "freezer/main.py",
+        "patchSetId": 32
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 14123
+      },
+      "writtenOn": "2015-07-06T13:12:47Z",
+      "side": 1,
+      "message": "Please add description and think about changing e variable with something more clear",
+      "revId": "b4128a07bab73056c7be6f1073b2fe39dc260013",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba3cc151_b109e6df",
+        "filename": "freezer/restore.py",
+        "patchSetId": 32
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 14123
+      },
+      "writtenOn": "2015-07-06T13:12:47Z",
+      "side": 1,
+      "message": "If this is caught by fail in main it will result in a poorly formatted output.",
+      "revId": "b4128a07bab73056c7be6f1073b2fe39dc260013",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba3cc151_b1d7a622",
+        "filename": "freezer/rsync.py",
+        "patchSetId": 32
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 14123
+      },
+      "writtenOn": "2015-07-06T13:12:47Z",
+      "side": 1,
+      "message": "why don\u0027t you exit with an exception writing: \"Not implemented\"?",
+      "revId": "b4128a07bab73056c7be6f1073b2fe39dc260013",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba3cc151_313cf62e",
+        "filename": "freezer/swift.py",
+        "patchSetId": 32
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 14123
+      },
+      "writtenOn": "2015-07-06T13:12:47Z",
+      "side": 1,
+      "message": "Are header case insensitive?",
+      "revId": "b4128a07bab73056c7be6f1073b2fe39dc260013",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
