@@ -1,0 +1,140 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ba3cc151_d9ae10e7",
+        "filename": "freezer/arguments.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 407,
+      "author": {
+        "id": 11151
+      },
+      "writtenOn": "2015-07-06T14:12:15Z",
+      "side": 1,
+      "message": "--storage-name?",
+      "revId": "6c5007928bb3e684e3b598c39b7d8971d124ee31",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba3cc151_f947541b",
+        "filename": "freezer/arguments.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 409,
+      "author": {
+        "id": 11151
+      },
+      "writtenOn": "2015-07-06T14:12:15Z",
+      "side": 1,
+      "message": "Would be good to add some more details in the help like:\n\n\"Data can be backed up and/or restored from Swift or from a directory in the local file system. NFS or CIFS mounted directory are supported as well.\"",
+      "revId": "6c5007928bb3e684e3b598c39b7d8971d124ee31",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba3cc151_19dc7845",
+        "filename": "freezer/backup.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 11151
+      },
+      "writtenOn": "2015-07-06T14:12:15Z",
+      "side": 1,
+      "message": "Not part of this commit, but OS-EXT-STS:task_state is an extension that can be enabled or not. If the extension is not enabled that is going to trow an exception. Probably would be better something like:\n\nif instance.__dict__.get(\u0027OS-EXT-STS:task_state\u0027):\n....",
+      "revId": "6c5007928bb3e684e3b598c39b7d8971d124ee31",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba3cc151_f978b42d",
+        "filename": "freezer/local.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 11151
+      },
+      "writtenOn": "2015-07-06T14:12:15Z",
+      "side": 1,
+      "message": "Is this code commented needed?",
+      "revId": "6c5007928bb3e684e3b598c39b7d8971d124ee31",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba3cc151_792fc4f6",
+        "filename": "freezer/lvm.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 11151
+      },
+      "writtenOn": "2015-07-06T14:12:15Z",
+      "side": 1,
+      "message": "At this point probably would make sense to use brackets for multilines strings as:\n\nlogging.warning((\n    \u0027[*] Required lvm_volgroup not set. The backup will \u0027\n    \u0027execute without lvm snapshot.\u0027))\n\nSo the this line will be displayed properly in the log file. Same apply for the other strings on this same function",
+      "revId": "6c5007928bb3e684e3b598c39b7d8971d124ee31",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba3cc151_b9a6ac51",
+        "filename": "freezer/restore.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 11151
+      },
+      "writtenOn": "2015-07-06T14:12:15Z",
+      "side": 1,
+      "message": "Why this is 1 and not 0 as first param in range?\n\nfor x in range(1, latest_update.level):\n\nJust asking, I\u0027m not saying it should be 0.",
+      "revId": "6c5007928bb3e684e3b598c39b7d8971d124ee31",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba3cc151_bc51bada",
+        "filename": "tests/test_backup.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 11151
+      },
+      "writtenOn": "2015-07-06T14:12:15Z",
+      "side": 1,
+      "message": "Can we remove this file?",
+      "revId": "6c5007928bb3e684e3b598c39b7d8971d124ee31",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba3cc151_5c366eb5",
+        "filename": "tests/test_restore.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 11151
+      },
+      "writtenOn": "2015-07-06T14:12:15Z",
+      "side": 1,
+      "message": "Can we remove this if it\u0027s no needed anymore",
+      "revId": "6c5007928bb3e684e3b598c39b7d8971d124ee31",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
