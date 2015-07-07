@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ba3cc151_97701ade",
+        "filename": "freezer/backup.py",
+        "patchSetId": 16
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 14340
+      },
+      "writtenOn": "2015-07-07T13:18:42Z",
+      "side": 1,
+      "message": "shouldn\u0027t be better if we rename lvm_create to snapshot_create? makes more sense in the windows-linux portability",
+      "revId": "115b62435eea2680d99918d1b15c0c8b85e01a65",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba3cc151_575a9251",
+        "filename": "freezer/backup.py",
+        "patchSetId": 16
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 14340
+      },
+      "writtenOn": "2015-07-07T13:18:42Z",
+      "side": 1,
+      "message": "shouldn\u0027t be better if we rename lvm_remove to snapshot_remove?",
+      "revId": "115b62435eea2680d99918d1b15c0c8b85e01a65",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
