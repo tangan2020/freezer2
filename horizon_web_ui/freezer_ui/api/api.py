@@ -115,7 +115,7 @@ def get_service_url(request):
         return getattr(settings, 'FREEZER_API_URL', None)
 
     for c in catalog:
-        if c['name'] == 'Freezer':
+        if c['name'] == 'freezer':
             for e in c['endpoints']:
                 url = e['publicURL']
     return url
@@ -216,6 +216,10 @@ def action_list(request):
     actions = _freezerclient(request).actions.list()
     actions = [Action(data) for data in actions]
     return actions
+
+
+def action_list_json(request):
+    return _freezerclient(request).actions.list()
 
 
 def actions_in_job(request, job_id):
