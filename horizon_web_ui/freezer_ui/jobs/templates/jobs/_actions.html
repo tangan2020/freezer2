@@ -3,5 +3,84 @@
 {% block help_message %}
 {% endblock %}
 
-<!-- Jquery code to hide freezer inputs -->
-<script type='text/javascript' src='{{ STATIC_URL }}freezer/js/freezer.jobs.actions.action.js'></script>
+<style>
+  #sortable1, #sortable2 {
+    /* border: 1px solid #eee;
+    width: 142px;
+
+    list-style-type: none;
+    margin: 0;
+    padding: 5px 0 0 0;
+    float: left;
+    margin-right: 10px; */
+      position: relative;
+      min-height: 100px;
+  }
+</style>
+
+
+<script>
+    $(function() {
+        $( "#sortable1, #sortable2" ).sortable({
+            connectWith: ".connectedSortable"
+        }).disableSelection();
+    });
+
+    var parent = $(".sortable_lists").parent();
+    parent.removeClass("col-sm-6");
+    parent.addClass("col-sm-12");
+    var siblings = parent.siblings();
+    siblings.remove();
+</script>
+
+
+<div class="sortable_lists row">
+
+    <div class="col-md-6">
+        <div class="panel panel-default">
+            <div class="panel-heading">Available Actions</div>
+            <div class="panel-body">
+                <ul id="sortable1" class="connectedSortable list-group dark_stripe">
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="panel panel-default">
+            <div class="panel-heading">Selected Actions In Order</div>
+            <div class="panel-body">
+                <ul id="sortable2" class="connectedSortable list-group dark_stripe">
+                </ul>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<script>
+    var url = $(location).attr('href');
+    url += 'api/actions';
+
+    $.ajax({
+        url: url,
+        type: "GET",
+        cache: false,
+        dataType: 'json',
+        contentType: 'application/json; charset=utf-8' ,
+        success: function(data) {
+            $.each(data, function(index, item) {
+                // console.log(item['action_id']);
+                $("#sortable1").append(
+                        "<li class='list-group-item' id=" + item['action_id'] + ">" +
+                        item['freezer_action']['backup_name'] +
+                        "</li>"
+                );
+            });
+        },
+        error: function(request, error) {
+            console.error(error);
+        }
+    });
+
+</script>

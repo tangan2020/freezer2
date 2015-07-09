@@ -1,7 +1,8 @@
 import functools
 
+from django.http import HttpResponse
 from django.views import generic
-
+import json
 from openstack_dashboard.api.rest import utils as rest_utils
 from openstack_dashboard.api.rest.utils import JSONResponse
 
@@ -35,3 +36,16 @@ class Clients(generic.View):
         clients = [c.get_dict() for c in clients]
 
         return clients
+
+
+class Actions(generic.View):
+    """API for clients"""
+
+    @prevent_json_hijacking
+    @rest_utils.ajax()
+    def get(self, request):
+        """Get all registered freezer actions"""
+        actions = freezer_api.action_list_json(request)
+        actions = json.dumps(actions)
+        return HttpResponse(actions,
+                            content_type="application/json")

@@ -218,6 +218,10 @@ def action_list(request):
     return actions
 
 
+def action_list_json(request):
+    return _freezerclient(request).actions.list()
+
+
 def actions_in_job(request, job_id):
     job = _freezerclient(request).jobs.get(job_id)
     actions = []

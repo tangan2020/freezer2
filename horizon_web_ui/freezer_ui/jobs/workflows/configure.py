@@ -23,6 +23,24 @@ import horizon_web_ui.freezer_ui.api.api as freezer_api
 LOG = logging.getLogger(__name__)
 
 
+class ActionsConfigurationAction(workflows.Action):
+
+    actions = forms.CharField(
+        # widget=forms.HiddenInput(),
+        required=False)
+
+    class Meta(object):
+        name = _("Actions")
+        slug = "actions"
+        help_text_template = "freezer_ui/jobs" \
+                             "/_actions.html"
+
+
+class ActionsConfiguration(workflows.Step):
+    action_class = ActionsConfigurationAction
+    contributes = ('actions', )
+
+
 class ClientsConfigurationAction(workflows.MembershipAction):
     def __init__(self, request, *args, **kwargs):
         super(ClientsConfigurationAction, self).__init__(request,
@@ -166,7 +184,8 @@ class ConfigureJob(workflows.Workflow):
     success_url = "horizon:freezer_ui:jobs:index"
     default_steps = (InfoConfiguration,
                      ClientsConfiguration,
-                     SchedulingConfiguration)
+                     SchedulingConfiguration,
+                     ActionsConfiguration)
 
     def handle(self, request, context):
         try:
