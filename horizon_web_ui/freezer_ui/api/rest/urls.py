@@ -28,4 +28,5 @@ import rest_api
 urlpatterns = patterns(
     '',
     url(r'^api/clients$', rest_api.Clients.as_view(), name="api_clients"),
+    url(r'^api/actions/$', rest_api.Actions.as_view(), name="api_actions"),
 )

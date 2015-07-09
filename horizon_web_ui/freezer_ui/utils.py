@@ -25,3 +25,10 @@ class SessionJob(object):
         self.session_id = session_id
         self.client_id = client_id
         self.status = status
+
+
+def actions_in_job(ids):
+    """Return an ordered list of actions for a new job
+    """
+    ids = ids.split('===')
+    return [i for i in ids if i]
