@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "ba3cc151_5c23d9a7",
+        "filename": "freezer-devtool.py",
+        "patchSetId": 18
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 15358
+      },
+      "writtenOn": "2015-07-10T14:56:57Z",
+      "side": 1,
+      "message": "Are you sure about global variable here?",
+      "revId": "367ab1a5981650d96ce31f90c9e654ed6601b3b1",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ba3cc151_fe3e648a",
         "filename": "freezer/arguments.py",
         "patchSetId": 18
@@ -30,6 +47,125 @@
       "writtenOn": "2015-07-10T14:26:57Z",
       "side": 1,
       "message": "Is this directory created automatically if it doesn\u0027t exists?",
+      "revId": "367ab1a5981650d96ce31f90c9e654ed6601b3b1",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba3cc151_3fae0782",
+        "filename": "freezer/scheduler/utils.py",
+        "patchSetId": 18
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 15358
+      },
+      "writtenOn": "2015-07-10T14:56:57Z",
+      "side": 1,
+      "message": "args is unused\nAnd method is strange - \nif we have client and exception it returns 1\nif we have client and have no exception it returns 0\notherwise it returns nothing",
+      "revId": "367ab1a5981650d96ce31f90c9e654ed6601b3b1",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba3cc151_ff93bf5a",
+        "filename": "freezer/scheduler/utils.py",
+        "patchSetId": 18
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 15358
+      },
+      "writtenOn": "2015-07-10T14:56:57Z",
+      "side": 1,
+      "message": "Can we use logging here? So logging.debug(.. will do the same thing",
+      "revId": "367ab1a5981650d96ce31f90c9e654ed6601b3b1",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba3cc151_7f800f4a",
+        "filename": "freezer/scheduler/utils.py",
+        "patchSetId": 18
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 15358
+      },
+      "writtenOn": "2015-07-10T14:56:57Z",
+      "side": 1,
+      "message": "Can we use logging here? So logging.debug(.. will do the same thing",
+      "revId": "367ab1a5981650d96ce31f90c9e654ed6601b3b1",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba3cc151_9f6153ab",
+        "filename": "freezer/scheduler/utils.py",
+        "patchSetId": 18
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 15358
+      },
+      "writtenOn": "2015-07-10T14:56:57Z",
+      "side": 1,
+      "message": "Ignore this if you don\u0027t agree - it will be easy to read\n\njob_doc_list \u003d [load_doc_from_jsom_file(f) for f in find_config_files(path)]\n\n\nreturn [x for x in job_doc_list if x]",
+      "revId": "367ab1a5981650d96ce31f90c9e654ed6601b3b1",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba3cc151_fc1e6d0c",
+        "filename": "freezer_api/freezer_api/api/v1/actions.py",
+        "patchSetId": 18
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 15358
+      },
+      "writtenOn": "2015-07-10T14:56:57Z",
+      "side": 1,
+      "message": "unused import",
+      "revId": "367ab1a5981650d96ce31f90c9e654ed6601b3b1",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba3cc151_9ce081ce",
+        "filename": "freezer_api/freezer_api/storage/elastic.py",
+        "patchSetId": 18
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 15358
+      },
+      "writtenOn": "2015-07-10T14:56:57Z",
+      "side": 1,
+      "message": "typo",
+      "revId": "367ab1a5981650d96ce31f90c9e654ed6601b3b1",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba3cc151_dc712946",
+        "filename": "freezer_api/freezer_api/storage/elastic.py",
+        "patchSetId": 18
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 15358
+      },
+      "writtenOn": "2015-07-10T14:56:57Z",
+      "side": 1,
+      "message": "Try to avoid using mutable objects as default values.\nIt may be a cause of very tricky bugs.\nit is better to have something like search\u003dNone\nif not search:\n   search \u003d {}",
       "revId": "367ab1a5981650d96ce31f90c9e654ed6601b3b1",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
