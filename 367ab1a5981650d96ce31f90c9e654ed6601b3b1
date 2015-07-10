@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "ba3cc151_ff6bbf1d",
+        "filename": "freezer-devtool.py",
+        "patchSetId": 18
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 14123
+      },
+      "writtenOn": "2015-07-10T16:15:54Z",
+      "side": 1,
+      "message": "Please add the license as per http://docs.openstack.org/developer/hacking/",
+      "revId": "367ab1a5981650d96ce31f90c9e654ed6601b3b1",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ba3cc151_5c23d9a7",
         "filename": "freezer-devtool.py",
         "patchSetId": 18
@@ -13,6 +30,57 @@
       "writtenOn": "2015-07-10T14:56:57Z",
       "side": 1,
       "message": "Are you sure about global variable here?",
+      "revId": "367ab1a5981650d96ce31f90c9e654ed6601b3b1",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba3cc151_df2a7b90",
+        "filename": "freezer/apiclient/actions.py",
+        "patchSetId": 18
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 14123
+      },
+      "writtenOn": "2015-07-10T16:15:54Z",
+      "side": 1,
+      "message": "As per http://docs.openstack.org/developer/hacking/ leave the license as # comment and the add at least a one line doc string for the module, follow https://www.python.org/dev/peps/pep-0257/",
+      "revId": "367ab1a5981650d96ce31f90c9e654ed6601b3b1",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba3cc151_a2ec3e2a",
+        "filename": "freezer/apiclient/actions.py",
+        "patchSetId": 18
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 14123
+      },
+      "writtenOn": "2015-07-10T16:15:54Z",
+      "side": 1,
+      "message": "I would prefer the usage of constant for HTTP status codes even if I know all know HTTP status codes or where to get them",
+      "revId": "367ab1a5981650d96ce31f90c9e654ed6601b3b1",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba3cc151_62b716f6",
+        "filename": "freezer/apiclient/exceptions.py",
+        "patchSetId": 18
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 14123
+      },
+      "writtenOn": "2015-07-10T16:15:54Z",
+      "side": 1,
+      "message": "Please use a more explanatory variable name and docstring",
       "revId": "367ab1a5981650d96ce31f90c9e654ed6601b3b1",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
@@ -36,6 +104,23 @@
     },
     {
       "key": {
+        "uuid": "ba3cc151_456c5cd0",
+        "filename": "freezer/main.py",
+        "patchSetId": 18
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 14123
+      },
+      "writtenOn": "2015-07-10T16:15:54Z",
+      "side": 1,
+      "message": "Add two empty lines",
+      "revId": "367ab1a5981650d96ce31f90c9e654ed6601b3b1",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ba3cc151_1e854806",
         "filename": "freezer/scheduler/arguments.py",
         "patchSetId": 18
@@ -53,6 +138,57 @@
     },
     {
       "key": {
+        "uuid": "ba3cc151_853584a9",
+        "filename": "freezer/scheduler/arguments.py",
+        "patchSetId": 18
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 14123
+      },
+      "writtenOn": "2015-07-10T16:15:54Z",
+      "side": 1,
+      "message": "Print ...",
+      "revId": "367ab1a5981650d96ce31f90c9e654ed6601b3b1",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba3cc151_259278a0",
+        "filename": "freezer/scheduler/arguments.py",
+        "patchSetId": 18
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 14123
+      },
+      "writtenOn": "2015-07-10T16:15:54Z",
+      "side": 1,
+      "message": "delete blank line",
+      "revId": "367ab1a5981650d96ce31f90c9e654ed6601b3b1",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba3cc151_c58e2c79",
+        "filename": "freezer/scheduler/arguments.py",
+        "patchSetId": 18
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 14123
+      },
+      "writtenOn": "2015-07-10T16:15:54Z",
+      "side": 1,
+      "message": "delete blank line",
+      "revId": "367ab1a5981650d96ce31f90c9e654ed6601b3b1",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ba3cc151_3fae0782",
         "filename": "freezer/scheduler/utils.py",
         "patchSetId": 18
@@ -64,6 +200,23 @@
       "writtenOn": "2015-07-10T14:56:57Z",
       "side": 1,
       "message": "args is unused\nAnd method is strange - \nif we have client and exception it returns 1\nif we have client and have no exception it returns 0\notherwise it returns nothing",
+      "revId": "367ab1a5981650d96ce31f90c9e654ed6601b3b1",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba3cc151_e5e01099",
+        "filename": "freezer/scheduler/utils.py",
+        "patchSetId": 18
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 14123
+      },
+      "writtenOn": "2015-07-10T16:15:54Z",
+      "side": 1,
+      "message": "Why do you pass a client object to use just the ID\n\nPlease add a doc string as the method is quite obscure",
       "revId": "367ab1a5981650d96ce31f90c9e654ed6601b3b1",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
@@ -138,6 +291,40 @@
     },
     {
       "key": {
+        "uuid": "ba3cc151_707fdc66",
+        "filename": "freezer_api/freezer_api/api/v1/actions.py",
+        "patchSetId": 18
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 14123
+      },
+      "writtenOn": "2015-07-10T16:15:54Z",
+      "side": 1,
+      "message": "This is better the using numbers but is inconsistent with other modules",
+      "revId": "367ab1a5981650d96ce31f90c9e654ed6601b3b1",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba3cc151_ab7c19ec",
+        "filename": "freezer_api/freezer_api/storage/elastic.py",
+        "patchSetId": 18
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 14123
+      },
+      "writtenOn": "2015-07-10T16:15:54Z",
+      "side": 1,
+      "message": "Is es elasticsearch?",
+      "revId": "367ab1a5981650d96ce31f90c9e654ed6601b3b1",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ba3cc151_9ce081ce",
         "filename": "freezer_api/freezer_api/storage/elastic.py",
         "patchSetId": 18
@@ -166,6 +353,23 @@
       "writtenOn": "2015-07-10T14:56:57Z",
       "side": 1,
       "message": "Try to avoid using mutable objects as default values.\nIt may be a cause of very tricky bugs.\nit is better to have something like search\u003dNone\nif not search:\n   search \u003d {}",
+      "revId": "367ab1a5981650d96ce31f90c9e654ed6601b3b1",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba3cc151_cba87d23",
+        "filename": "freezer_api/tests/common.py",
+        "patchSetId": 18
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 14123
+      },
+      "writtenOn": "2015-07-10T16:15:54Z",
+      "side": 1,
+      "message": "Remove old code, we do have revision control systems for a good reason",
       "revId": "367ab1a5981650d96ce31f90c9e654ed6601b3b1",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
