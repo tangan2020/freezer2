@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ba3cc151_7c50240b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 26
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 11151
+      },
+      "writtenOn": "2015-07-10T15:59:09Z",
+      "side": 1,
+      "message": "Please link this commit to a bp",
+      "revId": "b12be82032f551af3ea424b5707772556986f04f",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba3cc151_3c7ffc67",
+        "filename": "freezer/arguments.py",
+        "patchSetId": 26
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 11151
+      },
+      "writtenOn": "2015-07-10T15:59:09Z",
+      "side": 1,
+      "message": "Please add to the --container help the information regarding the local storage",
+      "revId": "b12be82032f551af3ea424b5707772556986f04f",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
