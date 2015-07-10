@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ba3cc151_fe3e648a",
+        "filename": "freezer/arguments.py",
+        "patchSetId": 18
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 11151
+      },
+      "writtenOn": "2015-07-10T14:26:57Z",
+      "side": 1,
+      "message": "Please add metadata_out here",
+      "revId": "367ab1a5981650d96ce31f90c9e654ed6601b3b1",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba3cc151_1e854806",
+        "filename": "freezer/scheduler/arguments.py",
+        "patchSetId": 18
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 11151
+      },
+      "writtenOn": "2015-07-10T14:26:57Z",
+      "side": 1,
+      "message": "Is this directory created automatically if it doesn\u0027t exists?",
+      "revId": "367ab1a5981650d96ce31f90c9e654ed6601b3b1",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
