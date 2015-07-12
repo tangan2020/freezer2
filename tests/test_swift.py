@@ -60,7 +60,7 @@ class TestSwiftStorage(unittest.TestCase):
     def test__get_backups_without_tar(self):
         backups = swift.SwiftStorage._get_backups(["hostname_backup_1000_0"])
         self.assertEqual(len(backups), 1)
-        self.backup.tar_meta = False
+        self.backup.meta = False
         backup = backups[0]
         self.assertEqual(backup, self.backup)
 

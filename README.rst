@@ -541,7 +541,7 @@ fundamental to execute incremental backup. 'Meta-Backup-Name' and
 incremental backups
 
 -  'X-Object-Meta-Tar-Meta-Obj-Name':
-   'tar\_metadata\_dev-mongo-s1-r1\_mongod\_dev-mongo-s1\_1395734461\_0'
+   'metadata\_tar\_dev-mongo-s1-r1\_mongod\_dev-mongo-s1\_1395734461\_0'
 
 Freezer use tar to execute incremental backup. What tar do is to store
 in a meta data file the inode information of every file archived. Thus,

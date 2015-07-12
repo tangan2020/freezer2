@@ -21,15 +21,8 @@ Hudson (tjh@cryptsoft.com).
 Freezer restore modes related functions
 """
 
-import datetime
-import logging
-import multiprocessing
-import re
-
-from freezer import swift
 from freezer import utils
-from freezer.rsync import rsync_restore
-from freezer.tar import tar_restore
+import logging
 
 
 class RestoreOs:

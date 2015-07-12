@@ -32,6 +32,9 @@ import os
 import time
 
 
+RESP_CHUNK_SIZE = 1048576
+
+
 class SwiftStorage(storage.Storage):
     """
     :type client_manager: freezer.osclients.ClientManager
@@ -218,8 +221,6 @@ class SwiftStorage(storage.Storage):
             self.upload_chunk(file_chunk, segment_package_name)
             file_chunk_index, file_chunk = backup_queue.get().popitem()
 
-    RESP_CHUNK_SIZE = 65536
-
     def info(self):
         ordered_container = {}
         containers = self.swift().get_account()[1]
@@ -290,7 +291,7 @@ class SwiftStorage(storage.Storage):
         read_pipe.close()
         for obj_chunk in self.swift().get_object(
                 self.container, obj_name,
-                resp_chunk_size=self.RESP_CHUNK_SIZE)[1]:
+                resp_chunk_size=RESP_CHUNK_SIZE)[1]:
             write_pipe.send_bytes(obj_chunk)
 
         # Closing the pipe after checking no data
@@ -352,7 +353,7 @@ class SwiftStorage(storage.Storage):
                 obj_fd.write(obj_chunk)
 
     def _execute_tar_and_upload(self, path_to_backup, current_backup,
-                                tar_command):
+                                tar_command=''):
         """
 
         :param path_to_backup:
@@ -366,8 +367,9 @@ class SwiftStorage(storage.Storage):
         # Initialize a Queue for a maximum of 2 items
         tar_backup_queue = multiprocessing.Queue(maxsize=2)
 
-        logging.info('[*] Changing current working directory to: {0} \
-        '.format(path_to_backup))
+        logging.info(
+            '[*] Changing current working directory to: {0} '.format(
+                path_to_backup))
         logging.info('[*] Backup started for: {0}'.format(path_to_backup))
 
         tar_backup_stream = multiprocessing.Process(
@@ -412,15 +414,18 @@ class SwiftStorage(storage.Storage):
             meta_data_abs_path))
         os.remove(meta_data_abs_path)
 
-    def backup(self, path, hostname_backup_name, tar_builder,
-               parent_backup=None):
+    def backup(self, path, hostname_backup_name, tar_builder=None,
+               parent_backup=None, incremental_type='tar'):
         new_backup = self._create_backup(hostname_backup_name, parent_backup)
 
+        if incremental_type == 'rsync':
+            pass
+        elif incremental_type == 'tar':
+            tar_builder.set_listed_incremental(
+                "{0}/{1}".format(self.work_dir,
+                                 (parent_backup or new_backup).tar()))
         if parent_backup:
             self._download_tar_meta(parent_backup)
-        tar_builder.set_listed_incremental(
-            "{0}/{1}".format(self.work_dir,
-                             (parent_backup or new_backup).tar()))
 
         self._execute_tar_and_upload(path, new_backup, tar_builder.build())
         self._upload_tar_meta(new_backup, parent_backup or new_backup)

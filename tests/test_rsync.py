@@ -50,20 +50,22 @@ class TestRsync:
         data_chunk = 'aaaaaaaaaaaaaaaaaaaaaaaaa'
         file_path = '/tmp/freezer_test_make_reg_file-{}'.format(int(time.time()))
         flushed = False
+        level_id = 0
 
         assert len(rsync.make_reg_file(
             size, file_path, backup_pipe_read, data_chunk,
-            fakezlib, flushed)) > 0
+            fakezlib, flushed, level_id)) > 0
         os.unlink(file_path)
 
         size = 10
         data_chunk = 'aa'
         file_path = '/tmp/freezer_test_make_reg_file-{}'.format(int(time.time()))
         flushed = False
+        level_id = 1
 
         assert len(rsync.make_reg_file(
             size, file_path, backup_pipe_read, data_chunk,
-            fakezlib, flushed)) == 0
+            fakezlib, flushed, level_id)) == 2
 
         try:
             os.unlink(file_path)
@@ -168,7 +170,7 @@ class TestRsync:
 
         assert rsync.rsync_backup(
             backup_opt, backup_queue,
-            new_rsync_meta_file_name) is None
+            new_rsync_meta_file_name, {}) is None
 
         #write_backup_to_disk(backup_dir, time_stamp, backup_queue)
         backup_queue.close()
@@ -197,7 +199,7 @@ class TestRsync:
 
         assert rsync.rsync_backup(
             backup_opt, backup_queue,
-            new_rsync_meta_file_name) is None
+            new_rsync_meta_file_name, {}) is None
         #write_backup_to_disk(backup_dir, time_stamp, backup_queue)
 
         write_backup_proc.join()
@@ -226,7 +228,7 @@ class TestRsync:
         backup_opt.max_segment_size = 64
         assert rsync.rsync_backup(
             backup_opt, backup_queue,
-            new_rsync_meta_file_name) is None
+            new_rsync_meta_file_name, {}) is None
         backup_queue.close()
         write_backup_proc.join()
         try:
@@ -252,7 +254,7 @@ class TestRsync:
 
         assert rsync.rsync_backup(
             backup_opt, backup_queue,
-            new_rsync_meta_file_name) is None
+            new_rsync_meta_file_name, {}) is None
         #write_backup_to_disk(backup_dir, time_stamp, backup_queue)
 
         write_backup_proc.join()
@@ -289,7 +291,7 @@ class TestRsync:
 
         assert rsync.rsync_backup(
             backup_opt, restore_queue,
-            new_rsync_meta_file_name) is None
+            new_rsync_meta_file_name, {}) is None
 
         write_backup_proc.join()
 
@@ -302,18 +304,24 @@ class TestRsync:
         read_backup_proc.daemon = True
         read_backup_proc.start()
         write_pipe.close()
+        current_backup_name = 'rsync_hostname_backup-name_1234567890_0'
 
-        assert rsync.rsync_restore(restore_abs_path, read_pipe, dry_run=False) is None
+        assert rsync.rsync_restore(
+            restore_abs_path, read_pipe, current_backup_name, dry_run=False) is None
         read_pipe.close()
         restore_queue.close()
         read_backup_proc.join()
 
         # TEST 3
-        assert rsync.rsync_restore(restore_abs_path, read_pipe, dry_run=True) is True
+        assert rsync.rsync_restore(
+            restore_abs_path, read_pipe,
+            current_backup_name, dry_run=True) is True
 
         # TEST 4
         restore_abs_path = '/tmp/non-existant-file-test'
-        assert pytest.raises(ValueError, rsync.rsync_restore, restore_abs_path, read_pipe, dry_run=False)
+        assert pytest.raises(
+            ValueError, rsync.rsync_restore, restore_abs_path,
+            read_pipe, current_backup_name, dry_run=False)
 
         try:
             shutil.rmtree(backup_dir)

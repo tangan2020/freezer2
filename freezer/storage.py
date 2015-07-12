@@ -69,6 +69,7 @@ class Storage(object):
                 Previous backup for incremental update.
         :type parent_backup: Backup
         """
+
         raise NotImplementedError("Should have implemented this")
 
     def restore(self, backup, path, tar_builder, level):
@@ -103,7 +104,7 @@ class Storage(object):
         if restore_timestamp:
             backups = [b for b in backups
                        if b.latest_update.timestamp <= restore_timestamp
-                       and b.tar_meta]
+                       and b.meta]
             backup = min(backups, key=lambda b: b.timestamp)
             if not backup:
                 raise ValueError('No matching backup name {0} found'
@@ -170,7 +171,7 @@ class Storage(object):
         :rtype: list[Backup]
         :return: list of zero level backups
         """
-        prefix = 'tar_metadata_'
+        prefix = 'metadata_'
         tar_names = set([x[len(prefix):]
                          for x in names if x.startswith(prefix)])
         backup_names = [x for x in names if not x.startswith(prefix)]
@@ -179,7 +180,7 @@ class Storage(object):
         for name in backup_names:
             try:
                 backup = Backup.parse(name)
-                backup.tar_meta = name in tar_names
+                backup.meta = name in tar_names
                 backups.append(backup)
             except Exception as e:
                 logging.exception(e)
@@ -249,14 +250,17 @@ class Backup:
             Levels 1, 2, ... means that our backup is incremental and contains
             only smart portion of information (that was actually changed
             since the last backup)
-        tar_meta - boolean value, that is true when we have available meta
+        meta - boolean value, that is true when we have available meta
         information.
-        Please check for additional information about tar_meta
+        Please check for additional information about meta
             http://www.gnu.org/software/tar/manual/html_node/Incremental-Dumps.html
     """
-    PATTERN = r'(.*)_(\d+)_(\d+?)$'
 
-    def __init__(self, hostname_backup_name, timestamp, level, tar_meta=False):
+    NEW_PATTERN = r'(rsync|tar)_(.*)_(\d+)_(\d+?)$'
+    OLD_PATTERN = r'(.*)_(\d+)_(\d+?)$'
+
+    def __init__(
+            self, hostname_backup_name, timestamp, level, incremental_type, meta=False):
         """
 
         :param hostname_backup_name: name (hostname_backup_name) of backup
@@ -270,20 +274,21 @@ class Backup:
             only smart portion of information (that was actually changed
             since the last backup)
         :type level: int
-        :param tar_meta: Is backup has or has not an attached meta
+        :param meta: Is backup has or has not an attached meta
         tar file in storage. Default = False
-        :type tar_meta: bool
+        :type meta: bool
         :return:
         """
         if not isinstance(level, int):
             raise ValueError("Level should have type int")
         self.hostname_backup_name = hostname_backup_name
         self._timestamp = timestamp
-        self.tar_meta = tar_meta
+        self.meta = meta
         self._level = level
         self._increments = {0: self}
         self._latest_update = self
         self._parent = self
+        self.incremental_type = incremental_type
 
     @property
     def parent(self):
@@ -305,8 +310,8 @@ class Backup:
     def latest_update(self):
         return self._latest_update
 
-    def tar(self):
-        return "tar_metadata_{0}".format(self.repr())
+    def incremental_type_meta(self):
+        return "metadata_{0}".format(self.repr())
 
     def add_increment(self, increment):
         """
@@ -328,7 +333,7 @@ class Backup:
             self._latest_update = increment
 
     def repr(self):
-        return '_'.join([self.hostname_backup_name,
+        return '_'.join([self.incremental_type, self.hostname_backup_name,
                          repr(self._timestamp), repr(self._level)])
 
     @staticmethod
@@ -338,17 +343,14 @@ class Backup:
         :type value: str
         :return:
         """
-        match = re.search(Backup.PATTERN, value, re.I)
-        if not match:
-            raise ValueError("Cannot parse backup from string: " + value)
-        return Backup(match.group(1), int(match.group(2)), int(match.group(3)))
+        match = re.search(Backup.NEW_PATTERN, value, re.I)
+        if match:
+            return Backup(
+                match.group(2), int(match.group(3)),
+                int(match.group(4)), match.group(1))
 
-    def __eq__(self, other):
-        if self is other:
-            return True
-        return type(other) is type(self) and \
-            self.hostname_backup_name == other.hostname_backup_name and \
-            self._timestamp == other.timestamp and \
-            self.tar_meta == other.tar_meta and \
-            self._level == other.level and \
-            len(self.increments) == len(other.increments)
+        match = re.search(Backup.OLD_PATTERN, value, re.I)
+        if match:
+            return Backup(match.group(1), int(match.group(2)), int(match.group(3)), 'tar')
+
+        raise ValueError("Cannot parse backup from string: {}".format(value))
