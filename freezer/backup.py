@@ -34,8 +34,7 @@ from freezer.winutils import stop_sql_server
 from freezer.winutils import use_shadow
 from freezer.winutils import is_windows
 from freezer import swift
-from freezer.utils import (
-    gen_manifest_meta, rsync_gen_manifest_meta, create_dir)
+from freezer import utils
 from freezer import rsync, tar
 
 
@@ -334,7 +333,7 @@ def backup_mode_fs_tar(
     builder.set_dereference(backup_opt_dict.dereference_symlink)
     curr_backup_level = manifest_meta_dict.get(
         'x-object-meta-backup-current-level', '0')
-    tar_meta = manifest_meta_dict.get('x-object-meta-tar-meta-obj-name')
+    tar_meta = manifest_meta_dict.get('x-object-meta-meta-obj-name')
 
     if not backup_opt_dict.no_incremental:
         builder.set_level(curr_backup_level)
@@ -354,7 +353,7 @@ def backup_mode_fs_tar(
         # Write the tar meta data file in ~/.freezer. It will be
         # removed later on. If ~/.freezer does not exists it will
         # be created'.
-        create_dir(backup_opt_dict.work_dir)
+        utils.create_dir(backup_opt_dict.work_dir)
 
         if tar_meta:
             sw_connector = backup_opt_dict.client_manager.get_swift()
@@ -405,7 +404,7 @@ def backup_mode_fs_tar(
         raise Exception('failed to upload object to swift server')
 
     (backup_opt_dict, manifest_meta_dict, tar_meta_to_upload,
-        tar_meta_prev) = gen_manifest_meta(
+        tar_meta_prev) = utils.gen_manifest_meta(
             backup_opt_dict, manifest_meta_dict, meta_data_backup_file)
 
     meta_data_abs_path = os.path.join(backup_opt_dict.work_dir,
@@ -461,7 +460,8 @@ def backup_mode_fs_rsync(
     rsync_backup_queue = multiprocessing.Queue(maxsize=4)
     rsync_backup_stream = multiprocessing.Process(
         target=rsync.rsync_backup, args=(
-            backup_opt, rsync_backup_queue, new_rsync_meta_file_name))
+            backup_opt, rsync_backup_queue,
+            new_rsync_meta_file_name, remote_manifest_meta))
     rsync_backup_stream.daemon = True
     rsync_backup_stream.start()
 
@@ -477,10 +477,10 @@ def backup_mode_fs_rsync(
     add_object_stream.join()
 
     if add_object_stream.exitcode:
-        raise Exception('failed to upload object to swift server')
+        raise Exception('[*] Failed to upload object to storage server')
 
     (backup_opt, manifest_meta_dict, rsync_meta_to_upload,
-        rsync_meta_prev) = rsync_gen_manifest_meta(
+        rsync_meta_prev) = utils.gen_manifest_meta(
             backup_opt, remote_manifest_meta, new_rsync_meta_file_name)
 
     meta_data_abs_path = '{0}/{1}'.format(
@@ -494,7 +494,7 @@ def backup_mode_fs_rsync(
         client_manager.create_swift()
 
         if not backup_opt.no_incremental:
-            create_dir(backup_opt.work_dir)
+            utils.create_dir(backup_opt.work_dir)
             # Upload rsync incremental meta data file and remove it
             logging.info('[*] Uploading rsync meta data file: {0}'.format(
                 meta_data_abs_path))
