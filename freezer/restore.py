@@ -145,7 +145,8 @@ def restore_fs_sort_obj(backup_opt_dict):
         if backup.startswith('rsync'):
             rsync_stream = multiprocessing.Process(
                 target=rsync_restore, args=(
-                    backup_opt_dict.restore_abs_path, read_pipe,))
+                    backup_opt_dict.restore_abs_path, read_pipe,
+                    backup))
             rsync_stream.daemon = True
             rsync_stream.start()
             read_pipe.close()

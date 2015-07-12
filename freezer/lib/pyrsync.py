@@ -119,7 +119,7 @@ def rsyncdelta(datastream, remotesignatures, blocksize=4096):
 
     # Return a delta that starts with the blocksize and converts all iterables
     # to bytes.
-    deltastructure = [blocksize]
+    deltastructure = []
     for element in deltaqueue:
         if isinstance(element, int):
             deltastructure.append(element)
@@ -144,20 +144,6 @@ def blockchecksums(instream, blocksize=4096):
         read = instream.read(blocksize)
 
     return weakhashes, stronghashes
-
-
-def patchstream(instream, outstream, delta):
-    """
-    Patches instream using the supplied delta and write the resultantant
-    data to outstream.
-    """
-    blocksize = delta[0]
-
-    for element in delta[1:]:
-        if isinstance(element, int) and blocksize:
-            instream.seek(element * blocksize)
-            element = instream.read(blocksize)
-        outstream.write(element)
 
 
 def rollingchecksum(removed, new, a, b, blocksize=4096):
