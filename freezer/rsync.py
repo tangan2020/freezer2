@@ -21,6 +21,8 @@ Hudson (tjh@cryptsoft.com).
 """
 
 from freezer.lib import pyrsync
+from freezer import swift
+from freezer import utils
 import os
 import logging
 import json
@@ -34,19 +36,36 @@ import getpass
 
 
 # Data block size of used by rsync to generate signature
-RSYNC_BLOCK_SIZE = 4096
+RSYNC_BLOCK_SIZE = 32768
 # Version of the meta data structure format
 RSYNC_DATA_STRUCT_VERSION = 1
 # Rsync main block size for streams, 32MB
 RSYNC_BLOCK_BUFF_SIZE = 33554432
 # Files type where file data content can be backed up or restored
 REG_FILE = ('r', 'u')
-# Binary file header fields
-HEADER_ELEMENTS = 18
+
+
+def is_file_modified(old_file_meta, file_meta):
+
+    # Get mtime and ctime from previous backup execution
+    old_file_mtime = old_file_meta['inode']['mtime']
+    old_file_ctime = old_file_meta['inode']['ctime']
+    fs_index_file_mtime = file_meta['inode']['mtime']
+    fs_index_file_ctime = file_meta['inode']['ctime']
+
+    # Check if new ctime/mtime is different from the current one
+    file_change_flag = None
+    if old_file_mtime != fs_index_file_mtime:
+        file_change_flag = True
+    elif old_file_ctime != fs_index_file_ctime:
+        file_change_flag = True
+
+    return file_change_flag
 
 
 def make_reg_file(
-        size, file_path, read_pipe, data_chunk, decompress_obj, flushed):
+        size, file_path, read_pipe, data_chunk,
+        decompress_obj, flushed, level_id):
     """Create the regular file and write data on it.
 
     :param size:
@@ -55,29 +74,81 @@ def make_reg_file(
     :param data_chunk:
     :param decompress_obj:
     :param flushed:
+    :param level_id:
     :return:
     """
 
     # File is created. If size is 0, no content is written and the
     # function return
-    fd_curr_file = open(file_path, 'wb')
-    while size:
-        written_data = min(len(data_chunk), size)
-        fd_curr_file.write(data_chunk[:written_data])
-        data_chunk = data_chunk[written_data:]
-        size -= written_data
-        if size > 0 and not flushed:
-            try:
-                data_chunk += decompress_obj.decompress(
-                    read_pipe.recv_bytes())
-            except EOFError:
-                logging.info(
-                    "[*] EOF from pipe. Flushing buffer.")
-                data_chunk += decompress_obj.flush()
-                flushed = True
-                continue
-        elif flushed:
-            break
+    fd_curr_file = open(file_path, 'a+b')
+    fd_curr_file.seek(0)
+
+    if level_id == '0000':
+        while size:
+            written_data = min(len(data_chunk), size)
+            fd_curr_file.write(data_chunk[:written_data])
+            data_chunk = data_chunk[written_data:]
+            size -= written_data
+            if size > 0 and not flushed:
+                try:
+                    data_chunk += decompress_obj.decompress(
+                        read_pipe.recv_bytes())
+                except EOFError:
+                    logging.info(
+                        "[*] EOF from pipe. Flushing buffer.")
+                    data_chunk += decompress_obj.flush()
+                    flushed = True
+                    continue
+            elif flushed:
+                break
+    elif level_id == '1111':
+        # Searching for:
+        # - the block incremental header string
+        # - len of all the changed blocks
+        # - len of the index string
+        offset_match = re.search(r'^(\00(\d+?)\00(\d+?)\00)', data_chunk)
+
+        # print "OFFSET MATCH: {}".format(offset_match)
+        if offset_match:
+            offset_size = len(offset_match.group(1))
+            len_deltas = int(offset_match.group(2))
+            len_offset_str = int(offset_match.group(3))
+
+            no_of_blocks, reminder = divmod(len_deltas, RSYNC_BLOCK_SIZE)
+            # print "OFFSET SIZE: {}".format(offset_size)
+            # print "LEN DELTAS: {}".format(len_deltas)
+            # print "LEN OFFSET STR: {}".format(len_offset_str)
+            if len_deltas > 0:
+                block_indexes = data_chunk[
+                    offset_size:offset_size + len_offset_str]
+                data_chunk = data_chunk[offset_size + len(block_indexes):]
+                blocks_offsets = filter(None, block_indexes.split('\00'))
+                # print "BLOCKS OFFSETS: {}".format(blocks_offsets)
+                # Get all the block index offset from
+                for block_index in blocks_offsets:
+                    # print "BLOCK INDEX {}".format(block_index)
+                    while len(data_chunk) < RSYNC_BLOCK_SIZE:
+                        # print "DATA CHUNK SMALLER THEN: {} {}".format(
+                        #   len(data_chunk), RSYNC_BLOCK_SIZE)
+                        try:
+                            data_chunk += decompress_obj.decompress(
+                                read_pipe.recv_bytes())
+                        except EOFError:
+                            logging.info(
+                                "[*] EOF from pipe. Flushing buffer.")
+                            data_chunk += decompress_obj.flush()
+                            break
+
+                    offset = int(block_index) * RSYNC_BLOCK_SIZE
+                    fd_curr_file.seek(offset)
+                    # print repr(data_chunk[:RSYNC_BLOCK_SIZE])
+                    fd_curr_file.write(data_chunk[:RSYNC_BLOCK_SIZE])
+                    data_chunk = data_chunk[RSYNC_BLOCK_SIZE:]
+
+                if reminder:
+                    # print repr(data_chunk[:reminder])
+                    fd_curr_file.write(data_chunk[:reminder])
+                    data_chunk = data_chunk[reminder:]
 
     fd_curr_file.close()
     return data_chunk
@@ -135,7 +206,8 @@ def get_file_type(file_mode, fs_path):
     return 'u', ''
 
 
-def rsync_restore(restore_abs_path, read_pipe, dry_run=False):
+def rsync_restore(
+        restore_abs_path, read_pipe, current_backup_name, dry_run=False):
     """Restore the provided file into restore_abs_path.
 
     Decrypt the file if backup_opt_dict.encrypt_pass_file key is provided.
@@ -147,6 +219,7 @@ def rsync_restore(restore_abs_path, read_pipe, dry_run=False):
 
     :param restore_abs_path:
     :param read_pipe:
+    :param current_backup_name:
     :param dry_run:
     :return:
     """
@@ -169,6 +242,9 @@ def rsync_restore(restore_abs_path, read_pipe, dry_run=False):
     data_chunk = decompress_obj.decompress(data_chunk_compressed)
     header_str = r'^(\d{1,})\00'
     flushed = False
+
+    current_backup_level = int(current_backup_name.rsplit('_')[-1])
+
     while True:
         header_match = re.search(header_str, data_chunk)
         if not header_match and not flushed:
@@ -199,7 +275,8 @@ def rsync_restore(restore_abs_path, read_pipe, dry_run=False):
             data_chunk = data_chunk[header_len:]
             data_chunk = make_files(
                 header_list, restore_abs_path, read_pipe,
-                data_chunk, dry_run, decompress_obj, flushed)
+                data_chunk, dry_run, decompress_obj, flushed,
+                current_backup_level)
         else:
             logging.info('[*] No more data available...')
             break
@@ -231,13 +308,14 @@ def gen_file_header(file_path, inode_str_struct):
 
 def make_files(
         header_list, restore_abs_path, read_pipe,
-        data_chunk, dry_run, decompress_obj, flushed):
+        data_chunk, dry_run, decompress_obj, flushed,
+        current_backup_level):
     """
     Header list binary structure:
 
     header_len, file_abs_path, RSYNC_DATA_STRUCT_VERSION, file_mode,
     os_stat.st_uid, os_stat.st_gid, os_stat.st_size,
-    mtime, ctime, uname, gname, file_type, linkname
+    mtime, ctime, uname, gname, file_type, linkname, rsync_block_size
 
 
     :param header_list:
@@ -271,6 +349,8 @@ def make_files(
     # nlink = header_list[14]
     devminor = header_list[15]
     devmajor = header_list[16]
+    # rsync_block_size = header_list[17]
+    level_id = header_list[18]
 
     # Data format conversion
     file_mode = int(file_mode)
@@ -278,13 +358,14 @@ def make_files(
     mtime = int(mtime)
     file_abs_path = '{0}/{1}'.format(restore_abs_path, file_path)
 
-    if not os.path.isdir(file_abs_path) and os.path.exists(file_abs_path):
+    if not os.path.isdir(file_abs_path) and \
+            os.path.exists(file_abs_path) and current_backup_level == 0:
         os.unlink(file_abs_path)
 
     if file_type in REG_FILE:
         data_chunk = make_reg_file(
-            size, file_abs_path, read_pipe,
-            data_chunk, decompress_obj, flushed)
+            size, file_abs_path, read_pipe, data_chunk,
+            decompress_obj, flushed, level_id)
 
     elif file_type == 'd':
         try:
@@ -345,8 +426,7 @@ def make_files(
     return data_chunk
 
 
-def get_file_struct(fs_path):
-
+def get_file_struct(fs_path, new_level=0):
     """Generate file meta data from file abs path.
 
     Return the meta data as a dict structure and a binary string
@@ -365,7 +445,8 @@ def get_file_struct(fs_path):
             'uname': uname,
             'gname': gname,
             'ftype': file_type,
-            'lname': lname
+            'lname': lname,
+            'rsync_block_size': rsync_block_size
             }
         }
 
@@ -403,6 +484,10 @@ def get_file_struct(fs_path):
     devmajor = os.major(dev)
     devminor = os.minor(dev)
 
+    level_id = '0000'
+    if new_level != 0:
+        level_id = '1111'
+
     # build file meta data as dictionary
     inode_dict = {
         'inode': {
@@ -419,21 +504,25 @@ def get_file_struct(fs_path):
             'uname': uname,
             'gname': gname,
             'ftype': file_type,
-            'lname': lname}}
+            'lname': lname,
+            'rsync_block_size': RSYNC_BLOCK_SIZE,
+            'level_id': level_id}}
 
     # build file meta data as binary string
     inode_bin_str = (
         b'{}\00{}\00{}\00{}\00{}'
         b'\00{}\00{}\00{}\00{}\00{}'
-        b'\00{}\00{}\00{}\00{}\00{}').format(
+        b'\00{}\00{}\00{}\00{}\00{}\00{}\00{}').format(
             RSYNC_DATA_STRUCT_VERSION, file_mode,
             uid, gid, size, mtime, ctime, uname, gname,
-            file_type, lname, inumber, nlink, devminor, devmajor)
+            file_type, lname, inumber, nlink, devminor, devmajor,
+            RSYNC_BLOCK_SIZE, level_id)
 
     return inode_dict, inode_bin_str
 
 
-def get_sign_delta(fs_path, new_meta_out, exclude=None):
+def get_sign_delta(fs_path, new_meta_out,
+                   exclude=None, old_fs_meta=None, new_level=0):
     """Compute the file or fs tree path signatures.
 
     :param fs_path:
@@ -456,11 +545,15 @@ def get_sign_delta(fs_path, new_meta_out, exclude=None):
             'platform': sys.platform},
         'abs_backup_path': fs_path,
         'broken_links': [],
-        'rsync_struct_ver': RSYNC_DATA_STRUCT_VERSION}
+        'rsync_struct_ver': RSYNC_DATA_STRUCT_VERSION,
+        'rsync_block_size': RSYNC_BLOCK_SIZE}
 
     backup_size_on_disk = 0
     backup_size_compressed = 0
     compress_obj = zlib.compressobj(8)
+
+    if not old_fs_meta:
+        old_fs_meta = {}
 
     if os.path.isdir(fs_path):
         # If given path is a directory, change cwd to path to backup
@@ -469,7 +562,8 @@ def get_sign_delta(fs_path, new_meta_out, exclude=None):
             rel_path = os.path.relpath(root, fs_path)
 
             # Get file meta struct as dict and binary string
-            inode_dict_struct, inode_str_struct = get_file_struct(rel_path)
+            inode_dict_struct, inode_str_struct = get_file_struct(
+                rel_path, new_level)
             if inode_dict_struct is False:
                 continue
 
@@ -493,11 +587,10 @@ def get_sign_delta(fs_path, new_meta_out, exclude=None):
                          'name: {}'.format(exclude)))
 
             for name in files:
-
                 file_path = os.path.join(root, name)
                 rel_path = os.path.relpath(file_path, fs_path)
                 inode_dict_struct, inode_str_struct = get_file_struct(
-                    rel_path)
+                    rel_path, new_level)
 
                 if inode_dict_struct is False:
                     continue
@@ -510,12 +603,11 @@ def get_sign_delta(fs_path, new_meta_out, exclude=None):
                 try:
                     files_meta['files'][rel_path] = inode_dict_struct
                     # Files type where the file content can be backed up
-
                     if inode_dict_struct['inode']['ftype'] in REG_FILE:
                         file_path_fd = open(rel_path, 'rb')
                         files_meta['files'][rel_path].update(
                             {'signature': pyrsync.blockchecksums(
-                                file_path_fd)})
+                                file_path_fd, RSYNC_BLOCK_SIZE)})
                     else:
                         # Stat the file to be sure it's not a broken link
                         if os.path.lexists(rel_path):
@@ -525,34 +617,62 @@ def get_sign_delta(fs_path, new_meta_out, exclude=None):
                         files_meta['files'][rel_path].update(
                             {'signature': [[], []]})
 
-                    # If old_fs_path is provided, it checks if old file mtime
-                    # or ctime are different then the new ones
-                    compressed_block = compress_obj.compress(file_header)
-                    backup_size_compressed += len(compressed_block)
-
-                    # Only for debug, please remove
-                    # compressed_block = file_header
-                    yield compressed_block
-
                     # As pyrsync functions run thorough the file descriptor
                     # we need to set the set the pointer to the fd to 0.
                     # Backup file data content only if the file type is
                     # regular or unknown
-                    if inode_dict_struct['inode']['ftype'] in REG_FILE:
-                        file_path_fd.seek(0)
-                        while True:
-                            data_block = file_path_fd.read(
-                                RSYNC_BLOCK_BUFF_SIZE)
-                            if not data_block:
-                                break
+                    if old_fs_meta:
+                        old_file_meta = old_fs_meta['files'].get(rel_path)
+                        if old_file_meta and is_file_modified(
+                                old_file_meta, files_meta['files'][rel_path]):
+                            # print "FILE IS MODIFIED: {}".format(rel_path)
+                            # If old_fs_path is provided, it checks
+                            # if old file mtime or ctime are different then
+                            # the new ones
                             compressed_block = compress_obj.compress(
-                                data_block)
-                            file_size += len(data_block)
-                            backup_size_compressed += len(
-                                compressed_block)
+                                file_header)
+                            backup_size_compressed += len(compressed_block)
                             # Only for debug, please remove
-                            # compressed_block = data_block
+                            # compressed_block = file_header
                             yield compressed_block
+                            if inode_dict_struct['inode']['ftype'] in REG_FILE:
+                                file_path_fd.seek(0)
+                                for data_block in rsync_gen_delta(
+                                        file_path_fd,
+                                        old_file_meta):
+                                    file_size += len(data_block)
+                                    compressed_block = compress_obj.compress(
+                                        data_block)
+                                    backup_size_compressed += len(
+                                        compressed_block)
+                                    # Only for debug, please remove
+                                    # compressed_block = data_block
+                                    yield compressed_block
+                    else:
+                        # If old_fs_path is provided, it checks
+                        # if old file mtime or ctime are different
+                        # then the new ones
+                        compressed_block = compress_obj.compress(file_header)
+                        backup_size_compressed += len(compressed_block)
+                        # Only for debug, please remove
+                        # compressed_block = file_header
+                        yield compressed_block
+                        # print "NEW FILE: {}".format(rel_path)
+                        if inode_dict_struct['inode']['ftype'] in REG_FILE:
+                            file_path_fd.seek(0)
+                            while True:
+                                data_block = file_path_fd.read(
+                                    RSYNC_BLOCK_BUFF_SIZE)
+                                if not data_block:
+                                    break
+                                compressed_block = compress_obj.compress(
+                                    data_block)
+                                file_size += len(data_block)
+                                backup_size_compressed += len(
+                                    compressed_block)
+                                # Only for debug, please remove
+                                # compressed_block = data_block
+                                yield compressed_block
 
                     files_meta['files'][rel_path]['file_data_len'] = file_size
                     if inode_dict_struct['inode']['ftype'] in REG_FILE:
@@ -565,7 +685,8 @@ def get_sign_delta(fs_path, new_meta_out, exclude=None):
                         files_meta['broken_links'].append(rel_path)
     else:
         try:
-            inode_dict_struct, inode_str_struct = get_file_struct(fs_path)
+            inode_dict_struct, inode_str_struct = get_file_struct(
+                fs_path, new_level)
             if inode_dict_struct is False:
                 raise IOError
             backup_size_on_disk += inode_dict_struct['inode']['size']
@@ -576,31 +697,56 @@ def get_sign_delta(fs_path, new_meta_out, exclude=None):
 
             files_meta['files'][fs_path] = inode_dict_struct
             files_meta['files'][fs_path].update(
-                {'signature': pyrsync.blockchecksums(fs_path_fd)})
+                {'signature': pyrsync.blockchecksums(
+                    fs_path_fd, RSYNC_BLOCK_SIZE)})
 
-            # If old_fs_path is provided, it checks if old file mtime
-            # or ctime are different then the new ones
-            compressed_block = compress_obj.compress(file_header)
-            backup_size_compressed += len(compressed_block)
-
-            # Only for debug, please remove
-            # compressed_block = file_header
-            yield compressed_block
             fs_path_fd.seek(0)
 
-            if inode_dict_struct['inode']['ftype'] in REG_FILE:
-                # Iterate over the file content, compress yield
-                # the compressed data chunk
-                while True:
-                    data_block = fs_path_fd.read(RSYNC_BLOCK_BUFF_SIZE)
-                    if not data_block:
-                        break
-                    file_size += len(data_block)
-                    compressed_block = compress_obj.compress(data_block)
+            if old_fs_meta:
+                old_file_meta = old_fs_meta['files'].get(fs_path)
+                if old_file_meta and is_file_modified(
+                        old_file_meta, files_meta['files'][fs_path]):
+                    # If old_fs_path is provided, it checks if old file mtime
+                    # or ctime are different then the new ones
+                    compressed_block = compress_obj.compress(file_header)
                     backup_size_compressed += len(compressed_block)
+
                     # Only for debug, please remove
-                    # compressed_block = data_block
+                    # compressed_block = file_header
                     yield compressed_block
+                    if inode_dict_struct['inode']['ftype'] in REG_FILE:
+                        for data_block in rsync_gen_delta(
+                                fs_path_fd,
+                                old_file_meta):
+                            file_size += len(data_block)
+                            compressed_block = compress_obj.compress(
+                                data_block)
+                            backup_size_compressed += len(compressed_block)
+                            # Only for debug, please remove
+                            # compressed_block = data_block
+                            yield compressed_block
+            else:
+                # If old_fs_path is provided, it checks if old file mtime
+                # or ctime are different then the new ones
+                compressed_block = compress_obj.compress(file_header)
+                backup_size_compressed += len(compressed_block)
+
+                # Only for debug, please remove
+                # compressed_block = file_header
+                yield compressed_block
+                if inode_dict_struct['inode']['ftype'] in REG_FILE:
+                    # Iterate over the file content, compress yield
+                    # the compressed data chunk
+                    while True:
+                        data_block = fs_path_fd.read(RSYNC_BLOCK_BUFF_SIZE)
+                        if not data_block:
+                            break
+                        file_size += len(data_block)
+                        compressed_block = compress_obj.compress(data_block)
+                        backup_size_compressed += len(compressed_block)
+                        # Only for debug, please remove
+                        # compressed_block = data_block
+                        yield compressed_block
 
             files_meta['files'][fs_path]['file_data_len'] = file_size
             if inode_dict_struct['inode']['ftype'] in REG_FILE:
@@ -636,7 +782,9 @@ def get_sign_delta(fs_path, new_meta_out, exclude=None):
     new_meta_fd.write(compressed_json_meta)
 
 
-def rsync_backup(backup_opt, backup_queue, new_rsync_meta_file_name):
+def rsync_backup(
+        backup_opt, backup_queue,
+        new_rsync_meta_file_name, remote_manifest_meta):
     """Execute backup using rsync algorithm.
 
     If an existing rsync meta data is available the backup
@@ -645,6 +793,7 @@ def rsync_backup(backup_opt, backup_queue, new_rsync_meta_file_name):
     :param backup_opt:
     :param backup_queue:
     :param new_rsync_meta_file_name:
+    :param remote_manifest_meta:
     :return:
     """
 
@@ -661,10 +810,18 @@ def rsync_backup(backup_opt, backup_queue, new_rsync_meta_file_name):
     new_rsync_meta_file_name_abs = '{0}/{1}'.format(
         backup_opt.work_dir, new_rsync_meta_file_name)
 
+    new_level = int(new_rsync_meta_file_name.rsplit('_')[-1])
     # Retrieve previous backup meta, write it on disk and return the
     # abs path.
+    old_rsync_meta = rsync_get_previous_incremental(
+        backup_opt, remote_manifest_meta)
+    if backup_opt.max_level or backup_opt.always_level:
+        if new_level == 0:
+            old_rsync_meta = {}
+
     for file_block in get_sign_delta(
-            fs_path, new_rsync_meta_file_name_abs, backup_opt.exclude):
+            fs_path, new_rsync_meta_file_name_abs,
+            backup_opt.exclude, old_rsync_meta, new_level):
         if len(file_block) == 0:
             continue
         data_chunk += file_block
@@ -681,3 +838,120 @@ def rsync_backup(backup_opt, backup_queue, new_rsync_meta_file_name):
             ({("%08d" % file_chunk_index): data_chunk}))
 
     backup_queue.put(({False: False}))
+
+
+def rsync_gen_delta(file_path_fd, old_file_meta):
+    """Get rsync delta for file descriptor provided as arg.
+
+    :param file_path_fd:
+    :param file_meta:
+    :param old_file_meta:
+    :param buf_size:
+    :return:
+    """
+
+    if not old_file_meta:
+        raise StopIteration
+
+    # If the ctime or mtime has changed, the delta is computed
+    # data block is returned
+    len_deltas = 0
+    old_signature = old_file_meta['signature']
+    # Get changed blocks index only
+    previous_index = -1
+    previous_index_list = []
+    file_path_fd.seek(0)
+    for block_index in pyrsync.rsyncdelta(
+            file_path_fd,
+            (old_signature[0], old_signature[1]),
+            RSYNC_BLOCK_SIZE):
+
+        if isinstance(block_index, int):
+            previous_index += 1
+        else:
+            len_deltas += len(block_index)
+            # print "LEN DELTAS IN LOOP: {}".format(len(block_index))
+            previous_index += 1
+            previous_index_list.append(str(previous_index))
+
+    # Yield the total length data changed blocks
+    yield b'\00' + str(len_deltas) + b'\00'
+    previous_index_str = b'\00'.join(previous_index_list) + b'\00'
+    len_previous_index_str = len(previous_index_str) + 1
+    # Yield the length of the string that contain all the indexes
+    yield str(len_previous_index_str) + b'\00'
+    # Yield string containing all the indexes separated by \00
+    yield previous_index_str + b'\00'
+    # print "LEN DELTAS: ", repr(len_deltas)
+    # print "PREVIOUS INDEX LIST: ", previous_index_list
+    # print "LEN PREVIOUS INDEX STR: ", repr(len_previous_index_str)
+
+    # Get blocks of changed data
+    file_path_fd.seek(0)
+    for data_block in pyrsync.rsyncdelta(
+            file_path_fd,
+            (old_signature[0], old_signature[1]), RSYNC_BLOCK_SIZE):
+        if type(data_block) != int:
+            yield data_block
+
+
+def rsync_get_previous_incremental(
+        backup_opt, remote_manifest_meta=None):
+    """
+
+    :param backup_opt:
+    :param remote_manifest_meta:
+    :return:
+    """
+
+    if not remote_manifest_meta:
+        remote_manifest_meta = dict()
+    # If returned object from check_backup is not a dict, the backup
+    # is considered at first run, so a backup level 0 will be executed
+    previous_backup_meta_name = remote_manifest_meta.get(
+        'x-object-meta-meta-obj-name')
+
+    # Write the tar meta data file in ~/.freezer. It will be
+    # removed later on. If ~/.freezer does not exists it will be created'.
+    utils.create_dir(backup_opt.work_dir)
+
+    client_manager = backup_opt.client_manager
+    client_manager.create_swift()
+    sw_connector = client_manager.get_swift()
+    previous_backup_meta = b''
+
+    if previous_backup_meta_name:
+        logging.info(
+            '[*] Downloading previous backup metadata: {}'.format(
+                previous_backup_meta_name))
+        # If backup meta data file is available, download it and use it
+        # as for tar incremental backup. Afte this, the
+        # remote_manifest_meta['x-object-meta-meta-obj-name'] will be
+        # update with the current tar meta data name and uploaded again
+        # previous_backup_meta_name_abs = "{0}/{1}".format(
+        #    backup_opt.work_dir, previous_backup_meta_name)
+
+        decompress_obj = zlib.decompressobj()
+        previous_backup_meta = b''
+
+        # Retrieve the metadata obj and uncrompress it
+        try:
+            for obj_chunk in sw_connector.get_object(
+                    backup_opt.container, previous_backup_meta_name,
+                    resp_chunk_size=swift.RESP_CHUNK_SIZE)[1]:
+                previous_backup_meta += decompress_obj.decompress(obj_chunk)
+
+            # Flush data from decompress obj. If any data is buffered
+            # it will be added to previous_backup_meta
+            flush = decompress_obj.flush()
+            if flush:
+                previous_backup_meta += flush
+            # Load the meta data in memory as JSON:
+            previous_backup_meta = json.loads(previous_backup_meta)
+        except Exception:
+            logging.exception(
+                ('[*] Backup metadata '
+                 '{0} not available. Executing level 0 '
+                 'backup '.format(previous_backup_meta_name)))
+
+    return previous_backup_meta

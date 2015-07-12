@@ -33,10 +33,19 @@ http://samba.anu.edu.au/rsync/.
 
 import collections
 import hashlib
+try:
+    from cStringIO import StringIO
+except ImportError:
+    from StringIO import StringIO
+
+
+RSYNC_BLOCK_BUFF_SIZE = 33554432
+RSYNC_BLOCK_SIZE = 32768
 
 if not(hasattr(__builtins__, "bytes")) or str is bytes:
     # Python 2.x compatibility
     def bytes(var, *args):
+
         try:
             return ''.join(map(chr, var))
         except TypeError:
@@ -59,74 +68,82 @@ def rsyncdelta(datastream, remotesignatures, blocksize=4096):
     match = True
     matchblock = -1
     deltaqueue = collections.deque()
+    block_counter = -1
 
     while True:
-        if match and datastream is not None:
-            # Whenever there is a match or the loop is running for the first
-            # time, populate the window using weakchecksum instead of rolling
-            # through every single byte which takes at least twice as long.
-            window = collections.deque(bytes(datastream.read(blocksize)))
-            checksum, a, b = weakchecksum(window)
+        data_block = datastream.read(RSYNC_BLOCK_BUFF_SIZE)
+        if not data_block:
+            break
+        datastream_block = StringIO(data_block)
 
-        try:
-            # If there are two identical weak checksums in a file, and the
-            # matching strong hash does not occur at the first match, it will
-            # be missed and the data sent over. May fix eventually, but this
-            # problem arises very rarely.
-            matchblock = remote_weak.index(checksum, matchblock + 1)
-            stronghash = hashlib.sha256(bytes(window)).hexdigest()
-            matchblock = remote_strong.index(stronghash, matchblock)
+        while True:
+            if match and datastream_block is not None:
+                # Whenever there is a match or the loop is running for the first
+                # time, populate the window using weakchecksum instead of rolling
+                # through every single byte which takes at least twice as long.
+                window = collections.deque(bytes(datastream_block.read(blocksize)))
+                checksum, a, b = weakchecksum(window)
 
-            match = True
-            deltaqueue.append(matchblock)
-
-            if datastream.closed:
-                break
-            continue
-
-        except ValueError:
-            # The weakchecksum did not match
-            match = False
             try:
-                if datastream:
-                    # Get the next byte and affix to the window
-                    newbyte = ord(datastream.read(1))
-                    window.append(newbyte)
-            except TypeError:
-                # No more data from the file; the window will slowly shrink.
-                # newbyte needs to be zero from here on to keep the checksum
-                # correct.
-                newbyte = 0
-                tailsize = datastream.tell() % blocksize
-                datastream = None
+                # If there are two identical weak checksums in a file, and the
+                # matching strong hash does not occur at the first match, it will
+                # be missed and the data sent over. May fix eventually, but this
+                # problem arises very rarely.
+                matchblock = remote_weak.index(checksum, matchblock + 1)
+                stronghash = hashlib.sha256(bytes(window)).hexdigest()
+                matchblock = remote_strong.index(stronghash, matchblock)
 
-            if datastream is None and len(window) <= tailsize:
-                # The likelihood that any blocks will match after this is
-                # nearly nil so call it quits.
-                deltaqueue.append(window)
-                break
+                match = True
+                deltaqueue.append(matchblock)
 
-            # Yank off the extra byte and calculate the new window checksum
-            oldbyte = window.popleft()
-            checksum, a, b = rollingchecksum(oldbyte, newbyte, a, b, blocksize)
+                if datastream_block.closed:
+                    break
+                continue
 
-            # Add the old byte the file delta. This is data that was not found
-            # inside of a matching block so it needs to be sent to the target.
-            try:
-                deltaqueue[-1].append(oldbyte)
-            except (AttributeError, IndexError):
-                deltaqueue.append([oldbyte])
+            except ValueError:
+                # The weakchecksum did not match
+                match = False
+                try:
+                    if datastream_block:
+                        # Get the next byte and affix to the window
+                        newbyte = ord(datastream_block.read(1))
+                        window.append(newbyte)
+                except TypeError:
+                    # No more data from the file; the window will slowly shrink.
+                    # newbyte needs to be zero from here on to keep the checksum
+                    # correct.
+                    newbyte = 0
+                    tailsize = datastream_block.tell() % blocksize
+                    datastream_block = None
 
-    # Return a delta that starts with the blocksize and converts all iterables
-    # to bytes.
-    deltastructure = [blocksize]
-    for element in deltaqueue:
-        if isinstance(element, int):
-            deltastructure.append(element)
-        elif element:
-            deltastructure.append(bytes(element))
+                if datastream_block is None and len(window) <= tailsize:
+                    # The likelihood that any blocks will match after this is
+                    # nearly nil so call it quits.
+                    deltaqueue.append(window)
+                    break
 
-    return deltastructure
+                # Yank off the extra byte and calculate the new window checksum
+                oldbyte = window.popleft()
+                checksum, a, b = rollingchecksum(oldbyte, newbyte, a, b, blocksize)
+
+                # Add the old byte the file delta. This is data that was not found
+                # inside of a matching block so it needs to be sent to the target.
+                try:
+                    deltaqueue[-1].append(oldbyte)
+                except (AttributeError, IndexError):
+                    deltaqueue.append([oldbyte])
+
+        # Return a delta that starts with the blocksize and converts all iterables
+        # to bytes.
+        for element in deltaqueue:
+            if isinstance(element, int):
+                block_counter += 1
+                yield block_counter
+            elif element:
+                bytes_block = bytes(element)
+                for i in range(0, len(bytes_block), blocksize):
+                    block_counter += 1
+                    yield bytes_block[i:i+blocksize]
 
 
 def blockchecksums(instream, blocksize=4096):

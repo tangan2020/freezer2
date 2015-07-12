@@ -248,8 +248,12 @@ def object_to_stream(container, client_manager, write_pipe, read_pipe,
     Take a payload downloaded from Swift
     and generate a stream to be consumed from other processes
     """
+
+    client_manager.create_swift()
     sw_connector = client_manager.get_swift()
-    logging.info('[*] Downloading data stream...')
+    logging.info(
+        '[*] Downloading data stream for object: {}'.format(
+            obj_name))
 
     # Close the read pipe in this child as it is unneeded
     # and download the objects from swift in chunks. The
@@ -259,7 +263,6 @@ def object_to_stream(container, client_manager, write_pipe, read_pipe,
     for obj_chunk in sw_connector.get_object(
             container, obj_name, resp_chunk_size=RESP_CHUNK_SIZE)[1]:
         write_pipe.send_bytes(obj_chunk)
-
     # Closing the pipe after checking no data
     # is still available in the pipe.
     while True:
