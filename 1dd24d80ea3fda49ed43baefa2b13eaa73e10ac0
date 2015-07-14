@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9a41bdd9_ceb59831",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 11151
+      },
+      "writtenOn": "2015-07-14T11:23:08Z",
+      "side": 1,
+      "message": "Please add the related bp",
+      "revId": "1dd24d80ea3fda49ed43baefa2b13eaa73e10ac0",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a41bdd9_0edaa078",
+        "filename": "horizon_web_ui/freezer_ui/sessions/__init__.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 11151
+      },
+      "writtenOn": "2015-07-14T11:23:08Z",
+      "side": 1,
+      "message": "Not in compliance with OpenStack style guidelines:\n \n- [H105] Don’t use author tags. We use version control instead.",
+      "revId": "1dd24d80ea3fda49ed43baefa2b13eaa73e10ac0",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a41bdd9_8e6230ac",
+        "filename": "horizon_web_ui/freezer_ui/sessions/workflows/__init__.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 11151
+      },
+      "writtenOn": "2015-07-14T11:23:08Z",
+      "side": 1,
+      "message": "Same here regarding the OpenStack style guidelines",
+      "revId": "1dd24d80ea3fda49ed43baefa2b13eaa73e10ac0",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
