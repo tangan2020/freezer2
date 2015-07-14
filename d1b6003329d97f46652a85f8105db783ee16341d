@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9a41bdd9_fa037740",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 11
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 11151
+      },
+      "writtenOn": "2015-07-14T11:19:50Z",
+      "side": 1,
+      "message": "Commit message doesn\u0027t point to the right blueprint.",
+      "revId": "d1b6003329d97f46652a85f8105db783ee16341d",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
