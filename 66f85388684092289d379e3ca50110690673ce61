@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "9a41bdd9_282de6a7",
+        "filename": "horizon_web_ui/freezer_ui/api/api.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 14030
+      },
+      "writtenOn": "2015-07-15T07:53:59Z",
+      "side": 1,
+      "message": "We are loosing here the status of the joba create request.\nWould it be possible ro return a global status : True if every create sucess , False otherwise?",
+      "revId": "66f85388684092289d379e3ca50110690673ce61",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9a41bdd9_482f0a88",
         "filename": "horizon_web_ui/freezer_ui/jobs/workflows/configure.py",
         "patchSetId": 8
@@ -13,6 +30,23 @@
       "writtenOn": "2015-07-15T07:34:28Z",
       "side": 1,
       "message": "You missed to enable gettext _",
+      "revId": "66f85388684092289d379e3ca50110690673ce61",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a41bdd9_a3f039fe",
+        "filename": "horizon_web_ui/freezer_ui/utils.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 14030
+      },
+      "writtenOn": "2015-07-15T07:53:59Z",
+      "side": 1,
+      "message": "seems to be an unused import",
       "revId": "66f85388684092289d379e3ca50110690673ce61",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
