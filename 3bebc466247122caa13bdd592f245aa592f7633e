@@ -50,6 +50,23 @@
       "revId": "3bebc466247122caa13bdd592f245aa592f7633e",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a41bdd9_3ea8bc76",
+        "filename": "horizon_web_ui/freezer_ui/sessions/workflows/create_session.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 14030
+      },
+      "writtenOn": "2015-07-15T08:24:52Z",
+      "side": 1,
+      "message": "missing i18n",
+      "revId": "3bebc466247122caa13bdd592f245aa592f7633e",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
     }
   ]
 }
