@@ -372,6 +372,15 @@ def segments_name(container):
     return u'{0}_segments'.format(container)
 
 
+def get_tar_flag_from_algo(compression):
+    algo = {
+        'gzip': '-z',
+        'bzip2': '-j',
+        'xz': '-J',
+    }
+    return algo.get(compression, '-z')
+
+
 class Bunch:
     def __init__(self, **kwds):
         self.__dict__.update(kwds)
