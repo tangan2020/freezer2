@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9a41bdd9_a8a8168d",
+        "filename": "horizon_web_ui/freezer_ui/sessions/browsers.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 14123
+      },
+      "writtenOn": "2015-07-15T07:43:32Z",
+      "side": 1,
+      "message": "I think you need to add:\nCopyright 2015 HP... to the license",
+      "revId": "3bebc466247122caa13bdd592f245aa592f7633e",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a41bdd9_088022bf",
+        "filename": "horizon_web_ui/freezer_ui/sessions/workflows/attach.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 14123
+      },
+      "writtenOn": "2015-07-15T07:43:32Z",
+      "side": 1,
+      "message": "Missing i18n",
+      "revId": "3bebc466247122caa13bdd592f245aa592f7633e",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a41bdd9_c8855acf",
+        "filename": "horizon_web_ui/freezer_ui/sessions/workflows/attach.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 14123
+      },
+      "writtenOn": "2015-07-15T07:43:32Z",
+      "side": 1,
+      "message": "Missing i18n",
+      "revId": "3bebc466247122caa13bdd592f245aa592f7633e",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
