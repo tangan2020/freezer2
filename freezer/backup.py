@@ -28,7 +28,8 @@ import time
 
 from freezer.lvm import lvm_snap, lvm_snap_remove, get_lvm_info
 from freezer.tar import tar_backup, TarCommandBuilder
-from freezer.utils import gen_manifest_meta, create_dir
+from freezer.utils import (gen_manifest_meta, create_dir,
+                           get_tar_flag_from_algo)
 from freezer.vss import vss_create_shadow_copy
 from freezer.vss import vss_delete_shadow_copy
 from freezer.winutils import start_sql_server
@@ -305,6 +306,8 @@ def backup_mode_fs(backup_opt_dict, time_stamp, manifest_meta_dict):
         builder = TarCommandBuilder(backup_opt_dict.tar_path)
         builder.set_dereference(backup_opt_dict.dereference_symlink)
         builder.set_filepath(filepath)
+        compression_algo = get_tar_flag_from_algo(backup_opt_dict.compression)
+        builder.set_compression_algo(compression_algo)
         curr_backup_level = manifest_meta_dict.get(
             'x-object-meta-backup-current-level', '0')
         tar_meta = manifest_meta_dict.get('x-object-meta-tar-meta-obj-name')
