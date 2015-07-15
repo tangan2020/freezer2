@@ -64,7 +64,8 @@ DEFAULT_PARAMS = {
     'restore_abs_path': False, 'log_file': None,
     'upload': True, 'mode': 'fs', 'action': 'backup',
     'vssadmin': True, 'shadow': '', 'shadow_path': '',
-    'windows_volume': '', 'command': None, 'metadata_out': False
+    'windows_volume': '', 'command': None, 'metadata_out': False,
+    'compression': 'gzip'
 }
 
 
@@ -408,6 +409,12 @@ def backup_arguments(args_dict={}):
         '--command', action='store',
         help='Command executed by exec action',
         dest='command', default=None)
+    arg_parser.add_argument(
+        '--compression', action='store',
+        choices=['gzip', 'bzip2'],
+        help='compression algorithme to use. gzip is default algorithme'
+             'for now.',
+        dest='compression', default='gzip')
 
     arg_parser.set_defaults(**defaults)
     backup_args = arg_parser.parse_args()

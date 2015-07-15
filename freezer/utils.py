@@ -372,6 +372,14 @@ def segments_name(container):
     return u'{0}_segments'.format(container)
 
 
+def compression_algorithme(compression):
+    algo = {
+        'gzip': '-z',
+        'bzip2': '-j',
+    }
+    return algo.get(compression, '-z')
+
+
 class Bunch:
     def __init__(self, **kwds):
         self.__dict__.update(kwds)
