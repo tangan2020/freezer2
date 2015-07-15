@@ -21,7 +21,7 @@ Hudson (tjh@cryptsoft.com).
 Freezer Tar related functions
 """
 
-from freezer.utils import validate_all_args
+from freezer.utils import validate_all_args, get_tar_flag_from_algo
 from freezer.winutils import is_windows
 
 import os
@@ -52,6 +52,7 @@ class TarCommandBuilder:
         self.exclude = ''
         self.openssl_path = None
         self.encrypt_pass_file = None
+        self.compression_algo = '-z'
 
     def set_filepath(self, path):
         self.filepath = path
@@ -84,12 +85,16 @@ class TarCommandBuilder:
         self.openssl_path = openssl_path
         self.encrypt_pass_file = encrypt_pass_file
 
+    def set_compression_algo(self, compression_algo):
+        self.compression_algo = compression_algo
+
     def build(self):
-        tar_command = ' {path} --create -z --warning=none --no-check-device \
+        tar_command = ' {path} --create {algo} --warning=none --no-check-device \
             --one-file-system --preserve-permissions --same-owner --seek \
             --ignore-failed-read {dereference}'.format(
             path=self.path,
-            dereference=self.dereference_mode[self.dereference])
+            dereference=self.dereference_mode[self.dereference],
+            algo=self.compression_algo)
         if self.listed_incremental:
             tar_command = '{tar_command} --level={level} \
             --listed-incremental={work_dir}/{listed_incremental}'.format(
@@ -135,21 +140,25 @@ def tar_restore(backup_opt_dict, read_pipe):
     if not tar_restore_args_valid(backup_opt_dict):
         sys.exit(1)
 
+    compression_algo = get_tar_flag_from_algo(backup_opt_dict.compression)
+
     if backup_opt_dict.dry_run:
-        tar_cmd = ' {0} -z --incremental --list  \
+        tar_cmd = ' {0} {1} --incremental --list  \
             --ignore-zeros --warning=none'.format(
-            backup_opt_dict.tar_path)
+            backup_opt_dict.tar_path, compression_algo)
     else:
-        tar_cmd = ' {0} -z --incremental --extract  \
+        tar_cmd = ' {0} {1} --incremental --extract  \
             --unlink-first --ignore-zeros --warning=none --overwrite \
-            --directory {1} '.format(
-            backup_opt_dict.tar_path, backup_opt_dict.restore_abs_path)
+            --directory {2} '.format(
+            backup_opt_dict.tar_path, backup_opt_dict.restore_abs_path,
+            compression_algo)
 
     if is_windows():
         # on windows, chdir to restore path.
         os.chdir(backup_opt_dict.restore_abs_path)
-        tar_cmd = '{0} -x -z --incremental --unlink-first ' \
-                  '--ignore-zeros -f - '.format(backup_opt_dict.tar_path)
+        tar_cmd = '{0} -x {1} --incremental --unlink-first ' \
+                  '--ignore-zeros -f - '.format(backup_opt_dict.tar_path,
+                                                compression_algo)
 
     # Check if encryption file is provided and set the openssl decrypt
     # command accordingly
