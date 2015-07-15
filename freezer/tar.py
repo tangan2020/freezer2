@@ -21,7 +21,7 @@ Hudson (tjh@cryptsoft.com).
 Freezer Tar related functions
 """
 
-from freezer.utils import validate_all_args
+from freezer.utils import validate_all_args, compression_algorithm
 from freezer.winutils import is_windows
 
 import os
@@ -135,21 +135,25 @@ def tar_restore(backup_opt_dict, read_pipe):
     if not tar_restore_args_valid(backup_opt_dict):
         sys.exit(1)
 
+    compression_algo = compression_algorithm(backup_opt_dict.compression)
+
     if backup_opt_dict.dry_run:
-        tar_cmd = ' {0} -z --incremental --list  \
+        tar_cmd = ' {0} {1} --incremental --list  \
             --ignore-zeros --warning=none'.format(
-            backup_opt_dict.tar_path)
+            backup_opt_dict.tar_path, compression_algo)
     else:
-        tar_cmd = ' {0} -z --incremental --extract  \
+        tar_cmd = ' {0} {1} --incremental --extract  \
             --unlink-first --ignore-zeros --warning=none --overwrite \
-            --directory {1} '.format(
-            backup_opt_dict.tar_path, backup_opt_dict.restore_abs_path)
+            --directory {2} '.format(
+            backup_opt_dict.tar_path, backup_opt_dict.restore_abs_path,
+            compression_algo)
 
     if is_windows():
         # on windows, chdir to restore path.
         os.chdir(backup_opt_dict.restore_abs_path)
-        tar_cmd = '{0} -x -z --incremental --unlink-first ' \
-                  '--ignore-zeros -f - '.format(backup_opt_dict.tar_path)
+        tar_cmd = '{0} -x {1} --incremental --unlink-first ' \
+                  '--ignore-zeros -f - '.format(backup_opt_dict.tar_path,
+                                                compression_algo)
 
     # Check if encryption file is provided and set the openssl decrypt
     # command accordingly

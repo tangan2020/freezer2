@@ -3,7 +3,8 @@
 from freezer.utils import (
     gen_manifest_meta, validate_all_args,
     sort_backup_list, create_dir, get_vol_fs_type,
-    get_mount_from_path, human2bytes, DateTime, date_to_timestamp)
+    get_mount_from_path, human2bytes, DateTime, date_to_timestamp,
+    compression_algorithm)
 
 from freezer.swift import (get_match_backup,
                            get_newest_backup,get_rel_oldest_backup,
@@ -255,6 +256,10 @@ class TestUtils:
     def test_date_to_timestamp(self):
         #ensure that timestamp is check with appropriate timezone offset
         assert (1417649003+time.timezone) == date_to_timestamp("2014-12-03T23:23:23")
+
+    def test_compression_algorithme(self):
+        assert compression_algorithm('gzip') == '-z'
+        assert compression_algorithm('bzip2') == '-j'
 
 
 class TestDateTime:
