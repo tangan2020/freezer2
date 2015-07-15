@@ -1,0 +1,446 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9a41bdd9_833975d9",
+        "filename": "horizon_web_ui/freezer_ui/jobs/views.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 14123
+      },
+      "writtenOn": "2015-07-15T08:04:18Z",
+      "side": 1,
+      "message": "Not used",
+      "revId": "c681de94a63d05992c3bf073f98259d2fb7ad2f6",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a41bdd9_035485fc",
+        "filename": "horizon_web_ui/freezer_ui/jobs/views.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 14123
+      },
+      "writtenOn": "2015-07-15T08:04:18Z",
+      "side": 1,
+      "message": "Not used",
+      "revId": "c681de94a63d05992c3bf073f98259d2fb7ad2f6",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a41bdd9_c311bd05",
+        "filename": "horizon_web_ui/freezer_ui/jobs/workflows/action.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 14123
+      },
+      "writtenOn": "2015-07-15T08:04:18Z",
+      "side": 1,
+      "message": "It looks like you are not using logging",
+      "revId": "c681de94a63d05992c3bf073f98259d2fb7ad2f6",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a41bdd9_83f895c4",
+        "filename": "horizon_web_ui/freezer_ui/jobs/workflows/action.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 14123
+      },
+      "writtenOn": "2015-07-15T08:04:18Z",
+      "side": 1,
+      "message": "It looks like you are not using logging",
+      "revId": "c681de94a63d05992c3bf073f98259d2fb7ad2f6",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a41bdd9_c328dd35",
+        "filename": "horizon_web_ui/freezer_ui/jobs/workflows/action.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 14123
+      },
+      "writtenOn": "2015-07-15T08:04:18Z",
+      "side": 1,
+      "message": "Missing i18n",
+      "revId": "c681de94a63d05992c3bf073f98259d2fb7ad2f6",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a41bdd9_63223154",
+        "filename": "horizon_web_ui/freezer_ui/jobs/workflows/action.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 14123
+      },
+      "writtenOn": "2015-07-15T08:04:18Z",
+      "side": 1,
+      "message": "Missing i18n",
+      "revId": "c681de94a63d05992c3bf073f98259d2fb7ad2f6",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a41bdd9_831f3507",
+        "filename": "horizon_web_ui/freezer_ui/jobs/workflows/action.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 14123
+      },
+      "writtenOn": "2015-07-15T08:04:18Z",
+      "side": 1,
+      "message": "Missing i18n",
+      "revId": "c681de94a63d05992c3bf073f98259d2fb7ad2f6",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a41bdd9_2318a91d",
+        "filename": "horizon_web_ui/freezer_ui/jobs/workflows/action.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 14123
+      },
+      "writtenOn": "2015-07-15T08:04:18Z",
+      "side": 1,
+      "message": "Missing i18n",
+      "revId": "c681de94a63d05992c3bf073f98259d2fb7ad2f6",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a41bdd9_e3d40121",
+        "filename": "horizon_web_ui/freezer_ui/jobs/workflows/action.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 14123
+      },
+      "writtenOn": "2015-07-15T08:04:18Z",
+      "side": 1,
+      "message": "Missing i18n",
+      "revId": "c681de94a63d05992c3bf073f98259d2fb7ad2f6",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a41bdd9_03da454c",
+        "filename": "horizon_web_ui/freezer_ui/jobs/workflows/action.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 14123
+      },
+      "writtenOn": "2015-07-15T08:04:18Z",
+      "side": 1,
+      "message": "Missing i18n",
+      "revId": "c681de94a63d05992c3bf073f98259d2fb7ad2f6",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a41bdd9_c3df7d38",
+        "filename": "horizon_web_ui/freezer_ui/jobs/workflows/action.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 14123
+      },
+      "writtenOn": "2015-07-15T08:04:18Z",
+      "side": 1,
+      "message": "Missing i18n",
+      "revId": "c681de94a63d05992c3bf073f98259d2fb7ad2f6",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a41bdd9_63e9d1e5",
+        "filename": "horizon_web_ui/freezer_ui/jobs/workflows/action.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 14123
+      },
+      "writtenOn": "2015-07-15T08:04:18Z",
+      "side": 1,
+      "message": "Missing i18n",
+      "revId": "c681de94a63d05992c3bf073f98259d2fb7ad2f6",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a41bdd9_43eccdf2",
+        "filename": "horizon_web_ui/freezer_ui/jobs/workflows/action.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 14123
+      },
+      "writtenOn": "2015-07-15T08:04:18Z",
+      "side": 1,
+      "message": "Missing i18n",
+      "revId": "c681de94a63d05992c3bf073f98259d2fb7ad2f6",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a41bdd9_e3bba1e3",
+        "filename": "horizon_web_ui/freezer_ui/jobs/workflows/action.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 14123
+      },
+      "writtenOn": "2015-07-15T08:04:18Z",
+      "side": 1,
+      "message": "Missing i18n",
+      "revId": "c681de94a63d05992c3bf073f98259d2fb7ad2f6",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a41bdd9_03c1e553",
+        "filename": "horizon_web_ui/freezer_ui/jobs/workflows/action.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 14123
+      },
+      "writtenOn": "2015-07-15T08:04:18Z",
+      "side": 1,
+      "message": "Missing i18n",
+      "revId": "c681de94a63d05992c3bf073f98259d2fb7ad2f6",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a41bdd9_c3b69df8",
+        "filename": "horizon_web_ui/freezer_ui/jobs/workflows/action.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 14123
+      },
+      "writtenOn": "2015-07-15T08:04:18Z",
+      "side": 1,
+      "message": "Missing i18n",
+      "revId": "c681de94a63d05992c3bf073f98259d2fb7ad2f6",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a41bdd9_a3b11903",
+        "filename": "horizon_web_ui/freezer_ui/jobs/workflows/action.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 14123
+      },
+      "writtenOn": "2015-07-15T08:04:18Z",
+      "side": 1,
+      "message": "Missing i18n",
+      "revId": "c681de94a63d05992c3bf073f98259d2fb7ad2f6",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a41bdd9_43c36d57",
+        "filename": "horizon_web_ui/freezer_ui/jobs/workflows/action.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 14123
+      },
+      "writtenOn": "2015-07-15T08:04:18Z",
+      "side": 1,
+      "message": "Missing i18n",
+      "revId": "c681de94a63d05992c3bf073f98259d2fb7ad2f6",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a41bdd9_a3a8398d",
+        "filename": "horizon_web_ui/freezer_ui/jobs/workflows/action.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 14123
+      },
+      "writtenOn": "2015-07-15T08:04:18Z",
+      "side": 1,
+      "message": "Missing i18n",
+      "revId": "c681de94a63d05992c3bf073f98259d2fb7ad2f6",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a41bdd9_83941543",
+        "filename": "horizon_web_ui/freezer_ui/jobs/workflows/action.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 14123
+      },
+      "writtenOn": "2015-07-15T08:04:18Z",
+      "side": 1,
+      "message": "Missing i18n",
+      "revId": "c681de94a63d05992c3bf073f98259d2fb7ad2f6",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a41bdd9_439a8d6f",
+        "filename": "horizon_web_ui/freezer_ui/jobs/workflows/action.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 14123
+      },
+      "writtenOn": "2015-07-15T08:04:18Z",
+      "side": 1,
+      "message": "Missing i18n... review all",
+      "revId": "c681de94a63d05992c3bf073f98259d2fb7ad2f6",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a41bdd9_63cc716a",
+        "filename": "horizon_web_ui/freezer_ui/jobs/workflows/configure.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 14123
+      },
+      "writtenOn": "2015-07-15T08:04:18Z",
+      "side": 1,
+      "message": "Add HP copyright 2015 and review all licenses plates in this patch set",
+      "revId": "c681de94a63d05992c3bf073f98259d2fb7ad2f6",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a41bdd9_43bfeda9",
+        "filename": "horizon_web_ui/freezer_ui/jobs/workflows/configure.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 14123
+      },
+      "writtenOn": "2015-07-15T08:04:18Z",
+      "side": 1,
+      "message": "Not used",
+      "revId": "c681de94a63d05992c3bf073f98259d2fb7ad2f6",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a41bdd9_e3de4110",
+        "filename": "horizon_web_ui/freezer_ui/jobs/workflows/configure.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 14123
+      },
+      "writtenOn": "2015-07-15T08:04:18Z",
+      "side": 1,
+      "message": "Not used",
+      "revId": "c681de94a63d05992c3bf073f98259d2fb7ad2f6",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a41bdd9_23d98922",
+        "filename": "horizon_web_ui/freezer_ui/jobs/workflows/configure.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 14123
+      },
+      "writtenOn": "2015-07-15T08:04:18Z",
+      "side": 1,
+      "message": "Missing i18n, check all the code",
+      "revId": "c681de94a63d05992c3bf073f98259d2fb7ad2f6",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a41bdd9_030b258f",
+        "filename": "horizon_web_ui/freezer_ui/jobs/workflows/configure.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 14123
+      },
+      "writtenOn": "2015-07-15T08:04:18Z",
+      "side": 1,
+      "message": "Why are these the same message? I think they are going to be different.",
+      "revId": "c681de94a63d05992c3bf073f98259d2fb7ad2f6",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
