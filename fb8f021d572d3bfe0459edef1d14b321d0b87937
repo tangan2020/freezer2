@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9a41bdd9_4b18521e",
+        "filename": "freezer/arguments.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 416,
+      "author": {
+        "id": 14159
+      },
+      "writtenOn": "2015-07-15T13:30:56Z",
+      "side": 1,
+      "message": "Default algorithm is gzip (or whatever is agreed). No need to add \"for now\". Also, algorithme is french :)",
+      "revId": "fb8f021d572d3bfe0459edef1d14b321d0b87937",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a41bdd9_d00f2f37",
+        "filename": "freezer/utils.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 375,
+      "author": {
+        "id": 14159
+      },
+      "writtenOn": "2015-07-15T13:30:56Z",
+      "side": 1,
+      "message": "if you want, you can choose a more expressive name, indicating the purpose, which is to translate the chosen algorithm into a specific tar flag",
+      "revId": "fb8f021d572d3bfe0459edef1d14b321d0b87937",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
