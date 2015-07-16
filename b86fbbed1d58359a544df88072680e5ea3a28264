@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9a41bdd9_0811a6af",
+        "filename": "freezer_api/freezer_api/storage/elastic.py",
+        "patchSetId": 13
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 14159
+      },
+      "writtenOn": "2015-07-16T16:12:50Z",
+      "side": 1,
+      "message": "Can you specify what is the purpose of the \u0027uuid\u0027 field ?",
+      "revId": "b86fbbed1d58359a544df88072680e5ea3a28264",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
