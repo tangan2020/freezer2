@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9a41bdd9_81f6038d",
+        "filename": "horizon_web_ui/freezer_ui/jobs/workflows/configure.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 14030
+      },
+      "writtenOn": "2015-07-16T12:24:54Z",
+      "side": 1,
+      "message": "duplicate assignment?",
+      "revId": "a0437e1cea78522639f1fdd656cce54728d596b8",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
