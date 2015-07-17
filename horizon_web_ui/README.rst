@@ -1,9 +1,33 @@
-========================
-Freezer - Horizon Web UI
-========================
+===========================
+Freezer - Horizon Dashboard
+===========================
 
-Installation
+Requirements
 ============
+
+Freezer Dashboard requires a freezer API endpoint which you can install following this steps::
+https://github.com/stackforge/freezer/blob/master/freezer_api/README.rst
+
+Install python dependencies::
+
+    pip install -r requirements.txt
+
+API registration
+================
+
+Register freezer api endpoint::
+https://github.com/stackforge/freezer/blob/master/freezer_api/README.rst#3-api-registration
+
+If keystone service-create and endpoint-create are not available you can set as a fallback the following on::
+
+    # vim /opt/stack/horizon/openstack_dashboard/local/local_settings.py
+
+    # add FREEZER_API_URL = http://<api_url>:<port>
+
+
+
+Dev Installation
+================
 
 In the installation procedure we'll assume your main Horizon dashboard
 directory is /opt/stack/horizon/openstack_dashboard/dashboards/.
@@ -26,29 +50,11 @@ To install the horizon web ui you need to do the following::
     # ./run_tests.sh --runserver 0.0.0.0:8000
 
 
-Now a new Tab is available in the dashboard lists on the left, called "Disaster Recovery".
+Production Installation
+=======================
 
-API registration
-================
-keystone user-create --name freezer --pass <pass>
-keystone user-role-add --user freezer --tenant service --role admin
 
-keystone service-create --name Freezer \
-  --type "Disaster Recovery" \
-  --description "Disaster Recovery"
-
-keystone endpoint-create \
-  --service-id <service-id> \
-  --publicurl <api-url> \
-  --internalurl <api-url> \
-  --adminurl <api-url> \
-  --region regionOne
-
-If keystone service-create and endpoint-create are not available you can set as a fallback the following on::
-
-    # vim /opt/stack/horizon/openstack_dashboard/local/local_settings.py
-
-    # add FREEZER_API_URL = http://<api_url>:<port>
+A new tab called "Disaster Recovery" will be on your panels.
 
 
 Running the unit tests
