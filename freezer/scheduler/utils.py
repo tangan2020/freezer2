@@ -22,7 +22,8 @@ Hudson (tjh@cryptsoft.com).
 import json
 import os
 import socket
-import freezer.apiclient.exceptions
+
+import freezer.apiclient.client_exceptions as cli_exceptions
 
 CONFIG_FILE_EXT = '.conf'
 
@@ -35,7 +36,7 @@ def do_register(client, args=None):
         }
         try:
             client.registration.create(client_info)
-        except freezer.apiclient.exceptions.ApiClientException as e:
+        except cli_exceptions.ApiClientException as e:
             if e.status_code == 409:
                 print "Client already registered"
             return os.EX_CANTCREAT

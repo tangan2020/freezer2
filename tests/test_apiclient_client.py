@@ -23,7 +23,7 @@ import unittest
 from mock import Mock, patch
 
 from freezer.apiclient import client
-from freezer.apiclient import exceptions
+from freezer.apiclient import client_exceptions as cli_exceptions
 
 
 class TestClientMock(unittest.TestCase):
@@ -95,7 +95,7 @@ class TestClientMock(unittest.TestCase):
     @patch('freezer.apiclient.client.os_client')
     def test_client_error_no_credentials(self, mock_os_client):
         mock_os_client.IdentityClientv2.return_value = self.mock_IdentityClientv2
-        self.assertRaises(exceptions.ApiClientException, client.Client, auth_url='http://whatever:35357/v2.0/')
+        self.assertRaises(cli_exceptions.ApiClientException, client.Client, auth_url='http://whatever:35357/v2.0/')
 
     @patch('freezer.apiclient.client.os_client')
     def test_client_service_not_found(self, mock_os_client):
@@ -103,7 +103,7 @@ class TestClientMock(unittest.TestCase):
                                 self.create_mock_service(name='spanishinquisition', id='idfreak')]
         self.mock_IdentityClientv2.services.list.return_value = mock_servicelist_bad
         mock_os_client.IdentityClientv2.return_value = self.mock_IdentityClientv2
-        self.assertRaises(exceptions.ApiClientException, client.Client, token='mytoken', auth_url='http://whatever:35357/v2.0/')
+        self.assertRaises(cli_exceptions.ApiClientException, client.Client, token='mytoken', auth_url='http://whatever:35357/v2.0/')
 
     @patch('freezer.apiclient.client.os_client')
     def test_client_endpoint_not_found(self, mock_os_client):
@@ -112,7 +112,7 @@ class TestClientMock(unittest.TestCase):
                                self.create_mock_endpoint('blabla')]
         self.mock_IdentityClientv2.endpoints.list.return_value = mock_enpointlist_bad
         mock_os_client.IdentityClientv2.return_value = self.mock_IdentityClientv2
-        self.assertRaises(exceptions.ApiClientException, client.Client, token='mytoken', auth_url='http://whatever:35357/v2.0/')
+        self.assertRaises(cli_exceptions.ApiClientException, client.Client, token='mytoken', auth_url='http://whatever:35357/v2.0/')
 
     @patch('freezer.apiclient.client.os_client')
     def test_client_api_exists(self, mock_os_client):

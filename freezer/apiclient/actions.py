@@ -20,9 +20,10 @@ Hudson (tjh@cryptsoft.com).
 """
 
 import json
+
 import requests
 
-import exceptions
+import freezer.apiclient.client_exceptions as cli_exceptions
 
 
 class ActionManager(object):
@@ -42,7 +43,7 @@ class ActionManager(object):
                           data=json.dumps(doc),
                           headers=self.headers)
         if r.status_code != 201:
-            raise exceptions.ApiClientException(r)
+            raise cli_exceptions.ApiClientException(r)
         action_id = r.json()['action_id']
         return action_id
 
@@ -50,7 +51,7 @@ class ActionManager(object):
         endpoint = self.endpoint + action_id
         r = requests.delete(endpoint, headers=self.headers)
         if r.status_code != 204:
-            raise exceptions.ApiClientException(r)
+            raise cli_exceptions.ApiClientException(r)
 
     def list(self, limit=10, offset=0, search=None):
         data = json.dumps(search) if search else None
@@ -58,7 +59,7 @@ class ActionManager(object):
         r = requests.get(self.endpoint, headers=self.headers,
                          params=query, data=data)
         if r.status_code != 200:
-            raise exceptions.ApiClientException(r)
+            raise cli_exceptions.ApiClientException(r)
         return r.json()['actions']
 
     def get(self, action_id):
@@ -68,7 +69,7 @@ class ActionManager(object):
             return r.json()
         if r.status_code == 404:
             return None
-        raise exceptions.ApiClientException(r)
+        raise cli_exceptions.ApiClientException(r)
 
     def update(self, action_id, update_doc):
         endpoint = self.endpoint + action_id
@@ -76,5 +77,5 @@ class ActionManager(object):
                            headers=self.headers,
                            data=json.dumps(update_doc))
         if r.status_code != 200:
-            raise exceptions.ApiClientException(r)
+            raise cli_exceptions.ApiClientException(r)
         return r.json()['version']

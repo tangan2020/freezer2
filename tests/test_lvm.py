@@ -17,8 +17,7 @@ limitations under the License.
 """
 
 from commons import *
-from freezer.lvm import (
-    lvm_eval, lvm_snap_remove, lvm_snap)
+from freezer.lvm import _eval, snap_remove, snap
 from freezer import utils
 import __builtin__
 import pytest
@@ -31,10 +30,10 @@ class TestLvm:
     def test_lvm_eval(self):
 
         backup_opt = BackupOpt1()
-        assert lvm_eval(backup_opt) is True
+        assert _eval(backup_opt) is True
 
         backup_opt.__dict__['lvm_dirmount'] = None
-        assert lvm_eval(backup_opt) is False
+        assert _eval(backup_opt) is False
 
     def test_lvm_snap_remove(self, monkeypatch):
 
@@ -53,26 +52,26 @@ class TestLvm:
         monkeypatch.setattr(logging, 'error', fakelogging.error)
 
         backup_opt = BackupOpt1()
-        pytest.raises(Exception, lvm_snap_remove, backup_opt)
+        pytest.raises(Exception, snap_remove, backup_opt)
 
         backup_opt.__dict__['lvm_volgroup'] = False
         assert lvm_snap_remove(backup_opt) is True
 
         backup_opt = BackupOpt1()
         monkeypatch.setattr(__builtin__, 'open', fakeopen.fopen)
-        pytest.raises(Exception, lvm_snap_remove, backup_opt)
+        pytest.raises(Exception, snap_remove, backup_opt)
 
         fakere = FakeRe2()
         monkeypatch.setattr(re, 'search', fakere.search)
 
-        assert lvm_snap_remove(backup_opt) is True
+        assert snap_remove(backup_opt) is True
 
     def test_lvm_snap(self, monkeypatch):
 
         backup_opt = BackupOpt1()
         backup_opt.lvm_snapsize = False
         backup_opt.lvm_snapname = False
-        pytest.raises(Exception, lvm_snap, backup_opt)
+        pytest.raises(Exception, snap, backup_opt)
 
 
         backup_opt = BackupOpt1()
@@ -82,7 +81,7 @@ class TestLvm:
         backup_opt.lvm_snapname = False
         monkeypatch.setattr(os, 'path', fakeos)
         monkeypatch.setattr(subprocess, 'Popen', fakesubprocess.Popen)
-        pytest.raises(Exception, lvm_snap, backup_opt)
+        pytest.raises(Exception, snap, backup_opt)
 
         get_vol_fs_type = Fake_get_vol_fs_type()
         backup_opt = BackupOpt1()
@@ -95,7 +94,7 @@ class TestLvm:
         monkeypatch.setattr(utils, 'get_vol_fs_type', get_vol_fs_type.get_vol_fs_type1)
         fakere = FakeRe()
         monkeypatch.setattr(re, 'search', fakere.search)
-        assert lvm_snap(backup_opt) is True
+        assert snap(backup_opt) is True
 
         get_vol_fs_type = Fake_get_vol_fs_type()
         backup_opt = BackupOpt1()
@@ -108,7 +107,7 @@ class TestLvm:
         monkeypatch.setattr(utils, 'get_vol_fs_type', get_vol_fs_type.get_vol_fs_type1)
         fakere = FakeRe()
         monkeypatch.setattr(re, 'search', fakere.search)
-        pytest.raises(Exception, lvm_snap, backup_opt)
+        pytest.raises(Exception, snap, backup_opt)
 
         get_vol_fs_type = Fake_get_vol_fs_type()
         backup_opt = BackupOpt1()
@@ -121,7 +120,7 @@ class TestLvm:
         monkeypatch.setattr(utils, 'get_vol_fs_type', get_vol_fs_type.get_vol_fs_type1)
         fakere = FakeRe()
         monkeypatch.setattr(re, 'search', fakere.search)
-        pytest.raises(Exception, lvm_snap, backup_opt)
+        pytest.raises(Exception, snap, backup_opt)
 
         get_vol_fs_type = Fake_get_vol_fs_type()
         backup_opt = BackupOpt1()
@@ -134,7 +133,7 @@ class TestLvm:
         monkeypatch.setattr(utils, 'get_vol_fs_type', get_vol_fs_type.get_vol_fs_type1)
         fakere = FakeRe()
         monkeypatch.setattr(re, 'search', fakere.search)
-        assert lvm_snap(backup_opt) is True
+        assert snap(backup_opt) is True
 
         get_vol_fs_type = Fake_get_vol_fs_type()
         backup_opt = BackupOpt1()
@@ -148,8 +147,8 @@ class TestLvm:
         monkeypatch.setattr(utils, 'get_vol_fs_type', get_vol_fs_type.get_vol_fs_type1)
         fakere = FakeRe()
         monkeypatch.setattr(re, 'search', fakere.search)
-        assert lvm_snap(backup_opt) is True
+        assert snap(backup_opt) is True
 
         backup_opt = BackupOpt1()
         backup_opt.lvm_snapperm = False
-        pytest.raises(Exception, lvm_snap, backup_opt)
+        pytest.raises(Exception, snap, backup_opt)
