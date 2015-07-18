@@ -20,23 +20,22 @@ Hudson (tjh@cryptsoft.com).
 ========================================================================
 """
 
+from distutils import spawn
 import logging
 import os
 import sys
 import threading
-from distutils import spawn
 
 from apscheduler.schedulers.blocking import BlockingScheduler
 
 from freezer.apiclient import client
-
-import arguments
-import shell
-import utils
+from freezer.scheduler import arguments
+from freezer.scheduler.daemon import Daemon
+from freezer.scheduler.scheduler_job import Job
+from freezer.scheduler import shell
+from freezer.scheduler import utils
 from freezer.utils import create_dir
 
-from daemon import Daemon
-from scheduler_job import Job
 
 
 class FreezerScheduler(object):

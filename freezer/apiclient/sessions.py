@@ -22,7 +22,7 @@ Hudson (tjh@cryptsoft.com).
 import json
 import requests
 
-import exceptions
+import freezer.apiclient.exceptions
 
 
 class SessionManager(object):

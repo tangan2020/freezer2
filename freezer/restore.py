@@ -21,16 +21,15 @@ Hudson (tjh@cryptsoft.com).
 Freezer restore modes related functions
 """
 
-import multiprocessing
-import os
-import logging
-import re
 import datetime
+import logging
+import multiprocessing
+import re
+import os
 
-from freezer.tar import tar_restore
+from freezer import tar
 from freezer import swift
-from freezer.utils import (validate_all_args, sort_backup_list,
-                           date_to_timestamp, ReSizeStream)
+from freezer import utils
 
 
 def restore_fs(backup_opt_dict):
@@ -56,7 +55,7 @@ def restore_fs(backup_opt_dict):
     ]
 
     # Arguments validation. Raise ValueError is all the arguments are not True
-    if not validate_all_args(required_list):
+    if not utils.validate_all_args(required_list):
         raise ValueError('[*] Error: please provide ALL the following '
                          'arguments: a valid --restore-abs-path '
                          '--container --backup-name')
@@ -97,11 +96,11 @@ def restore_fs_sort_obj(backup_opt_dict):
     """
 
     # Convert backup_opt_dict.restore_from_date to timestamp
-    opt_backup_timestamp = date_to_timestamp(backup_opt_dict.restore_from_date)
+    opt_backup_timestamp = utils.date_to_timestamp(backup_opt_dict.restore_from_date)
 
     # Sort remote backup list using timestamp in reverse order,
     # that is from the newest to the oldest executed backup
-    sorted_backups_list = sort_backup_list(backup_opt_dict.remote_match_backup)
+    sorted_backups_list = utils.sort_backup_list(backup_opt_dict.remote_match_backup)
     # Get the closest earlier backup to date set in
     # backup_opt_dict.restore_from_date
     closest_backup_list = []
@@ -142,7 +141,7 @@ def restore_fs_sort_obj(backup_opt_dict):
         write_pipe.close()
         # Start the tar pipe consumer process
         tar_stream = multiprocessing.Process(
-            target=tar_restore, args=(backup_opt_dict, read_pipe))
+            target=tar.restore, args=(backup_opt_dict, read_pipe))
         tar_stream.daemon = True
         tar_stream.start()
         read_pipe.close()
@@ -165,7 +164,7 @@ class RestoreOs:
         self.container = container
 
     def _get_backups(self, path, restore_from_date):
-        timestamp = date_to_timestamp(restore_from_date)
+        timestamp = utils.date_to_timestamp(restore_from_date)
         swift = self.client_manager.get_swift()
         info, backups = swift.get_container(self.container, path=path)
         backups = sorted(map(lambda x: int(x["name"].rsplit("/", 1)[-1]),
@@ -187,7 +186,7 @@ class RestoreOs:
         length = int(stream[0]["x-object-meta-length"])
         logging.info("[*] Creation glance image")
         image = glance.images.create(
-            data=ReSizeStream(stream[1], length, 1),
+            data=utils.ReSizeStream(stream[1], length, 1),
             container_format="bare",
             disk_format="raw")
         return stream[0], image
