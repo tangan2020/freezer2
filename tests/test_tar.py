@@ -22,7 +22,7 @@ Hudson (tjh@cryptsoft.com).
 """
 
 from commons import *
-from freezer.tar import (tar_restore, tar_backup, tar_restore_args_valid)
+from freezer import tar
 from freezer import winutils
 
 import os
@@ -33,7 +33,7 @@ import pytest
 
 class TestTar:
 
-    def test_tar_restore(self, monkeypatch):
+    def test_restore(self, monkeypatch):
 
         backup_opt = BackupOpt1()
         fakelogging = FakeLogging()
@@ -54,7 +54,7 @@ class TestTar:
         monkeypatch.setattr(logging, 'exception', fakelogging.exception)
         monkeypatch.setattr(logging, 'error', fakelogging.error)
 
-        pytest.raises(SystemExit, tar_restore, backup_opt, fakepipe)
+        pytest.raises(SystemExit, tar.restore, backup_opt, fakepipe)
 
         fakesubprocess = FakeSubProcess()
         fakesubprocesspopen = fakesubprocess.Popen()
@@ -62,16 +62,16 @@ class TestTar:
             subprocess.Popen, 'communicate', fakesubprocesspopen.communicate)
         monkeypatch.setattr(
             subprocess, 'Popen', fakesubprocesspopen)
-        assert tar_restore(backup_opt, fakepipe) is None
+        assert tar.restore(backup_opt, fakepipe) is None
 
         # expected_tar_cmd = 'gzip -dc | tar -xf - --unlink-first --ignore-zeros'
         monkeypatch.setattr(winutils, 'is_windows', True)
         fake_os = Os()
         monkeypatch.setattr(os, 'chdir', fake_os.chdir)
-        assert tar_restore(backup_opt, fakepipe) is None
+        assert tar.restore(backup_opt, fakepipe) is None
 
         monkeypatch.setattr(os, 'chdir', fake_os.chdir2)
-        pytest.raises(Exception, tar_restore(backup_opt, fakepipe))
+        pytest.raises(Exception, tar.restore(backup_opt, fakepipe))
 
     def test_tar_backup(self, monkeypatch):
 
@@ -92,9 +92,9 @@ class TestTar:
         monkeypatch.setattr(logging, 'error', fakelogging.error)
 
         backup_opt.__dict__['max_segment_size'] = 1
-        assert tar_backup(backup_opt, 'tar_command', fakebackup_queue) is not False
+        assert tar.backup(backup_opt, 'tar_command', fakebackup_queue) is not False
 
-    def test_tar_restore_args_valid(self, monkeypatch):
+    def test_restore_args_valid(self, monkeypatch):
 
         backup_opt = BackupOpt1()
         fakelogging = FakeLogging()
@@ -105,12 +105,12 @@ class TestTar:
 
         fakeos = Os()
         monkeypatch.setattr(os.path, 'exists', fakeos.exists)
-        assert tar_restore_args_valid(backup_opt) is True
+        assert tar.restore_args_valid(backup_opt) is True
 
         backup_opt.dry_run = True
-        assert tar_restore_args_valid(backup_opt) is True
+        assert tar.restore_args_valid(backup_opt) is True
 
         fakeos1 = Os1()
         monkeypatch.setattr(os.path, 'exists', fakeos1.exists)
         backup_opt.dry_run = False
-        assert tar_restore_args_valid(backup_opt) is False
+        assert tar.restore_args_valid(backup_opt) is False
