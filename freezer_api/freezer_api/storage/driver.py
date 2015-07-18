@@ -19,8 +19,9 @@ Hudson (tjh@cryptsoft.com).
 ========================================================================
 """
 
-from oslo.config import cfg
 import logging
+
+from oslo.config import cfg
 
 from freezer_api.storage import elastic
 
