@@ -20,20 +20,23 @@ Hudson (tjh@cryptsoft.com).
 
 Freezer main execution function
 """
-from freezer.bandwidth import monkeypatch_socket_bandwidth
 
-from freezer import job
-from freezer.arguments import backup_arguments
-from freezer.osclients import ClientManager
-from freezer.storages.swiftstorage import SwiftStorage
-from freezer.utils import create_dir
+import json
+import logging
 import os
 import subprocess
-import logging
 import sys
-import json
+
+from freezer import arguments
+from freezer.bandwidth import monkeypatch_socket_bandwidth
+from freezer import job
+from freezer.osclients import ClientManager
+from freezer.storages.swiftstorage import SwiftStorage
+from freezer import utils
+
+
 # Initialize backup options
-(backup_args, arg_parse) = backup_arguments()
+(backup_args, arg_parse) = arguments.backup_arguments()
 
 
 def freezer_main(args={}):
@@ -51,7 +54,7 @@ def freezer_main(args={}):
         def configure_logging(file_name):
             expanded_file_name = os.path.expanduser(file_name)
             expanded_dir_name = os.path.dirname(expanded_file_name)
-            create_dir(expanded_dir_name, do_log=False)
+            utils.create_dir(expanded_dir_name, do_log=False)
             logging.basicConfig(
                 filename=expanded_file_name,
                 level=logging.INFO,
