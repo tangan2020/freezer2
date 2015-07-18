@@ -20,23 +20,21 @@ Hudson (tjh@cryptsoft.com).
 ========================================================================
 """
 
+from distutils import spawn
 import logging
 import os
 import sys
 import threading
-from distutils import spawn
 
 from apscheduler.schedulers.blocking import BlockingScheduler
 
 from freezer.apiclient import client
-
-import arguments
-import shell
-import utils
-from freezer.utils import create_dir
-
-from daemon import Daemon
-from scheduler_job import Job
+from freezer.scheduler import arguments
+from freezer.scheduler.daemon import Daemon
+from freezer.scheduler.scheduler_job import Job
+from freezer.scheduler import shell
+from freezer.scheduler import utils
+from freezer import utils
 
 
 class FreezerScheduler(object):
@@ -198,7 +196,7 @@ def main():
         if args.client_id:
             apiclient.client_id = args.client_id
 
-    create_dir(args.jobs_dir, do_log=False)
+    utils.create_dir(args.jobs_dir, do_log=False)
 
     if args.action in doers:
         try:
