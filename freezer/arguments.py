@@ -21,25 +21,22 @@ Hudson (tjh@cryptsoft.com).
 Arguments and general parameters definitions
 """
 
-import sys
 import os
 import argparse
-
 try:
     import configparser
 except ImportError:
     import ConfigParser as configparser
-
-import logging
 from distutils import spawn as distspawn
+import logging
 import utils
 import socket
+import sys
 
 from freezer.utils import OpenstackOptions
-from freezer.winutils import is_windows
-from os.path import expanduser
+from freezer import winutils
 
-home = expanduser("~")
+home = os.path.expanduser("~")
 
 
 DEFAULT_PARAMS = {
@@ -274,7 +271,7 @@ def backup_arguments(args_dict={}):
               'the backup metrics. Use "-" to output to standard output.'),
         dest='metadata_out', default=False)
 
-    if is_windows():
+    if winutils.is_windows():
         arg_parser.add_argument(
             '--log-file', action='store',
             help='Set log file. By default logs to ~/freezer.log',
@@ -441,7 +438,7 @@ def backup_arguments(args_dict={}):
     backup_args.__dict__['manifest_meta_dict'] = {}
     backup_args.__dict__['curr_backup_level'] = ''
     backup_args.__dict__['manifest_meta_dict'] = ''
-    if is_windows():
+    if winutils.is_windows():
         backup_args.__dict__['tar_path'] = '{0}\\bin\\tar.exe'. \
             format(path_to_binaries)
     else:
@@ -466,7 +463,7 @@ def backup_arguments(args_dict={}):
     backup_args.__dict__['lvremove_path'] = distspawn.find_executable(
         'lvremove')
     backup_args.__dict__['bash_path'] = distspawn.find_executable('bash')
-    if is_windows():
+    if winutils.is_windows():
         backup_args.__dict__['openssl_path'] = 'openssl'
     else:
         backup_args.__dict__['openssl_path'] = \
@@ -486,7 +483,7 @@ def backup_arguments(args_dict={}):
     backup_args.__dict__['shadow'] = ''
     backup_args.__dict__['shadow_path'] = ''
     backup_args.__dict__['file_name'] = ''
-    if is_windows():
+    if winutils.is_windows():
         if backup_args.path_to_backup:
             backup_args.__dict__['windows_volume'] = \
                 backup_args.path_to_backup[:3]

@@ -23,21 +23,16 @@ Freezer Backup modes related functions
 import multiprocessing
 import logging
 import os
-from os.path import expanduser
 import time
 
-from freezer.lvm import lvm_snap, lvm_snap_remove, get_lvm_info
-from freezer.tar import tar_backup, TarCommandBuilder
-from freezer.utils import gen_manifest_meta, create_dir
-from freezer.vss import vss_create_shadow_copy
-from freezer.vss import vss_delete_shadow_copy
-from freezer.winutils import start_sql_server
-from freezer.winutils import stop_sql_server
-from freezer.winutils import use_shadow
-from freezer.winutils import is_windows
+from freezer import lvm
 from freezer import swift
+from freezer import tar
+from freezer import utils
+from freezer import vss
+from freezer import winutils
 
-home = expanduser("~")
+home = os.path.expanduser("~")
 
 
 def backup_mode_sql_server(backup_opt_dict, time_stamp, manifest_meta_dict):
@@ -58,13 +53,13 @@ def backup_mode_sql_server(backup_opt_dict, time_stamp, manifest_meta_dict):
                 raise Exception('Please indicate a valid SQL Server instance')
 
     try:
-        stop_sql_server(backup_opt_dict)
+        winutils.stop_sql_server(backup_opt_dict)
         backup_mode_fs(backup_opt_dict, time_stamp, manifest_meta_dict)
     finally:
         if not backup_opt_dict.vssadmin:
             # if vssadmin is false, wait until the backup is complete
             # to start sql server again
-            start_sql_server(backup_opt_dict)
+            winutils.start_sql_server(backup_opt_dict)
 
 
 def backup_mode_mysql(backup_opt_dict, time_stamp, manifest_meta_dict):
@@ -251,24 +246,24 @@ def backup_mode_fs(backup_opt_dict, time_stamp, manifest_meta_dict):
     logging.info('[*] File System backup is being executed...')
     try:
 
-        if is_windows():
+        if winutils.is_windows():
             if backup_opt_dict.vssadmin:
                 # Create a shadow copy.
                 backup_opt_dict.shadow_path, backup_opt_dict.shadow = \
-                    vss_create_shadow_copy(backup_opt_dict.windows_volume)
+                    vss.create_shadow_copy(backup_opt_dict.windows_volume)
 
                 # execute this after the snapshot creation
                 if backup_opt_dict.mode == 'sqlserver':
-                    start_sql_server(backup_opt_dict)
+                    winutils.start_sql_server(backup_opt_dict)
 
         else:
             # If lvm_auto_snap is true, the volume group and volume name will
             # be extracted automatically
             if backup_opt_dict.lvm_auto_snap:
-                backup_opt_dict = get_lvm_info(backup_opt_dict)
+                backup_opt_dict = lvm.get_info(backup_opt_dict)
 
-            # Generate the lvm_snap if lvm arguments are available
-            lvm_snap(backup_opt_dict)
+            # Generate the lvm.snap if lvm arguments are available
+            lvm.snap(backup_opt_dict)
 
         file_name_f = u'{0}_{1}_{2}_{3}'.format(
             backup_opt_dict.hostname,
@@ -278,17 +273,17 @@ def backup_mode_fs(backup_opt_dict, time_stamp, manifest_meta_dict):
         meta_data_backup_file = u'tar_metadata_{0}'.format(file_name_f)
 
         # Initialize a Queue for a maximum of 2 items
-        tar_backup_queue = multiprocessing.Queue(maxsize=2)
+        tar.backup_queue = multiprocessing.Queue(maxsize=2)
 
-        if is_windows():
+        if winutils.is_windows():
             backup_opt_dict.absolute_path = backup_opt_dict.path_to_backup
             if backup_opt_dict.vssadmin:
-                backup_opt_dict.path_to_backup = use_shadow(
+                backup_opt_dict.path_to_backup = winutils.use_shadow(
                     backup_opt_dict.path_to_backup,
                     backup_opt_dict.windows_volume)
 
         filepath = '.'
-        chdir_path = os.path.expanduser(
+        chdir_path = os.path.os.path.expanduser(
             os.path.normpath(backup_opt_dict.path_to_backup.strip()))
         if not os.path.isdir(chdir_path):
             filepath = os.path.basename(chdir_path)
@@ -302,7 +297,7 @@ def backup_mode_fs(backup_opt_dict, time_stamp, manifest_meta_dict):
         logging.info('[*] Backup started for: {0}'.format(
             backup_opt_dict.path_to_backup))
 
-        builder = TarCommandBuilder(backup_opt_dict.tar_path)
+        builder = tar.TarCommandBuilder(backup_opt_dict.tar_path)
         builder.set_dereference(backup_opt_dict.dereference_symlink)
         builder.set_filepath(filepath)
         curr_backup_level = manifest_meta_dict.get(
@@ -327,7 +322,7 @@ def backup_mode_fs(backup_opt_dict, time_stamp, manifest_meta_dict):
             # Write the tar meta data file in ~/.freezer. It will be
             # removed later on. If ~/.freezer does not exists it will
             # be created'.
-            create_dir(backup_opt_dict.work_dir)
+            utils.create_dir(backup_opt_dict.work_dir)
 
             if tar_meta:
                 sw_connector = backup_opt_dict.client_manager.get_swift()
@@ -353,32 +348,32 @@ def backup_mode_fs(backup_opt_dict, time_stamp, manifest_meta_dict):
                 backup_opt_dict.openssl_path,
                 backup_opt_dict.encrypt_pass_file)
 
-        tar_backup_stream = multiprocessing.Process(
-            target=tar_backup, args=(
-                backup_opt_dict, builder.build(), tar_backup_queue,))
+        tar.backup_stream = multiprocessing.Process(
+            target=tar.backup, args=(
+                backup_opt_dict, builder.build(), tar.backup_queue,))
 
-        tar_backup_stream.daemon = True
-        tar_backup_stream.start()
+        tar.backup_stream.daemon = True
+        tar.backup_stream.start()
 
         add_object = backup_opt_dict.storage.add_object
 
         add_object_stream = multiprocessing.Process(
             target=add_object, args=(
-                backup_opt_dict.max_segment_size, tar_backup_queue,
+                backup_opt_dict.max_segment_size, tar.backup_queue,
                 file_name_f, time_stamp))
         add_object_stream.daemon = True
         add_object_stream.start()
 
-        tar_backup_stream.join()
-        tar_backup_queue.put(({False: False}))
-        tar_backup_queue.close()
+        tar.backup_stream.join()
+        tar.backup_queue.put(({False: False}))
+        tar.backup_queue.close()
         add_object_stream.join()
 
         if add_object_stream.exitcode:
             raise Exception('failed to upload object to swift server')
 
         (backup_opt_dict, manifest_meta_dict, tar_meta_to_upload,
-            tar_meta_prev) = gen_manifest_meta(
+            tar_meta_prev) = utils.gen_manifest_meta(
                 backup_opt_dict, manifest_meta_dict, meta_data_backup_file)
 
         meta_data_abs_path = os.path.join(backup_opt_dict.work_dir,
@@ -407,10 +402,10 @@ def backup_mode_fs(backup_opt_dict, time_stamp, manifest_meta_dict):
                                                     manifest_meta_dict)
 
     finally:
-        if is_windows():
+        if winutils.is_windows():
             # Delete the shadow copy after the backup
-            vss_delete_shadow_copy(backup_opt_dict.shadow,
+            vss.delete_shadow_copy(backup_opt_dict.shadow,
                                    backup_opt_dict.windows_volume)
         else:
             # Unmount and remove lvm snapshot volume
-            lvm_snap_remove(backup_opt_dict)
+            lvm.snap_remove(backup_opt_dict)

@@ -21,12 +21,12 @@ Hudson (tjh@cryptsoft.com).
 Freezer general utils functions
 """
 
+import datetime
 import logging
 import os
-import time
-import datetime
 import re
 import subprocess
+import time
 
 
 class OpenstackOptions:
