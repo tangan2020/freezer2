@@ -1,16 +1,21 @@
-python-swiftclient>=1.6.0
-python-keystoneclient>=0.8.0
-python-cinderclient>=1.2.1
-python-glanceclient
-python-novaclient>=2.21.0
+python-swiftclient>=2.2.0
+python-keystoneclient>=1.6.0
+python-cinderclient>=1.2.2
+python-glanceclient>=0.18.0
+python-novaclient>=2.22.0
 
+# Not in global-requirements
 docutils>=0.8.1
-pymysql
-pymongo
+PyMySQL>=0.6.2  # MIT License
+pymongo>=3.0.2
+# Not in global-requirements
 apscheduler
+# Not in global-requirements
 pep3143daemon
 
 [testing]
+# Not in global-requirements
 pytest
-flake8
-mock
+flake8>=2.2.4,<=2.4.1
+mock>=1.1,!=1.1.4;python_version!='2.6'
+mock==1.0.1;python_version=='2.6'
