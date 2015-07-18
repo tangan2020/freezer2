@@ -19,14 +19,13 @@ Hudson (tjh@cryptsoft.com).
 ========================================================================
 """
 
+from ConfigParser import ConfigParser
+import datetime
+import json
 import logging
 import subprocess
 import tempfile
-import datetime
-import json
 import time
-
-from ConfigParser import ConfigParser
 
 
 class StopState(object):

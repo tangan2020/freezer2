@@ -12,14 +12,14 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-from freezer.winutils import DisableFileSystemRedirection
-from freezer.utils import create_subprocess
-
 import logging
 import os
 
+from freezer import utils
+from freezer.winutils import DisableFileSystemRedirection
 
-def vss_create_shadow_copy(windows_volume):
+
+def create_shadow_copy(windows_volume):
     """
     Create a new shadow copy for the specified volume
 
@@ -61,7 +61,7 @@ def vss_create_shadow_copy(windows_volume):
     with DisableFileSystemRedirection():
         path = os.path.dirname(os.path.abspath(__file__))
         script = '{0}\\scripts\\vss.ps1'.format(path)
-        (out, err) = create_subprocess(['powershell.exe',
+        (out, err) = utils.create_subprocess(['powershell.exe',
                                         '-executionpolicy', 'unrestricted',
                                         '-command', script,
                                         '-volume', windows_volume])
@@ -82,7 +82,7 @@ def vss_create_shadow_copy(windows_volume):
         return shadow_path, shadow_id
 
 
-def vss_delete_shadow_copy(shadow_id, windows_volume):
+def delete_shadow_copy(shadow_id, windows_volume):
     """
     Delete a shadow copy from the volume with the given shadow_id
     :param shadow_id: XXXXXXXX-XXXX-XXXX-XXXX-XXXXXXXXXXXX
@@ -92,7 +92,7 @@ def vss_delete_shadow_copy(shadow_id, windows_volume):
     with DisableFileSystemRedirection():
         cmd = ['vssadmin', 'delete', 'shadows',
                '/shadow={0}'.format(shadow_id), '/quiet']
-        (out, err) = create_subprocess(cmd)
+        (out, err) = utils.create_subprocess(cmd)
         if err != '':
             raise Exception('[*] Error deleting shadow copy with id {0}'
                             ', error {1}' .format(shadow_id, err))

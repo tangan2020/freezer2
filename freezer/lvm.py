@@ -21,16 +21,15 @@ Hudson (tjh@cryptsoft.com).
 Freezer LVM related functions
 """
 
-from freezer.utils import (
-    create_dir, get_vol_fs_type, validate_all_args, get_mount_from_path)
-
-import re
-import os
-import subprocess
 import logging
+import os
+import re
+import subprocess
+
+from freezer import utils
 
 
-def lvm_eval(backup_opt_dict):
+def _eval(backup_opt_dict):
     """
     Evaluate if the backup must be executed using lvm snapshot
     or just directly on the plain filesystem. If no lvm options are specified
@@ -45,24 +44,24 @@ def lvm_eval(backup_opt_dict):
         backup_opt_dict.lvm_srcvol,
         backup_opt_dict.lvm_dirmount]
 
-    if not validate_all_args(required_list):
+    if not utils.validate_all_args(required_list):
         logging.warning('[*] Required lvm options not set. The backup will \
             execute without lvm snapshot.')
         return False
 
     # Create lvm_dirmount dir if it doesn't exists and write action in logs
-    create_dir(backup_opt_dict.lvm_dirmount)
+    utils.create_dir(backup_opt_dict.lvm_dirmount)
 
     return True
 
 
-def lvm_snap_remove(backup_opt_dict):
+def snap_remove(backup_opt_dict):
     """
     Remove the specified lvm_snapshot. If the volume is mounted
     it will unmount it and then removed
     """
 
-    if not lvm_eval(backup_opt_dict):
+    if not _eval(backup_opt_dict):
         return True
 
     vol_group = backup_opt_dict.lvm_volgroup.replace('-', '--')
@@ -104,13 +103,13 @@ def lvm_snap_remove(backup_opt_dict):
     raise Exception('no lvm snap removed')
 
 
-def lvm_snap(backup_opt_dict):
+def snap(backup_opt_dict):
     """
     Implement checks on lvm volumes availability. According to these checks
     we might create an lvm snapshot and mount it or use an existing one
     """
 
-    if lvm_eval(backup_opt_dict) is not True:
+    if _eval(backup_opt_dict) is not True:
         return True
     # Setting lvm snapsize to 5G is not set
     if backup_opt_dict.lvm_snapsize is False:
@@ -174,7 +173,7 @@ def lvm_snap(backup_opt_dict):
 
     # Guess the file system of the provided source volume and st mount
     # options accordingly
-    filesys_type = get_vol_fs_type(backup_opt_dict)
+    filesys_type = utils.get_vol_fs_type(backup_opt_dict)
     mount_options = '-o {}'.format(backup_opt_dict.lvm_snapperm)
     if 'xfs' == filesys_type:
         mount_options = ' -onouuid '
@@ -205,7 +204,7 @@ def lvm_snap(backup_opt_dict):
     return True
 
 
-def get_lvm_info(backup_opt_dict):
+def get_info(backup_opt_dict):
     """
     Take a file system path as argument as backup_opt_dict.path_to_backup
     and return a dictionary containing dictionary['lvm_srcvol']
@@ -217,7 +216,7 @@ def get_lvm_info(backup_opt_dict):
               and lvm_volgroup with respective values
     """
 
-    mount_point_path = get_mount_from_path(backup_opt_dict.lvm_auto_snap)
+    mount_point_path = utils.get_mount_from_path(backup_opt_dict.lvm_auto_snap)
     with open('/proc/mounts', 'r') as mount_fd:
         mount_points = mount_fd.readlines()
 

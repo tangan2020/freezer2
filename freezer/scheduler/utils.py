@@ -22,6 +22,7 @@ Hudson (tjh@cryptsoft.com).
 import json
 import os
 import socket
+
 import freezer.apiclient.exceptions
 
 CONFIG_FILE_EXT = '.conf'
