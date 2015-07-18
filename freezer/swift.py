@@ -20,13 +20,14 @@ Hudson (tjh@cryptsoft.com).
 
 Freezer functions to interact with OpenStack Swift client and server
 """
-from freezer.storages.swiftstorage import SwiftStorage
 
-from freezer.utils import (sort_backup_list, DateTime, segments_name)
 import json
+import logging
 import re
 import time
-import logging
+
+from freezer.storages.swiftstorage import SwiftStorage
+from freezer import utils
 
 RESP_CHUNK_SIZE = 65536
 
@@ -133,11 +134,11 @@ def remove_obj_older_than(backup_opt_dict):
             raise Exception("Please specify remove date unambiguously")
         current_timestamp = backup_opt_dict.time_stamp
         max_age = int(backup_opt_dict.remove_older_than * 86400)
-        remove_from = DateTime(current_timestamp - max_age)
+        remove_from = utils.DateTime(current_timestamp - max_age)
     else:
         if not backup_opt_dict.remove_from_date:
             raise Exception("Remove date/age not specified")
-        remove_from = DateTime(backup_opt_dict.remove_from_date)
+        remove_from = utils.DateTime(backup_opt_dict.remove_from_date)
 
     logging.info('[*] Removing objects older than {0} ({1})'.format(
         remove_from, remove_from.timestamp))
@@ -148,7 +149,7 @@ def remove_obj_older_than(backup_opt_dict):
         get_match_backup(backup_opt_dict.backup_name,
                          backup_opt_dict.hostname,
                          remote_obj_list)
-    sorted_remote_list = sort_backup_list(backup_opt_dict.remote_match_backup)
+    sorted_remote_list = utils.sort_backup_list(backup_opt_dict.remote_match_backup)
 
     tar_meta_incremental_dep_flag = False
     incremental_dep_flag = False
@@ -202,7 +203,7 @@ def get_container_content(client_manager, container):
 def add_stream(client_manager, container, stream,
                package_name, headers=None):
     i = 0
-    container_segments = segments_name(container)
+    container_segments = utils.segments_name(container)
     swift_storage = SwiftStorage(client_manager, container)
 
     for el in stream:
@@ -449,7 +450,7 @@ def get_newest_backup(hostname, backup_name, remote_match_backup):
 
     if not remote_match_backup:
         raise Exception("remote match backups are empty")
-    sorted_backups_list = sort_backup_list(remote_match_backup)
+    sorted_backups_list = utils.sort_backup_list(remote_match_backup)
 
     for remote_obj in sorted_backups_list:
         obj_name_match = re.search(r'^{0}_({1})_(\d+)_\d+?$'.format(
