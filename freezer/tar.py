@@ -21,13 +21,13 @@ Hudson (tjh@cryptsoft.com).
 Freezer Tar related functions
 """
 
-from freezer.utils import validate_all_args
-from freezer.winutils import is_windows
-
-import os
 import logging
+import os
 import subprocess
 import sys
+
+from freezer import utils
+from freezer import winutils
 
 
 class TarCommandBuilder:
@@ -112,11 +112,11 @@ class TarCommandBuilder:
         return ' {0} {1} '.format(tar_command, self.filepath)
 
 
-def tar_restore_args_valid(backup_opt_dict):
+def restore_args_valid(backup_opt_dict):
     required_list = [
         os.path.exists(backup_opt_dict.restore_abs_path)]
     try:
-        valid_args = validate_all_args(required_list)   # might raise
+        valid_args = utils.validate_all_args(required_list)   # might raise
         if not valid_args:
             raise Exception(('please provide ALL of the following '
                              'argument: --restore-abs-path'))
@@ -126,13 +126,13 @@ def tar_restore_args_valid(backup_opt_dict):
     return valid_args
 
 
-def tar_restore(backup_opt_dict, read_pipe):
+def restore(backup_opt_dict, read_pipe):
     """
     Restore the provided file into backup_opt_dict.restore_abs_path
     Decrypt the file if backup_opt_dict.encrypt_pass_file key is provided
     """
 
-    if not tar_restore_args_valid(backup_opt_dict):
+    if not restore_args_valid(backup_opt_dict):
         sys.exit(1)
 
     if backup_opt_dict.dry_run:
@@ -145,7 +145,7 @@ def tar_restore(backup_opt_dict, read_pipe):
             --directory {1} '.format(
             backup_opt_dict.tar_path, backup_opt_dict.restore_abs_path)
 
-    if is_windows():
+    if winutils.is_windows():
         # on windows, chdir to restore path.
         os.chdir(backup_opt_dict.restore_abs_path)
         tar_cmd = '{0} -x -z --incremental --unlink-first ' \
@@ -179,7 +179,7 @@ def tar_restore(backup_opt_dict, read_pipe):
         sys.exit(1)
 
 
-def tar_backup(opt_dict, tar_command, backup_queue):
+def backup(opt_dict, tar_command, backup_queue):
     """
     Execute an incremental backup using tar options, specified as
     function arguments

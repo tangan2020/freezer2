@@ -23,13 +23,13 @@ import socket
 
 from openstackclient.identity import client as os_client
 
-from backups import BackupsManager
-from registration import RegistrationManager
-from jobs import JobManager
-from actions import ActionManager
-from sessions import SessionManager
+from freezer.apiclient.actions import ActionManager
+from freezer.apiclient.backups import BackupsManager
+import freezer.apiclient.client_exceptions as cli_exceptions
+from freezer.apiclient.jobs import JobManager
+from freezer.apiclient.registration import RegistrationManager
+from freezer.apiclient.sessions import SessionManager
 
-import exceptions
 
 
 class cached_property(object):
@@ -77,7 +77,7 @@ class Client(object):
         try:
             freezer_service = next(x for x in services if x.name == 'freezer')
         except:
-            raise exceptions.ApiClientException(
+            raise cli_exceptions.ApiClientException(
                 'freezer service not found in services list')
         endpoints = self.auth.endpoints.list()
         try:
@@ -85,7 +85,7 @@ class Client(object):
                 next(x for x in endpoints
                      if x.service_id == freezer_service.id)
         except:
-            raise exceptions.ApiClientException(
+            raise cli_exceptions.ApiClientException(
                 'freezer endpoint not found in endpoint list')
         return freezer_endpoint.publicurl
 
@@ -102,7 +102,7 @@ class Client(object):
                 endpoint=self.auth_url,
                 token=self.token)
         else:
-            raise exceptions.ApiClientException("Missing auth credentials")
+            raise cli_exceptions.ApiClientException("Missing auth credentials")
         return _auth
 
     @property

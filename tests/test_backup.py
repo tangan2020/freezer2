@@ -45,8 +45,8 @@ class TestBackUP:
         monkeypatch.setattr(
             subprocess.Popen, 'communicate', fakesubprocesspopen.communicate)
         monkeypatch.setattr(
-            freezer.lvm, 'lvm_snap_remove', fakelvm.lvm_snap_remove)
-        monkeypatch.setattr(freezer.lvm, 'lvm_eval', fakelvm.lvm_eval)
+            freezer.lvm, 'snap_remove', fakelvm.snap_remove)
+        monkeypatch.setattr(freezer.lvm, '_eval', fakelvm._eval)
         monkeypatch.setattr(re, 'search', fakere.search)
         monkeypatch.setattr(MySQLdb, 'connect', fakemysql.connect)
         monkeypatch.setattr(os.path, 'expanduser', expanduser.expanduser)
@@ -95,7 +95,7 @@ class TestBackUP:
             multiprocessing, 'Process', fakemultiprocessing.Process)
         monkeypatch.setattr(
             multiprocessing, '__init__', fakemultiprocessinginit)
-        monkeypatch.setattr(freezer.lvm, 'lvm_eval', fakelvm.lvm_eval)
+        monkeypatch.setattr(freezer.lvm, '_eval', fakelvm._eval)
         monkeypatch.setattr(swiftclient, 'client', fakeswiftclient.client)
         monkeypatch.setattr(re, 'search', fakere.search)
         monkeypatch.setattr(os.path, 'exists', expanduser.exists)
@@ -135,7 +135,7 @@ class TestBackUP:
             multiprocessing, 'Process', fakemultiprocessing.Process)
         monkeypatch.setattr(
             multiprocessing, '__init__', fakemultiprocessinginit)
-        monkeypatch.setattr(freezer.lvm, 'lvm_eval', fakelvm.lvm_eval)
+        monkeypatch.setattr(freezer.lvm, '_eval', fakelvm._eval)
         monkeypatch.setattr(swiftclient, 'client', fakeswiftclient.client)
         monkeypatch.setattr(re, 'search', fakere.search)
         monkeypatch.setattr(os.path, 'exists', expanduser.exists)
@@ -175,7 +175,7 @@ class TestBackUP:
             multiprocessing, 'Process', fakemultiprocessing.Process)
         monkeypatch.setattr(
             multiprocessing, '__init__', fakemultiprocessinginit)
-        monkeypatch.setattr(freezer.lvm, 'lvm_eval', fakelvm.lvm_eval)
+        monkeypatch.setattr(freezer.lvm, '_eval', fakelvm._eval)
         monkeypatch.setattr(pymongo, 'MongoClient', fakemongo)
         monkeypatch.setattr(os.path, 'exists', fakeos.exists)
         monkeypatch.setattr(re, 'search', fakere.search)

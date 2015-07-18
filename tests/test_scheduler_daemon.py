@@ -28,7 +28,7 @@ class TestOpenstackOptions(unittest.TestCase):
         res = self.daemon.setup_logging(None)
         self.assertEqual(res, '/var/log/freezer-scheduler.log')
 
-    @patch('freezer.scheduler.daemon.create_dir')
+    @patch('freezer.scheduler.daemon.utils.create_dir')
     @patch('freezer.scheduler.daemon.logging')
     def test_setup_logging_userdefined(self, mock_logging, mock_createdir):
         res = self.daemon.setup_logging('mylogfile')
@@ -47,7 +47,7 @@ class TestOpenstackOptions(unittest.TestCase):
         self.assertEqual(signal_map[signal.SIGTERM], self.daemon.handle_program_exit)
         self.assertEqual(signal_map[signal.SIGHUP], self.daemon.handle_reload)
 
-    @patch('freezer.scheduler.daemon.gettempdir')
+    @patch('freezer.scheduler.daemon.tempfile.gettempdir')
     @patch('freezer.scheduler.daemon.os.path.expanduser')
     def test_pid_fname_in_tempdir(self, mock_expanduser, mock_gettempdir):
         mock_expanduser.return_value = '/home/chet'

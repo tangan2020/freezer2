@@ -6,8 +6,8 @@ from glanceclient.v1 import client as gclient
 from novaclient.v2 import client as nclient
 import swiftclient
 
-from utils import Bunch
-from utils import ReSizeStream
+from freezer.utils import Bunch
+from freezer.utils import ReSizeStream
 
 
 class ClientManager:
