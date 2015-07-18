@@ -22,7 +22,7 @@ Hudson (tjh@cryptsoft.com).
 import unittest
 from mock import Mock, patch
 
-from freezer.apiclient import exceptions
+from freezer.apiclient import client_exceptions as cli_exceptions
 from freezer.apiclient import jobs
 
 
@@ -81,7 +81,7 @@ class TestJobManager(unittest.TestCase):
     def test_create_fail_when_api_return_error_code(self, mock_requests):
         self.mock_response.status_code = 500
         mock_requests.post.return_value = self.mock_response
-        self.assertRaises(exceptions.ApiClientException, self.job_manager.create, {'job': 'metadata'})
+        self.assertRaises(cli_exceptions.ApiClientException, self.job_manager.create, {'job': 'metadata'})
 
     @patch('freezer.apiclient.jobs.requests')
     def test_delete_ok(self, mock_requests):
@@ -94,7 +94,7 @@ class TestJobManager(unittest.TestCase):
     def test_delete_fail(self, mock_requests):
         self.mock_response.status_code = 500
         mock_requests.delete.return_value = self.mock_response
-        self.assertRaises(exceptions.ApiClientException, self.job_manager.delete, 'test_job_id')
+        self.assertRaises(cli_exceptions.ApiClientException, self.job_manager.delete, 'test_job_id')
 
     @patch('freezer.apiclient.jobs.requests')
     def test_get_ok(self, mock_requests):
@@ -108,7 +108,7 @@ class TestJobManager(unittest.TestCase):
     def test_get_fails_on_error_different_from_404(self, mock_requests):
         self.mock_response.status_code = 500
         mock_requests.get.return_value = self.mock_response
-        self.assertRaises(exceptions.ApiClientException, self.job_manager.get, 'test_job_id')
+        self.assertRaises(cli_exceptions.ApiClientException, self.job_manager.get, 'test_job_id')
 
     @patch('freezer.apiclient.jobs.requests')
     def test_get_none(self, mock_requests):
@@ -132,7 +132,7 @@ class TestJobManager(unittest.TestCase):
         job_list = [{'job_id_0': 'bomboloid'}, {'job_id_1': 'asdfasdf'}]
         self.mock_response.json.return_value = {'clients': job_list}
         mock_requests.get.return_value = self.mock_response
-        self.assertRaises(exceptions.ApiClientException, self.job_manager.list)
+        self.assertRaises(cli_exceptions.ApiClientException, self.job_manager.list)
 
     @patch('freezer.apiclient.jobs.requests')
     def test_update_ok(self, mock_requests):
@@ -156,7 +156,7 @@ class TestJobManager(unittest.TestCase):
         self.mock_response.status_code = 404
         self.mock_response.text = '{"title": "Not Found","description":"No document found with ID d454beec-1f3c-4d11-aa1a-404116a40502x"}'
         mock_requests.patch.return_value = self.mock_response
-        self.assertRaises(exceptions.ApiClientException, self.job_manager.update,
+        self.assertRaises(cli_exceptions.ApiClientException, self.job_manager.update,
                           'd454beec-1f3c-4d11-aa1a-404116a40502', {'status': 'bamboozled'})
 
     @patch('freezer.apiclient.jobs.requests')

@@ -507,10 +507,10 @@ class Lvm:
     def __init__(self):
         pass
 
-    def lvm_snap_remove(self, opt1=True):
+    def snap_remove(self, opt1=True):
         return True
 
-    def lvm_eval(self, opt1=True):
+    def _eval(self, opt1=True):
         return False
 
 
@@ -944,7 +944,7 @@ class Os:
     @classmethod
     def exists(cls, directory=True):
         return True
-    
+
     @classmethod
     def notexists(cls, directory=True):
         return False

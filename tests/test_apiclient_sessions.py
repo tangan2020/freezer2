@@ -23,7 +23,7 @@ import json
 import unittest
 from mock import Mock, patch
 
-from freezer.apiclient import exceptions
+from freezer.apiclient import client_exceptions as cli_exceptions
 from freezer.apiclient import sessions
 
 
@@ -56,7 +56,7 @@ class TestSessionManager(unittest.TestCase):
     def test_create_raise_ApiClientException_when_api_return_error_code(self, mock_requests):
         self.mock_response.status_code = 500
         mock_requests.post.return_value = self.mock_response
-        self.assertRaises(exceptions.ApiClientException, self.session_manager.create, {'session': 'metadata'})
+        self.assertRaises(cli_exceptions.ApiClientException, self.session_manager.create, {'session': 'metadata'})
 
     @patch('freezer.apiclient.sessions.requests')
     def test_delete_ok(self, mock_requests):
@@ -69,7 +69,7 @@ class TestSessionManager(unittest.TestCase):
     def test_delete_raise_ApiClientException_when_api_return_error_code(self, mock_requests):
         self.mock_response.status_code = 500
         mock_requests.delete.return_value = self.mock_response
-        self.assertRaises(exceptions.ApiClientException, self.session_manager.delete, 'test_session_id')
+        self.assertRaises(cli_exceptions.ApiClientException, self.session_manager.delete, 'test_session_id')
 
     @patch('freezer.apiclient.sessions.requests')
     def test_get_ok(self, mock_requests):
@@ -83,7 +83,7 @@ class TestSessionManager(unittest.TestCase):
     def test_get_raise_ApiClientException_when_api_return_error_different_from_404(self, mock_requests):
         self.mock_response.status_code = 500
         mock_requests.get.return_value = self.mock_response
-        self.assertRaises(exceptions.ApiClientException, self.session_manager.get, 'test_session_id')
+        self.assertRaises(cli_exceptions.ApiClientException, self.session_manager.get, 'test_session_id')
 
     @patch('freezer.apiclient.sessions.requests')
     def test_get_none(self, mock_requests):
@@ -107,7 +107,7 @@ class TestSessionManager(unittest.TestCase):
         session_list = [{'session_id_0': 'bomboloid'}, {'session_id_1': 'asdfasdf'}]
         self.mock_response.json.return_value = {'clients': session_list}
         mock_requests.get.return_value = self.mock_response
-        self.assertRaises(exceptions.ApiClientException, self.session_manager.list)
+        self.assertRaises(cli_exceptions.ApiClientException, self.session_manager.list)
 
     @patch('freezer.apiclient.sessions.requests')
     def test_update_ok(self, mock_requests):
@@ -131,7 +131,7 @@ class TestSessionManager(unittest.TestCase):
         self.mock_response.status_code = 404
         self.mock_response.text = '{"title": "Not Found","description":"No document found with ID d454beec-1f3c-4d11-aa1a-404116a40502x"}'
         mock_requests.patch.return_value = self.mock_response
-        self.assertRaises(exceptions.ApiClientException, self.session_manager.update,
+        self.assertRaises(cli_exceptions.ApiClientException, self.session_manager.update,
                           'd454beec-1f3c-4d11-aa1a-404116a40502', {'status': 'bamboozled'})
 
     @patch('freezer.apiclient.sessions.requests')
@@ -151,7 +151,7 @@ class TestSessionManager(unittest.TestCase):
         session_id, job_id = 'sessionqwerty1234', 'jobqwerty1234'
         self.mock_response.status_code = 500
         mock_requests.put.return_value = self.mock_response
-        self.assertRaises(exceptions.ApiClientException, self.session_manager.add_job, session_id, job_id)
+        self.assertRaises(cli_exceptions.ApiClientException, self.session_manager.add_job, session_id, job_id)
 
     @patch('freezer.apiclient.sessions.requests')
     def test_remove_job_uses_proper_endpoint(self, mock_requests):
@@ -170,7 +170,7 @@ class TestSessionManager(unittest.TestCase):
         session_id, job_id = 'sessionqwerty1234', 'jobqwerty1234'
         self.mock_response.status_code = 500
         mock_requests.delete.return_value = self.mock_response
-        self.assertRaises(exceptions.ApiClientException, self.session_manager.remove_job, session_id, job_id)
+        self.assertRaises(cli_exceptions.ApiClientException, self.session_manager.remove_job, session_id, job_id)
 
     @patch('freezer.apiclient.sessions.requests')
     def test_start_session_posts_proper_data(self, mock_requests):
@@ -196,7 +196,7 @@ class TestSessionManager(unittest.TestCase):
         self.mock_response.status_code = 500
         self.mock_response.json.return_value = {'result': 'success', 'session_tag': 24}
         mock_requests.post.return_value = self.mock_response
-        self.assertRaises(exceptions.ApiClientException, self.session_manager.start_session,
+        self.assertRaises(cli_exceptions.ApiClientException, self.session_manager.start_session,
                           session_id, job_id, tag)
 
     @patch('freezer.apiclient.sessions.requests')
@@ -223,5 +223,5 @@ class TestSessionManager(unittest.TestCase):
         self.mock_response.status_code = 500
         self.mock_response.json.return_value = {'result': 'success', 'session_tag': 24}
         mock_requests.post.return_value = self.mock_response
-        self.assertRaises(exceptions.ApiClientException, self.session_manager.end_session,
+        self.assertRaises(cli_exceptions.ApiClientException, self.session_manager.end_session,
                           session_id, job_id, tag, 'fail')
