@@ -22,7 +22,7 @@ import ctypes
 import logging
 import sys
 
-from freezer.utils import create_subprocess
+from freezer import utils
 
 
 def is_windows():
@@ -83,7 +83,7 @@ def stop_sql_server(backup_opt_dict):
     with DisableFileSystemRedirection():
         cmd = 'net stop "SQL Server ({0})"'\
             .format(backup_opt_dict.sql_server_instance)
-        (out, err) = create_subprocess(cmd)
+        (out, err) = utils.create_subprocess(cmd)
         if err != '':
             raise Exception('[*] Error while stopping SQL Server,'
                             ', error {0}'.format(err))
@@ -95,7 +95,7 @@ def start_sql_server(backup_opt_dict):
     with DisableFileSystemRedirection():
         cmd = 'net start "SQL Server ({0})"'\
             .format(backup_opt_dict.sql_server_instance)
-        (out, err) = create_subprocess(cmd)
+        (out, err) = utils.create_subprocess(cmd)
         if err != '':
             raise Exception('[*] Error while starting SQL Server'
                             ', error {0}'.format(err))

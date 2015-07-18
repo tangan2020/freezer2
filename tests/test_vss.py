@@ -48,7 +48,7 @@ class TestVss:
 
         monkeypatch.setattr(logging, 'info', fakelogging.info)
 
-        assert vss.vss_create_shadow_copy('C:\\') is not False
+        assert vss.create_shadow_copy('C:\\') is not False
 
         fakesubprocess = FakeSubProcess3()
         fakesubprocesspopen = fakesubprocess.Popen()
@@ -59,7 +59,7 @@ class TestVss:
         monkeypatch.setattr(
             subprocess, 'Popen', fakesubprocesspopen)
 
-        pytest.raises(Exception, vss.vss_create_shadow_copy('C:\\'))
+        pytest.raises(Exception, vss.create_shadow_copy('C:\\'))
 
     def test_vss_delete_shadow_copy(self, monkeypatch):
         fakelogging = FakeLogging()
@@ -80,7 +80,7 @@ class TestVss:
         monkeypatch.setattr(subprocess.Popen, 'communicate',
                             fakesubprocesspopen.communicate)
 
-        pytest.raises(Exception, vss.vss_delete_shadow_copy('', ''))
+        pytest.raises(Exception, vss.delete_shadow_copy('', ''))
 
         fakesubprocess = FakeSubProcess3()
         fakesubprocesspopen = fakesubprocess.Popen()
@@ -91,7 +91,7 @@ class TestVss:
         monkeypatch.setattr(
             subprocess, 'Popen', fakesubprocesspopen)
 
-        pytest.raises(Exception, vss.vss_delete_shadow_copy('shadow_id',
+        pytest.raises(Exception, vss.delete_shadow_copy('shadow_id',
                                                             'C:\\'))
 
         fakesubprocess = FakeSubProcess()
@@ -103,4 +103,4 @@ class TestVss:
         monkeypatch.setattr(
             subprocess, 'Popen', fakesubprocesspopen)
 
-        assert vss.vss_delete_shadow_copy('shadow_id', 'C:\\') is True
+        assert vss.delete_shadow_copy('shadow_id', 'C:\\') is True
