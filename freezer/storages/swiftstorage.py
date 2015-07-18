@@ -1,8 +1,29 @@
+"""
+Copyright 2015 Hewlett-Packard
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+
+This product includes cryptographic software written by Eric Young
+(eay@cryptsoft.com). This product includes software written by Tim
+Hudson (tjh@cryptsoft.com).
+"""
+
+import copy
 import logging
 import time
-from copy import deepcopy
+
 from freezer.storages.storage import AbstractStorage
-from freezer.utils import segments_name
+from freezer import utils
 
 
 class SwiftStorage(AbstractStorage):
@@ -17,7 +38,7 @@ class SwiftStorage(AbstractStorage):
         """
         self.client_manager = client_manager
         self.container = container
-        self.segments = segments_name(container)
+        self.segments = utils.segments_name(container)
 
     def upload_chunk(self, content, path):
         """
@@ -70,7 +91,7 @@ class SwiftStorage(AbstractStorage):
         for key, value in manifest_meta_dict.items():
             if key.startswith('x-object-meta'):
                 tmp_manifest_meta[key] = value
-        manifest_meta_dict = deepcopy(tmp_manifest_meta)
+        manifest_meta_dict = copy.deepcopy(tmp_manifest_meta)
         header = manifest_meta_dict
         manifest_meta_dict['x-object-manifest'] = u'{0}/{1}'.format(
             self.segments, name.strip())
@@ -88,7 +109,7 @@ class SwiftStorage(AbstractStorage):
             self.client_manager.get_swift().put_container(self.container)
         if not containers[1]:
             self.client_manager.get_swift().put_container(
-                segments_name(self.container))
+                utils.segments_name(self.container))
 
     def check_container_existence(self):
         """
@@ -100,7 +121,7 @@ class SwiftStorage(AbstractStorage):
         sw_connector = self.client_manager.get_swift()
         containers_list = [c['name'] for c in sw_connector.get_account()[1]]
         return (self.container in containers_list,
-                segments_name(self.container) in containers_list)
+                utils.segments_name(self.container) in containers_list)
 
     def add_object(self, max_segment_size, backup_queue, absolute_file_path,
                    time_stamp):

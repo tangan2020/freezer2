@@ -22,7 +22,7 @@ Hudson (tjh@cryptsoft.com).
 import json
 import requests
 
-import exceptions
+import freezer.apiclient.client_exceptions as cli_exceptions
 
 
 class SessionManager(object):
@@ -42,7 +42,7 @@ class SessionManager(object):
                           data=json.dumps(doc),
                           headers=self.headers)
         if r.status_code != 201:
-            raise exceptions.ApiClientException(r)
+            raise cli_exceptions.ApiClientException(r)
         session_id = r.json()['session_id']
         return session_id
 
@@ -50,7 +50,7 @@ class SessionManager(object):
         endpoint = self.endpoint + session_id
         r = requests.delete(endpoint, headers=self.headers)
         if r.status_code != 204:
-            raise exceptions.ApiClientException(r)
+            raise cli_exceptions.ApiClientException(r)
 
     def list_all(self, limit=10, offset=0, search=None):
         data = json.dumps(search) if search else None
@@ -58,7 +58,7 @@ class SessionManager(object):
         r = requests.get(self.endpoint, headers=self.headers,
                          params=query, data=data)
         if r.status_code != 200:
-            raise exceptions.ApiClientException(r)
+            raise cli_exceptions.ApiClientException(r)
         return r.json()['sessions']
 
     def list(self, limit=10, offset=0, search={}):
@@ -73,7 +73,7 @@ class SessionManager(object):
             return r.json()
         if r.status_code == 404:
             return None
-        raise exceptions.ApiClientException(r)
+        raise cli_exceptions.ApiClientException(r)
 
     def update(self, session_id, update_doc):
         endpoint = self.endpoint + session_id
@@ -81,7 +81,7 @@ class SessionManager(object):
                            headers=self.headers,
                            data=json.dumps(update_doc))
         if r.status_code != 200:
-            raise exceptions.ApiClientException(r)
+            raise cli_exceptions.ApiClientException(r)
         return r.json()['version']
 
     def add_job(self, session_id, job_id):
@@ -90,7 +90,7 @@ class SessionManager(object):
         r = requests.put(endpoint,
                          headers=self.headers)
         if r.status_code != 204:
-            raise exceptions.ApiClientException(r)
+            raise cli_exceptions.ApiClientException(r)
         return
 
     def remove_job(self, session_id, job_id):
@@ -104,7 +104,7 @@ class SessionManager(object):
             if r.status_code == 204:
                 return
             retry -= 1
-        raise exceptions.ApiClientException(r)
+        raise cli_exceptions.ApiClientException(r)
 
     def start_session(self, session_id, job_id, session_tag):
         """
@@ -133,7 +133,7 @@ class SessionManager(object):
                           headers=self.headers,
                           data=json.dumps(doc))
         if r.status_code != 202:
-            raise exceptions.ApiClientException(r)
+            raise cli_exceptions.ApiClientException(r)
         return r.json()
 
     def end_session(self, session_id, job_id, session_tag, result):
@@ -158,5 +158,5 @@ class SessionManager(object):
                           headers=self.headers,
                           data=json.dumps(doc))
         if r.status_code != 202:
-            raise exceptions.ApiClientException(r)
+            raise cli_exceptions.ApiClientException(r)
         return r.json()

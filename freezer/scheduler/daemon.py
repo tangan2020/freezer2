@@ -22,12 +22,12 @@ Hudson (tjh@cryptsoft.com).
 import logging
 import os
 import signal
-from tempfile import gettempdir
-from time import sleep
+import tempfile
+import time
 
 from pep3143daemon import DaemonContext, PidFile
 
-from freezer.utils import create_dir
+from freezer import utils
 
 
 class Daemon:
@@ -55,7 +55,7 @@ class Daemon:
         def configure_logging(file_name):
             expanded_file_name = os.path.expanduser(file_name)
             expanded_dir_name = os.path.dirname(expanded_file_name)
-            create_dir(expanded_dir_name, do_log=False)
+            utils.create_dir(expanded_dir_name, do_log=False)
             logging.basicConfig(
                 filename=expanded_file_name,
                 level=logging.INFO,
@@ -102,7 +102,7 @@ class Daemon:
     def pid_fname(self):
         if not self._pid_fname:
             fname = '{0}/freezer_sched_{1}.pid'.format(
-                gettempdir(),
+                tempfile.gettempdir(),
                 os.path.split(os.path.expanduser('~'))[-1])
             self._pid_fname = os.path.normpath(fname)
         return self._pid_fname
@@ -135,7 +135,7 @@ class Daemon:
                 except Exception as e:
                     logging.error('[*] Restarting daemonized procedure '
                                   'after Fatal Error: {0}'.format(e))
-                    sleep(10)
+                    time.sleep(10)
             logging.info('[*] freezer daemon done, pid: {0}'.format(self.pid))
 
     def stop(self):

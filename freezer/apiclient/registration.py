@@ -22,7 +22,7 @@ Hudson (tjh@cryptsoft.com).
 import json
 import requests
 
-import exceptions
+import freezer.apiclient.client_exceptions as cli_exceptions
 
 
 class RegistrationManager(object):
@@ -40,7 +40,7 @@ class RegistrationManager(object):
                           data=json.dumps(client_info),
                           headers=self.headers)
         if r.status_code != 201:
-            raise exceptions.ApiClientException(r)
+            raise cli_exceptions.ApiClientException(r)
         client_id = r.json()['client_id']
         return client_id
 
@@ -48,7 +48,7 @@ class RegistrationManager(object):
         endpoint = self.endpoint + client_id
         r = requests.delete(endpoint, headers=self.headers)
         if r.status_code != 204:
-            raise exceptions.ApiClientException(r)
+            raise cli_exceptions.ApiClientException(r)
 
     def list(self, limit=10, offset=0, search=None):
         """
@@ -72,7 +72,7 @@ class RegistrationManager(object):
         r = requests.get(self.endpoint, headers=self.headers,
                          params=query, data=data)
         if r.status_code != 200:
-            raise exceptions.ApiClientException(r)
+            raise cli_exceptions.ApiClientException(r)
         return r.json()['clients']
 
     def get(self, client_id):
@@ -82,4 +82,4 @@ class RegistrationManager(object):
             return r.json()
         if r.status_code == 404:
             return None
-        raise exceptions.ApiClientException(r)
+        raise cli_exceptions.ApiClientException(r)

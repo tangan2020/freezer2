@@ -19,15 +19,14 @@ Hudson (tjh@cryptsoft.com).
 ========================================================================
 """
 
+import logging
 import sys
 
+from freezer import backup
+from freezer import exec_cmd
+from freezer import restore
 from freezer import swift
 from freezer import utils
-from freezer import backup
-from freezer import restore
-from freezer import exec_cmd
-import logging
-from freezer.restore import RestoreOs
 
 
 class Job:
@@ -158,7 +157,7 @@ class RestoreJob(Job):
 
         # Get the object list of the remote containers and store it in the
         # same dict passes as argument under the dict.remote_obj_list namespace
-        res = RestoreOs(self.conf.client_manager, self.conf.container)
+        res = restore.RestoreOs(self.conf.client_manager, self.conf.container)
         restore_from_date = self.conf.restore_from_date
         backup_media = self.conf.backup_media
         if backup_media == 'fs':
