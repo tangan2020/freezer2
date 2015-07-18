@@ -20,7 +20,9 @@ Hudson (tjh@cryptsoft.com).
 """
 
 from oslo.config import cfg
-import logging
+from oslo.log import log as logging
+import olso.i18n
+_LI = olso.i18n._LI
 
 from freezer_api.storage import elastic
 
@@ -46,8 +48,8 @@ def get_db():
     db_engine = CONF.storage.db
     if db_engine == 'elasticsearch':
         endpoint = CONF.storage.endpoint
-        logging.info('Storage backend: Elasticsearch at {0}'.format(endpoint))
+        logging.info(_LI('Storage backend: Elasticsearch at %s') % endpoint)
         db = elastic.ElasticSearchEngine(endpoint)
     else:
-        raise Exception('Database Engine {0} not supported'.format(db_engine))
+        raise Exception(_('Database Engine %s not supported') % db_engine)
     return db

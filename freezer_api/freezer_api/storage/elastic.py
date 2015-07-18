@@ -20,7 +20,9 @@ Hudson (tjh@cryptsoft.com).
 """
 
 import elasticsearch
-import logging
+from oslo.log import log as logging
+import oslo.i18n
+_LI = olso.i18n._LI
 import uuid
 from freezer_api.common.utils import BackupMetadataDoc
 from freezer_api.common.utils import JobDoc
@@ -55,7 +57,7 @@ class TypeManager:
             return {'query': {'filtered': query_filter}}
         except:
             raise exceptions.StorageEngineError(
-                message='search operation failed: query not valid')
+                message=_('search operation failed: query not valid'))
 
     def get(self, user_id, doc_id):
         try:
@@ -65,12 +67,12 @@ class TypeManager:
             doc = res['_source']
         except elasticsearch.TransportError:
             raise exceptions.DocumentNotFound(
-                message='No document found with ID {0}'.format(doc_id))
+                message=_('No document found with ID %s') % doc_id)
         except Exception as e:
             raise exceptions.StorageEngineError(
-                message='Get operation failed: {0}'.format(e))
+                message=_('Get operation failed: %s') % e)
         if doc['user_id'] != user_id:
-            raise exceptions.AccessForbidden("Document access forbidden")
+            raise exceptions.AccessForbidden(_("Document access forbidden"))
         if '_version' in res:
             doc['_version'] = res['_version']
         return doc
@@ -83,10 +85,10 @@ class TypeManager:
                                  size=limit, from_=offset, body=query_dsl)
         except elasticsearch.ConnectionError:
             raise exceptions.StorageEngineError(
-                message='unable to connect to db server')
+                message=_('unable to connect to db server'))
         except Exception as e:
             raise exceptions.StorageEngineError(
-                message='search operation failed: {0}'.format(e))
+                message=_('search operation failed: %s') % e)
         hit_list = res['hits']['hits']
         return [x['_source'] for x in hit_list]
 
@@ -101,10 +103,10 @@ class TypeManager:
             if e.status_code == 409:
                 raise exceptions.DocumentExists(message=e.error)
             raise exceptions.StorageEngineError(
-                message='index operation failed {0}'.format(e))
+                message=_('index operation failed %s') % e)
         except Exception as e:
             raise exceptions.StorageEngineError(
-                message='index operation failed {0}'.format(e))
+                message=_('index operation failed %s') % e
         return (created, version)
 
     def delete(self, user_id, doc_id):
@@ -115,7 +117,7 @@ class TypeManager:
                                     body=query_dsl)
         except Exception as e:
             raise exceptions.StorageEngineError(
-                message='Delete operation failed: {0}'.format(e))
+                message=_('Delete operation failed: %s') % e
         return doc_id
 
 
@@ -181,11 +183,11 @@ class JobTypeManager(TypeManager):
             if e.status_code == 409:
                 raise exceptions.DocumentExists(message=e.error)
             raise exceptions.DocumentNotFound(
-                message='Unable to find job to update '
-                        'with id {0}. {1}'.format(job_id, e))
+                message=_('Unable to find job to update '
+                          'with id %(id)s. %(e)s') % {'id':job_id, 'e':e})
         except Exception:
             raise exceptions.StorageEngineError(
-                message='Unable to update job with id {0}'.format(job_id))
+                message=_('Unable to update job with id %s') % job_id)
         return version
 
 
@@ -214,12 +216,11 @@ class ActionTypeManager(TypeManager):
             if e.status_code == 409:
                 raise exceptions.DocumentExists(message=e.error)
             raise exceptions.DocumentNotFound(
-                message='Unable to find action to update '
-                        'with id {0} '.format(action_id))
+                message=_('Unable to find action to update '
+                          'with id %s') % action_id)
         except Exception:
             raise exceptions.StorageEngineError(
-                message='Unable to update action with'
-                        ' id {0}'.format(action_id))
+                message=_('Unable to update action with id %s') %action_id)
         return version
 
 
@@ -248,13 +249,12 @@ class SessionTypeManager(TypeManager):
             if e.status_code == 409:
                 raise exceptions.DocumentExists(message=e.error)
             raise exceptions.DocumentNotFound(
-                message='Unable to update session {0}. '
-                        '{1}'.format(session_id, e))
+                    message=_('Unable to update session %(id)s. %(e)') %
+                            {'id':session_id, 'e':e})
 
         except Exception:
             raise exceptions.StorageEngineError(
-                message='Unable to update session with '
-                        'id {0}'.format(session_id))
+                message=_('Unable to update session with id %s') % session_id)
         return version
 
 
@@ -263,7 +263,7 @@ class ElasticSearchEngine(object):
     def __init__(self, hosts, index='freezer'):
         self.index = index
         self.es = elasticsearch.Elasticsearch(hosts)
-        logging.info('Using Elasticsearch host {0}'.format(hosts))
+        logging.info(_LI('Using Elasticsearch host %s') % hosts)
         self.backup_manager = BackupTypeManager(self.es, 'backups')
         self.client_manager = ClientTypeManager(self.es, 'clients')
         self.job_manager = JobTypeManager(self.es, 'jobs')
@@ -283,13 +283,13 @@ class ElasticSearchEngine(object):
         # raises if data is malformed (HTTP_400) or already present (HTTP_409)
         backup_metadata_doc = BackupMetadataDoc(user_id, user_name, doc)
         if not backup_metadata_doc.is_valid():
-            raise exceptions.BadDataFormat(message='Bad Data Format')
+            raise exceptions.BadDataFormat(message=_('Bad Data Format'))
         backup_id = backup_metadata_doc.backup_id
         existing = self.backup_manager.search(user_id, backup_id)
         if existing:    # len(existing) > 0
             raise exceptions.DocumentExists(
-                message='Backup data already existing '
-                        'with ID {0}'.format(backup_id))
+                message=_('Backup data already existing with ID %s') %
+                        backup_id)
         self.backup_manager.insert(backup_metadata_doc.serialize())
         return backup_id
 
@@ -308,18 +308,16 @@ class ElasticSearchEngine(object):
     def add_client(self, user_id, doc):
         client_id = doc.get('client_id', None)
         if client_id is None:
-            raise exceptions.BadDataFormat(message='Missing client ID')
+            raise exceptions.BadDataFormat(message=_('Missing client ID'))
         existing = self.client_manager.search(user_id, client_id)
         if existing:    # len(existing) > 0
             raise exceptions.DocumentExists(
-                message=('Client already registered with '
-                         'ID {0}'.format(client_id)))
+                message=_('Client already registered with ID %s') % client_id)
         client_doc = {'client': doc,
                       'user_id': user_id,
                       'uuid': uuid.uuid4().hex}
         self.client_manager.insert(client_doc)
-        logging.info('Client registered, client_id: {0}'.
-                     format(client_id))
+        logging.info(_LI('Client registered, client_id: %s') % client_id)
         return client_id
 
     def delete_client(self, user_id, client_id):
@@ -339,8 +337,7 @@ class ElasticSearchEngine(object):
         jobdoc = JobDoc.create(doc, user_id)
         job_id = jobdoc['job_id']
         self.job_manager.insert(jobdoc, job_id)
-        logging.info('Job registered, job id: {0}'.
-                     format(job_id))
+        logging.info(_LI('Job registered, job id: %s') % job_id)
         return job_id
 
     def delete_job(self, user_id, job_id):
@@ -353,8 +350,8 @@ class ElasticSearchEngine(object):
         assert (self.job_manager.get(user_id, job_id))
 
         version = self.job_manager.update(job_id, valid_patch)
-        logging.info('Job {0} updated to version {1}'.
-                     format(job_id, version))
+        logging.info(_LI('Job %(id)s updated to version %(version)s') %
+                     {'id':job_id, 'version':version})
         return version
 
     def replace_job(self, user_id, job_id, doc):
@@ -369,10 +366,10 @@ class ElasticSearchEngine(object):
 
         (created, version) = self.job_manager.insert(valid_doc, job_id)
         if created:
-            logging.info('Job {0} created'.format(job_id, version))
+            logging.info(_LI('Job %s created') % job_id)
         else:
-            logging.info('Job {0} replaced with version {1}'.
-                         format(job_id, version))
+            logging.info(_LI('Job %(id)s replaced with version %(version)s' %
+                         {'id':job_id, 'version':version})
         return version
 
     def get_action(self, user_id, action_id):
@@ -389,8 +386,7 @@ class ElasticSearchEngine(object):
         actiondoc = ActionDoc.create(doc, user_id)
         action_id = actiondoc['action_id']
         self.action_manager.insert(actiondoc, action_id)
-        logging.info('Action registered, action id: {0}'.
-                     format(action_id))
+        logging.info(_LI('Action registered, action id: %s') % action_id)
         return action_id
 
     def delete_action(self, user_id, action_id):
@@ -403,8 +399,8 @@ class ElasticSearchEngine(object):
         assert (self.action_manager.get(user_id, action_id))
 
         version = self.action_manager.update(action_id, valid_patch)
-        logging.info('Action {0} updated to version {1}'.
-                     format(action_id, version))
+        logging.info(_LI('Action %(id)s updated to version %(version)s' %
+                     {'id':action_id, 'version':version})
         return version
 
     def replace_action(self, user_id, action_id, doc):
@@ -419,10 +415,10 @@ class ElasticSearchEngine(object):
 
         (created, version) = self.action_manager.insert(valid_doc, action_id)
         if created:
-            logging.info('Action {0} created'.format(action_id, version))
+            logging.info(_LI('Action %s created') % action_id)
         else:
-            logging.info('Action {0} replaced with version {1}'.
-                         format(action_id, version))
+            logging.info(_LI('Action %(id)s replaced with version %(version)s'
+                         % {'id':action_id, 'version':version})
         return version
 
     def get_session(self, user_id, session_id):
@@ -439,8 +435,7 @@ class ElasticSearchEngine(object):
         session_doc = SessionDoc.create(doc, user_id)
         session_id = session_doc['session_id']
         self.session_manager.insert(session_doc, session_id)
-        logging.info('Session registered, session id: {0}'.
-                     format(session_id))
+        logging.info(_LI('Session registered, session id: %s') % session_id)
         return session_id
 
     def delete_session(self, user_id, session_id):
@@ -453,8 +448,8 @@ class ElasticSearchEngine(object):
         assert (self.session_manager.get(user_id, session_id))
 
         version = self.session_manager.update(session_id, valid_patch)
-        logging.info('Session {0} updated to version {1}'.
-                     format(session_id, version))
+        logging.info(_LI('Session %(id)s updated to version %(version)s' %
+                     {'id':session_id, 'version':version})
         return version
 
     def replace_session(self, user_id, session_id, doc):
@@ -469,8 +464,8 @@ class ElasticSearchEngine(object):
 
         (created, version) = self.session_manager.insert(valid_doc, session_id)
         if created:
-            logging.info('Session {0} created'.format(session_id))
+            logging.info(_LI('Session %s created') % session_id)
         else:
-            logging.info('Session {0} replaced with version {1}'.
-                         format(session_id, version))
+            logging.info(_LI('Session %(id)s replaced with version %(version)s'
+                         % {'id':session_id, 'version':version})
         return version
