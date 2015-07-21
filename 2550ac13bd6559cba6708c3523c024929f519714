@@ -1,0 +1,378 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3a50d1a3_ffbe7bd3",
+        "filename": "freezer/backup.py",
+        "patchSetId": 36
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 5202
+      },
+      "writtenOn": "2015-07-21T10:03:27Z",
+      "side": 1,
+      "message": "You really should start importing modules only and only one module per line:\nhttp://docs.openstack.org/developer/hacking/#imports",
+      "revId": "2550ac13bd6559cba6708c3523c024929f519714",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3a50d1a3_3fc5c35a",
+        "filename": "freezer/lib/pyrsync.py",
+        "patchSetId": 36
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 5202
+      },
+      "writtenOn": "2015-07-21T10:03:27Z",
+      "side": 1,
+      "message": "drop the coding line",
+      "revId": "2550ac13bd6559cba6708c3523c024929f519714",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3a50d1a3_db9b3dc8",
+        "filename": "freezer/lib/pyrsync.py",
+        "patchSetId": 36
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 5202
+      },
+      "writtenOn": "2015-07-21T10:03:27Z",
+      "side": 1,
+      "message": "if you add six to requirements you could do here:\nfrom six.moves import range (this is the iterator based range function that works same way on both py2 and py3)\n\nMight improve the performance of your weakchecksum function quite a bit.",
+      "revId": "2550ac13bd6559cba6708c3523c024929f519714",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3a50d1a3_606ef830",
+        "filename": "freezer/restore.py",
+        "patchSetId": 36
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 5202
+      },
+      "writtenOn": "2015-07-21T10:03:27Z",
+      "side": 1,
+      "message": "no need for the extra parentheses.",
+      "revId": "2550ac13bd6559cba6708c3523c024929f519714",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3a50d1a3_9b261567",
+        "filename": "freezer/rsync.py",
+        "patchSetId": 36
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 5202
+      },
+      "writtenOn": "2015-07-21T10:03:27Z",
+      "side": 1,
+      "message": "Your copyright \u0026 license info should be at top and docstring under it. Copyrights should also be block comments rather than docstrings.",
+      "revId": "2550ac13bd6559cba6708c3523c024929f519714",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3a50d1a3_9bb4d5f2",
+        "filename": "freezer/rsync.py",
+        "patchSetId": 36
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 5202
+      },
+      "writtenOn": "2015-07-21T10:03:27Z",
+      "side": 1,
+      "message": "Import ordering:\nhttp://docs.openstack.org/developer/hacking/#import-order-template",
+      "revId": "2550ac13bd6559cba6708c3523c024929f519714",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3a50d1a3_5b0ded3c",
+        "filename": "freezer/rsync.py",
+        "patchSetId": 36
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 5202
+      },
+      "writtenOn": "2015-07-21T10:03:27Z",
+      "side": 1,
+      "message": "import i18n and use translate functions around the exception and log messages.\nhttp://docs.openstack.org/developer/oslo.i18n/guidelines.html",
+      "revId": "2550ac13bd6559cba6708c3523c024929f519714",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3a50d1a3_edf680f8",
+        "filename": "freezer/rsync.py",
+        "patchSetId": 36
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 5202
+      },
+      "writtenOn": "2015-07-21T10:03:27Z",
+      "side": 1,
+      "message": "rather use:\n\nwith open(file_path, \u0027wb\u0027) as fd_curr_file:\n\nblock and won\u0027t be leaking file descriptors even if something goes wrong in middle of your loop.",
+      "revId": "2550ac13bd6559cba6708c3523c024929f519714",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3a50d1a3_9b0cd595",
+        "filename": "freezer/rsync.py",
+        "patchSetId": 36
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 5202
+      },
+      "writtenOn": "2015-07-21T10:03:27Z",
+      "side": 1,
+      "message": "drop the [*]s from the log lines also \u0027... %s\u0027 % restore_abs_path is better for future than .format()",
+      "revId": "2550ac13bd6559cba6708c3523c024929f519714",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3a50d1a3_adc63847",
+        "filename": "freezer/rsync.py",
+        "patchSetId": 36
+      },
+      "lineNbr": 559,
+      "author": {
+        "id": 5202
+      },
+      "writtenOn": "2015-07-21T10:03:27Z",
+      "side": 1,
+      "message": "Above has huge amount of room to leak the fd, again with block would be way safer. Same applies to the fs_path_fd below.",
+      "revId": "2550ac13bd6559cba6708c3523c024929f519714",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3a50d1a3_8ddc9ce5",
+        "filename": "freezer/rsync.py",
+        "patchSetId": 36
+      },
+      "lineNbr": 591,
+      "author": {
+        "id": 5202
+      },
+      "writtenOn": "2015-07-21T10:03:27Z",
+      "side": 1,
+      "message": "How about putting this block into separate function rather than repeating it. Would clean the code quite a bit as the get_sign_delta is already really long to keep track of.",
+      "revId": "2550ac13bd6559cba6708c3523c024929f519714",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3a50d1a3_2d678826",
+        "filename": "freezer/rsync.py",
+        "patchSetId": 36
+      },
+      "lineNbr": 636,
+      "author": {
+        "id": 5202
+      },
+      "writtenOn": "2015-07-21T10:03:27Z",
+      "side": 1,
+      "message": "this leaks fd every single run, while block again would be safer.",
+      "revId": "2550ac13bd6559cba6708c3523c024929f519714",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3a50d1a3_ffa51bb5",
+        "filename": "freezer/swift.py",
+        "patchSetId": 36
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 5202
+      },
+      "writtenOn": "2015-07-21T10:03:27Z",
+      "side": 1,
+      "message": "Copyright should be topmost block",
+      "revId": "2550ac13bd6559cba6708c3523c024929f519714",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3a50d1a3_5f952f3e",
+        "filename": "freezer/swift.py",
+        "patchSetId": 36
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 5202
+      },
+      "writtenOn": "2015-07-21T10:03:27Z",
+      "side": 1,
+      "message": "Why? The previous was actually more correct style wise.",
+      "revId": "2550ac13bd6559cba6708c3523c024929f519714",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3a50d1a3_bf86b311",
+        "filename": "freezer/tar.py",
+        "patchSetId": 36
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 5202
+      },
+      "writtenOn": "2015-07-21T10:03:27Z",
+      "side": 1,
+      "message": "again really, not like this.\n\nhttp://docs.openstack.org/developer/hacking/#imports",
+      "revId": "2550ac13bd6559cba6708c3523c024929f519714",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3a50d1a3_b03d2bbd",
+        "filename": "tests/commons.py",
+        "patchSetId": 36
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 5202
+      },
+      "writtenOn": "2015-07-21T10:03:27Z",
+      "side": 1,
+      "message": "Ditto:\n\nhttp://docs.openstack.org/developer/hacking/#imports",
+      "revId": "2550ac13bd6559cba6708c3523c024929f519714",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3a50d1a3_d0a55704",
+        "filename": "tests/commons.py",
+        "patchSetId": 36
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 5202
+      },
+      "writtenOn": "2015-07-21T10:03:27Z",
+      "side": 1,
+      "message": "ditto: with",
+      "revId": "2550ac13bd6559cba6708c3523c024929f519714",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3a50d1a3_3086fb65",
+        "filename": "tests/test_backup.py",
+        "patchSetId": 36
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 5202
+      },
+      "writtenOn": "2015-07-21T10:03:27Z",
+      "side": 1,
+      "message": "ditto:\n\nhttp://docs.openstack.org/developer/hacking/#imports",
+      "revId": "2550ac13bd6559cba6708c3523c024929f519714",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3a50d1a3_30ed9b25",
+        "filename": "tests/test_main.py",
+        "patchSetId": 36
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 5202
+      },
+      "writtenOn": "2015-07-21T10:03:27Z",
+      "side": 1,
+      "message": "I think this is unrelated to the overall change ;)",
+      "revId": "2550ac13bd6559cba6708c3523c024929f519714",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3a50d1a3_90deef6b",
+        "filename": "tests/test_restore.py",
+        "patchSetId": 36
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 5202
+      },
+      "writtenOn": "2015-07-21T10:03:27Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "2550ac13bd6559cba6708c3523c024929f519714",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3a50d1a3_10389f9f",
+        "filename": "tests/test_rsync.py",
+        "patchSetId": 36
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 5202
+      },
+      "writtenOn": "2015-07-21T10:03:27Z",
+      "side": 1,
+      "message": "ditto:\n\nhttp://docs.openstack.org/developer/hacking/#imports",
+      "revId": "2550ac13bd6559cba6708c3523c024929f519714",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3a50d1a3_30091bde",
+        "filename": "tests/test_tar.py",
+        "patchSetId": 36
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 5202
+      },
+      "writtenOn": "2015-07-21T10:03:27Z",
+      "side": 1,
+      "message": "ditto:\n\nhttp://docs.openstack.org/developer/hacking/#imports",
+      "revId": "2550ac13bd6559cba6708c3523c024929f519714",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
