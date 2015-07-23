@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3a50d1a3_c113af63",
+        "filename": "freezer/arguments.py",
+        "patchSetId": 42
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 11151
+      },
+      "writtenOn": "2015-07-23T17:09:18Z",
+      "side": 1,
+      "message": "this has to be consistent, if command line is --storage, this would be \"storage\"",
+      "revId": "08a24be5de449083cc8168f8c96192633a8bfc2b",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3a50d1a3_013757ff",
+        "filename": "freezer/arguments.py",
+        "patchSetId": 42
+      },
+      "lineNbr": 420,
+      "author": {
+        "id": 11151
+      },
+      "writtenOn": "2015-07-23T17:09:18Z",
+      "side": 1,
+      "message": "This has to be consistent too",
+      "revId": "08a24be5de449083cc8168f8c96192633a8bfc2b",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
