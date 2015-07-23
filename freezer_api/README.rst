@@ -46,9 +46,10 @@ this will install into /usr/local
 --------------------------------
 ::
 
-  # uwsgi --http :9090 --need-app --master --module freezer_api.cmd.api:application
+  # uwsgi --http :9090 --need-app --master --module freezer_api.cmd.api:application -H /path/to/virtualenv/if/any
 
-  # uwsgi --https :9090,foobar.crt,foobar.key --need-app --master --module freezer_api.cmd.api:application
+  # uwsgi --https :9090,foobar.crt,foobar.key --need-app --master \
+      --module freezer_api.cmd.api:application -H /path/to/virtualenv/if/any
 
 
 2. Concepts and definitions
@@ -67,20 +68,24 @@ backups which share the same container,hostname and backupname
 
 3. API registration
 ===================
+Create a freezer user and add it to the service project.
+The openstack command line tool is in the python-openstackclient package
 ::
 
-    keystone user-create --name freezer --pass FREEZER_PWD
-    keystone user-role-add --user freezer --tenant service --role admin
+    pip install python-openstackclient
 
-    keystone service-create --name freezer --type backup \
-      --description "Freezer Backup Service"
+    openstack user create --password FREEZER_PWD freezer
 
-    keystone endpoint-create \
-      --service-id $(keystone service-list | awk '/ backup / {print $2}') \
+    openstack role add --user freezer --project service admin
+
+    openstack service create --name freezer --description "Freezer Backup Service" backup
+
+    openstack endpoint create \
       --publicurl http://freezer_api_publicurl:port \
       --internalurl http://freezer_api_internalurl:port \
       --adminurl http://freezer_api_adminurl:port \
-      --region regionOne
+      --region regionOne \
+      freezer
 
 
 4. API routes
