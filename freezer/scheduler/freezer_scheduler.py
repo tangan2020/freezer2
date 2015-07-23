@@ -33,7 +33,6 @@ from freezer.apiclient import client
 import arguments
 import shell
 import utils
-from freezer.utils import create_dir
 
 from daemon import Daemon
 from scheduler_job import Job
@@ -189,15 +188,9 @@ def main():
         sys.exit(1)
 
     apiclient = None
+
     if args.no_api is False:
-        os_options = arguments.OpenstackOptions(args, os.environ)
-        if args.debug:
-            print os_options
-        apiclient = client.Client(username=os_options.username,
-                                  password=os_options.password,
-                                  tenant_name=os_options.tenant_name,
-                                  endpoint=os_options.endpoint,
-                                  auth_url=os_options.auth_url)
+        apiclient = client.Client(opts=args)
         if args.client_id:
             apiclient.client_id = args.client_id
 
