@@ -17,11 +17,17 @@ This product includes cryptographic software written by Eric Young
 (eay@cryptsoft.com). This product includes software written by Tim
 Hudson (tjh@cryptsoft.com).
 ========================================================================
+
+client interface to the Freezer API
 """
 
+import argparse
 import socket
 
-from openstackclient.identity import client as os_client
+from openstackclient.identity import client as identity_client
+from openstackclient.api import auth
+from keystoneclient import session as keystone_session
+from os_client_config import config as cloud_config
 
 from backups import BackupsManager
 from registration import RegistrationManager
@@ -29,7 +35,8 @@ from jobs import JobManager
 from actions import ActionManager
 from sessions import SessionManager
 
-import exceptions
+
+FREEZER_SERVICE_TYPE = 'backup'
 
 
 class cached_property(object):
@@ -46,76 +53,78 @@ class cached_property(object):
 
 
 class Client(object):
-
-    def __init__(self, version='1',
+    def __init__(self,
+                 version='1',
                  token=None,
                  username=None,
                  password=None,
                  tenant_name=None,
                  auth_url=None,
                  session=None,
-                 endpoint=None):
+                 endpoint=None,
+                 opts=None):
+        self.opts = opts or identity_client.build_option_parser(
+            argparse.ArgumentParser()
+        ).parse_args()
+        if token:
+            self.opts.os_token = token
+        if username:
+            self.opts.os_username = username
+        if password:
+            self.opts.os_password = password
+        if tenant_name:
+            self.opts.os_tenant_name = tenant_name
+            self.opts.os_project_name = tenant_name
+        if auth_url:
+            self.opts.os_auth_url = auth_url
+        if endpoint:
+            self.opts.os_url = endpoint
+        self._session = session
         self.version = version
-        self.token = token
-        self.username = username
-        self.tenant_name = tenant_name
-        self.password = password
-        self.auth_url = auth_url
-        self._endpoint = endpoint
-        self.session = session
+
         self.backups = BackupsManager(self)
         self.registration = RegistrationManager(self)
         self.jobs = JobManager(self)
         self.actions = ActionManager(self)
         self.sessions = SessionManager(self)
 
-    @cached_property
-    def endpoint(self):
-        if self._endpoint:
-            return self._endpoint
-        services = self.auth.services.list()
-        try:
-            freezer_service = next(x for x in services if x.name == 'freezer')
-        except:
-            raise exceptions.ApiClientException(
-                'freezer service not found in services list')
-        endpoints = self.auth.endpoints.list()
-        try:
-            freezer_endpoint =\
-                next(x for x in endpoints
-                     if x.service_id == freezer_service.id)
-        except:
-            raise exceptions.ApiClientException(
-                'freezer endpoint not found in endpoint list')
-        return freezer_endpoint.publicurl
+    @staticmethod
+    def _get_session(opts, **kwargs):
+        auth_plugin_name = auth.select_auth_plugin(opts)
+        (auth_plugin, auth_params) = auth.build_auth_params(auth_plugin_name,
+                                                            opts)
+        auth_p = auth_plugin.load_from_options(**auth_params)
+        session = keystone_session.Session(auth=auth_p, **kwargs)
+
+        return session
 
     @cached_property
-    def auth(self):
-        if self.username and self.password:
-            _auth = os_client.IdentityClientv2(
-                auth_url=self.auth_url,
-                username=self.username,
-                password=self.password,
-                tenant_name=self.tenant_name)
-        elif self.token:
-            _auth = os_client.IdentityClientv2(
-                endpoint=self.auth_url,
-                token=self.token)
+    def session(self):
+        if self._session:
+            return self._session
+        cloud = cloud_config.OpenStackConfig().get_one_cloud(
+            argparse=self.opts
+        )
+        _session = self._get_session(cloud, verify=False)
+        return _session
+
+    @cached_property
+    def endpoint(self):
+        if self.opts.url:
+            endpoint = self.opts.url
         else:
-            raise exceptions.ApiClientException("Missing auth credentials")
-        return _auth
+            auth_ref = self.session.auth.get_auth_ref(self.session)
+            endpoint = auth_ref.service_catalog.url_for(
+                service_type=FREEZER_SERVICE_TYPE,
+                endpoint_type='public',
+            )
+        return endpoint
 
     @property
     def auth_token(self):
-        return self.auth.auth_token
-
-    def api_exists(self):
-        try:
-            if self.endpoint is not None:
-                return True
-        except:
-            return False
+        return self.session.get_token()
 
     @cached_property
     def client_id(self):
-        return '{0}_{1}'.format(self.auth.project_id, socket.gethostname())
+        return '{0}_{1}'.format(self.session.auth._project_id,
+                                socket.gethostname())
