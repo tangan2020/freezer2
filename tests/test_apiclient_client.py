@@ -21,110 +21,60 @@ Hudson (tjh@cryptsoft.com).
 
 import unittest
 from mock import Mock, patch
+import argparse
 
 from freezer.apiclient import client
 from freezer.apiclient import exceptions
 
 
-class TestClientMock(unittest.TestCase):
+class TestSupportFunctions(unittest.TestCase):
 
-    def create_mock_endpoint(self, service_id):
-        m = Mock()
-        m.service_id = service_id
-        m.publicurl = 'http://frezerapiurl:9090'
-        return m
+    @patch('freezer.apiclient.client.os')
+    def test_env_return_env_var(self, mock_os):
+        mock_os.environ = {'TEST_ENV_VAR': 'qwerty'}
+        var = client.env('TEST_ENV_VAR')
+        self.assertEquals(var, 'qwerty')
 
-    def create_mock_service(self, name, id):
-        m = Mock()
-        m.name = name
-        m.id = id
-        return m
+    @patch('freezer.apiclient.client.os')
+    def test_env_return_default(self, mock_os):
+        mock_os.environ = {}
+        var = client.env('TEST_ENV_VAR')
+        self.assertEquals(var, '')
 
-    def setUp(self):
-        mock_enpointlist_ok = [self.create_mock_endpoint('idqwerty'),
-                               self.create_mock_endpoint('idfreak'),
-                               self.create_mock_endpoint('blabla')]
-        mock_servicelist_ok = [self.create_mock_service(name='glance', id='idqwerty'),
-                               self.create_mock_service(name='freezer', id='idfreak')]
-        self.mock_IdentityClientv2 = Mock()
-        self.mock_IdentityClientv2.endpoints.list.return_value = mock_enpointlist_ok
-        self.mock_IdentityClientv2.services.list.return_value = mock_servicelist_ok
-        self.mock_IdentityClientv2.project_id = 'project_mayhem'
+    @patch('freezer.apiclient.client.env')
+    def test_build_os_option_parser(self, mock_env):
+        mock_env.return_value = ''
+        mock_parser = Mock()
+        mock_parser._me = 'test12345'
+        retval = client.build_os_option_parser(mock_parser)
+        self.assertEquals(retval._me, 'test12345')
 
-    @patch('freezer.apiclient.client.os_client')
-    def test_client_create_username(self, mock_os_client):
-        mock_os_client.IdentityClientv2.return_value = self.mock_IdentityClientv2
-        c = client.Client(username='myname',
-                          password='mypasswd',
-                          tenant_name='mytenant',
-                          auth_url='http://whatever:35357/v2.0/')
-        self.assertIsInstance(c, client.Client)
-        self.assertEqual(c.endpoint, 'http://frezerapiurl:9090')
+        call_count = mock_parser.add_argument.call_count
+        self.assertGreater(call_count, 10)
 
-    @patch('freezer.apiclient.client.os_client')
-    def test_client_create_token(self, mock_os_client):
-        mock_os_client.IdentityClientv2.return_value = self.mock_IdentityClientv2
-        c = client.Client(token='mytoken',
-                          auth_url='http://whatever:35357/v2.0/')
-        self.assertIsInstance(c, client.Client)
-        self.assertEqual(c.endpoint, 'http://frezerapiurl:9090')
+    def test_guess_auth_version_returns_none(self):
+        mock_opts = Mock()
+        mock_opts.os_identity_api_version = ''
+        mock_opts.os_auth_url = ''
+        self.assertIsNone(client.guess_auth_version(mock_opts))
 
-    @patch('freezer.apiclient.client.os_client')
-    def test_client_create_assigns_endpoint(self, mock_os_client):
-        mock_os_client.IdentityClientv2.return_value = self.mock_IdentityClientv2
-        c = client.Client(username='myname',
-                          password='mypasswd',
-                          tenant_name='mytenant',
-                          endpoint='http://caccadura:9999',
-                          auth_url='http://whatever:35357/v2.0/')
-        self.assertIsInstance(c, client.Client)
-        self.assertEqual(c.endpoint, 'http://caccadura:9999')
+    def test_guess_auth_version_explicit_3(self):
+        mock_opts = Mock()
+        mock_opts.os_identity_api_version = '3'
+        self.assertEquals(client.guess_auth_version(mock_opts), '3')
 
-    @patch('freezer.apiclient.client.os_client')
-    @patch('freezer.apiclient.client.socket')
-    def test_client_correctly_creates_client_id(self, mock_socket, mock_os_client):
-        mock_os_client.IdentityClientv2.return_value = self.mock_IdentityClientv2
-        c = client.Client(username='myname',
-                          password='mypasswd',
-                          tenant_name='mytenant',
-                          endpoint='http://caccadura:9999',
-                          auth_url='http://whatever:35357/v2.0/')
-        mock_socket.gethostname.return_value = 'tyler'
-        self.assertEqual(c.client_id, 'project_mayhem_tyler')
+    def test_guess_auth_version_explicit_2(self):
+        mock_opts = Mock()
+        mock_opts.os_identity_api_version = '2.0'
+        self.assertEquals(client.guess_auth_version(mock_opts), '2.0')
 
-    @patch('freezer.apiclient.client.os_client')
-    def test_client_error_no_credentials(self, mock_os_client):
-        mock_os_client.IdentityClientv2.return_value = self.mock_IdentityClientv2
-        self.assertRaises(exceptions.ApiClientException, client.Client, auth_url='http://whatever:35357/v2.0/')
+    def test_guess_auth_version_implicit_3(self):
+        mock_opts = Mock()
+        mock_opts.os_auth_url = 'http://whatever/v3'
+        self.assertEquals(client.guess_auth_version(mock_opts), '3')
 
-    @patch('freezer.apiclient.client.os_client')
-    def test_client_service_not_found(self, mock_os_client):
-        mock_servicelist_bad = [self.create_mock_service(name='glance', id='idqwerty'),
-                                self.create_mock_service(name='spanishinquisition', id='idfreak')]
-        self.mock_IdentityClientv2.services.list.return_value = mock_servicelist_bad
-        mock_os_client.IdentityClientv2.return_value = self.mock_IdentityClientv2
-        self.assertRaises(exceptions.ApiClientException, client.Client, token='mytoken', auth_url='http://whatever:35357/v2.0/')
+    def test_guess_auth_version_implicit_2(self):
+        mock_opts = Mock()
+        mock_opts.os_auth_url = 'http://whatever/v2.0'
+        self.assertEquals(client.guess_auth_version(mock_opts), '2.0')
 
-    @patch('freezer.apiclient.client.os_client')
-    def test_client_endpoint_not_found(self, mock_os_client):
-        mock_enpointlist_bad = [self.create_mock_endpoint('idqwerty'),
-                               self.create_mock_endpoint('idfiasco'),
-                               self.create_mock_endpoint('blabla')]
-        self.mock_IdentityClientv2.endpoints.list.return_value = mock_enpointlist_bad
-        mock_os_client.IdentityClientv2.return_value = self.mock_IdentityClientv2
-        self.assertRaises(exceptions.ApiClientException, client.Client, token='mytoken', auth_url='http://whatever:35357/v2.0/')
-
-    @patch('freezer.apiclient.client.os_client')
-    def test_client_api_exists(self, mock_os_client):
-        mock_os_client.IdentityClientv2.return_value = self.mock_IdentityClientv2
-        c = client.Client(token='mytoken',
-                          auth_url='http://whatever:35357/v2.0/')
-        self.assertTrue(c.api_exists())
-
-    @patch('freezer.apiclient.client.os_client')
-    def test_client_auth_token(self, mock_os_client):
-        self.mock_IdentityClientv2.auth_token = 'stotoken'
-        mock_os_client.IdentityClientv2.return_value = self.mock_IdentityClientv2
-        c = client.Client(token='mytoken',
-                          auth_url='http://whatever:35357/v2.0/')
-        self.assertEqual(c.auth_token, 'stotoken')
