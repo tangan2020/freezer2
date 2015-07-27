@@ -16,6 +16,24 @@
       "revId": "465618f1e1b14fb145e4e91315c77b1756ebad92",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3a50d1a3_81abfc88",
+        "filename": "FAQ.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 11151
+      },
+      "writtenOn": "2015-07-27T09:50:06Z",
+      "side": 1,
+      "message": "Good point. I\u0027m adding a QA for this (thumbsup)",
+      "parentUuid": "3a50d1a3_973ca1c0",
+      "revId": "465618f1e1b14fb145e4e91315c77b1756ebad92",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
     }
   ]
 }
