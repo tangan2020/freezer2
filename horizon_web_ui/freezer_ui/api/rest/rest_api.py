@@ -1,6 +1,9 @@
 import functools
 
+from django.http import HttpResponse
 from django.views import generic
+
+import json
 
 from openstack_dashboard.api.rest import utils as rest_utils
 from openstack_dashboard.api.rest.utils import JSONResponse
@@ -31,7 +34,7 @@ class Clients(generic.View):
 
         # we don't have a "get all clients" api (probably for good reason) so
         # we need to resort to getting a very high number.
-        clients = freezer_api.client_list(request, limit=9999)
-        clients = [c.get_dict() for c in clients]
-
-        return clients
+        clients = freezer_api.client_list_json(request)
+        clients = json.dumps(clients)
+        return HttpResponse(clients,
+                            content_type="application/json")
