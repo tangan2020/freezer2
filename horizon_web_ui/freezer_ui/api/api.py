@@ -66,6 +66,14 @@ class Job(Dict2Object):
         return self.job_id
 
 
+class JobList(object):
+    def __init__(self, description, result, job_id):
+        self.description = description
+        self.result = result
+        self.id = job_id
+        self.job_id = job_id
+
+
 class Backup(Dict2Object):
     nested_dict = 'backup_metadata'
 
@@ -115,9 +123,14 @@ def get_service_url(request):
         return getattr(settings, 'FREEZER_API_URL', None)
 
     for c in catalog:
-        if c['name'] == 'Freezer':
+        if c['name'] == 'freezer':
             for e in c['endpoints']:
                 url = e['publicURL']
+        else:
+            warnings.warn('Using hardcoded FREEZER_API_URL at {0}'
+                          .format(settings.FREEZER_API_URL))
+            return getattr(settings, 'FREEZER_API_URL', None)
+
     return url
 
 
@@ -133,15 +146,22 @@ def _freezerclient(request):
 
 def job_create(request, context):
     """Create a new job file """
+    schedule = {}
+    if context['schedule_end_date']:
+        schedule['schedule_end_date'] = context.pop('schedule_end_date')
+
+    if context['schedule_interval']:
+        schedule['schedule_interval'] = context.pop('schedule_interval')
+
+    if context['schedule_start_date']:
+        schedule['schedule_start_date'] = context.pop('schedule_start_date')
+
     job = create_dict_action(**context)
     client_id = job.pop('client_id', None)
     job['description'] = job.pop('description', None)
 
-    schedule = {
-        'schedule_end_date': job.pop('schedule_end_date', None),
-        'schedule_interval': job.pop('schedule_interval', None),
-        'schedule_start_date': job.pop('schedule_start_date', None),
-    }
+    job.pop('clients', None)
+
     job['job_schedule'] = schedule
     job['job_actions'] = []
     job['client_id'] = client_id
@@ -150,14 +170,19 @@ def job_create(request, context):
 
 def job_edit(request, context):
     """Edit an existing job file, but leave the actions to actions_edit"""
+    schedule = {}
+    if context['schedule_end_date']:
+        schedule['schedule_end_date'] = context.pop('schedule_end_date')
+
+    if context['schedule_interval']:
+        schedule['schedule_interval'] = context.pop('schedule_interval')
+
+    if context['schedule_start_date']:
+        schedule['schedule_start_date'] = context.pop('schedule_start_date')
+
     job = create_dict_action(**context)
     job['description'] = job.pop('description', None)
-    job['client_id'] = job.pop('client_id', None)
-    schedule = {
-        'schedule_end_date': job.pop('schedule_end_date', None),
-        'schedule_interval': job.pop('schedule_interval', None),
-        'schedule_start_date': job.pop('schedule_start_date', None),
-    }
+    # job['client_id'] = job.pop('client_id', None)
     job['job_schedule'] = schedule
     job_id = job.pop('original_name', None)
     return _freezerclient(request).jobs.update(job_id, job)
@@ -187,8 +212,16 @@ def job_get(request, job_id):
 
 def job_list(request):
     jobs = _freezerclient(request).jobs.list_all()
-    jobs = [Job(data) for data in jobs]
-    return jobs
+    job_list = []
+    for j in jobs:
+        description = j['description']
+        job_id = j['job_id']
+        try:
+            result = j['job_schedule']['result']
+        except KeyError:
+            result = 'pending'
+        job_list.append(JobList(description, result, job_id))
+    return job_list
 
 
 def action_create(request, context):
@@ -222,7 +255,6 @@ def actions_in_job(request, job_id):
     job = _freezerclient(request).jobs.get(job_id)
     actions = []
     try:
-        job_id = job['job_id']
         actions = [ActionJob(job_id,
                              action['action_id'],
                              action['freezer_action']['action'],
