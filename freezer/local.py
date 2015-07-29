@@ -43,14 +43,13 @@ class LocalStorage(storage.Storage):
                 backups.extend(self._get_backups(increments))
         return backups
 
-    def __init__(self, storage_directory, work_dir):
+    def __init__(self, storage_directory):
         """
         :param storage_directory: directory of storage
         :type storage_directory: str
         :return:
         """
         self.storage_directory = storage_directory
-        self.work_dir = work_dir
 
     def info(self):
         pass
