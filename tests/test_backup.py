@@ -100,7 +100,7 @@ class TestBackUP:
         monkeypatch.setattr(re, 'search', fakere.search)
         monkeypatch.setattr(os.path, 'exists', expanduser.exists)
 
-        storage = local.LocalStorage(tmpdir.strpath, tmpdir.strpath)
+        storage = local.LocalStorage(tmpdir.strpath)
 
         assert storage.backup(
             "/tmp/", "hostname_backup_name",
