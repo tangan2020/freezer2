@@ -1,0 +1,276 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3a50d1a3_33a9a590",
+        "filename": "specs/integration_test_procedure.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 11151
+      },
+      "writtenOn": "2015-07-29T10:25:56Z",
+      "side": 1,
+      "message": "s/The basic test environment is made of a the following (virtual) machines:/Test environment nodes layout:/",
+      "revId": "0653851645f3fcc8d5ffdffc449976e08bc63b89",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3a50d1a3_13a10994",
+        "filename": "specs/integration_test_procedure.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 11151
+      },
+      "writtenOn": "2015-07-29T10:25:56Z",
+      "side": 1,
+      "message": "Freezer API installation steps and requirements",
+      "revId": "0653851645f3fcc8d5ffdffc449976e08bc63b89",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3a50d1a3_73df2d0d",
+        "filename": "specs/integration_test_procedure.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 11151
+      },
+      "writtenOn": "2015-07-29T10:25:56Z",
+      "side": 1,
+      "message": "Freezer API Configuration",
+      "revId": "0653851645f3fcc8d5ffdffc449976e08bc63b89",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3a50d1a3_93099997",
+        "filename": "specs/integration_test_procedure.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 11151
+      },
+      "writtenOn": "2015-07-29T10:25:56Z",
+      "side": 1,
+      "message": "tail -f /var/log/freezer.log /var/log/freezer-scheduler.log",
+      "revId": "0653851645f3fcc8d5ffdffc449976e08bc63b89",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3a50d1a3_d3eba1a2",
+        "filename": "specs/integration_test_procedure.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 11151
+      },
+      "writtenOn": "2015-07-29T10:25:56Z",
+      "side": 1,
+      "message": "File system tree backup/restore (no snapshot involved)",
+      "revId": "0653851645f3fcc8d5ffdffc449976e08bc63b89",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3a50d1a3_3333e563",
+        "filename": "specs/integration_test_procedure.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 11151
+      },
+      "writtenOn": "2015-07-29T10:25:56Z",
+      "side": 1,
+      "message": "Setup",
+      "revId": "0653851645f3fcc8d5ffdffc449976e08bc63b89",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3a50d1a3_5336b151",
+        "filename": "specs/integration_test_procedure.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 11151
+      },
+      "writtenOn": "2015-07-29T10:25:56Z",
+      "side": 1,
+      "message": "Backup",
+      "revId": "0653851645f3fcc8d5ffdffc449976e08bc63b89",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3a50d1a3_f341fda9",
+        "filename": "specs/integration_test_procedure.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 11151
+      },
+      "writtenOn": "2015-07-29T10:25:56Z",
+      "side": 1,
+      "message": "Restore",
+      "revId": "0653851645f3fcc8d5ffdffc449976e08bc63b89",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3a50d1a3_d342c1aa",
+        "filename": "specs/integration_test_procedure.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 11151
+      },
+      "writtenOn": "2015-07-29T10:25:56Z",
+      "side": 1,
+      "message": "Backup ....",
+      "revId": "0653851645f3fcc8d5ffdffc449976e08bc63b89",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3a50d1a3_b31e15b9",
+        "filename": "specs/integration_test_procedure.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 11151
+      },
+      "writtenOn": "2015-07-29T10:25:56Z",
+      "side": 1,
+      "message": "Use....",
+      "revId": "0653851645f3fcc8d5ffdffc449976e08bc63b89",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3a50d1a3_3381a5c3",
+        "filename": "specs/integration_test_procedure.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 11151
+      },
+      "writtenOn": "2015-07-29T10:25:56Z",
+      "side": 1,
+      "message": "Execute ....",
+      "revId": "0653851645f3fcc8d5ffdffc449976e08bc63b89",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3a50d1a3_7362cd3f",
+        "filename": "specs/integration_test_procedure.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 11151
+      },
+      "writtenOn": "2015-07-29T10:25:56Z",
+      "side": 1,
+      "message": "Execute .....",
+      "revId": "0653851645f3fcc8d5ffdffc449976e08bc63b89",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3a50d1a3_93cc3936",
+        "filename": "specs/integration_test_procedure.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 11151
+      },
+      "writtenOn": "2015-07-29T10:25:56Z",
+      "side": 1,
+      "message": "Please clarify what is the default value",
+      "revId": "0653851645f3fcc8d5ffdffc449976e08bc63b89",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3a50d1a3_b3e375a3",
+        "filename": "specs/integration_test_procedure.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 11151
+      },
+      "writtenOn": "2015-07-29T10:25:56Z",
+      "side": 1,
+      "message": "Start ...",
+      "revId": "0653851645f3fcc8d5ffdffc449976e08bc63b89",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3a50d1a3_f3049d4a",
+        "filename": "specs/integration_test_procedure.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 385,
+      "author": {
+        "id": 11151
+      },
+      "writtenOn": "2015-07-29T10:25:56Z",
+      "side": 1,
+      "message": "Create ..",
+      "revId": "0653851645f3fcc8d5ffdffc449976e08bc63b89",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3a50d1a3_339d250a",
+        "filename": "specs/integration_test_procedure.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 524,
+      "author": {
+        "id": 11151
+      },
+      "writtenOn": "2015-07-29T10:25:56Z",
+      "side": 1,
+      "message": "Restore ....",
+      "revId": "0653851645f3fcc8d5ffdffc449976e08bc63b89",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
