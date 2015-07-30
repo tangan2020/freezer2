@@ -16,6 +16,24 @@
       "revId": "1a8474aac23cd04f2cbc7801f0c12b56ed1b8b86",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3a50d1a3_6ed62629",
+        "filename": "freezer_api/freezer_api/storage/elastic.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 5202
+      },
+      "writtenOn": "2015-07-30T12:09:13Z",
+      "side": 1,
+      "message": "This change is to refactor the logging.\n\nThe import corrections are done in here: https://review.openstack.org/#/c/203377/2/freezer_api/freezer_api/storage/elastic.py",
+      "parentUuid": "3a50d1a3_d5904545",
+      "revId": "1a8474aac23cd04f2cbc7801f0c12b56ed1b8b86",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
     }
   ]
 }
