@@ -48,10 +48,10 @@ def get_service_url(request):
                       .format(settings.FREEZER_API_URL))
         return getattr(settings, 'FREEZER_API_URL', None)
 
-    for c in catalog:
-        if c['name'] == 'freezer':
-            for e in c['endpoints']:
-                url = e['publicURL']
+    for entry in catalog:
+        if entry['name'] == 'freezer':
+            for item in entry['endpoints']:
+                url = item['publicURL']
         else:
             warnings.warn('Using hardcoded FREEZER_API_URL at {0}'
                           .format(settings.FREEZER_API_URL))
@@ -62,6 +62,8 @@ def get_service_url(request):
 
 @memoized
 def _freezerclient(request):
+    """Returns a client connected to the Freezer API backend.
+    """
     api_url = get_service_url(request)
 
     return freezer.apiclient.client.Client(
@@ -146,16 +148,16 @@ def job_get(request, job_id):
 
 def job_list(request):
     jobs = _freezerclient(request).jobs.list_all()
-    job_list = []
-    for j in jobs:
-        description = j['description']
-        job_id = j['job_id']
+    out_jobs = []
+    for job in jobs:
+        description = job['description']
+        job_id = job['job_id']
         try:
-            result = j['job_schedule']['result']
+            result = job['job_schedule']['result']
         except KeyError:
             result = 'pending'
-        job_list.append(JobList(description, result, job_id))
-    return job_list
+        out_jobs.append(JobList(description, result, job_id))
+    return out_jobs
 
 
 def action_create(request, context):
@@ -191,33 +193,33 @@ def action_list_json(request):
 
 def actions_in_job_json(request, job_id):
     job = _freezerclient(request).jobs.get(job_id)
-    action_list = []
+    actions_out = []
     for action in job['job_actions']:
-        a = {
+        _action = {
             "action_id": action['action_id'],
             "freezer_action": action['freezer_action']
         }
-        action_list.append(a)
-    return action_list
+        actions_out.append(_action)
+    return actions_out
 
 
 def actions_in_job(request, job_id):
     actions = []
     try:
         job = _freezerclient(request).jobs.get(job_id)
-        for a in job['job_actions']:
+        for _action in job['job_actions']:
             try:
-                action_id = a['action_id']
+                action_id = _action['action_id']
             except (KeyError, TypeError):
                 action_id = create_dummy_id()
 
             try:
-                action = a['freezer_action']['action']
+                action = _action['freezer_action']['action']
             except (KeyError, TypeError):
                 action = "backup"
 
             try:
-                backup_name = a['freezer_action']['backup_name']
+                backup_name = _action['freezer_action']['backup_name']
             except (KeyError, TypeError):
                 backup_name = "NO BACKUP NAME AVAILABLE"
 
@@ -239,20 +241,20 @@ def action_update(request, context):
 
     job = _freezerclient(request).jobs.get(job_id)
 
-    for a in job['job_actions']:
-        if a['action_id'] == action_id:
+    for _action in job['job_actions']:
+        if _action['action_id'] == action_id:
 
             if context['max_retries']:
-                a['max_retries'] = context.pop('max_retries')
+                _action['max_retries'] = context.pop('max_retries')
             if context['max_retries_interval']:
-                a['max_retries_interval'] = \
+                _action['max_retries_interval'] = \
                     context.pop('max_retries_interval')
             if context['mandatory']:
-                a['mandatory'] = context.pop('mandatory')
+                _action['mandatory'] = context.pop('mandatory')
 
             updated_action = create_dict_action(**context)
 
-            a['freezer_action'].update(updated_action)
+            _action['freezer_action'].update(updated_action)
 
     return _freezerclient(request).jobs.update(job_id, job)
 
@@ -289,19 +291,13 @@ def client_get(request, client_id):
 def add_job_to_session(request, session_id, job_id):
     """This function will add a job to a session and the API will handle the
     copy of job information to the session """
-    try:
-        return _freezerclient(request).sessions.add_job(session_id, job_id)
-    except Exception:
-        return False
+    return _freezerclient(request).sessions.add_job(session_id, job_id)
 
 
 def remove_job_from_session(request, session_id, job_id):
     """Remove a job from a session will delete the job information but not the
     job itself """
-    try:
-        return _freezerclient(request).sessions.remove_job(session_id, job_id)
-    except Exception:
-        return False
+    return _freezerclient(request).sessions.remove_job(session_id, job_id)
 
 
 def session_create(request, context):
