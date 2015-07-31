@@ -26,7 +26,6 @@ import workflows.configure as configure_workflow
 import workflows.action as action_workflow
 
 
-
 class JobWorkflowView(workflows.WorkflowView):
     workflow_class = configure_workflow.ConfigureJob
 
@@ -98,8 +97,8 @@ class ActionWorkflowView(workflows.WorkflowView):
         try:
             action_id, job_id = ids.split('===')
         except ValueError:
-            action_id = None
             job_id = self.kwargs['job_id']
+
         try:
             return freezer_api.job_get(self.request, job_id)
         except Exception:
@@ -116,7 +115,6 @@ class ActionWorkflowView(workflows.WorkflowView):
         try:
             action_id, job_id = self.kwargs['job_id'].split('===')
         except ValueError:
-            job_id = self.kwargs['job_id']
             action_id = None
 
         if self.is_update():
@@ -133,9 +131,9 @@ class ActionWorkflowView(workflows.WorkflowView):
                         initial.update(**rules)
                 except KeyError:
                     messages.warning(self.request, _("Cannot edit an action "
-                                                     "created by the scheduler"))
+                                                     "created by the scheduler"
+                                                     ))
                     exceptions.handle(self.request, "")
 
             initial.update({'original_name': job.id})
         return initial
-
