@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3a50d1a3_753478de",
+        "filename": "freezer/scheduler/scheduler_job.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 14340
+      },
+      "writtenOn": "2015-07-31T13:35:17Z",
+      "side": 1,
+      "message": "import json should be before logging",
+      "revId": "775d8bbbb314c0c2b24fb04ff01189effb9bbe08",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
