@@ -19,11 +19,12 @@ Hudson (tjh@cryptsoft.com).
 ========================================================================
 """
 
-import logging
-import subprocess
-import tempfile
 import datetime
 import json
+import logging
+import os
+import subprocess
+import tempfile
 import time
 
 from ConfigParser import ConfigParser
@@ -290,7 +291,8 @@ class Job(object):
                     format(self.executable, config_file.name)
                 self.process = subprocess.Popen(freezer_command.split(),
                                                 stdout=subprocess.PIPE,
-                                                stderr=subprocess.PIPE)
+                                                stderr=subprocess.PIPE,
+                                                env=os.environ.copy())
                 output, error = self.process.communicate()
 
             if error:
