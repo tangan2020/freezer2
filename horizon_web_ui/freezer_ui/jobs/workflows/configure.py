@@ -31,6 +31,7 @@ class ActionsConfigurationAction(workflows.Action):
         help_text_template = "freezer_ui/jobs" \
                              "/_actions.html"
 
+
 class ActionsConfiguration(workflows.Step):
     action_class = ActionsConfigurationAction
     contributes = ('actions',)

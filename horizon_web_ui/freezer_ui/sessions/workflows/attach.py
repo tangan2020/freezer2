@@ -40,7 +40,7 @@ class SessionConfigurationAction(workflows.Action):
         sessions.insert(0, ('', _('Select A Session')))
         return sessions
 
-    class Meta:
+    class Meta(object):
         name = _("Sessions")
         slug = "sessions"
 

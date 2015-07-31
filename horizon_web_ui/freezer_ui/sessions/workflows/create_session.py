@@ -31,7 +31,7 @@ class SessionConfigurationAction(workflows.Action):
         widget=forms.HiddenInput(),
         required=False)
 
-    class Meta:
+    class Meta(object):
         name = _("Session Information")
         slug = "sessions"
 

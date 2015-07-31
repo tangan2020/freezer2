@@ -23,7 +23,7 @@ URL patterns for the OpenStack Dashboard.
 from django.conf.urls import patterns
 from django.conf.urls import url
 
-import rest_api
+from horizon_web_ui.freezer_ui.api.rest import rest_api
 
 urlpatterns = patterns(
     '',

@@ -92,7 +92,7 @@ class BackupsTable(tables.DataTable):
         page_size = utils.get_page_size(self.request)
         return "=".join(['offset', str(self.offset + page_size)])
 
-    class Meta:
+    class Meta(object):
         name = "backups"
         verbose_name = _("Backup History")
         row_actions = (Restore,)

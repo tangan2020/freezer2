@@ -24,7 +24,8 @@ from horizon import workflows
 
 
 from horizon_web_ui.freezer_ui.backups import tables as freezer_tables
-from horizon_web_ui.freezer_ui.backups.workflows import restore as restore_workflow
+from horizon_web_ui.freezer_ui.backups.workflows import restore as \
+    restore_workflow
 import horizon_web_ui.freezer_ui.api.api as freezer_api
 
 
@@ -52,9 +53,9 @@ class RestoreView(workflows.WorkflowView):
     workflow_class = restore_workflow.Restore
 
     def get_object(self, *args, **kwargs):
-        id = self.kwargs['backup_id']
+        backup_id = self.kwargs['backup_id']
         try:
-            return freezer_api.backup_get(self.request, id)
+            return freezer_api.backup_get(self.request, backup_id)
         except Exception:
             redirect = reverse("horizon:freezer_ui:backups:index")
             msg = _('Unable to retrieve details.')
@@ -69,7 +70,8 @@ class RestoreView(workflows.WorkflowView):
             int(backup.data_dict[0]['backup_metadata']['time_stamp']))
         backup_date_str = django_date(backup_date, 'SHORT_DATETIME_FORMAT')
         return "Restore '{}' from {}".format(
-            backup.data_dict[0]['backup_metadata']['backup_name'], backup_date_str)
+            backup.data_dict[0]['backup_metadata']['backup_name'],
+            backup_date_str)
 
     def get_initial(self):
         return {"backup_id": self.kwargs['backup_id']}
@@ -77,6 +79,4 @@ class RestoreView(workflows.WorkflowView):
     def get_workflow(self, *args, **kwargs):
         workflow = super(RestoreView, self).get_workflow(*args, **kwargs)
         workflow.name = self.get_workflow_name()
-
         return workflow
-
