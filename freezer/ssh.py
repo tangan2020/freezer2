@@ -155,8 +155,12 @@ class SshStorage(storage.Storage):
             self.ftp.chdir(basename)
             return True
 
-    def remove_older_than(self, remove_older_timestamp, hostname_backup_name):
-        pass
+    def remove_backup(self, backup):
+        """
+        :type backup: freezer.storage.Backup
+        :return:
+        """
+        self.ftp.rmdir(self._zero_backup_dir(backup))
 
     def restore(self, backup, path, tar_builder, level):
         """
