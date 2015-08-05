@@ -230,6 +230,7 @@ class BackupOs:
 
 
 def snapshot_create(backup_opt_dict):
+    logging.DEBUG('[*] Creating snapshot on filesystem')
     if is_windows():
         if backup_opt_dict.vssadmin:
             # Create a shadow copy.
@@ -256,16 +257,21 @@ def snapshot_create(backup_opt_dict):
         backup_opt_dict.path_to_backup = use_shadow(
             backup_opt_dict.path_to_backup,
             backup_opt_dict.windows_volume)
+
+    logging.DEBUG('[*] Snapshot created')
     return backup_opt_dict
 
 
 def snapshot_remove(backup_opt_dict, shadow, windows_volume):
+    logging.DEBUG('[*] Removing snapshot on filesystem')
     if is_windows():
         # Delete the shadow copy after the backup
         vss_delete_shadow_copy(shadow, windows_volume)
     else:
         # Unmount and remove lvm snapshot volume
         lvm_snap_remove(backup_opt_dict)
+
+    logging.DEBUG('[*] Snapshot removed')
 
 
 def backup(backup_opt_dict, storage):
@@ -279,7 +285,7 @@ def backup(backup_opt_dict, storage):
     backup_media = backup_opt_dict.backup_media
 
     if backup_media == 'fs':
-
+        logging.info('[*] Executing Filesystem backup')
         try:
             backup_opt_dict = snapshot_create(backup_opt_dict)
             filepath = '.'

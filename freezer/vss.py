@@ -52,7 +52,7 @@ def vss_create_shadow_copy(windows_volume):
     Freezer create a shadow copy for each time the client runs it's been
     removed after the backup is complete.
 
-    :param volume: The letter of the windows volume e.g. c:\\
+    :param windows_volume: The letter of the windows volume e.g. c:\\
     :return: shadow_id: XXXXXXXX-XXXX-XXXX-XXXX-XXXXXXXXXXXX
     :return: shadow_path: shadow copy path
     """
@@ -104,7 +104,7 @@ def vss_delete_shadow_copy(shadow_id, windows_volume):
                           format(os.path.join(windows_volume,
                                               'freezer_shadowcopy')))
 
-        logging.info('[*] Deleting shadow copy {0}'.
+        logging.info('[*] Shadow copy {0} deleted'.
                      format(shadow_id))
 
         return True
