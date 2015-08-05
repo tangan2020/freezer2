@@ -56,11 +56,18 @@ def freezer_main(args={}):
             expanded_file_name = os.path.expanduser(file_name)
             expanded_dir_name = os.path.dirname(expanded_file_name)
             create_dir(expanded_dir_name, do_log=False)
+
+            # set verbosity level
+            if backup_args.verbose:
+                level = logging.DEBUG
+            else:
+                level = logging.INFO
+
             logging.basicConfig(
                 filename=expanded_file_name,
-                level=logging.INFO,
-                format=('%(asctime)s %(name)s %(levelname)s {0}%(message)s'.
-                        format(dry_run_message)))
+                level=level,
+                format=('%(asctime)s %(name)s %(levelname)s {0}%(message)s'
+                        .format(dry_run_message)))
             return expanded_file_name
 
         if backup_args.log_file:

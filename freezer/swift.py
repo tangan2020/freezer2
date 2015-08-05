@@ -61,6 +61,7 @@ class SwiftStorage(storage.Storage):
         # If the exception happens for 10 consecutive times for a total of
         # 1 hour, then the program will exit with an Exception.
 
+        logging.debug('[*] Starting to upload chunks')
         count = 0
         success = False
         while not success:
@@ -92,7 +93,7 @@ class SwiftStorage(storage.Storage):
         :param name: Name of manifest file
         :type name: str
         """
-
+        logging.debug('[*] Starting to upload manifest')
         self.client_manager.create_swift()
         headers = deepcopy(headers) or dict()
         headers['x-object-manifest'] = u'{0}/{1}'.format(self.segments,
@@ -141,6 +142,7 @@ class SwiftStorage(storage.Storage):
         :type tar_builder: freezer.tar.TarCommandRestoreBuilder
         :return:
         """
+        logging.debug('[*] Restoring on path {0}'.format(path))
         write_pipe, read_pipe = multiprocessing.Pipe()
         process_stream = multiprocessing.Process(
             target=self.object_to_stream,
@@ -167,6 +169,7 @@ class SwiftStorage(storage.Storage):
              for backup name {0}'.format(backup.repr()))
 
     def prepare(self):
+        logging.debug('[*] Preparing swift account for backup')
         containers = self.check_container_existence()
         if not containers[0]:
             self.swift().put_container(self.container)
@@ -180,6 +183,7 @@ class SwiftStorage(storage.Storage):
         container name and the whole list of container available for the swift
         account.
         """
+        logging.debug('[*] Checking container existence')
         containers_list = [c['name'] for c in self.swift().get_account()[1]]
         return (self.container in containers_list,
                 self.segments in containers_list)
@@ -189,6 +193,7 @@ class SwiftStorage(storage.Storage):
         Upload object on the remote swift server
         :type current_backup: SwiftBackup
         """
+        logging.debug('[*] Uploading object on the remote swift server')
         file_chunk_index, file_chunk = backup_queue.get().popitem()
         while file_chunk_index or file_chunk:
             segment_package_name = u'{0}/{1}/{2}/{3}'.format(
@@ -200,6 +205,7 @@ class SwiftStorage(storage.Storage):
     RESP_CHUNK_SIZE = 65536
 
     def info(self):
+        logging.debug('[*] Getting swift info')
         ordered_container = {}
         containers = self.swift().get_account()[1]
         for container in containers:
@@ -220,24 +226,34 @@ class SwiftStorage(storage.Storage):
             :param backup:
             :return:
         """
+        logging.debug('[*] Removing backups')
         for i in range(backup.latest_update.level, -1, -1):
             if i in backup.increments:
                 # remove segment
                 for segment in self.swift().get_container(
                         self.segments,
                         prefix=backup.increments[i].repr())[1]:
+
+                    logging.debug('[*] Removing segment {0}'
+                                  .format(segment['name']))
                     self.swift().delete_object(self.segments, segment['name'])
 
                 # remove tar
                 for segment in self.swift().get_container(
                         self.container,
                         prefix=backup.increments[i].tar())[1]:
+
+                    logging.debug('[*] Removing tar {0}'
+                                  .format(segment['name']))
                     self.swift().delete_object(self.container, segment['name'])
 
                 # remove manifest
                 for segment in self.swift().get_container(
                         self.container,
                         prefix=backup.increments[i].repr())[1]:
+
+                    logging.debug('[*] Removing manifest {0}'
+                                  .format(segment['name']))
                     self.swift().delete_object(self.container, segment['name'])
 
     def add_stream(self, stream, package_name, headers=None):
@@ -342,6 +358,7 @@ class SwiftStorage(storage.Storage):
         :type tar_command: str
         :return:
         """
+        logging.debug('[*] Creating subprocess to upload data to swift')
         # Initialize a Queue for a maximum of 2 items
         tar_backup_queue = multiprocessing.Queue(maxsize=2)
 
@@ -372,6 +389,7 @@ class SwiftStorage(storage.Storage):
             raise Exception('failed to upload object to swift server')
 
     def _upload_tar_meta(self, new_backup, old_backup):
+        logging.debug('[*] Uploading tar meta data')
         meta_data_abs_path = os.path.join(self.work_dir, old_backup.tar())
 
         # Upload swift manifest for segments
