@@ -256,6 +256,7 @@ def snapshot_create(backup_opt_dict):
         backup_opt_dict.path_to_backup = use_shadow(
             backup_opt_dict.path_to_backup,
             backup_opt_dict.windows_volume)
+
     return backup_opt_dict
 
 
@@ -279,7 +280,7 @@ def backup(backup_opt_dict, storage):
     backup_media = backup_opt_dict.backup_media
 
     if backup_media == 'fs':
-
+        logging.info('[*] Executing Filesystem backup')
         try:
             backup_opt_dict = snapshot_create(backup_opt_dict)
             filepath = '.'

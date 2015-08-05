@@ -435,6 +435,11 @@ def backup_arguments(args_dict={}):
         help="Remote host for ssh storage only",
         dest='ssh_host', default=DEFAULT_PARAMS['ssh_host'])
 
+    arg_parser.add_argument(
+        '-v', '--verbose', action='store_true',
+        help='''Run freezer in verbose mode''',
+        dest='verbose', default=False)
+
     arg_parser.set_defaults(**defaults)
     backup_args = arg_parser.parse_args()
 
