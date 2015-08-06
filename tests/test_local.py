@@ -124,3 +124,14 @@ class TestLocalStorage(object):
         storage.restore(backup, files_dir, builder, 0)
         files = os.listdir(files_dir)
         assert len(files) == 1
+
+    def test_remove_backup(self, tmpdir):
+        backup_dir, files_dir = self.create_dirs(tmpdir)
+        storage = local.LocalStorage(backup_dir)
+        builder = tar.TarCommandBuilder(commons.tar_path(), ".")
+        storage.backup(files_dir, "file_backup", builder)
+        backups = storage.get_backups()
+        assert len(backups) == 1
+        storage.remove_backup(backups[0])
+        backups = storage.get_backups()
+        assert len(backups) == 0
