@@ -128,7 +128,8 @@ class RestoreJob(Job):
         if conf.backup_media == 'fs':
             storage = conf.storage
             builder = tar.TarCommandRestoreBuilder(conf.tar_path,
-                                                   restore_abs_path)
+                                                   restore_abs_path,
+                                                   conf.compression)
             if conf.dry_run:
                 builder.set_dry_run()
             if winutils.is_windows():
@@ -137,6 +138,9 @@ class RestoreJob(Job):
             if conf.encrypt_pass_file:
                 builder.set_encryption(conf.openssl_path,
                                        conf.encrypt_pass_file)
+            if conf.compression:
+                builder.set_compression_algo(
+                    utils.get_tar_flag_from_algo(conf.compression))
 
             if restore_timestamp:
                 storage.restore_from_date(conf.hostname_backup_name,
