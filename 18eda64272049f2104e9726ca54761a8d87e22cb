@@ -33,6 +33,23 @@
       "revId": "18eda64272049f2104e9726ca54761a8d87e22cb",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a4dcd0f_b30a8724",
+        "filename": "freezer/backup.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 11151
+      },
+      "writtenOn": "2015-08-07T10:35:26Z",
+      "side": 1,
+      "message": "We whould probably start using the logging convention generally used in openstack. Other code parts already are implemented following the hacking guidlines.",
+      "revId": "18eda64272049f2104e9726ca54761a8d87e22cb",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
     }
   ]
 }
