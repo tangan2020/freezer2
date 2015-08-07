@@ -24,7 +24,6 @@ import logging
 import os
 from os.path import expanduser
 import time
-
 from freezer import utils
 from freezer.lvm import lvm_snap, lvm_snap_remove, get_lvm_info
 from freezer.tar import TarCommandBuilder
@@ -289,7 +288,9 @@ def backup(backup_opt_dict, storage):
             builder = TarCommandBuilder(backup_opt_dict.tar_path,
                                         filepath=filepath)
             builder.set_dereference(backup_opt_dict.dereference_symlink)
-
+            if backup_opt_dict.compression:
+                builder.set_compression_algo(
+                    utils.get_tar_flag_from_algo(backup_opt_dict.compression))
             if backup_opt_dict.exclude:
                 builder.set_exclude(backup_opt_dict.exclude)
             if backup_opt_dict.encrypt_pass_file:
