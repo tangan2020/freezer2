@@ -135,6 +135,9 @@ class RestoreJob(Job):
             if conf.encrypt_pass_file:
                 builder.set_encryption(conf.openssl_path,
                                        conf.encrypt_pass_file)
+            if conf.compression:
+                builder.set_compression_algo(
+                    utils.get_tar_flag_from_algo(conf.compression))
 
             conf.storage.restore_from_date(conf.hostname_backup_name,
                                            restore_abs_path,
