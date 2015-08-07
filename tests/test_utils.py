@@ -2,7 +2,8 @@
 
 from freezer.utils import (
     create_dir, get_vol_fs_type,
-    get_mount_from_path, human2bytes, DateTime, date_to_timestamp)
+    get_mount_from_path, human2bytes, DateTime, date_to_timestamp,
+    get_tar_flag_from_algo)
 
 import pytest
 import datetime
@@ -79,6 +80,11 @@ class TestUtils:
     def test_date_to_timestamp(self):
         #ensure that timestamp is check with appropriate timezone offset
         assert (1417649003+time.timezone) == date_to_timestamp("2014-12-03T23:23:23")
+
+    def test_get_tar_flag_from_algo(self):
+        assert get_tar_flag_from_algo('gzip') == '-z'
+        assert get_tar_flag_from_algo('bzip2') == '-j'
+        assert get_tar_flag_from_algo('xz') == '-J'
 
 
 class TestDateTime:
