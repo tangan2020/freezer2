@@ -63,6 +63,10 @@ class TarCommandBuilder:
         "--one-file-system --preserve-permissions --same-owner "
         "--seek --ignore-failed-read")
 
+    WINDOWS_TEMPLATE = (
+        "{gnutar_path} -x -z --incremental --unlink-first --ignore-zeros -f -"
+    )
+
     LISTED_TEMPLATE = "{tar_command} --listed-incremental={listed_incremental}"
 
     DEREFERENCE_MODE = {'soft': '--dereference',
@@ -84,6 +88,7 @@ class TarCommandBuilder:
         self.ssh_key = None
         self.ssh_user = None
         self.ssh_ip = None
+        self.is_windows = False
 
     def set_output_file(self, output_file):
         self.output_file = output_file
@@ -98,6 +103,9 @@ class TarCommandBuilder:
         self.ssh_key = key_path
         self.ssh_ip = remote_ip
         self.ssh_user = remote_user
+
+    def set_windows(self):
+        self.is_windows = True
 
     def set_dereference(self, mode):
         """
@@ -126,8 +134,12 @@ class TarCommandBuilder:
             "cat > {0}".format(self.output_file))
 
     def build(self):
-        tar_command = self.COMMAND_TEMPLATE.format(
-            gnutar_path=self.gnutar_path, dereference=self.dereference)
+        if winutils.is_windows():
+            tar_command = self.WINDOWS_TEMPLATE.format(
+                gnutar_path=self.gnutar_path)
+        else:
+            tar_command = self.COMMAND_TEMPLATE.format(
+                gnutar_path=self.gnutar_path, dereference=self.dereference)
         if self.dereference:
             "{0} {1}".format(tar_command, self.dereference)
         if self.listed_incremental:
@@ -198,7 +210,7 @@ class TarCommandRestoreBuilder:
 
     def build(self):
         if self.is_windows:
-            tar_command = self.NORMAL_TEMPLATE.format(self.tar_path)
+            tar_command = self.WINDOWS_TEMPLATE.format(self.tar_path)
         elif self.dry_run:
             tar_command = self.DRY_RUN_TEMPLATE.format(self.tar_path)
         else:
