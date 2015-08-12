@@ -20,23 +20,28 @@ Hudson (tjh@cryptsoft.com).
 ========================================================================
 """
 
+import arguments
 import logging
 import os
+import shell
 import sys
 import threading
+import utils
 from distutils import spawn
 
+from freezer.winutils import is_windows
+
 from apscheduler.schedulers.blocking import BlockingScheduler
+from scheduler_job import Job
 
 from freezer.apiclient import client
-
-import arguments
-import shell
-import utils
 from freezer.utils import create_dir
+from freezer.winutils import exit_successful_status
 
-from daemon import Daemon
-from scheduler_job import Job
+if is_windows():
+    from win_daemon import Daemon as WinDaemon
+else:
+    from daemon import Daemon
 
 
 class FreezerScheduler(object):
@@ -177,6 +182,7 @@ def _get_doers(module):
 
 
 def main():
+
     doers = _get_doers(shell)
     doers.update(_get_doers(utils))
 
@@ -214,7 +220,10 @@ def main():
                                          interval=int(args.interval),
                                          job_path=args.jobs_dir)
 
-    daemon = Daemon(daemonizable=freezer_scheduler)
+    if is_windows():
+        daemon = WinDaemon()
+    else:
+        daemon = Daemon(daemonizable=freezer_scheduler)
 
     if args.action == 'start':
         daemon.start(log_file=args.log_file)
@@ -225,7 +234,10 @@ def main():
     elif args.action == 'status':
         daemon.status()
 
-    return os.EX_OK
+    if is_windows():
+        return exit_successful_status()
+    else:
+        return os.EX_OK
 
 
 if __name__ == '__main__':
