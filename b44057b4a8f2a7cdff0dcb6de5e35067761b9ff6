@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1a4dcd0f_e7ade4e9",
+        "filename": "freezer/backup.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 14159
+      },
+      "writtenOn": "2015-08-12T10:36:11Z",
+      "side": 1,
+      "message": "backup_opt_dict.compression is actually always defined, according to the code in arguments.py, lines 68 and 413-417",
+      "revId": "b44057b4a8f2a7cdff0dcb6de5e35067761b9ff6",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a4dcd0f_475ff8e4",
+        "filename": "freezer/job.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 14159
+      },
+      "writtenOn": "2015-08-12T10:36:11Z",
+      "side": 1,
+      "message": "backup_opt_dict.compression is actually always defined, according to the code in arguments.py, lines 68 and 413-417\n\n(same as freezer/backup.py line 291)",
+      "revId": "b44057b4a8f2a7cdff0dcb6de5e35067761b9ff6",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a4dcd0f_e7cc048b",
+        "filename": "freezer/utils.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 14159
+      },
+      "writtenOn": "2015-08-12T10:36:11Z",
+      "side": 1,
+      "message": "default algorithm (gzip) is already selected in arguments.py",
+      "revId": "b44057b4a8f2a7cdff0dcb6de5e35067761b9ff6",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
