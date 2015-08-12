@@ -25,22 +25,35 @@ import socket
 import freezer.apiclient.exceptions
 import uuid
 
+from freezer.winutils import is_windows
+from freezer.winutils import exit_successful_status
+from freezer.winutils import exit_cant_create
+
 CONFIG_FILE_EXT = '.conf'
 
 
 def do_register(client, args=None):
+    print 'hereeeeeeeeeee?'
     if client:
         client_info = {
             "client_id": client.client_id,
             "hostname": socket.gethostname()
         }
+
         try:
+            print 'is it herE?'
             client.registration.create(client_info)
         except freezer.apiclient.exceptions.ApiClientException as e:
             if e.status_code == 409:
                 print "Client already registered"
-            return os.EX_CANTCREAT
-        return os.EX_OK
+            if is_windows():
+                return exit_cant_create()
+            else:
+                return os.EX_CANTCREAT
+        if is_windows():
+            return exit_successful_status()
+        else:
+            return os.EX_OK
 
 
 def find_config_files(path):
