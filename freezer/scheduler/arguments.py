@@ -22,7 +22,12 @@ Hudson (tjh@cryptsoft.com).
 import argparse
 from prettytable import PrettyTable
 
-SCHEDULER_CONF_D = '/etc/freezer/scheduler/conf.d'
+from freezer.winutils import is_windows
+
+if is_windows():
+    SCHEDULER_CONF_D = 'C:\\.freezer\\scheduler\\conf.d'
+else:
+    SCHEDULER_CONF_D = '/etc/freezer/scheduler/conf.d'
 
 
 class OpenstackOptions(object):

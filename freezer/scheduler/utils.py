@@ -25,6 +25,10 @@ import socket
 import freezer.apiclient.exceptions
 import uuid
 
+from freezer.winutils import is_windows
+from freezer.winutils import exit_successful_status
+from freezer.winutils import exit_cant_create
+
 CONFIG_FILE_EXT = '.conf'
 
 
@@ -34,13 +38,21 @@ def do_register(client, args=None):
             "client_id": client.client_id,
             "hostname": socket.gethostname()
         }
+
         try:
+            print 'is it herE?'
             client.registration.create(client_info)
         except freezer.apiclient.exceptions.ApiClientException as e:
             if e.status_code == 409:
                 print "Client already registered"
-            return os.EX_CANTCREAT
-        return os.EX_OK
+            if is_windows():
+                return exit_cant_create()
+            else:
+                return os.EX_CANTCREAT
+        if is_windows():
+            return exit_successful_status()
+        else:
+            return os.EX_OK
 
 
 def find_config_files(path):
@@ -51,7 +63,8 @@ def find_config_files(path):
     if os.path.isdir(expanded_path):
         for fname in os.walk(expanded_path).next()[2]:
             if CONFIG_FILE_EXT.upper() == os.path.splitext(fname)[1].upper():
-                file_list.append('{0}/{1}'.format(expanded_path, fname))
+                file_list.append('{0}{1}{2}'.format(expanded_path,
+                                                    os.sep, fname))
         return file_list
     raise Exception("unable to find job files at the provided path "
                     "{0}".format(path))
@@ -86,8 +99,8 @@ def get_jobs_from_disk(path):
 
 def save_jobs_to_disk(job_doc_list, path):
     for doc in job_doc_list:
-        fname = os.path.normpath('{0}/job_{1}.conf'.
-                                 format(path, doc['job_id']))
+        fname = os.path.normpath('{0}{1}job_{1}.conf'.
+                                 format(path, doc['job_id'], os.sep))
         save_doc_to_json_file(doc, fname)
 
 
