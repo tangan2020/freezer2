@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "1a4dcd0f_55531e17",
+        "filename": "freezer/backup.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 5202
+      },
+      "writtenOn": "2015-08-12T11:21:04Z",
+      "side": 1,
+      "message": "True, as there is choices specified on the add_argument and default value for it as well there is no way to get this valued to something that would not validate the if.",
+      "parentUuid": "1a4dcd0f_e7ade4e9",
+      "revId": "b44057b4a8f2a7cdff0dcb6de5e35067761b9ff6",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1a4dcd0f_475ff8e4",
         "filename": "freezer/job.py",
         "patchSetId": 9
@@ -30,6 +48,40 @@
       "writtenOn": "2015-08-12T10:36:11Z",
       "side": 1,
       "message": "backup_opt_dict.compression is actually always defined, according to the code in arguments.py, lines 68 and 413-417\n\n(same as freezer/backup.py line 291)",
+      "revId": "b44057b4a8f2a7cdff0dcb6de5e35067761b9ff6",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a4dcd0f_95a766a6",
+        "filename": "freezer/tar.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 5202
+      },
+      "writtenOn": "2015-08-12T11:21:04Z",
+      "side": 1,
+      "message": "Why not just set it right in the first place at the init?",
+      "revId": "b44057b4a8f2a7cdff0dcb6de5e35067761b9ff6",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a4dcd0f_55bc7eba",
+        "filename": "freezer/tar.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 5202
+      },
+      "writtenOn": "2015-08-12T11:21:04Z",
+      "side": 1,
+      "message": "ditto",
       "revId": "b44057b4a8f2a7cdff0dcb6de5e35067761b9ff6",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
