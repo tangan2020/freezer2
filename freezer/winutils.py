@@ -99,3 +99,10 @@ def start_sql_server(sql_server_instance):
             raise Exception('[*] Error while starting SQL Server'
                             ', error {0}'.format(err))
         logging.info('[*] SQL Server back to normal')
+
+
+def exit_successful_status():
+    """Return successful exit status for windows
+    taken from os.EX_OK
+    """
+    return 0
