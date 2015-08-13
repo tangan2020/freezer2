@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1a4dcd0f_411b16cb",
+        "filename": "freezer/arguments.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 461,
+      "author": {
+        "id": 5202
+      },
+      "writtenOn": "2015-08-13T16:46:35Z",
+      "side": 1,
+      "message": "You might not want to do this. There are circumstances where your client will just fail because you don\u0027t have for example permissions to create the folder. \n\nJust for reference what Thomas did for us (glanceclient) for similar: https://review.openstack.org/#/c/175300",
+      "revId": "0d6e0d0004d43b13a64070c57f6406636d132222",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
