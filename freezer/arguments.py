@@ -21,22 +21,24 @@ Hudson (tjh@cryptsoft.com).
 Arguments and general parameters definitions
 """
 
-import sys
-import os
-import argparse
+from __future__ import print_function
 
+from freezer.winutils import is_windows
+from oslo_utils import encodeutils
+
+import argparse
 try:
     import configparser
 except ImportError:
     import ConfigParser as configparser
-
-import logging
 from distutils import spawn as distspawn
-import utils
-import socket
-
-from freezer.winutils import is_windows
+import logging
+import os
 from os.path import expanduser
+import sys
+import socket
+import utils
+
 
 home = expanduser("~")
 
@@ -450,8 +452,20 @@ def backup_arguments(args_dict={}):
     backup_args.__dict__['remote_match_backup'] = []
     backup_args.__dict__['remote_obj_list'] = []
     backup_args.__dict__['remote_newest_backup'] = u''
-    # Set default workdir to ~/.freezer
-    backup_args.__dict__['work_dir'] = os.path.join(home, '.freezer')
+
+    # Set default working directory to ~/.freezer. If the directory
+    # does not exists it is created
+    work_dir = os.path.join(home, '.freezer')
+    backup_args.__dict__['work_dir'] = work_dir
+    if not os.path.exists(work_dir):
+        try:
+            os.makedirs(work_dir)
+        except (OSError, IOError) as err_msg:
+            # This avoids freezer-agent to crash if it can't write to
+            # ~/.freezer, which may happen on some env (for me,
+            # it happens in Jenkins, as freezer-agent can't write to
+            # /var/lib/jenkins).
+            print(encodeutils.safe_decode(err_msg), file=sys.stderr)
 
     # The containers used by freezer to executed backups needs to have
     # freezer_ prefix in the name. If the user provider container doesn't
