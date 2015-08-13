@@ -450,8 +450,18 @@ def backup_arguments(args_dict={}):
     backup_args.__dict__['remote_match_backup'] = []
     backup_args.__dict__['remote_obj_list'] = []
     backup_args.__dict__['remote_newest_backup'] = u''
-    # Set default workdir to ~/.freezer
-    backup_args.__dict__['work_dir'] = os.path.join(home, '.freezer')
+
+    # Set default working directory to ~/.freezer. If the directory
+    # does not exists it is created
+    try:
+        work_dir = os.path.join(home, '.freezer')
+        backup_args.__dict__['work_dir'] = work_dir
+        os.makedirs(work_dir)
+    except (OSError, IOError):
+        if not os.path.isdir(work_dir):
+            raise OSError(
+                'File {} already exists and is not a directory'.format(
+                    work_dir))
 
     # The containers used by freezer to executed backups needs to have
     # freezer_ prefix in the name. If the user provider container doesn't
