@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1a4dcd0f_82ffe932",
+        "filename": "tests/integration/common.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1054
+      },
+      "writtenOn": "2015-08-13T14:10:40Z",
+      "side": 1,
+      "message": "Wondering if you are aware of python fixtures TempDir? It has support for use as a context manager, automatic cleanups and the ability to attach details on failures. See https://github.com/testing-cabal/fixtures for more.\n\nI use it for git-upstream https://github.com/stackforge/git-upstream/blob/master/git_upstream/tests/base.py#L135-L194 (although I could probably clean up that function to subclass from the TempDir class directly instead of using it internally.",
+      "revId": "f4a05ba29c876ddda496ca2ed14d2943aff8842d",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a4dcd0f_a26b05b8",
+        "filename": "tests/integration/common.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1054
+      },
+      "writtenOn": "2015-08-13T14:10:40Z",
+      "side": 1,
+      "message": "you don\u0027t need to return anything here, default return value of None will be interpreted as False anyway to avoid suppressing of any exceptions.",
+      "revId": "f4a05ba29c876ddda496ca2ed14d2943aff8842d",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a4dcd0f_452d6b8d",
+        "filename": "tests/integration/common.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1054
+      },
+      "writtenOn": "2015-08-13T14:10:40Z",
+      "side": 1,
+      "message": "No need to supply a default value, as .get(\u003ckey\u003e) will return None if not found.",
+      "revId": "f4a05ba29c876ddda496ca2ed14d2943aff8842d",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a4dcd0f_a5546ffd",
+        "filename": "tests/integration/common.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1054
+      },
+      "writtenOn": "2015-08-13T14:10:40Z",
+      "side": 1,
+      "message": "here too.",
+      "revId": "f4a05ba29c876ddda496ca2ed14d2943aff8842d",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a4dcd0f_65b18746",
+        "filename": "tests/integration/common.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1054
+      },
+      "writtenOn": "2015-08-13T14:10:40Z",
+      "side": 1,
+      "message": "You can use the following if you prefer to avoid \u0027\\\u0027:\n\n        self.use_os \u003d (self.os_tenant_name and self.os_user_name and self.os_region\n                       and self.os_password and self.os_auth_url)",
+      "revId": "f4a05ba29c876ddda496ca2ed14d2943aff8842d",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
