@@ -123,8 +123,9 @@ def do_session_list(client, args):
     table = PrettyTable(["session_id", "tag", "status",
                          "description", "jobs", "last_start"])
     l = client.sessions.list()
+    offset = 0
     while l:
-        offset = len(l)
+        offset += len(l)
         for doc in l:
             table.add_row([doc['session_id'],
                            doc['session_tag'],
@@ -196,8 +197,9 @@ def _job_list(client, args):
     if args.active_only:
         search = {"match_not": [{"status": "completed"}]}
     l = client.jobs.list(search=search)
+    offset = 0
     while l:
-        offset = len(l)
+        offset += len(l)
         for doc in l:
             yield doc
         l = client.jobs.list(offset=offset, search=search)
@@ -225,8 +227,9 @@ def do_job_list(client, args):
 def do_client_list(client, args):
     table = PrettyTable(["client_id", "hostname", "description"])
     l = client.registration.list()
+    offset = 0
     while l:
-        offset = len(l)
+        offset += len(l)
         for doc in l:
             client_doc = doc['client']
             table.add_row([client_doc['client_id'],
