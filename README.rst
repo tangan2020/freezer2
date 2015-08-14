@@ -787,5 +787,5 @@ Available options::
                             retrieve the sql server instance. Following is an
                             example of config file: instance = <db-instance>
       --vssadmin VSSADMIN   Create a backup using a snapshot on windows using
-                            vssadmin. Options are: True and False, default is True
+                            vssadmin.
 
