@@ -1,0 +1,8 @@
+Verified+2: Jenkins
+Code-Review+2: Memo Garcia <sirmemogarcia@gmail.com>
+Workflow+1: Memo Garcia <sirmemogarcia@gmail.com>
+Submitted-by: Jenkins
+Submitted-at: Fri, 14 Aug 2015 12:36:19 +0000
+Reviewed-on: https://review.openstack.org/212526
+Project: stackforge/freezer
+Branch: refs/heads/master
