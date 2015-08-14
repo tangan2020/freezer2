@@ -260,7 +260,7 @@ def snapshot_create(backup_opt_dict):
 
 
 def snapshot_remove(backup_opt_dict, shadow, windows_volume):
-    if is_windows():
+    if is_windows() and backup_opt_dict.vssadmin:
         # Delete the shadow copy after the backup
         vss_delete_shadow_copy(shadow, windows_volume)
     else:

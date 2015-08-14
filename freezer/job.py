@@ -123,6 +123,10 @@ class RestoreJob(Job):
         restore_timestamp = None
 
         restore_abs_path = conf.restore_abs_path
+
+        if conf.storage == 'ssh' and winutils.is_windows():
+            raise NotImplementedError('SSH not implemented on windows')
+
         if conf.restore_from_date:
             restore_timestamp = utils.date_to_timestamp(conf.restore_from_date)
         if conf.backup_media == 'fs':
