@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1a4dcd0f_e51b1c7f",
+        "filename": "freezer/scheduler/shell.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 14340
+      },
+      "writtenOn": "2015-08-14T14:30:03Z",
+      "side": 1,
+      "message": "please use more explicit names for session lists",
+      "revId": "7dd1f95184d170173ed451d25f8949b683035f2d",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a4dcd0f_0505e812",
+        "filename": "freezer/scheduler/shell.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 14340
+      },
+      "writtenOn": "2015-08-14T14:30:03Z",
+      "side": 1,
+      "message": "should we use stdout instead of print?",
+      "revId": "7dd1f95184d170173ed451d25f8949b683035f2d",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
