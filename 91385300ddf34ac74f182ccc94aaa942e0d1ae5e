@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1a4dcd0f_138c497e",
+        "filename": "freezer/scheduler/shell.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1054
+      },
+      "writtenOn": "2015-08-14T16:15:03Z",
+      "side": 1,
+      "message": "You missed one here, and tbh, changing the print statements along with the bug fix mentioned in the commit message is somewhat obscure if anyone needs to look back to understand why only some were changed.",
+      "revId": "91385300ddf34ac74f182ccc94aaa942e0d1ae5e",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
