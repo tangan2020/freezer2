@@ -29,6 +29,7 @@ from freezer import local
 from freezer import ssh
 from freezer import utils
 from freezer.utils import create_dir
+from freezer.winutils import is_windows
 import os
 import subprocess
 import logging
@@ -140,6 +141,9 @@ def freezer_main(args={}):
         backup_args.__dict__['storage'] = \
             local.LocalStorage(backup_args.container)
     elif backup_args.storage == "ssh":
+        if is_windows():
+            raise NotImplementedError('[*] SSH not implemented on windows')
+
         if not (backup_args.ssh_key and backup_args.ssh_username
                 and backup_args.ssh_host):
             raise Exception("Please provide ssh_key, "
@@ -171,4 +175,20 @@ def fail(exit_code, e, do_log=True):
         sys.stderr.write(msg)
     if do_log:
         logging.critical(msg)
-    sys.exit(exit_code)
+    return exit_code
+
+
+def entry_point():
+    try:
+        freezer_main()
+    except ValueError as err:
+        return fail(1, err)
+    except ImportError as err:
+        return fail(1, err)
+    except Exception as err:
+        return fail(1, err)
+
+    if is_windows():
+        return 1
+    else:
+        return os.EX_OK
