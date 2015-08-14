@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "1a4dcd0f_a0eae2aa",
+        "filename": "freezer/scheduler/shell.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1054
+      },
+      "writtenOn": "2015-08-14T14:40:34Z",
+      "side": 1,
+      "message": "Seems like a separate change, though it could be rolled into this one. Be an improvement , but unnecessary as the code isn\u0027t adding this var in the first place.",
+      "parentUuid": "1a4dcd0f_e51b1c7f",
+      "revId": "7dd1f95184d170173ed451d25f8949b683035f2d",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1a4dcd0f_0505e812",
         "filename": "freezer/scheduler/shell.py",
         "patchSetId": 2
@@ -30,6 +48,24 @@
       "writtenOn": "2015-08-14T14:30:03Z",
       "side": 1,
       "message": "should we use stdout instead of print?",
+      "revId": "7dd1f95184d170173ed451d25f8949b683035f2d",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a4dcd0f_808006f9",
+        "filename": "freezer/scheduler/shell.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1054
+      },
+      "writtenOn": "2015-08-14T14:40:34Z",
+      "side": 1,
+      "message": "Why? do you have a particular reason that is better?\n\nRecommend a separate change to avoid including unrelated changes together.\n\nProbably would need to be update everywhere at the same time if doing so.",
+      "parentUuid": "1a4dcd0f_0505e812",
       "revId": "7dd1f95184d170173ed451d25f8949b683035f2d",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
