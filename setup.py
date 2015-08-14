@@ -89,14 +89,15 @@ setup(
         'PyMySQL>=0.6.2',
         'pymongo>=2.6.3,<3.0',
         'apscheduler',
-        'pep3143daemon',
+        # 'pep3143daemon',
         'paramiko>=1.13.0'],
     extras_require={
         'testing': ['pytest', 'flake8', 'pylint>=1.3.1'],
     },
     entry_points={
         'console_scripts': [
-            'freezer-scheduler=freezer.scheduler.freezer_scheduler:main'
+            'freezer-scheduler=freezer.scheduler.freezer_scheduler:main',
+            'freezerc=freezer.main:entry_point'
         ]
     },
     data_files=[('freezer/scripts', ['freezer/scripts/vss.ps1']),
