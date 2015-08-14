@@ -104,11 +104,16 @@ data inconsistencies and corruption.*
 Windows
 -------
 
-Install OpenSSL binaries from http://www.openssl.org/related/binaries.html and add
-it to Path:
+Prerequisites
+-------------
 
-Install sync binaries from https://technet.microsoft.com/en-us/sysinternals/bb897438 and add
-it to Path
+-  Install Python 2.7
+-  Install Microsoft Visual C++ Compiler for Python 2.7 from http://www.microsoft.com/en-us/download/details.aspx?id=44266
+-  Install OpenSSL (>=openssl-1.0.2d) from http://www.openssl.org/related/binaries.html
+-  Install Sync from https://technet.microsoft.com/en-us/sysinternals/bb897438
+-  Install PyWin32 extensions for Python 2.7 (>= build 219) from http://sourceforge.net/projects/pywin32/files/pywin32/
+
+*Note* Python, OpenSSL and Sync needs to be add it to path.
 
 
 General packages::
@@ -787,5 +792,5 @@ Available options::
                             retrieve the sql server instance. Following is an
                             example of config file: instance = <db-instance>
       --vssadmin VSSADMIN   Create a backup using a snapshot on windows using
-                            vssadmin. Options are: True and False, default is True
+                            vssadmin.
 
