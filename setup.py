@@ -4,8 +4,36 @@ from setuptools import setup, find_packages
 from setuptools.command.test import test as TestCommand
 import os
 import io
+import sys
 
 here = os.path.abspath(os.path.dirname(__file__))
+
+
+def is_windows():
+    """
+    :return: True if the running platform is windows
+    """
+    return True if sys.platform == 'win32' else False
+
+
+requirements = [
+    'python-swiftclient>=2.2.0,<2.5.0',
+    'python-keystoneclient>=1.2.0,<1.4.0',
+    'python-cinderclient>=1.1.0,<1.2.0',
+    'python-glanceclient>=0.15.0,<0.18.0',
+    'python-novaclient>=2.22.0,<2.24.0',
+    'python-openstackclient>=1.0.3,<1.1.0',
+    'oslo.utils>=1.4.0,<1.5.0',
+    'PyMySQL>=0.6.2',
+    'pymongo>=2.6.3,<3.0',
+    'apscheduler',
+    'paramiko>=1.13.0'
+]
+
+if not is_windows():
+    # execute this for dependencies that cannot be
+    # installed on windows
+    requirements.extend(['pep3143daemon'])
 
 
 class PyTest(TestCommand):
@@ -78,19 +106,7 @@ setup(
         'Topic :: System :: Archiving :: Compression',
         'Topic :: System :: Archiving',
     ],
-    install_requires=[
-        'python-swiftclient>=2.2.0,<2.5.0',
-        'python-keystoneclient>=1.2.0,<1.4.0',
-        'python-cinderclient>=1.1.0,<1.2.0',
-        'python-glanceclient>=0.15.0,<0.18.0',
-        'python-novaclient>=2.22.0,<2.24.0',
-        'python-openstackclient>=1.0.3,<1.1.0',
-        'oslo.utils>=1.4.0,<1.5.0',
-        'PyMySQL>=0.6.2',
-        'pymongo>=2.6.3,<3.0',
-        'apscheduler',
-        'pep3143daemon',
-        'paramiko>=1.13.0'],
+    install_requires=requirements,
     extras_require={
         'testing': ['pytest', 'flake8', 'pylint>=1.3.1'],
     },
