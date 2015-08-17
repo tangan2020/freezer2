@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fa1b9901_dcfdaf6f",
+        "filename": "setup.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1054
+      },
+      "writtenOn": "2015-08-17T17:23:57Z",
+      "side": 1,
+      "message": "It might be worth moving this out to use pbr and requirements.txt files where you can specify platform specific dependencies using pip environment markers: https://www.python.org/dev/peps/pep-0426/#environment-markers\n\nA quick test suggests that the previous version of environment-markers supported in python 2.7 should be sufficient.\n\nThis would allow a requirements.txt with:\n\n    python-swiftclient\u003e\u003d2.2.0,\u003c2.5.0\n    python-keystoneclient\u003e\u003d1.2.0,\u003c1.4.0\n    python-cinderclient\u003e\u003d1.1.0,\u003c1.2.0\n    python-glanceclient\u003e\u003d0.15.0,\u003c0.18.0\n    python-novaclient\u003e\u003d2.22.0,\u003c2.24.0\n    python-openstackclient\u003e\u003d1.0.3,\u003c1.1.0\n    oslo.utils\u003e\u003d1.4.0,\u003c1.5.0\n    PyMySQL\u003e\u003d0.6.2\n    pymongo\u003e\u003d2.6.3,\u003c3.0\n    apscheduler\u0027\n    paramiko\u003e\u003d1.13.0\n    pep3143daemon; sys_platform!\u003d\"win32\"",
+      "revId": "9c401ea2b876318f2f09bc2492d4c4eb516b2c77",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
