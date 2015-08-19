@@ -237,7 +237,11 @@ class Job(object):
             return {'trigger': 'date',
                     'run_date': self.schedule_date}
         elif self.schedule_interval:
-            kwargs = {'trigger': 'interval'}
+            kwargs = {'trigger': 'run_date'}
+            if not self.schedule_date:
+                kwargs.update({
+                    'run_date':
+                        datetime.datetime.now() + datetime.timedelta(0, 2, 0)})
             if self.schedule_interval == 'continuous':
                 kwargs.update({'seconds': 1})
             else:
