@@ -22,10 +22,8 @@ Freezer Tar related functions
 """
 
 from freezer import winutils
-import os
 import logging
 import subprocess
-import sys
 
 
 class SshCommandBuilder(object):
@@ -71,7 +69,6 @@ class TarCommandBuilder:
     def __init__(self, gnutar_path, filepath, compression_algo):
         self.dereference = 'none'
         self.gnutar_path = gnutar_path
-        self.exclude = None
         self.dereference = ''
         self.listed_incremental = None
         self.exclude = ''
@@ -227,37 +224,6 @@ class TarCommandRestoreBuilder:
                 "cat < {0}".format(self.archive))
             tar_command = '{0} | {1} '.format(ssh_command, tar_command)
         return tar_command
-
-
-def tar_restore(restore_abs_path, tar_command, read_pipe):
-    """
-    Restore the provided file into backup_opt_dict.restore_abs_path
-    Decrypt the file if backup_opt_dict.encrypt_pass_file key is provided
-    """
-
-    if winutils.is_windows():
-        # on windows, chdir to restore path.
-        os.chdir(restore_abs_path)
-
-    tar_cmd_proc = subprocess.Popen(
-        tar_command, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
-        stderr=subprocess.PIPE, shell=True)
-    # Start loop reading the pipe and pass the data to the tar std input.
-    # If EOFError exception is raised, the loop end the std err will be
-    # checked for errors.
-    try:
-        while True:
-            tar_cmd_proc.stdin.write(read_pipe.recv_bytes())
-    except EOFError:
-        logging.info(
-            '[*] Pipe closed as EOF reached. Data transmitted succesfully')
-
-    tar_err = tar_cmd_proc.communicate()[1]
-
-    if 'error' in tar_err.lower():
-        logging.exception('[*] Restore error: {0}'.format(tar_err))
-        sys.exit(1)
-
 
 def tar_backup(path_to_backup, max_segment_size, tar_command, backup_queue):
     """
