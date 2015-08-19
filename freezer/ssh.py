@@ -18,14 +18,13 @@ This product includes cryptographic software written by Eric Young
 Hudson (tjh@cryptsoft.com).
 """
 
-import subprocess
-import logging
 import os
 import stat
 import paramiko
 
-
 from freezer import storage
+from freezer import utils
+from freezer import streaming
 
 
 class SshStorage(storage.Storage):
@@ -66,11 +65,15 @@ class SshStorage(storage.Storage):
             timestamps = self.ftp.listdir(backup_dir)
             for timestamp in timestamps:
                 increments = self.ftp.listdir(backup_dir + "/" + timestamp)
-                backups.extend(self._get_backups(increments))
+                backups.extend(storage.Backup.parse_backups(increments))
         return backups
 
     def info(self):
         pass
+
+    def backup_dir(self, backup):
+        return "{0}{1}{2}".format(self._zero_backup_dir(backup),
+                                  os.sep, backup)
 
     def _backup_dir(self, backup):
         """
@@ -78,8 +81,9 @@ class SshStorage(storage.Storage):
         :type backup: freezer.storage.Backup
         :return:
         """
-        return "{0}/{1}".format(self.storage_directory,
-                                backup.hostname_backup_name)
+        return "{0}{1}{2}".format(self.storage_directory,
+                                  os.sep,
+                                  backup.hostname_backup_name)
 
     def _zero_backup_dir(self, backup):
         """
@@ -87,45 +91,9 @@ class SshStorage(storage.Storage):
         :type backup: freezer.storage.Backup
         :return:
         """
-        return "{0}/{1}".format(self._backup_dir(backup), backup.timestamp)
-
-    def backup(self, path, hostname_backup_name, tar_builder,
-               parent_backup=None):
-        """
-        Backup path
-        storage_dir/backup_name/timestamp/backup_name_timestamps_level
-        :param path:
-        :param hostname_backup_name:
-        :param tar_builder:
-        :type tar_builder: freezer.tar.TarCommandBuilder
-        :param parent_backup:
-        :type parent_backup: freezer.storage.Backup
-        :return:
-        """
-        new_backup = self._create_backup(hostname_backup_name, parent_backup)
-
-        if parent_backup:
-            zero_backup = self._zero_backup_dir(parent_backup.parent)
-        else:
-            zero_backup = self._zero_backup_dir(new_backup)
-        self.mkdir_p(zero_backup)
-        output_file = "{0}/{1}".format(zero_backup, new_backup.repr())
-        tar_builder.set_output_file(output_file)
-        tar_builder.set_ssh(self.ssh_key_path, self.remote_username,
-                            self.remote_ip)
-        tar_incremental = "{0}/{1}".format(self.work_dir, new_backup.tar())
-        if parent_backup:
-            self.ftp.get(zero_backup + "/" + parent_backup.tar(),
-                         tar_incremental)
-
-        tar_builder.set_listed_incremental(tar_incremental)
-
-        logging.info('[*] Changing current working directory to: {0}'
-                     .format(path))
-        logging.info('[*] Backup started for: {0}'.format(path))
-
-        subprocess.check_output(tar_builder.build(), shell=True)
-        self.ftp.put(tar_incremental, zero_backup + "/" + new_backup.tar())
+        return "{0}{1}{2}".format(self._backup_dir(backup.full_backup),
+                                  os.sep,
+                                  backup.full_backup.timestamp)
 
     def _is_dir(self, check_dir):
         return stat.S_IFMT(self.ftp.stat(check_dir).st_mode) == stat.S_IFDIR
@@ -165,6 +133,30 @@ class SshStorage(storage.Storage):
             self.ftp.chdir(basename)
             return True
 
+    def meta_file(self, backup):
+        """
+        :type backup: freezer.storage.Backup
+        :param backup:
+        :return:
+        """
+        utils.create_dir(self.work_dir)
+        if backup.level == 0:
+            return "{0}{1}{2}".format(self.work_dir, os.sep, backup.tar())
+        meta_backup = backup.full_backup.increments[backup.level - 1]
+        zero_backup = self._zero_backup_dir(backup)
+        from_path = "{0}{1}{2}".format(zero_backup, os.sep, meta_backup.tar())
+        to_path = "{0}{1}{2}".format(self.work_dir, os.sep, meta_backup.tar())
+        if backup.level != 0:
+            if os.path.exists(to_path):
+                os.remove(to_path)
+            self.ftp.get(from_path, to_path)
+        return to_path
+
+    def upload_meta_file(self, backup, meta_file):
+        zero_backup = self._zero_backup_dir(backup)
+        to_path = "{0}{1}{2}".format(zero_backup, os.sep, backup.tar())
+        self.ftp.put(meta_file, to_path)
+
     def remove_backup(self, backup):
         """
         :type backup: freezer.storage.Backup
@@ -172,19 +164,43 @@ class SshStorage(storage.Storage):
         """
         self.rm(self._zero_backup_dir(backup))
 
-    def restore(self, backup, path, tar_builder):
+    def read_backup(self, data_queue, stop_queue, backup, chunk_size=10000):
         """
+        :param data_queue:
+        :type data_queue: multiprocessing.Queue
         :param backup:
-        :param path:
-        :param tar_builder:
-        :type tar_builder: freezer.tar.TarCommandRestoreBuilder
+        :type backup: freezer.storage.Backup
+        :param chunk_size:
+        :type chunk_size: int
         :return:
         """
-        zero_dir = self._zero_backup_dir(backup.parent)
-        for level in range(0, backup.level + 1):
-            c_backup = backup.parent.increments[level]
-            tar_builder.set_archive(zero_dir + "/" + c_backup.repr())
-            tar_builder.set_ssh(self.ssh_key_path,
-                                self.remote_username,
-                                self.remote_ip)
-            subprocess.check_output(tar_builder.build(), shell=True)
+        filename = self.backup_dir(backup)
+        with self.ftp.open(filename, bufsize=chunk_size) as backup_file:
+            data = backup_file.read(chunk_size)
+            while data:
+                if not stop_queue.empty():
+                    return
+                data_queue.put(streaming.Envelope.go(data))
+                data = backup_file.read(chunk_size)
+            if not stop_queue.empty():
+                return
+            data_queue.put(streaming.Envelope.finish())
+
+    def write_backup(self, data_queue, stop_queue, backup, chunk_size=10000):
+        """
+        Upload object on the remote swift server
+        :type data_queue: multiprocessing.Queue
+        :type stop_queue: multiprocessing.Queue
+        :type backup: SwiftBackup
+        """
+        filename = self.backup_dir(backup)
+
+        with self.ftp.open(filename, mode='w', bufsize=chunk_size) as b_file:
+            if streaming.stop_thread(data_queue, stop_queue):
+                return
+            status, block = data_queue.get()
+            while status == streaming.Envelope.STATUS_FINISH:
+                b_file.write(block)
+                if streaming.stop_thread(data_queue, stop_queue):
+                    return
+                status, block = data_queue.get()

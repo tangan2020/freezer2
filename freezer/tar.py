@@ -22,10 +22,8 @@ Freezer Tar related functions
 """
 
 from freezer import winutils
-import os
 import logging
 import subprocess
-import sys
 
 
 class SshCommandBuilder(object):
@@ -71,7 +69,6 @@ class TarCommandBuilder:
     def __init__(self, gnutar_path, filepath, compression_algo):
         self.dereference = 'none'
         self.gnutar_path = gnutar_path
-        self.exclude = None
         self.dereference = ''
         self.listed_incremental = None
         self.exclude = ''
@@ -174,10 +171,6 @@ class TarCommandRestoreBuilder:
         self.encrypt_pass_file = None
         self.tar_path = tar_path
         self.restore_path = restore_path
-        self.archive = None
-        self.ssh_key = None
-        self.ssh_user = None
-        self.ssh_ip = None
         self.compression_algo = get_tar_flag_from_algo(compression_algo)
 
     def set_dry_run(self):
@@ -189,14 +182,6 @@ class TarCommandRestoreBuilder:
     def set_encryption(self, openssl_path, encrypt_pass_file):
         self.openssl_path = openssl_path
         self.encrypt_pass_file = encrypt_pass_file
-
-    def set_archive(self, archive):
-        self.archive = archive
-
-    def set_ssh(self, key_path, remote_user, remote_ip):
-        self.ssh_key = key_path
-        self.ssh_ip = remote_ip
-        self.ssh_user = remote_user
 
     def build(self):
         if self.is_windows:
@@ -210,8 +195,6 @@ class TarCommandRestoreBuilder:
                                                       self.compression_algo,
                                                       self.restore_path)
 
-        if self.archive and not self.ssh_key:
-            tar_command = tar_command + " --file " + self.archive
         # Check if encryption file is provided and set the openssl decrypt
         # command accordingly
         if self.encrypt_pass_file:
@@ -219,44 +202,7 @@ class TarCommandRestoreBuilder:
                 .format(openssl_path=self.openssl_path,
                         file=self.encrypt_pass_file)
             tar_command = '{0} | {1} '.format(openssl_cmd, tar_command)
-        if self.ssh_key:
-            ssh_command = SshCommandBuilder.ssh_command(
-                self.ssh_key,
-                self.ssh_user,
-                self.ssh_ip,
-                "cat < {0}".format(self.archive))
-            tar_command = '{0} | {1} '.format(ssh_command, tar_command)
         return tar_command
-
-
-def tar_restore(restore_abs_path, tar_command, read_pipe):
-    """
-    Restore the provided file into backup_opt_dict.restore_abs_path
-    Decrypt the file if backup_opt_dict.encrypt_pass_file key is provided
-    """
-
-    if winutils.is_windows():
-        # on windows, chdir to restore path.
-        os.chdir(restore_abs_path)
-
-    tar_cmd_proc = subprocess.Popen(
-        tar_command, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
-        stderr=subprocess.PIPE, shell=True)
-    # Start loop reading the pipe and pass the data to the tar std input.
-    # If EOFError exception is raised, the loop end the std err will be
-    # checked for errors.
-    try:
-        while True:
-            tar_cmd_proc.stdin.write(read_pipe.recv_bytes())
-    except EOFError:
-        logging.info(
-            '[*] Pipe closed as EOF reached. Data transmitted succesfully')
-
-    tar_err = tar_cmd_proc.communicate()[1]
-
-    if 'error' in tar_err.lower():
-        logging.exception('[*] Restore error: {0}'.format(tar_err))
-        sys.exit(1)
 
 
 def tar_backup(path_to_backup, max_segment_size, tar_command, backup_queue):
