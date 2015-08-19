@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fa1b9901_355b4056",
+        "filename": "freezer/scheduler/utils.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1054
+      },
+      "writtenOn": "2015-08-19T11:17:48Z",
+      "side": 1,
+      "message": "Seems like it would be useful if exit_successful_status and exit_cant_create were standard utilities that abstracted the return code for windows/unix instead of having to decide which one below to exit with.\n\nSo instead just import:\n\n from freezer.utils import exit_successful_status\n from freezer.utils import exit_cant_create\n\nand within freezer.utils import is_windows, and decide whether to return os.EX_OK/os.EX_CANCREAT or a corresponding exit code for windows.",
+      "revId": "e1907adad9ab6f101e94253bb3e4f2fd699fb550",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa1b9901_40f4f0f0",
+        "filename": "setup.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1054
+      },
+      "writtenOn": "2015-08-19T11:17:48Z",
+      "side": 1,
+      "message": "you should be able to use:\n\n        \u0027pep3143daemon; sys_platform!\u003d\"win32\"\u0027,\n\npip should be able to handle environment markers at this stage for most versions of distributions.",
+      "revId": "e1907adad9ab6f101e94253bb3e4f2fd699fb550",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
