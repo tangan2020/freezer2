@@ -411,6 +411,8 @@ class Job(object):
         try:
             kwargs = self.get_schedule_args()
             self.scheduler.add_job(self.execute, id=self.id, **kwargs)
+            if kwargs.get('trigger', '') == 'interval':
+                self.scheduler.add_job(self.execute)
         except Exception as e:
             logging.error("[*] Unable to schedule job {0}: {1}".
                           format(self.id, e))
