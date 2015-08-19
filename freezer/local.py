@@ -18,16 +18,52 @@ This product includes cryptographic software written by Eric Young
 Hudson (tjh@cryptsoft.com).
 """
 
-import subprocess
-import logging
 import os
 import shutil
+import io
 
+from freezer import streaming
 from freezer import storage
 from freezer import utils
 
 
 class LocalStorage(storage.Storage):
+
+    def __init__(self, storage_directory, work_dir):
+        """
+        :param storage_directory: directory of storage
+        :type storage_directory: str
+        :return:
+        """
+        self.storage_directory = storage_directory
+        self.work_dir = work_dir
+
+    def meta_file(self, backup):
+        """
+        :type backup: freezer.storage.Backup
+        :param backup:
+        :return:
+        """
+        utils.create_dir(self.work_dir)
+        print "backup level"
+        print backup.level
+        if backup.level == 0:
+            return "{0}{1}{2}".format(self.work_dir, os.sep, backup.tar())
+        meta_backup = backup.full_backup.increments[backup.level - 1]
+        zero_backup = self._zero_backup_dir(backup)
+        from_path = "{0}{1}{2}".format(zero_backup, os.sep, meta_backup)
+        to_path = "{0}{1}{2}".format(self.work_dir, os.sep, meta_backup)
+        print "blablax"
+        print to_path
+        if os.path.exists(to_path):
+            os.remove(to_path)
+        shutil.copyfile(from_path, to_path)
+        return to_path
+
+    def upload_meta_file(self, backup, meta_file):
+        zero_backup = self._zero_backup_dir(backup)
+        to_path = "{0}{1}{2}".format(zero_backup, os.sep, backup.tar())
+        shutil.copyfile(meta_file, to_path)
 
     def prepare(self):
         utils.create_dir(self.storage_directory)
@@ -40,16 +76,8 @@ class LocalStorage(storage.Storage):
             timestamps = os.listdir(backup_dir)
             for timestamp in timestamps:
                 increments = os.listdir(backup_dir + "/" + timestamp)
-                backups.extend(self._get_backups(increments))
+                backups.extend(storage.Backup.parse_backups(increments))
         return backups
-
-    def __init__(self, storage_directory):
-        """
-        :param storage_directory: directory of storage
-        :type storage_directory: str
-        :return:
-        """
-        self.storage_directory = storage_directory
 
     def info(self):
         pass
@@ -60,8 +88,13 @@ class LocalStorage(storage.Storage):
         :type backup: freezer.storage.Backup
         :return:
         """
-        return "{0}/{1}".format(self.storage_directory,
-                                backup.hostname_backup_name)
+        return "{0}{1}{2}".format(self.storage_directory,
+                                  os.sep,
+                                  backup.hostname_backup_name)
+
+    def backup_to_file_path(self, backup):
+        return "{0}{1}{2}".format(self._zero_backup_dir(backup),
+                                  os.sep, backup)
 
     def _zero_backup_dir(self, backup):
         """
@@ -69,46 +102,8 @@ class LocalStorage(storage.Storage):
         :type backup: freezer.storage.Backup
         :return:
         """
-        return "{0}/{1}".format(self._backup_dir(backup), backup.timestamp)
-
-    def backup(self, path, hostname_backup_name, tar_builder,
-               parent_backup=None):
-        """
-        Backup path
-        storage_dir/backup_name/timestamp/backup_name_timestamps_level
-        :param path:
-        :param hostname_backup_name:
-        :param tar_builder:
-        :type tar_builder: freezer.tar.TarCommandBuilder
-        :param parent_backup:
-        :type parent_backup: freezer.storage.Backup
-        :return:
-        """
-        new_backup = self._create_backup(hostname_backup_name, parent_backup)
-
-        host_backups = self._backup_dir(new_backup)
-        utils.create_dir(host_backups)
-
-        if parent_backup:
-            zero_backup = self._zero_backup_dir(parent_backup.parent)
-        else:
-            zero_backup = self._zero_backup_dir(new_backup)
-        utils.create_dir(zero_backup)
-        tar_builder.set_output_file("{0}/{1}".format(zero_backup,
-                                                     new_backup.repr()))
-
-        tar_incremental = "{0}/{1}".format(zero_backup, new_backup.tar())
-        if parent_backup:
-            shutil.copyfile("{0}/{1}".format(
-                zero_backup, parent_backup.tar()), tar_incremental)
-
-        tar_builder.set_listed_incremental(tar_incremental)
-
-        logging.info('[*] Changing current working directory to: {0}'
-                     .format(path))
-        logging.info('[*] Backup started for: {0}'.format(path))
-
-        subprocess.check_output(tar_builder.build(), shell=True)
+        return "{0}/{1}".format(self._backup_dir(backup.full_backup),
+                                backup.full_backup.timestamp)
 
     def is_ready(self):
         return os.path.isdir(self.storage_directory)
@@ -120,17 +115,35 @@ class LocalStorage(storage.Storage):
         """
         shutil.rmtree(self._zero_backup_dir(backup))
 
-    def restore(self, backup, path, tar_builder):
+    def read_backup(self, queue, backup, chunk_size=100000):
         """
+        :param queue:
+        :type queue: multiprocessing.Queue
         :param backup:
         :type backup: freezer.storage.Backup
-        :param path:
-        :param tar_builder:
-        :type tar_builder: freezer.tar.TarCommandRestoreBuilder
+        :param chunk_size:
+        :type chunk_size: int
         :return:
         """
-        zero_dir = self._zero_backup_dir(backup.parent)
-        for level in range(0, backup.level + 1):
-            c_backup = backup.parent.increments[level]
-            tar_builder.set_archive(zero_dir + "/" + c_backup.repr())
-            subprocess.check_output(tar_builder.build(), shell=True)
+        filename = self.backup_to_file_path(backup)
+        with io.open(filename, 'rb') as backup_file:
+            data = backup_file.read(chunk_size)
+            while data:
+                queue.put(streaming.Envelope.go(data))
+                data = backup_file.read(chunk_size)
+            queue.put(streaming.Envelope.finish())
+
+    def write_backup(self, queue, backup, chunk_size=10000):
+        """
+        Upload object on the remote swift server
+        :type queue: multithreading.Queue
+        :type backup: SwiftBackup
+        """
+        filename = self.backup_to_file_path(backup)
+        if backup.level == 0:
+            os.makedirs(os.path.dirname(filename))
+        with io.open(filename, 'wb', buffering=chunk_size) as b_file:
+            status, block = queue.get()
+            while status != streaming.Envelope.STATUS_FINISH:
+                b_file.write(block)
+                status, block = queue.get()
