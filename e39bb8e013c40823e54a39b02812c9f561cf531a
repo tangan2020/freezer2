@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fa1b9901_6888a4c5",
+        "filename": "README.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 673,
+      "author": {
+        "id": 11151
+      },
+      "writtenOn": "2015-08-20T20:05:02Z",
+      "side": 1,
+      "message": "please remove white spaces at the beginning of the line.",
+      "revId": "e39bb8e013c40823e54a39b02812c9f561cf531a",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
