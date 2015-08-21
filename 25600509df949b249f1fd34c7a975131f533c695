@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fa1b9901_8802bfb2",
+        "filename": "freezer/job.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 14159
+      },
+      "writtenOn": "2015-08-21T08:07:47Z",
+      "side": 1,
+      "message": "can you modify with:\n\nmetadata[field_name] \u003d self.conf.__dict__.get(field_name, \u0027\u0027) or \u0027\u0027\n\nThis will put an empty value in place of a \"false\" boolean value.\nSome numeric parameters have \"false\" default value, which is of wrong type and may trigger an error when the value is inserted into the db",
+      "revId": "25600509df949b249f1fd34c7a975131f533c695",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
