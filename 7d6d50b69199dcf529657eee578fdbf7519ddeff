@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fa1b9901_da293a39",
+        "filename": "freezer/arguments.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 438,
+      "author": {
+        "id": 14159
+      },
+      "writtenOn": "2015-08-21T20:00:42Z",
+      "side": 1,
+      "message": "can you add \u0027verbose\u0027 field to DEFAULT_PARAMS ?",
+      "revId": "7d6d50b69199dcf529657eee578fdbf7519ddeff",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
