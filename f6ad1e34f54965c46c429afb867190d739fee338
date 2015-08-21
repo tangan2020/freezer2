@@ -1,0 +1,11 @@
+Verified+2: Jenkins
+Code-Review+2: Fausto Marzi <fausto.marzi@hp.com>
+Code-Review+1: Nate Johnston <nate_johnston@cable.comcast.com>
+Code-Review+1: James Reeves <james.reeves5546@gmail.com>
+Code-Review+2: Fabrizio Vanni <fabrizio.vanni@hp.com>
+Workflow+1: Fabrizio Vanni <fabrizio.vanni@hp.com>
+Submitted-by: Jenkins
+Submitted-at: Fri, 21 Aug 2015 10:30:02 +0000
+Reviewed-on: https://review.openstack.org/215174
+Project: stackforge/freezer
+Branch: refs/heads/master
