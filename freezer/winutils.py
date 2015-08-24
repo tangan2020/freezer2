@@ -21,6 +21,7 @@
 import ctypes
 import logging
 import sys
+import subprocess
 
 from freezer.utils import create_subprocess
 
@@ -99,3 +100,19 @@ def start_sql_server(sql_server_instance):
             raise Exception('[*] Error while starting SQL Server'
                             ', error {0}'.format(err))
         logging.info('[*] SQL Server back to normal')
+
+
+def create_subprocess_without_console(cmd, env):
+    """Execute a subprocess without a console, this is use to spawn
+    freezer-agent call within a windows service
+
+    following this bug: http://bugs.python.org/issue1238747
+    """
+    startupinfo = subprocess.STARTUPINFO()
+    startupinfo.dwFlags |= subprocess.STARTF_USESHOWWINDOW
+
+    return subprocess.Popen(cmd,
+                            startupinfo=startupinfo,
+                            stderr=subprocess.PIPE,
+                            stdout=subprocess.PIPE,
+                            env=env)
