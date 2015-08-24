@@ -61,6 +61,12 @@ class TarCommandBuilder:
         "--one-file-system --preserve-permissions --same-owner "
         "--seek --ignore-failed-read")
 
+    # local windows template
+    WINDOWS_TEMPLATE = (
+        "{gnutar_path} -c {algo} --incremental --unlink-first "
+        "--ignore-zeros --force-local "
+    )
+
     LISTED_TEMPLATE = "{tar_command} --listed-incremental={listed_incremental}"
 
     DEREFERENCE_MODE = {'soft': '--dereference',
@@ -83,6 +89,7 @@ class TarCommandBuilder:
         self.ssh_user = None
         self.ssh_ip = None
         self.compression_algo = get_tar_flag_from_algo(compression_algo)
+        self.is_windows = False
 
     def set_output_file(self, output_file):
         self.output_file = output_file
@@ -97,6 +104,9 @@ class TarCommandBuilder:
         self.ssh_key = key_path
         self.ssh_ip = remote_ip
         self.ssh_user = remote_user
+
+    def set_windows(self):
+        self.is_windows = True
 
     def set_dereference(self, mode):
         """
@@ -125,9 +135,12 @@ class TarCommandBuilder:
             "cat > {0}".format(self.output_file))
 
     def build(self):
-        tar_command = self.COMMAND_TEMPLATE.format(
-            gnutar_path=self.gnutar_path, algo=self.compression_algo,
-            dereference=self.dereference)
+        if winutils.is_windows():
+            tar_command = self.WINDOWS_TEMPLATE.format(
+                gnutar_path=self.gnutar_path, algo=self.compression_algo)
+        else:
+            tar_command = self.COMMAND_TEMPLATE.format(
+                gnutar_path=self.gnutar_path, dereference=self.dereference)
         if self.dereference:
             "{0} {1}".format(tar_command, self.dereference)
 
@@ -161,7 +174,7 @@ class TarCommandBuilder:
 
 class TarCommandRestoreBuilder:
     WINDOWS_TEMPLATE = '{0} -x {1} --incremental --unlink-first ' \
-        '--ignore-zeros -f - '
+        '--ignore-zeros --force-local'
     DRY_RUN_TEMPLATE = '{0} {1} --incremental --list ' \
         '--ignore-zeros --warning=none'
     NORMAL_TEMPLATE = '{0} {1} --incremental --extract --unlink-first ' \
@@ -200,8 +213,8 @@ class TarCommandRestoreBuilder:
 
     def build(self):
         if self.is_windows:
-            tar_command = self.NORMAL_TEMPLATE.format(self.tar_path,
-                                                      self.compression_algo)
+            tar_command = self.WINDOWS_TEMPLATE.format(self.tar_path,
+                                                       self.compression_algo)
         elif self.dry_run:
             tar_command = self.DRY_RUN_TEMPLATE.format(self.tar_path,
                                                        self.compression_algo)
@@ -226,6 +239,7 @@ class TarCommandRestoreBuilder:
                 self.ssh_ip,
                 "cat < {0}".format(self.archive))
             tar_command = '{0} | {1} '.format(ssh_command, tar_command)
+
         return tar_command
 
 

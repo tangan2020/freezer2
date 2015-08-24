@@ -21,13 +21,14 @@ Hudson (tjh@cryptsoft.com).
 Freezer LVM related functions
 """
 
-from freezer.utils import (
-    create_dir, get_vol_fs_type, get_mount_from_path)
-
-import re
+import logging
 import os
 import subprocess
-import logging
+import re
+
+from freezer.utils import create_dir
+from freezer.utils import get_mount_from_path
+from freezer.utils import get_vol_fs_type
 
 
 def lvm_eval(backup_opt_dict):

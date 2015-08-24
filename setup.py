@@ -96,7 +96,8 @@ setup(
     },
     entry_points={
         'console_scripts': [
-            'freezer-scheduler=freezer.scheduler.freezer_scheduler:main'
+            'freezer-scheduler=freezer.scheduler.freezer_scheduler:main',
+            'freezerc=freezer.main:entry_point'
         ]
     },
     data_files=[('freezer/scripts', ['freezer/scripts/vss.ps1']),

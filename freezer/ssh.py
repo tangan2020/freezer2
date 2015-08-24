@@ -78,8 +78,9 @@ class SshStorage(storage.Storage):
         :type backup: freezer.storage.Backup
         :return:
         """
-        return "{0}/{1}".format(self.storage_directory,
-                                backup.hostname_backup_name)
+        return "{0}{1}{2}".format(self.storage_directory,
+                                  os.sep,
+                                  backup.hostname_backup_name)
 
     def _zero_backup_dir(self, backup):
         """
@@ -87,7 +88,8 @@ class SshStorage(storage.Storage):
         :type backup: freezer.storage.Backup
         :return:
         """
-        return "{0}/{1}".format(self._backup_dir(backup), backup.timestamp)
+        return "{0}{1}{2}".format(self._backup_dir(backup),
+                                  os.sep, backup.timestamp)
 
     def backup(self, path, hostname_backup_name, tar_builder,
                parent_backup=None, time_stamp=None):
@@ -110,13 +112,15 @@ class SshStorage(storage.Storage):
         else:
             zero_backup = self._zero_backup_dir(new_backup)
         self.mkdir_p(zero_backup)
-        output_file = "{0}/{1}".format(zero_backup, new_backup.repr())
+        output_file = "{0}{1}{2}".format(zero_backup, os.sep,
+                                         new_backup.repr())
         tar_builder.set_output_file(output_file)
         tar_builder.set_ssh(self.ssh_key_path, self.remote_username,
                             self.remote_ip)
-        tar_incremental = "{0}/{1}".format(self.work_dir, new_backup.tar())
+        tar_incremental = "{0}{1}{2}".format(self.work_dir, os.sep,
+                                             new_backup.tar())
         if parent_backup:
-            self.ftp.get(zero_backup + "/" + parent_backup.tar(),
+            self.ftp.get(zero_backup + os.sep + parent_backup.tar(),
                          tar_incremental)
 
         tar_builder.set_listed_incremental(tar_incremental)
@@ -126,7 +130,7 @@ class SshStorage(storage.Storage):
         logging.info('[*] Backup started for: {0}'.format(path))
 
         subprocess.check_output(tar_builder.build(), shell=True)
-        self.ftp.put(tar_incremental, zero_backup + "/" + new_backup.tar())
+        self.ftp.put(tar_incremental, zero_backup + os.sep + new_backup.tar())
 
     def _is_dir(self, check_dir):
         return stat.S_IFMT(self.ftp.stat(check_dir).st_mode) == stat.S_IFDIR
@@ -150,9 +154,9 @@ class SshStorage(storage.Storage):
     def mkdir_p(self, remote_directory):
         """Change to this directory, recursively making new folders if needed.
         Returns True if any folders were created."""
-        if remote_directory == '/':
+        if remote_directory == os.sep:
             # absolute path so change directory to root
-            self.ftp.chdir('/')
+            self.ftp.chdir(os.sep)
             return
         if remote_directory == '':
             # top-level relative directory must exist
@@ -184,7 +188,7 @@ class SshStorage(storage.Storage):
         zero_dir = self._zero_backup_dir(backup.parent)
         for level in range(0, backup.level + 1):
             c_backup = backup.parent.increments[level]
-            tar_builder.set_archive(zero_dir + "/" + c_backup.repr())
+            tar_builder.set_archive(zero_dir + os.sep + c_backup.repr())
             tar_builder.set_ssh(self.ssh_key_path,
                                 self.remote_username,
                                 self.remote_ip)

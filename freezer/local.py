@@ -18,7 +18,6 @@ This product includes cryptographic software written by Eric Young
 Hudson (tjh@cryptsoft.com).
 """
 
-import subprocess
 import logging
 import os
 import shutil
@@ -36,10 +35,10 @@ class LocalStorage(storage.Storage):
         backup_names = os.listdir(self.storage_directory)
         backups = []
         for backup_name in backup_names:
-            backup_dir = self.storage_directory + "/" + backup_name
+            backup_dir = self.storage_directory + os.sep + backup_name
             timestamps = os.listdir(backup_dir)
             for timestamp in timestamps:
-                increments = os.listdir(backup_dir + "/" + timestamp)
+                increments = os.listdir(backup_dir + os.sep + timestamp)
                 backups.extend(self._get_backups(increments))
         return backups
 
@@ -60,8 +59,9 @@ class LocalStorage(storage.Storage):
         :type backup: freezer.storage.Backup
         :return:
         """
-        return "{0}/{1}".format(self.storage_directory,
-                                backup.hostname_backup_name)
+        return "{0}{1}{2}".format(self.storage_directory,
+                                  os.sep,
+                                  backup.hostname_backup_name)
 
     def _zero_backup_dir(self, backup):
         """
@@ -69,7 +69,9 @@ class LocalStorage(storage.Storage):
         :type backup: freezer.storage.Backup
         :return:
         """
-        return "{0}/{1}".format(self._backup_dir(backup), backup.timestamp)
+        return "{0}{1}{2}".format(self._backup_dir(backup),
+                                  os.sep,
+                                  backup.timestamp)
 
     def backup(self, path, hostname_backup_name, tar_builder,
                parent_backup=None, time_stamp=None):
@@ -95,13 +97,16 @@ class LocalStorage(storage.Storage):
         else:
             zero_backup = self._zero_backup_dir(new_backup)
         utils.create_dir(zero_backup)
-        tar_builder.set_output_file("{0}/{1}".format(zero_backup,
-                                                     new_backup.repr()))
+        tar_builder.set_output_file("{0}{1}{2}".format(zero_backup,
+                                                       os.sep,
+                                                       new_backup.repr()))
 
-        tar_incremental = "{0}/{1}".format(zero_backup, new_backup.tar())
+        tar_incremental = "{0}{1}{2}".format(zero_backup,
+                                             os.sep,
+                                             new_backup.tar())
         if parent_backup:
-            shutil.copyfile("{0}/{1}".format(
-                zero_backup, parent_backup.tar()), tar_incremental)
+            shutil.copyfile("{0}{1}{2}".format(
+                zero_backup, os.sep, parent_backup.tar()), tar_incremental)
 
         tar_builder.set_listed_incremental(tar_incremental)
 
@@ -109,7 +114,7 @@ class LocalStorage(storage.Storage):
                      .format(path))
         logging.info('[*] Backup started for: {0}'.format(path))
 
-        subprocess.check_output(tar_builder.build(), shell=True)
+        utils.create_subprocess(tar_builder.build())
 
     def is_ready(self):
         return os.path.isdir(self.storage_directory)
@@ -133,5 +138,5 @@ class LocalStorage(storage.Storage):
         zero_dir = self._zero_backup_dir(backup.parent)
         for level in range(0, backup.level + 1):
             c_backup = backup.parent.increments[level]
-            tar_builder.set_archive(zero_dir + "/" + c_backup.repr())
-            subprocess.check_output(tar_builder.build(), shell=True)
+            tar_builder.set_archive(zero_dir + os.sep + c_backup.repr())
+            utils.create_subprocess(tar_builder.build())
