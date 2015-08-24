@@ -23,8 +23,12 @@ import argparse
 import os
 
 from freezer.apiclient import client as api_client
+from freezer.winutils import is_windows
 
-DEFAULT_FREEZER_SCHEDULER_CONF_D = '/etc/freezer/scheduler/conf.d'
+if is_windows():
+    DEFAULT_FREEZER_SCHEDULER_CONF_D = 'C:\\.freezer\\scheduler\\confd'
+else:
+    DEFAULT_FREEZER_SCHEDULER_CONF_D = '/etc/freezer/scheduler/conf.d'
 
 
 def base_parser(parser):

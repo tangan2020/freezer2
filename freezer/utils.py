@@ -29,6 +29,13 @@ import re
 import subprocess
 
 
+# Variables with simple values
+EX_DATAERR = 65
+EX_SOFTWARE = 70
+EX_OK = 0
+EX_CANTCREAT = 73
+
+
 class OpenstackOptions:
     """
     Stores credentials for OpenStack API.

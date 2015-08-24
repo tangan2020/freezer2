@@ -29,6 +29,9 @@ import time
 
 from ConfigParser import ConfigParser
 
+from freezer.winutils import is_windows
+from freezer.winutils import create_subprocess_without_console
+
 
 class StopState(object):
 
@@ -283,18 +286,48 @@ class Job(object):
         freezer_action = job_action.get('freezer_action', {})
         max_retries_interval = job_action.get('max_retries_interval', 60)
         action_name = freezer_action.get('action', '')
+
+        log = open('C:\\.freezer\\log.txt', 'a')
+
         while tries:
 
-            with tempfile.NamedTemporaryFile() as config_file:
+            if is_windows():
+                with open('C:\\.freezer\\env.json') as json_env:
+                    env = json.load(json_env)
+                    env = {k.lower(): v.lower()
+                           for k, v in
+                           env.items()
+                           }
+                shell = True
+            else:
+                env = os.environ.copy()
+                shell = False
+            with tempfile.NamedTemporaryFile(delete=False) as config_file:
                 self.save_action_to_file(freezer_action, config_file)
 
                 freezer_command = '{0} --metadata-out - --config {1}'.\
                     format(self.executable, config_file.name)
+
+                log.write('freezer_command \n')
+                log.write(freezer_command)
+                log.write('\n')
+
                 self.process = subprocess.Popen(freezer_command.split(),
+                                                stdin=subprocess.PIPE,
                                                 stdout=subprocess.PIPE,
-                                                stderr=subprocess.PIPE,
-                                                env=os.environ.copy())
-                output, error = self.process.communicate()
+                                                stderr=subprocess.PIPE)
+
+                # output, error = self.process.communicate()
+
+                output = self.process.stdout.read()
+                error = self.process.stderr.read()
+
+                log.write('error \n')
+                log.write(error)
+                log.write('\n')
+                log.write('output \n')
+                log.write(output)
+                log.write('\n')
 
             if error:
                 logging.error("[*] Freezer client error: {0}".format(error))
@@ -302,6 +335,9 @@ class Job(object):
                 self.upload_metadata(output)
 
             if self.process.returncode:
+                log.write('returncode \n')
+                log.write(self.process.returncode)
+                log.write('\n')
                 # ERROR
                 tries -= 1
                 if tries:
@@ -320,6 +356,9 @@ class Job(object):
                 return Job.SUCCESS_RESULT
         logging.error('[*] Job {0} action {1} failed after {2} tries'
                       .format(self.id, action_name, max_retries))
+
+        log.flush()
+        log.close()
         return Job.FAIL_RESULT
 
     def execute(self):
