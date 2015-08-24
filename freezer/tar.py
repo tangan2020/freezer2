@@ -168,7 +168,7 @@ class TarCommandBuilder:
         if self.ssh_key:
             ssh_command = self._create_ssh_command()
             tar_command = '{0} | {1}'.format(tar_command, ssh_command)
-
+        logging.info('tar command {0}'.format(tar_command))
         return tar_command
 
 

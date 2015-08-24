@@ -20,22 +20,27 @@ Hudson (tjh@cryptsoft.com).
 ========================================================================
 """
 
+import arguments
 import logging
 import os
+import shell
 import sys
 import threading
+import utils
 from distutils import spawn
 
+from freezer.winutils import is_windows
+import freezer.utils as freezer_utils
+
 from apscheduler.schedulers.blocking import BlockingScheduler
+from scheduler_job import Job
 
 from freezer.apiclient import client
 
-import arguments
-import shell
-import utils
-
-from daemon import Daemon
-from scheduler_job import Job
+if is_windows():
+    from win_daemon import Daemon as WinDaemon
+else:
+    from daemon import Daemon
 
 
 class FreezerScheduler(object):
@@ -45,8 +50,13 @@ class FreezerScheduler(object):
         self.freezerc_executable = spawn.find_executable('freezerc')
         if self.freezerc_executable is None:
             # Needed in the case of a non-activated virtualenv
-            self.freezerc_executable = spawn.find_executable(
-                'freezerc', path=':'.join(sys.path))
+            if is_windows():
+                # TODO: m3m0 search for freezerc in virtualenv as well
+                self.freezerc_executable = spawn.find_executable(
+                    'freezerc')
+            else:
+                self.freezerc_executable = spawn.find_executable(
+                    'freezerc', path=':'.join(sys.path))
         self.job_path = job_path
         self._client = None
         self.lock = threading.Lock()
@@ -98,6 +108,7 @@ class FreezerScheduler(object):
             self.client.backups.create(metadata_doc)
 
     def start(self):
+        print 'starting freezer-scheduler'
         utils.do_register(self.client)
         self.poll()
         self.scheduler.start()
@@ -171,6 +182,7 @@ def _get_doers(module):
 
 
 def main():
+
     doers = _get_doers(shell)
     doers.update(_get_doers(utils))
 
@@ -180,7 +192,7 @@ def main():
 
     if args.action is None:
         print "No action"
-        return os.EX_DATAERR
+        return freezer_utils.EX_DATAERR
 
     apiclient = None
 
@@ -194,13 +206,17 @@ def main():
             return doers[args.action](apiclient, args)
         except Exception as e:
             print ('ERROR {0}'.format(e))
-            return os.EX_SOFTWARE
+            return freezer_utils.EX_SOFTWARE
 
-    freezer_scheduler = FreezerScheduler(apiclient=apiclient,
-                                         interval=int(args.interval),
-                                         job_path=args.jobs_dir)
+    if not is_windows():
+        freezer_scheduler = FreezerScheduler(apiclient=apiclient,
+                                             interval=int(args.interval),
+                                             job_path=args.jobs_dir)
 
-    daemon = Daemon(daemonizable=freezer_scheduler)
+    if is_windows():
+        daemon = WinDaemon(apiclient, int(args.interval), args.jobs_dir)
+    else:
+        daemon = Daemon(daemonizable=freezer_scheduler)
 
     if args.action == 'start':
         daemon.start(log_file=args.log_file)
@@ -211,7 +227,7 @@ def main():
     elif args.action == 'status':
         daemon.status()
 
-    return os.EX_OK
+    return freezer_utils.EX_OK
 
 
 if __name__ == '__main__':
