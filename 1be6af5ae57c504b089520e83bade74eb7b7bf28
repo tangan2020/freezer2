@@ -1,0 +1,310 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fa1b9901_4aeac310",
+        "filename": "freezer/engine/engine.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 11151
+      },
+      "writtenOn": "2015-08-25T15:18:53Z",
+      "side": 1,
+      "message": "We need to add the license and HP Copyright.",
+      "revId": "1be6af5ae57c504b089520e83bade74eb7b7bf28",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa1b9901_22121963",
+        "filename": "freezer/engine/engine.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 11151
+      },
+      "writtenOn": "2015-08-25T15:18:53Z",
+      "side": 1,
+      "message": "looks like 1000000 is always passed to chunk_size, wouldn\u0027t be better to use a constant and set chunk_size to default to that constant?",
+      "revId": "1be6af5ae57c504b089520e83bade74eb7b7bf28",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa1b9901_5d829253",
+        "filename": "freezer/engine/tar_engine.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 11151
+      },
+      "writtenOn": "2015-08-25T15:18:53Z",
+      "side": 1,
+      "message": "may be ~100M is a bit too high value for a default?",
+      "revId": "1be6af5ae57c504b089520e83bade74eb7b7bf28",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa1b9901_1d0f3ae2",
+        "filename": "freezer/engine/tar_engine.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 11151
+      },
+      "writtenOn": "2015-08-25T15:18:53Z",
+      "side": 1,
+      "message": "What about\n\ntar_chunk \u003d tar_process.stdout.read(chunk_size)\nwhile tar_chunk:\n    ......\n    ......\n    tar_chunk \u003d tar_process.stdout.read(chunk_size)\n\nYou would save one check per chunk size iteration.",
+      "revId": "1be6af5ae57c504b089520e83bade74eb7b7bf28",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa1b9901_9d034ab8",
+        "filename": "freezer/engine/tar_engine.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 11151
+      },
+      "writtenOn": "2015-08-25T15:18:53Z",
+      "side": 1,
+      "message": "I think would be helpful here to include in the log the error message from tar",
+      "revId": "1be6af5ae57c504b089520e83bade74eb7b7bf28",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa1b9901_3d9c7e5c",
+        "filename": "freezer/engine/tar_engine.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 11151
+      },
+      "writtenOn": "2015-08-25T15:18:53Z",
+      "side": 1,
+      "message": "I think this while loop needs to be refactored...",
+      "revId": "1be6af5ae57c504b089520e83bade74eb7b7bf28",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa1b9901_dd3f8223",
+        "filename": "freezer/engine/tar_engine.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 11151
+      },
+      "writtenOn": "2015-08-25T15:18:53Z",
+      "side": 1,
+      "message": "Just a thought:\n\ncan we avoid to use shell\u003dTrue in subprocess?",
+      "revId": "1be6af5ae57c504b089520e83bade74eb7b7bf28",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa1b9901_5d7932fb",
+        "filename": "freezer/engine/tar_engine.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 11151
+      },
+      "writtenOn": "2015-08-25T15:18:53Z",
+      "side": 1,
+      "message": "same here would be good to log the tar error.",
+      "revId": "1be6af5ae57c504b089520e83bade74eb7b7bf28",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa1b9901_fdfda63b",
+        "filename": "freezer/engine/tar_engine.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 11151
+      },
+      "writtenOn": "2015-08-25T15:18:53Z",
+      "side": 1,
+      "message": "Is this same message going to be written in the logs for every chunk? Probably to make more sense should provide the amount of data written or not log the same line every time?",
+      "revId": "1be6af5ae57c504b089520e83bade74eb7b7bf28",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa1b9901_9d06ea1e",
+        "filename": "freezer/local.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 11151
+      },
+      "writtenOn": "2015-08-25T15:18:53Z",
+      "side": 1,
+      "message": "if here you can se the numbers as previously done i.we \"{0}{1}{2}\".format(..) this would be supported also by python 2.6",
+      "revId": "1be6af5ae57c504b089520e83bade74eb7b7bf28",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa1b9901_d83a30cd",
+        "filename": "freezer/local.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 11151
+      },
+      "writtenOn": "2015-08-25T15:18:53Z",
+      "side": 1,
+      "message": "Probably this log message should be a bit more clear?",
+      "revId": "1be6af5ae57c504b089520e83bade74eb7b7bf28",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa1b9901_78852457",
+        "filename": "freezer/local.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 11151
+      },
+      "writtenOn": "2015-08-25T15:18:53Z",
+      "side": 1,
+      "message": "If we want to add log here, probably we should also add the iteration number, otherwise the log message wouldn\u0027t be of great help. If this would be the case I think enumerate() can help you.",
+      "revId": "1be6af5ae57c504b089520e83bade74eb7b7bf28",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa1b9901_f86db499",
+        "filename": "freezer/storage.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 11151
+      },
+      "writtenOn": "2015-08-25T15:18:53Z",
+      "side": 1,
+      "message": "Not a requirements or anything to improve, but I\u0027d like to see if there\u0027s any performance improvement on doing something like:\n\nempty_list[:] \u003d [postman.put(block) for block in self.backup_blocks(backup, chunk_size)]",
+      "revId": "1be6af5ae57c504b089520e83bade74eb7b7bf28",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa1b9901_180f48e2",
+        "filename": "freezer/storage.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 11151
+      },
+      "writtenOn": "2015-08-25T15:18:53Z",
+      "side": 1,
+      "message": "Please don\u0027t use multi line strings with \\",
+      "revId": "1be6af5ae57c504b089520e83bade74eb7b7bf28",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa1b9901_b8ec1cf4",
+        "filename": "freezer/streaming.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 11151
+      },
+      "writtenOn": "2015-08-25T15:18:53Z",
+      "side": 1,
+      "message": "License and HP copyright needs to be added",
+      "revId": "1be6af5ae57c504b089520e83bade74eb7b7bf28",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa1b9901_f8c5b43c",
+        "filename": "freezer/streaming.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 11151
+      },
+      "writtenOn": "2015-08-25T15:18:53Z",
+      "side": 1,
+      "message": "queue_size is initialized by default as 40. How much would be the default size 1 item that would go in teh queue?",
+      "revId": "1be6af5ae57c504b089520e83bade74eb7b7bf28",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa1b9901_b88e5cce",
+        "filename": "freezer/swift.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 11151
+      },
+      "writtenOn": "2015-08-25T15:18:53Z",
+      "side": 1,
+      "message": "Would a generator comprehension be better in this case?\nprobably something like:\n\nyield (chunk for chunk in self.swift().get_object(self.container, backup, resp_chunk_size\u003dchunk_size)[1]).next()",
+      "revId": "1be6af5ae57c504b089520e83bade74eb7b7bf28",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa1b9901_8a1a1b6e",
+        "filename": "freezer/swift.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 11151
+      },
+      "writtenOn": "2015-08-25T15:18:53Z",
+      "side": 1,
+      "message": "check if using enumerate can be better then tracking block_index",
+      "revId": "1be6af5ae57c504b089520e83bade74eb7b7bf28",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
