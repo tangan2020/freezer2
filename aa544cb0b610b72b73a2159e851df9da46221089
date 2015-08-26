@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fa1b9901_4e3701ff",
+        "filename": "freezer/backup.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 14159
+      },
+      "writtenOn": "2015-08-26T12:09:27Z",
+      "side": 1,
+      "message": "line \u003d line.strip()\nif not line or line.startswith(\"#\"):\n    continue\n\nthis would skip empty lines starting with spaces too",
+      "revId": "aa544cb0b610b72b73a2159e851df9da46221089",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
