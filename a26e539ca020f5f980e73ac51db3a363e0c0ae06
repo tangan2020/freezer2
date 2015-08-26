@@ -1,0 +1,10 @@
+Verified+2: Jenkins
+Code-Review+2: Fausto Marzi <fausto.marzi@hp.com>
+Workflow+1: Fausto Marzi <fausto.marzi@hp.com>
+Code-Review+1: Stefano Canepa <stefano.canepa@hp.com>
+Code-Review+1: Eldar Nugaev <eldar.nugaev@hp.com>
+Submitted-by: Jenkins
+Submitted-at: Wed, 26 Aug 2015 18:26:34 +0000
+Reviewed-on: https://review.openstack.org/214707
+Project: stackforge/freezer
+Branch: refs/heads/master
