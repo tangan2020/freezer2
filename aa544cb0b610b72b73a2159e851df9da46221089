@@ -16,6 +16,23 @@
       "revId": "aa544cb0b610b72b73a2159e851df9da46221089",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa1b9901_fb0a561f",
+        "filename": "freezer/backup.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 14123
+      },
+      "writtenOn": "2015-08-26T12:27:56Z",
+      "side": 1,
+      "message": "Same comment as Fabrizio Vanni applies here",
+      "revId": "aa544cb0b610b72b73a2159e851df9da46221089",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
     }
   ]
 }
