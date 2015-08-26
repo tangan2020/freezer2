@@ -50,6 +50,7 @@ def backup_mode_sql_server(backup_opt_dict):
         for line in sql_conf_file_fd:
             if 'instance' in line and not line.strip().startswith("#"):
                 db_instance = line.split('=')[1].strip()
+                db_instance = utils.dequote(db_instance)
                 backup_opt_dict.sql_server_instance = db_instance
                 continue
             else:
@@ -92,14 +93,19 @@ def backup_mode_mysql(backup_opt_dict):
         for line in mysql_file_fd:
             if 'host' in line and not line.strip().startswith("#"):
                 db_host = line.split('=')[1].strip()
+                db_host = utils.dequote(db_host)
                 continue
             elif 'user' in line and not line.strip().startswith("#"):
                 db_user = line.split('=')[1].strip()
+                db_user = utils.dequote(db_user)
                 continue
             elif 'password' in line and not line.strip().startswith("#"):
                 db_pass = line.split('=')[1].strip()
+                db_pass = utils.dequote(db_pass)
                 continue
             elif 'port' in line and not line.strip().startswith("#"):
+                db_port = line.split('=')[1].strip()
+                db_port = utils.dequote(db_port)
                 try:
                     db_port = int(db_port)
                 except ValueError:
