@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fa1b9901_e81ccd67",
+        "filename": "freezer/scheduler/utils.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 14123
+      },
+      "writtenOn": "2015-08-26T10:58:41Z",
+      "side": 1,
+      "message": "fname \u003d os.path.normpath(\u0027{0}{2}job_{1}.conf\u0027.\n                                            format(path, doc[\u0027job_id\u0027], os.sep))\n\nor \n\nfname \u003d os.path.normpath(\u0027{0}{1}job_{2}.conf\u0027.\t\t                                    format(path, os.sep, doc[\u0027job_id\u0027]))",
+      "revId": "d0d9372e63523fb68243d74f67b917beb0e017f9",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
