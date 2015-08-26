@@ -48,10 +48,20 @@ def backup_mode_sql_server(backup_opt_dict):
     """
     with open(backup_opt_dict.sql_server_conf, 'r') as sql_conf_file_fd:
         for line in sql_conf_file_fd:
-            if 'instance' in line and not line.strip().startswith("#"):
-                db_instance = line.split('=')[1].strip()
-                backup_opt_dict.sql_server_instance = db_instance
-                continue
+            if not line.strip().startswith("#"):
+                # skip blank lines
+                if line.startswith('\n'):
+                    continue
+
+                key, value = line.split('=')
+                # remove white spaces
+                key = key.strip()
+                value = value.strip()
+
+                if key == 'instance':
+                    db_instance = utils.dequote(value)
+                    backup_opt_dict.sql_server_instance = db_instance
+                    continue
             else:
                 raise Exception('Please indicate a valid SQL Server instance')
 
@@ -90,21 +100,36 @@ def backup_mode_mysql(backup_opt_dict):
     db_port = 3306
     with open(backup_opt_dict.mysql_conf, 'r') as mysql_file_fd:
         for line in mysql_file_fd:
-            if 'host' in line and not line.strip().startswith("#"):
-                db_host = line.split('=')[1].strip()
-                continue
-            elif 'user' in line and not line.strip().startswith("#"):
-                db_user = line.split('=')[1].strip()
-                continue
-            elif 'password' in line and not line.strip().startswith("#"):
-                db_pass = line.split('=')[1].strip()
-                continue
-            elif 'port' in line and not line.strip().startswith("#"):
-                try:
-                    db_port = int(db_port)
-                except ValueError:
-                    raise ValueError('[*] MySQL port should be integer')
-                continue
+            if not line.strip().startswith("#"):
+
+                # skip blank lines
+                if line.startswith('\n'):
+                    continue
+
+                key, value = line.split('=')
+                # remove white spaces
+                key = key.strip()
+                value = value.strip()
+
+                if key == 'host':
+                    db_host = utils.dequote(value)
+                    continue
+
+                if key == 'user':
+                    db_user = utils.dequote(value)
+                    continue
+
+                if key == 'password':
+                    db_pass = utils.dequote(value)
+                    continue
+
+                if key == 'port':
+                    db_port = utils.dequote(value)
+                    try:
+                        db_port = int(db_port)
+                    except ValueError:
+                        raise ValueError('[*] MySQL port should be integer')
+                    continue
 
     # Initialize the DB object and connect to the db according to
     # the db mysql backup file config
