@@ -20,8 +20,8 @@ from horizon import messages
 from horizon import tables
 from horizon.utils.urlresolvers import reverse
 
-import horizon_web_ui.freezer_ui.api.api as freezer_api
-from horizon_web_ui.freezer_ui.utils import timestamp_to_string
+import freezer_ui.api.api as freezer_api
+from freezer_ui.utils import timestamp_to_string
 
 
 def format_last_backup(last_backup):

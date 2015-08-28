@@ -13,7 +13,7 @@
 from django.utils.translation import ugettext_lazy as _
 
 import horizon
-from horizon_web_ui.freezer_ui import dashboard
+from freezer_ui import dashboard
 
 
 class SessionsPanel(horizon.Panel):

@@ -17,7 +17,7 @@ from django.utils.translation import ungettext_lazy
 from horizon import tables
 from horizon.utils.urlresolvers import reverse
 
-import horizon_web_ui.freezer_ui.api.api as freezer_api
+import freezer_ui.api.api as freezer_api
 
 
 def get_link(session):

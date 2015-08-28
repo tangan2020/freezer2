@@ -23,15 +23,15 @@ from horizon.utils.memoized import memoized  # noqa
 
 
 import freezer.apiclient.client
-from horizon_web_ui.freezer_ui.utils import Action
-from horizon_web_ui.freezer_ui.utils import ActionJob
-from horizon_web_ui.freezer_ui.utils import Backup
-from horizon_web_ui.freezer_ui.utils import Client
-from horizon_web_ui.freezer_ui.utils import Job
-from horizon_web_ui.freezer_ui.utils import JobList
-from horizon_web_ui.freezer_ui.utils import Session
-from horizon_web_ui.freezer_ui.utils import create_dict_action
-from horizon_web_ui.freezer_ui.utils import create_dummy_id
+from freezer_ui.utils import Action
+from freezer_ui.utils import ActionJob
+from freezer_ui.utils import Backup
+from freezer_ui.utils import Client
+from freezer_ui.utils import Job
+from freezer_ui.utils import JobList
+from freezer_ui.utils import Session
+from freezer_ui.utils import create_dict_action
+from freezer_ui.utils import create_dummy_id
 
 
 @memoized
