@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "da20952f_485bb02e",
+        "filename": "horizon_web_ui/tox.ini",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 11151
+      },
+      "writtenOn": "2015-08-28T15:28:40Z",
+      "side": 1,
+      "message": "Why pylint has been removed?",
+      "revId": "9c840e88365df45515eb1dd41a51b8c1d4f33294",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "da20952f_286f5cc6",
+        "filename": "horizon_web_ui/tox.ini",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 11151
+      },
+      "writtenOn": "2015-08-28T15:28:40Z",
+      "side": 1,
+      "message": "please use pytest directly here",
+      "revId": "9c840e88365df45515eb1dd41a51b8c1d4f33294",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
