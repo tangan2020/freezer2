@@ -33,6 +33,23 @@
       "revId": "fe316bb64b1b3f748b19cd57259e13b06a190e67",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "da20952f_891e2a5d",
+        "filename": "freezer/scheduler/daemon.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 14509
+      },
+      "writtenOn": "2015-09-01T13:30:49Z",
+      "side": 1,
+      "message": "please correct typo: \n            print (\u0027Running with pid: {0}\".format(pid)\u0027)\nshould be:\n            print (\"Running with pid: {0}\".format(pid))",
+      "revId": "fe316bb64b1b3f748b19cd57259e13b06a190e67",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
     }
   ]
 }
