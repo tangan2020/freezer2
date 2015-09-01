@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "da20952f_64d50ae3",
+        "filename": "freezer/scheduler/arguments.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 14509
+      },
+      "writtenOn": "2015-09-01T10:08:29Z",
+      "side": 1,
+      "message": "Please correct typo: schedulre \u003d\u003e scheduler",
+      "revId": "fe316bb64b1b3f748b19cd57259e13b06a190e67",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "da20952f_84de1edb",
+        "filename": "freezer/scheduler/daemon.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 14509
+      },
+      "writtenOn": "2015-09-01T10:08:29Z",
+      "side": 1,
+      "message": "Please correct typo: do-daemon \u003d\u003e no-daemon",
+      "revId": "fe316bb64b1b3f748b19cd57259e13b06a190e67",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
