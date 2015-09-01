@@ -181,9 +181,12 @@ class Client(object):
                  endpoint=None,
                  opts=None):
 
-        self.opts = opts or build_os_option_parser(
+        self.opts = opts or get_default_options()
+        '''
+        build_os_option_parser(
             argparse.ArgumentParser(description='Freezer Client')
         ).parse_args()
+        '''
         if token:
             self.opts.os_token = token
         if username:
@@ -196,6 +199,7 @@ class Client(object):
             self.opts.os_auth_url = auth_url
         if endpoint:
             self.opts.os_backup_url = endpoint
+
         self._session = session
         self.version = version
 
@@ -232,3 +236,20 @@ class Client(object):
     def client_id(self):
         return '{0}_{1}'.format(self.session.get_project_id(),
                                 socket.gethostname())
+
+
+def get_default_options():
+    """Initialize default namespace for arguments
+    """
+    opts = argparse.Namespace()
+    opts.os_backup_url = None
+    opts.os_auth_url = None
+    opts.os_tenant_name = None
+    opts.os_password = None
+    opts.os_token = None
+    opts.os_username = None
+    opts.os_project_name = None
+    opts.os_user_domain_name = None
+    opts.os_project_domain_name = None
+    opts.os_identity_api_version = None
+    return opts
