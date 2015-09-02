@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "da20952f_e646357a",
+        "filename": "freezer/apiclient/client.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 11151
+      },
+      "writtenOn": "2015-09-02T10:59:02Z",
+      "side": 1,
+      "message": "Shouldn\u0027t be this one of:\n\n[\u0027internalURL\u0027, \u0027publicURL\u0027, \u0027adminURL\u0027] ?\n\nWhat convention is used in the other openstack project?",
+      "revId": "b3abc264bc440e0a4a08f8f0d6b7dfda747f866d",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
