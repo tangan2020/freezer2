@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "da20952f_852493af",
+        "filename": "freezer/engine/engine.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 14340
+      },
+      "writtenOn": "2015-09-02T13:55:58Z",
+      "side": 1,
+      "message": "description should be cleaner and more readable",
+      "revId": "e1a49565ba14df1e73b36ed4ba150cdae18610f9",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "da20952f_008dd17a",
+        "filename": "freezer/engine/tar_engine.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 14340
+      },
+      "writtenOn": "2015-09-02T13:55:58Z",
+      "side": 1,
+      "message": "we should have a description of the class and the same for the functions",
+      "revId": "e1a49565ba14df1e73b36ed4ba150cdae18610f9",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "da20952f_e0e69d43",
+        "filename": "freezer/local.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 14340
+      },
+      "writtenOn": "2015-09-02T13:55:58Z",
+      "side": 1,
+      "message": "we should use os.sep",
+      "revId": "e1a49565ba14df1e73b36ed4ba150cdae18610f9",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "da20952f_00e4f138",
+        "filename": "freezer/local.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 14340
+      },
+      "writtenOn": "2015-09-02T13:55:58Z",
+      "side": 1,
+      "message": "we should use os.sep",
+      "revId": "e1a49565ba14df1e73b36ed4ba150cdae18610f9",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "da20952f_80cec1b2",
+        "filename": "freezer/ssh.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 14340
+      },
+      "writtenOn": "2015-09-02T13:55:58Z",
+      "side": 1,
+      "message": "we should use os.sep",
+      "revId": "e1a49565ba14df1e73b36ed4ba150cdae18610f9",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "da20952f_60404d08",
+        "filename": "freezer/streaming.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 14340
+      },
+      "writtenOn": "2015-09-02T13:55:58Z",
+      "side": 1,
+      "message": "we should have description for the class and the functions",
+      "revId": "e1a49565ba14df1e73b36ed4ba150cdae18610f9",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
