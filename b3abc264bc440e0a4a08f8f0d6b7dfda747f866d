@@ -16,6 +16,24 @@
       "revId": "b3abc264bc440e0a4a08f8f0d6b7dfda747f866d",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "da20952f_c1727ae3",
+        "filename": "freezer/apiclient/client.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 14159
+      },
+      "writtenOn": "2015-09-02T15:24:10Z",
+      "side": 1,
+      "message": "according to the documentation found in keystoneclient.service_catalog,\nboth v2 and v3 support:\n\nValid endpoint types: `public` or `publicURL`,\n                              `internal` or `internalURL`,\n                              `admin` or \u0027adminURL`",
+      "parentUuid": "da20952f_e646357a",
+      "revId": "b3abc264bc440e0a4a08f8f0d6b7dfda747f866d",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
     }
   ]
 }
