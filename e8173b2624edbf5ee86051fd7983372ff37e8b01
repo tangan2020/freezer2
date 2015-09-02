@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "da20952f_010f1289",
+        "filename": "freezer/scheduler/arguments.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 14340
+      },
+      "writtenOn": "2015-09-02T15:17:50Z",
+      "side": 1,
+      "message": "we should add documentation on the README file about this new argument",
+      "revId": "e8173b2624edbf5ee86051fd7983372ff37e8b01",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "da20952f_a13f4624",
+        "filename": "freezer/scheduler/daemon.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 14340
+      },
+      "writtenOn": "2015-09-02T15:17:50Z",
+      "side": 1,
+      "message": "we should add docstring to describe the class behaviour",
+      "revId": "e8173b2624edbf5ee86051fd7983372ff37e8b01",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
