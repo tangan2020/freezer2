@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "da20952f_520cd641",
+        "filename": "freezer/swift.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 14340
+      },
+      "writtenOn": "2015-09-10T11:05:44Z",
+      "side": 1,
+      "message": "remove print",
+      "revId": "409708496dd83ff9b37608fc42882421e4580f9d",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "da20952f_c69d87bc",
+        "filename": "freezer/tar.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 14340
+      },
+      "writtenOn": "2015-09-10T11:05:44Z",
+      "side": 1,
+      "message": "add windows template\n\n # local windows template\nWINDOWS_TEMPLATE \u003d (\n    \"{gnutar_path} -c {algo} --incremental --unlink-first \"\n    \"--ignore-zeros --force-local \"\n)",
+      "revId": "409708496dd83ff9b37608fc42882421e4580f9d",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "da20952f_46917799",
+        "filename": "freezer/tar.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 14340
+      },
+      "writtenOn": "2015-09-10T11:05:44Z",
+      "side": 1,
+      "message": "change command when is_windows",
+      "revId": "409708496dd83ff9b37608fc42882421e4580f9d",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "da20952f_06b4df32",
+        "filename": "freezer/tar.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 14340
+      },
+      "writtenOn": "2015-09-10T11:05:44Z",
+      "side": 1,
+      "message": "change -f by --force-local and remove \"-\"",
+      "revId": "409708496dd83ff9b37608fc42882421e4580f9d",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "da20952f_06185f74",
+        "filename": "freezer/tar.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 14340
+      },
+      "writtenOn": "2015-09-10T11:05:44Z",
+      "side": 1,
+      "message": "should be WINDOWS_TEMPLATE",
+      "revId": "409708496dd83ff9b37608fc42882421e4580f9d",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
