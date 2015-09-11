@@ -156,8 +156,23 @@ def freezer_main(args={}):
     else:
         raise Exception("Not storage found for name " + backup_args.storage)
 
-    freezer_job = job.create_job(backup_args)
-    freezer_job.execute()
+    if hasattr(backup_args, 'trickle_command'):
+        freezer_command = '{0} {1}'.format(backup_args.trickle_command,
+                                           ' '.join(sys.argv))
+        process = subprocess.Popen(freezer_command.split(),
+                                   stdout=subprocess.PIPE,
+                                   stderr=subprocess.PIPE,
+                                   env=os.environ.copy())
+        while process.poll() is None:
+            print process.stdout.readline().rstrip()
+        output, error = process.communicate()
+
+        if error:
+            logging.error("[*] Freezer client error: {0}".format(error))
+
+    else:
+        freezer_job = job.create_job(backup_args)
+        freezer_job.execute()
 
     if backup_args.metadata_out == '-':
         metadata = freezer_job.get_metadata()
