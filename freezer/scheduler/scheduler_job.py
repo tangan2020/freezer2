@@ -28,6 +28,9 @@ import tempfile
 import time
 
 from ConfigParser import ConfigParser
+from distutils import spawn
+import sys
+from freezer import winutils
 
 
 class StopState(object):
@@ -292,8 +295,37 @@ class Job(object):
             with tempfile.NamedTemporaryFile() as config_file:
                 self.save_action_to_file(freezer_action, config_file)
 
-                freezer_command = '{0} --metadata-out - --config {1}'.\
-                    format(self.executable, config_file.name)
+                trickle_executable = spawn.find_executable('trickle')
+                trickle_lib = spawn.find_executable('trickle-overload.so')
+                if trickle_executable is None:
+                    trickle_executable = spawn.find_executable(
+                        'trickle', path=":".join(sys.path))
+                    trickle_lib = spawn.find_executable(
+                        'trickle-overload.so', path=":".join(sys.path))
+                    if trickle_executable is None:
+                        trickle_executable = spawn.find_executable(
+                            'trickle', path=":".join(os.environ.get('PATH')))
+                        trickle_lib = spawn.find_executable(
+                            'trickle-overload.so', path=":".join(
+                                os.environ.get('PATH')))
+
+                if 'download_limit' in freezer_action or 'upload_limit' in\
+                        freezer_action and not winutils.is_windows():
+                    os.environ.__setitem__("LD_LIBRARY_PATH", trickle_lib.
+                                           replace('/trickle-overload.so', ''))
+                    trickle_command = '{0} -d {1} -u {2} '.\
+                        format(trickle_executable, freezer_action.
+                               get('download_limit', -1),
+                               freezer_action.get('upload_limit', -1))
+
+                    freezer_command = '{0} {1} --metadata-out - --config {2}'.\
+                        format(trickle_command,
+                               self.executable,
+                               config_file.name)
+                else:
+                    freezer_command = '{0} --metadata-out - --config {1}'.\
+                        format(self.executable, config_file.name)
+
                 self.process = subprocess.Popen(freezer_command.split(),
                                                 stdout=subprocess.PIPE,
                                                 stderr=subprocess.PIPE,
