@@ -36,6 +36,8 @@ import sys
 import json
 # Initialize backup options
 from freezer.validator import Validator
+from distutils import spawn
+from freezer.winutils import is_windows
 
 (backup_args, arg_parse) = backup_arguments()
 
@@ -156,8 +158,56 @@ def freezer_main(args={}):
     else:
         raise Exception("Not storage found for name " + backup_args.storage)
 
-    freezer_job = job.create_job(backup_args)
-    freezer_job.execute()
+    if backup_args.upload_limit != -1 or backup_args.download_limit != -1\
+            and not is_windows():
+        if '--upload-limit' in sys.argv:
+            index = sys.argv.index('--upload-limit')
+            sys.argv.pop(index)
+            sys.argv.pop(index)
+        if '--download-limit' in sys.argv:
+            index = sys.argv.index('--download-limit')
+            sys.argv.pop(index)
+            sys.argv.pop(index)
+
+        trickle_executable = spawn.find_executable('trickle')
+        trickle_lib = spawn.find_executable('trickle-overload.so')
+        if trickle_executable is None:
+            trickle_executable = spawn.find_executable(
+                'trickle', path=":".join(sys.path))
+            trickle_lib = spawn.find_executable(
+                'trickle-overload.so', path=":".join(sys.path))
+            if trickle_executable is None:
+                        trickle_executable = spawn.find_executable(
+                            'trickle', path=":".join(os.environ.get('PATH')))
+                        trickle_lib = spawn.find_executable(
+                            'trickle-overload.so', path=":".join(
+                                os.environ.get('PATH')))
+        os.environ['LD_LIBRARY_PATH'] = trickle_lib.\
+            replace('/trickle-overload.so', '')
+        os.environ['PATH'] += ':' + trickle_lib.\
+            replace('/trickle-overload.so', '')
+
+        trickle_command = '{0} -d {1} -u {2} '.\
+            format(trickle_executable,
+                   getattr(backup_args, 'download_limit') or -1,
+                   getattr(backup_args, 'upload_limit') or -1)
+
+        freezer_command = '{0} {1}'.format(trickle_command, ' '.join(sys.argv))
+
+        process = subprocess.Popen(freezer_command.split(),
+                                   stdout=subprocess.PIPE,
+                                   stderr=subprocess.PIPE,
+                                   env=os.environ.copy())
+        while process.poll() is None:
+            print process.stdout.readline().rstrip()
+        output, error = process.communicate()
+
+        if error:
+            logging.error("[*] Freezer client error: {0}".format(error))
+
+    else:
+        freezer_job = job.create_job(backup_args)
+        freezer_job.execute()
 
     if backup_args.metadata_out == '-':
         metadata = freezer_job.get_metadata()
