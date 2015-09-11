@@ -557,4 +557,35 @@ def backup_arguments(args_dict={}):
 
     backup_args.__dict__['time_stamp'] = None
 
+    if backup_args.upload_limit != -1 or backup_args.download_limit != -1\
+            and not winutils.is_windows():
+        if '--upload-limit' in sys.argv:
+            index = sys.argv.index('--upload-limit')
+            sys.argv.pop(index)
+            sys.argv.pop(index)
+        if '--download-limit' in sys.argv:
+            index = sys.argv.index('--download-limit')
+            sys.argv.pop(index)
+            sys.argv.pop(index)
+
+        trickle_executable = distspawn.find_executable('trickle')
+        trickle_lib = distspawn.find_executable('trickle-overload.so')
+        if trickle_executable is None:
+            trickle_executable = distspawn.find_executable(
+                'trickle', path=":".join(sys.path))
+            trickle_lib = distspawn.find_executable(
+                'trickle-overload.so', path=":".join(sys.path))
+            if trickle_executable is None:
+                        trickle_executable = distspawn.find_executable(
+                            'trickle', path=":".join(os.environ.get('PATH')))
+                        trickle_lib = distspawn.find_executable(
+                            'trickle-overload.so', path=":".join(
+                                os.environ.get('PATH')))
+        os.environ['LD_PRELOAD'] = trickle_lib
+        trickle_command = '{0} -d {1} -u {2} '.\
+            format(trickle_executable,
+                   getattr(backup_args, 'download_limit') or -1,
+                   getattr(backup_args, 'upload_limit') or -1)
+        backup_args.__dict__['trickle_command'] = trickle_command
+
     return backup_args, arg_parser
