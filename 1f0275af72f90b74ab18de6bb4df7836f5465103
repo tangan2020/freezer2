@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "ba15a1d1_d2ba846e",
+        "filename": "freezer/bin/trickle",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1054
+      },
+      "writtenOn": "2015-09-12T17:46:23Z",
+      "side": 1,
+      "message": "Is it really a good idea to include binaries that cannot be easily inspected?",
+      "revId": "1f0275af72f90b74ab18de6bb4df7836f5465103",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "da20952f_f45123da",
         "filename": "freezer/scheduler/scheduler_job.py",
         "patchSetId": 1
