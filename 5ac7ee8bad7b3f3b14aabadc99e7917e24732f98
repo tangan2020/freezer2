@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ba15a1d1_402c494a",
+        "filename": "freezer/engine/tar_engine.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 12211
+      },
+      "writtenOn": "2015-09-14T16:44:37Z",
+      "side": 1,
+      "message": "Isn\u0027t better to use pool(1) here ? sleep() should be avoided when possible.",
+      "revId": "5ac7ee8bad7b3f3b14aabadc99e7917e24732f98",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
