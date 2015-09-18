@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ba15a1d1_27ecfd28",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 16237
+      },
+      "writtenOn": "2015-09-18T12:23:38Z",
+      "side": 1,
+      "message": "leave a line gap",
+      "revId": "bd1cd5324c085837a74519b349a2f59375fe857c",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba15a1d1_27d39d61",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 16237
+      },
+      "writtenOn": "2015-09-18T12:23:38Z",
+      "side": 1,
+      "message": "No need to put bug url \nYou have to use Closes-Bug: #1497224",
+      "revId": "bd1cd5324c085837a74519b349a2f59375fe857c",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
