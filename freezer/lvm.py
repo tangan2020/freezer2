@@ -162,7 +162,7 @@ def lvm_snap(backup_opt_dict):
         stderr=subprocess.PIPE, shell=True,
         executable=backup_opt_dict.bash_path)
     (lvm_out, lvm_err) = lvm_process.communicate()
-    if lvm_err is False:
+    if lvm_process.returncode:
         raise Exception('lvm snapshot creation error: {0}'.format(lvm_err))
     else:
         logging.warning('[*] {0}'.format(lvm_out))
