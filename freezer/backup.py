@@ -308,8 +308,8 @@ def backup(backup_opt_dict, storage, engine):
 
     if backup_media == 'fs':
 
+        backup_opt_dict = snapshot_create(backup_opt_dict)
         try:
-            backup_opt_dict = snapshot_create(backup_opt_dict)
             filepath = '.'
             chdir_path = os.path.expanduser(
                 os.path.normpath(backup_opt_dict.path_to_backup.strip()))

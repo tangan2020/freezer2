@@ -367,6 +367,7 @@ class FakeSubProcess2:
     @classmethod
     def Popen(cls, opt1=True, stdin=True, stdout=True,
             stderr=True, shell=True, executable=True):
+        cls.returncode = 0
         return cls
 
     @classmethod
@@ -414,6 +415,7 @@ class FakeSubProcess4:
     @classmethod
     def Popen(cls, opt1=True, stdin=True, stdout=True,
             stderr=True, shell=True, executable=True):
+        cls.returncode = 0
         return cls
 
     @classmethod
