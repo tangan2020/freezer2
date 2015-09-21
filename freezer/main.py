@@ -40,13 +40,12 @@ from freezer import winutils
 # Initialize backup options
 from freezer.validator import Validator
 
-(backup_args, arg_parse) = backup_arguments()
-
 
 def freezer_main(args={}):
     """Freezer main loop for job execution.
     """
-    global backup_args, arg_parse
+
+    (backup_args, arg_parse) = backup_arguments()
 
     def configure_log_file_using_defaults():
         """ Configure log file for freezer """
