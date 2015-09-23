@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ba15a1d1_d36f4ac2",
+        "filename": "freezer/backup.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 5202
+      },
+      "writtenOn": "2015-09-23T17:32:43Z",
+      "side": 1,
+      "message": "I think try .. except .. else would be better option here than throwing the snapshot_create() out of the try block and let the code trace if the snapshot fails.",
+      "revId": "616521ab0c46c126e3544d17836b6d331679b17f",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
