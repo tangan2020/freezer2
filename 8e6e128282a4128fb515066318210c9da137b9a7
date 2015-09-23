@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ba15a1d1_3ab22495",
+        "filename": "freezer/main.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 13940
+      },
+      "writtenOn": "2015-09-23T14:34:16Z",
+      "side": 1,
+      "message": "if not quiet:",
+      "revId": "8e6e128282a4128fb515066318210c9da137b9a7",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
