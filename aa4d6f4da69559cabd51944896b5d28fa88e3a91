@@ -16,6 +16,91 @@
       "revId": "aa4d6f4da69559cabd51944896b5d28fa88e3a91",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba15a1d1_0e69188c",
+        "filename": "freezer/arguments.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 570,
+      "author": {
+        "id": 11151
+      },
+      "writtenOn": "2015-09-23T19:34:21Z",
+      "side": 1,
+      "message": "Can we change the default value of -1 to upload_limit and download_limit? It would be good to have it consistent with the other options (i.e. None).",
+      "revId": "aa4d6f4da69559cabd51944896b5d28fa88e3a91",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba15a1d1_ebf37671",
+        "filename": "freezer/arguments.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 579,
+      "author": {
+        "id": 11151
+      },
+      "writtenOn": "2015-09-23T19:34:21Z",
+      "side": 1,
+      "message": "why this? wouldn\u0027t  be more consistent something like:\n\nif \u0027--upload-limit\u0027 in backup_args.__dict__: ?\n\nor using hasattr?\n\nIn that way we check the existence of \u0027--upload-limit\u0027 after the input is validated by the argparse/configparse module.",
+      "revId": "aa4d6f4da69559cabd51944896b5d28fa88e3a91",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba15a1d1_8b9bda16",
+        "filename": "freezer/arguments.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 604,
+      "author": {
+        "id": 11151
+      },
+      "writtenOn": "2015-09-23T19:34:21Z",
+      "side": 1,
+      "message": "if trickle_executable and trickle_lib: ?",
+      "revId": "aa4d6f4da69559cabd51944896b5d28fa88e3a91",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba15a1d1_8b375afd",
+        "filename": "freezer/main.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 11151
+      },
+      "writtenOn": "2015-09-23T19:34:21Z",
+      "side": 1,
+      "message": "why shell\u003dTrue/ Can we remove it?",
+      "revId": "aa4d6f4da69559cabd51944896b5d28fa88e3a91",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba15a1d1_4e42b03f",
+        "filename": "freezer/utils.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 11151
+      },
+      "writtenOn": "2015-09-23T19:34:21Z",
+      "side": 1,
+      "message": "Isn\u0027t f.seek(0) redundant is f.close() is used?",
+      "revId": "aa4d6f4da69559cabd51944896b5d28fa88e3a91",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
     }
   ]
 }
