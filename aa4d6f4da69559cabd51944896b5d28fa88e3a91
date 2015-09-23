@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ba15a1d1_33d8061e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 5202
+      },
+      "writtenOn": "2015-09-23T17:40:47Z",
+      "side": 1,
+      "message": "Closes-Bug: #1466858\n\nThat way you will get the link to the actual bug and launchpad will treat this as fix for that bug.",
+      "revId": "aa4d6f4da69559cabd51944896b5d28fa88e3a91",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
