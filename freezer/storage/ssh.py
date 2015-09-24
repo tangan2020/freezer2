@@ -24,7 +24,7 @@ import logging
 
 import paramiko
 
-from freezer import storage
+from freezer.storage import storage
 from freezer import utils
 
 
