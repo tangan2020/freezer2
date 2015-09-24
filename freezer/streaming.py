@@ -47,6 +47,8 @@ class StorageManager:
         for output_queue in self.output_queues:
             if output_queue not in self.broken_output_queues:
                 try:
+                    if output_queue.is_force_stop:
+                        raise Exception()
                     if finish:
                         output_queue.finish()
                     else:
@@ -95,6 +97,7 @@ class RichQueue:
 
     def get(self):
         try:
+            self.check_stop()
             res = self.data_queue.get(timeout=1)
             self.data_queue.task_done()
             return res
@@ -117,10 +120,11 @@ class RichQueue:
     def put(self, message):
         while True:
             try:
+                self.check_stop()
                 self.data_queue.put(message, timeout=1)
                 break
             except Queue.Full:
-                self.check_stop()
+                pass
 
     def get_messages(self):
         while self.has_more():
@@ -174,3 +178,4 @@ def stream(read_function, read_function_kwargs,
     manager.transmit()
     read_stream.join()
     write_stream.join()
+    return not input_queue.is_force_stop and not output_queue.is_force_stop

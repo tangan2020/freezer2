@@ -113,9 +113,11 @@ class BackupEngine(object):
         for level in range(0, backup.level + 1):
             b = backup.full_backup.increments[level]
             logging.info("Restore backup {0}".format(b))
-            streaming.stream(
+            res = streaming.stream(
                 self.main_storage.read_backup, {"backup": b},
                 self.restore_stream, {"restore_path": restore_path})
+            if not res:
+                raise Exception("Exception during restore")
         logging.info(
             '[*] Restore execution successfully executed \
              for backup name {0}'.format(backup))
