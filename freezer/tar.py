@@ -20,6 +20,7 @@ Hudson (tjh@cryptsoft.com).
 
 Freezer Tar related functions
 """
+from freezer import utils
 
 
 class TarCommandBuilder:
@@ -43,8 +44,7 @@ class TarCommandBuilder:
                         'hard': '--hard-dereference',
                         'all': '--hard-dereference --dereference'}
 
-    def __init__(self, gnutar_path, filepath, compression_algo, is_windows):
-        self.gnutar_path = gnutar_path
+    def __init__(self, filepath, compression_algo, is_windows):
         self.dereference = ''
         self.listed_incremental = None
         self.exclude = ''
@@ -71,17 +71,16 @@ class TarCommandBuilder:
         """
         self.dereference = self.DEREFERENCE_MODE[mode]
 
-    def set_encryption(self, openssl_path, encrypt_pass_file):
-        self.openssl_path = openssl_path
+    def set_encryption(self, encrypt_pass_file):
         self.encrypt_pass_file = encrypt_pass_file
 
     def build(self):
         if self.is_windows:
             tar_command = self.WINDOWS_TEMPLATE.format(
-                gnutar_path=self.gnutar_path, algo=self.compression_algo)
+                gnutar_path=utils.tar_path(), algo=self.compression_algo)
         else:
             tar_command = self.UNIX_TEMPLATE.format(
-                gnutar_path=self.gnutar_path, algo=self.compression_algo)
+                gnutar_path=utils.tar_path(), algo=self.compression_algo)
 
         if self.dereference:
             tar_command = "{0} {1}".format(tar_command, self.dereference)
@@ -99,7 +98,7 @@ class TarCommandBuilder:
 
         if self.encrypt_pass_file:
             openssl_cmd = "{openssl_path} enc -aes-256-cfb -pass file:{file}"\
-                .format(openssl_path=self.openssl_path,
+                .format(openssl_path=utils.openssl_path(),
                         file=self.encrypt_pass_file)
             tar_command = '{0} | {1}'.format(tar_command, openssl_cmd)
 
@@ -114,12 +113,10 @@ class TarCommandRestoreBuilder:
     UNIX_TEMPLATE = '{0} {1} --incremental --extract --unlink-first ' \
         '--ignore-zeros --warning=none --overwrite --directory {2}'
 
-    def __init__(self, tar_path, restore_path, compression_algo, is_windows):
+    def __init__(self, restore_path, compression_algo, is_windows):
         self.dry_run = False
         self.is_windows = False
-        self.openssl_path = None
         self.encrypt_pass_file = None
-        self.tar_path = tar_path
         self.restore_path = restore_path
         self.compression_algo = get_tar_flag_from_algo(compression_algo)
         self.is_windows = is_windows
@@ -127,19 +124,18 @@ class TarCommandRestoreBuilder:
     def set_dry_run(self):
         self.dry_run = True
 
-    def set_encryption(self, openssl_path, encrypt_pass_file):
-        self.openssl_path = openssl_path
+    def set_encryption(self, encrypt_pass_file):
         self.encrypt_pass_file = encrypt_pass_file
 
     def build(self):
         if self.dry_run:
-            tar_command = self.DRY_RUN_TEMPLATE.format(self.tar_path,
+            tar_command = self.DRY_RUN_TEMPLATE.format(utils.tar_path(),
                                                        self.compression_algo)
         elif self.is_windows:
-            tar_command = self.WINDOWS_TEMPLATE.format(self.tar_path,
+            tar_command = self.WINDOWS_TEMPLATE.format(utils.tar_path(),
                                                        self.compression_algo)
         else:
-            tar_command = self.UNIX_TEMPLATE.format(self.tar_path,
+            tar_command = self.UNIX_TEMPLATE.format(utils.tar_path(),
                                                     self.compression_algo,
                                                     self.restore_path)
 
@@ -147,7 +143,7 @@ class TarCommandRestoreBuilder:
         # command accordingly
         if self.encrypt_pass_file:
             openssl_cmd = "{openssl_path} enc -aes-256-cfb -pass file:{file}"\
-                .format(openssl_path=self.openssl_path,
+                .format(openssl_path=utils.openssl_path(),
                         file=self.encrypt_pass_file)
             tar_command = '{0} | {1} '.format(openssl_cmd, tar_command)
         return tar_command
