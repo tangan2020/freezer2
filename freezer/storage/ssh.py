@@ -24,7 +24,7 @@ import logging
 
 import paramiko
 
-from freezer import storage
+from freezer.storage import storage
 from freezer import utils
 
 
@@ -174,8 +174,7 @@ class SshStorage(storage.Storage):
 
     def backup_blocks(self, backup):
         filename = self.backup_dir(backup)
-        with self.ftp.open(filename, mode='rb',
-                           bufsize=self.chunk_size) as backup_file:
+        with self.ftp.open(filename, mode='rb') as backup_file:
             while True:
                 chunk = backup_file.read(self.chunk_size)
                 if chunk == '':
