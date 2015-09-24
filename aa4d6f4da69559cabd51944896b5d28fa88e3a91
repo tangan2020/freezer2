@@ -124,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "9a1a9d01_cba3b54e",
+        "filename": "freezer/arguments.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 604,
+      "author": {
+        "id": 11151
+      },
+      "writtenOn": "2015-09-24T14:59:10Z",
+      "side": 1,
+      "message": "I agree, my comment was related to simplify the if statement as:\n \ns/if trickle_executable is not None and trickle_lib is not None:/if trickle_executable and trickle_lib:/",
+      "parentUuid": "ba15a1d1_134286ae",
+      "revId": "aa4d6f4da69559cabd51944896b5d28fa88e3a91",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ba15a1d1_8b375afd",
         "filename": "freezer/main.py",
         "patchSetId": 2
@@ -188,6 +206,24 @@
       "side": 1,
       "message": "f.seek(0) it has nothing to do here, and won\u0027t close the file and I received an error from the subprocess it can\u0027t access the file because it\u0027s open by the parent so I have to use f.close(), but it\u0027s Okay I will remove seek",
       "parentUuid": "ba15a1d1_4e42b03f",
+      "revId": "aa4d6f4da69559cabd51944896b5d28fa88e3a91",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a1a9d01_8b5b7d54",
+        "filename": "freezer/utils.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 11151
+      },
+      "writtenOn": "2015-09-24T14:59:10Z",
+      "side": 1,
+      "message": "Yep, that was my point, if you close the file, there\u0027s no need of fd.seek(0)",
+      "parentUuid": "ba15a1d1_33522a68",
       "revId": "aa4d6f4da69559cabd51944896b5d28fa88e3a91",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
