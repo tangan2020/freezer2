@@ -23,7 +23,7 @@ import shutil
 import io
 import logging
 
-from freezer import storage
+from freezer.storage import storage
 from freezer import utils
 
 
@@ -116,6 +116,7 @@ class LocalStorage(storage.Storage):
                 if chunk == '':
                     break
                 if len(chunk):
+                    print "yield"
                     yield chunk
 
     def write_backup(self, rich_queue, backup):
