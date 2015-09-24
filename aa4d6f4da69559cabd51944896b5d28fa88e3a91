@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "ba15a1d1_b3ee3a20",
+        "filename": "freezer/arguments.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 570,
+      "author": {
+        "id": 13940
+      },
+      "writtenOn": "2015-09-24T14:43:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ba15a1d1_0e69188c",
+      "revId": "aa4d6f4da69559cabd51944896b5d28fa88e3a91",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ba15a1d1_ebf37671",
         "filename": "freezer/arguments.py",
         "patchSetId": 2
@@ -47,6 +65,24 @@
       "writtenOn": "2015-09-23T19:34:21Z",
       "side": 1,
       "message": "why this? wouldn\u0027t  be more consistent something like:\n\nif \u0027--upload-limit\u0027 in backup_args.__dict__: ?\n\nor using hasattr?\n\nIn that way we check the existence of \u0027--upload-limit\u0027 after the input is validated by the argparse/configparse module.",
+      "revId": "aa4d6f4da69559cabd51944896b5d28fa88e3a91",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba15a1d1_737d026c",
+        "filename": "freezer/arguments.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 579,
+      "author": {
+        "id": 13940
+      },
+      "writtenOn": "2015-09-24T14:43:23Z",
+      "side": 1,
+      "message": "the idea is we need to pass the same parameters to the command line again through subprocess, but without --upload-limit nor --download-limit so I am looking into sys.argv to remove those attrs, and it\u0027s list so I can\u0027t use hasattr with list\n\nbackup_args.__dict__ has the values processed by the parser but I don\u0027t need \u0027em, I need to remove it from the args to be passed to the subprocess in main.py\n\nexample: \n\nfreezerc --action backup --mode fs -F /path ... --upload-limit 10k --download-limit 10k\nthis will create a subprocess as follow\n\n/usr/local/bin/trickle -d 10k -u 10k /usr/bin/freezerc --action backup --mode fs -F /path ...\n\nwithout upload, download limits",
+      "parentUuid": "ba15a1d1_ebf37671",
       "revId": "aa4d6f4da69559cabd51944896b5d28fa88e3a91",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
@@ -70,6 +106,24 @@
     },
     {
       "key": {
+        "uuid": "ba15a1d1_134286ae",
+        "filename": "freezer/arguments.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 604,
+      "author": {
+        "id": 13940
+      },
+      "writtenOn": "2015-09-24T14:43:23Z",
+      "side": 1,
+      "message": "trickle depends on a library called trickle-overload.so and this lib needs to be in a certain path /usr/lib/trickle/trickle-overload.so otherwise trickle won\u0027t work.\n\nFresco built freezer again with a hack allows us to pass the lib through LD_PRELOAD.\n\nIf the library is not present trickle won\u0027t work !, so I need to check if it\u0027s present and we can locate it or not",
+      "parentUuid": "ba15a1d1_8b9bda16",
+      "revId": "aa4d6f4da69559cabd51944896b5d28fa88e3a91",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ba15a1d1_8b375afd",
         "filename": "freezer/main.py",
         "patchSetId": 2
@@ -87,6 +141,24 @@
     },
     {
       "key": {
+        "uuid": "ba15a1d1_5381dec1",
+        "filename": "freezer/main.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 13940
+      },
+      "writtenOn": "2015-09-24T14:43:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ba15a1d1_8b375afd",
+      "revId": "aa4d6f4da69559cabd51944896b5d28fa88e3a91",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ba15a1d1_4e42b03f",
         "filename": "freezer/utils.py",
         "patchSetId": 2
@@ -98,6 +170,24 @@
       "writtenOn": "2015-09-23T19:34:21Z",
       "side": 1,
       "message": "Isn\u0027t f.seek(0) redundant is f.close() is used?",
+      "revId": "aa4d6f4da69559cabd51944896b5d28fa88e3a91",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba15a1d1_33522a68",
+        "filename": "freezer/utils.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 13940
+      },
+      "writtenOn": "2015-09-24T14:43:23Z",
+      "side": 1,
+      "message": "f.seek(0) it has nothing to do here, and won\u0027t close the file and I received an error from the subprocess it can\u0027t access the file because it\u0027s open by the parent so I have to use f.close(), but it\u0027s Okay I will remove seek",
+      "parentUuid": "ba15a1d1_4e42b03f",
       "revId": "aa4d6f4da69559cabd51944896b5d28fa88e3a91",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
