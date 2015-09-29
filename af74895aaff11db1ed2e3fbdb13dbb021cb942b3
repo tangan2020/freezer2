@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9a1a9d01_d19c2d11",
+        "filename": "freezer/storage/local.py",
+        "patchSetId": 13
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 11151
+      },
+      "writtenOn": "2015-09-29T13:10:04Z",
+      "side": 1,
+      "message": "do we need to print yield?",
+      "revId": "af74895aaff11db1ed2e3fbdb13dbb021cb942b3",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a1a9d01_1154e51e",
+        "filename": "tests/engines/__init__.py",
+        "patchSetId": 13
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 11151
+      },
+      "writtenOn": "2015-09-29T13:10:04Z",
+      "side": 1,
+      "message": "we don\u0027t put generally __author__ in the files as per:\n\n[H105] Openstack guidelines",
+      "revId": "af74895aaff11db1ed2e3fbdb13dbb021cb942b3",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
