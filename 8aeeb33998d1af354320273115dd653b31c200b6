@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9a1a9d01_2489bbc9",
+        "filename": "freezer/tar.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 17789
+      },
+      "writtenOn": "2015-09-29T05:51:50Z",
+      "side": 1,
+      "message": "successfully",
+      "revId": "8aeeb33998d1af354320273115dd653b31c200b6",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
