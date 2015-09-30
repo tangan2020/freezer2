@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9a1a9d01_4a3d91db",
+        "filename": "freezer/arguments.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 11151
+      },
+      "writtenOn": "2015-09-30T14:14:37Z",
+      "side": 1,
+      "message": "please change to 1G here.",
+      "revId": "c10c69cdf920986de83ca94a74926ef0fb5c0c0e",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a1a9d01_5502120b",
+        "filename": "freezer/backup.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 11151
+      },
+      "writtenOn": "2015-09-30T14:14:37Z",
+      "side": 1,
+      "message": "Please remove code commented lines",
+      "revId": "c10c69cdf920986de83ca94a74926ef0fb5c0c0e",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
