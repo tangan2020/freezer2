@@ -51,7 +51,7 @@ class TarBackupEngine(engine.BackupEngine):
     @property
     def main_storage(self):
         """
-        :rtype: freezer.storage.Storage
+        :rtype: freezer.storage.storage.Storage
         :return:
         """
         return self._main_storage
@@ -144,16 +144,21 @@ class TarBackupEngine(engine.BackupEngine):
         # Start loop reading the pipe and pass the data to the tar std input.
         # If EOFError exception is raised, the loop end the std err will be
         # checked for errors.
+        io_error = None
         try:
             while True:
-                t = read_pipe.recv_bytes()
-                tar_cmd_proc.stdin.write(t)
+                tar_cmd_proc.stdin.write(read_pipe.recv_bytes())
         except EOFError:
             logging.info('[*] Pipe closed as EOF reached. '
                          'Data transmitted successfully')
+        except IOError as e:
+            io_error = e
 
         tar_err = tar_cmd_proc.communicate()[1]
 
         if 'error' in tar_err.lower():
             logging.exception('[*] Restore error: {0}'.format(tar_err))
             sys.exit(1)
+
+        if io_error:
+            raise io_error
