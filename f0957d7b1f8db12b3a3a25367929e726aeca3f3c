@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9a1a9d01_7f679e25",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 14159
+      },
+      "writtenOn": "2015-10-02T08:15:14Z",
+      "side": 1,
+      "message": "typo \"scheculer\" should be \"scheduler\"\n\nI think it\u0027s clearer to say that the freezer-scheduler *failed* (past), or \"used to fail with ...\".\nJust to give the idea that now this bad behavior is fixed and the error reported is consistent.",
+      "revId": "f0957d7b1f8db12b3a3a25367929e726aeca3f3c",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
