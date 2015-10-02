@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9a1a9d01_46869314",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 14123
+      },
+      "writtenOn": "2015-10-02T10:02:00Z",
+      "side": 1,
+      "message": "This is a replica of the bug report. Explain what you changed not what was wrong.",
+      "revId": "4db267350b77f263dcb5de17c2c8739ff7eccd3f",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
