@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7a2fa921_f7d8b3f1",
+        "filename": "freezer/engine/tar/tar_builders.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 14159
+      },
+      "writtenOn": "2015-10-06T11:30:21Z",
+      "side": 1,
+      "message": "error is logged by caller.\nlogging here results in duplicate logging entry",
+      "revId": "8e640bda918d715513459fda9176a1d044c15700",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
