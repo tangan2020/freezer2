@@ -21,6 +21,8 @@ Hudson (tjh@cryptsoft.com).
 Freezer Tar related functions
 """
 from freezer import utils
+from distutils import spawn
+import logging
 
 
 class TarCommandBuilder:
@@ -161,4 +163,10 @@ def get_tar_flag_from_algo(compression):
         'bzip2': '-j',
         'xz': '-J',
     }
+    compression_exec = spawn.find_executable(compression)
+    if not compression_exec:
+        logging.error("[*] Critical Error: {0} executable not found "
+                      .format(compression))
+        raise Exception("[*] Critical Error: [*] {0} executable not found ".
+                        format(compression))
     return algo.get(compression)
