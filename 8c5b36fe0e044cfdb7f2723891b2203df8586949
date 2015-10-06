@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7a2fa921_904f0592",
+        "filename": "freezer/engine/tar/tar_builders.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 11151
+      },
+      "writtenOn": "2015-10-06T12:31:59Z",
+      "side": 1,
+      "message": "Same error is printed twice. logging.error can be removed.",
+      "revId": "8c5b36fe0e044cfdb7f2723891b2203df8586949",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7a2fa921_901dc575",
+        "filename": "freezer/streaming.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 11151
+      },
+      "writtenOn": "2015-10-06T12:31:59Z",
+      "side": 1,
+      "message": "this is logged twice by logging.exception and raise e. Please remove.",
+      "revId": "8c5b36fe0e044cfdb7f2723891b2203df8586949",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
