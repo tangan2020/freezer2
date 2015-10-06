@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7a2fa921_54dde840",
+        "filename": "freezer/engine/tar/tar_engine.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 13940
+      },
+      "writtenOn": "2015-10-06T09:38:37Z",
+      "side": 1,
+      "message": "instead of checking for error word we can use process.returncode if 0 it is success if anything else it should be an error or warning message that we should check",
+      "revId": "cb9ce90a10363c10dce90ef0f93e1fcbc5fb2dac",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
