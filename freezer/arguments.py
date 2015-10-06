@@ -30,7 +30,7 @@ import os
 from os.path import expanduser
 import socket
 import sys
-import utils
+from freezer import utils
 from distutils import spawn as distspawn
 
 from oslo_utils import encodeutils
@@ -71,32 +71,6 @@ DEFAULT_PARAMS = {
     'storage': 'swift', 'ssh_key': '', 'ssh_username': '', 'ssh_host': '',
     'ssh_port': 22, 'compression': 'gzip'
 }
-
-
-def alter_proxy(args_dict):
-    """
-    Read proxy option from dictionary and alter the HTTP_PROXY and/or
-    HTTPS_PROXY system variables
-    """
-    # Default case where 'proxy' key is not set -- do nothing
-    if args_dict['proxy'] is False:
-        return
-    proxy_value = args_dict['proxy'].lower()
-    # python-swift client takes into account both
-    # upper and lower case proxies so clear them all
-    os.environ.pop("http_proxy", None)
-    os.environ.pop("https_proxy", None)
-    os.environ.pop("HTTP_PROXY", None)
-    os.environ.pop("HTTPS_PROXY", None)
-    if proxy_value == '':
-        pass
-    elif proxy_value.startswith('http://') or \
-            proxy_value.startswith('https://'):
-        logging.info('[*] Using proxy {0}'.format(proxy_value))
-        os.environ['HTTP_PROXY'] = str(proxy_value)
-        os.environ['HTTPS_PROXY'] = str(proxy_value)
-    else:
-        raise Exception('Proxy has unknown scheme')
 
 
 def backup_arguments(args_dict={}):
@@ -495,7 +469,8 @@ def backup_arguments(args_dict={}):
 
     # If we have provided --proxy then overwrite the system HTTP_PROXY and
     # HTTPS_PROXY
-    alter_proxy(backup_args.__dict__)
+    if backup_args.proxy:
+        utils.alter_proxy(backup_args.proxy)
 
     # MySQLdb object
     backup_args.__dict__['mysql_db_inst'] = ''
