@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7a2fa921_58533a6b",
+        "filename": "freezer/utils.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 378,
+      "author": {
+        "id": 14340
+      },
+      "writtenOn": "2015-10-09T08:48:16Z",
+      "side": 1,
+      "message": "we need to start documenting what a function does, so if we want to reuse the code we only need to read the docs and not all the code\n\ndef get_executable_path(binary):\n    \"\"\"This function returns the path of a given binary\"\"\"\"",
+      "revId": "a80445f9e53d2df47de0fd859283e11e9010de6f",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
