@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5a2ca52d_c8d33f03",
+        "filename": "tests/storages/test_local.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 5202
+      },
+      "writtenOn": "2015-10-15T15:26:57Z",
+      "side": 1,
+      "message": "Why not just remove the line as pytest import is removed as well?",
+      "revId": "4f65c7d7cc00086f28aabb77f0356d3a4c379044",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
