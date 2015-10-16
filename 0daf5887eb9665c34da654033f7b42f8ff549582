@@ -1,0 +1,10 @@
+Verified+2: Jenkins
+Code-Review+2: Fabrizio Vanni <fabrizio.vanni@hp.com>
+Code-Review+2: Memo Garcia <guillermo.ramirez-garcia@hp.com>
+Workflow+1: Memo Garcia <guillermo.ramirez-garcia@hp.com>
+Code-Review+1: Eldar Nugaev <eldar.nugaev@hp.com>
+Submitted-by: Jenkins
+Submitted-at: Fri, 16 Oct 2015 17:16:57 +0000
+Reviewed-on: https://review.openstack.org/235987
+Project: stackforge/freezer
+Branch: refs/heads/master
