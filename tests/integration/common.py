@@ -61,10 +61,8 @@ def execute(cmd, must_fail=False, merge_stderr=False):
     proc = subprocess.Popen(cmdlist, stdout=stdout, stderr=stderr)
     result, result_err = proc.communicate()
 
-    if not must_fail and proc.returncode != 0:
-        raise CommandFailed(proc.returncode, cmd_freezer, result, result_err)
-    if must_fail and proc.returncode == 0:
-        raise CommandFailed(proc.returncode, cmd_freezer, result, result_err)
+    if must_fail != proc.returncode == 0:
+        raise CommandFailed(proc.returncode, cmd, result, result_err)
     return result
 
 
