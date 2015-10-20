@@ -1,4 +1,3 @@
-pbr>=0.6,!=0.7,<1.0
 python-swiftclient>=2.2.0,<2.5.0
 python-keystoneclient>=1.2.0,<1.4.0
 python-cinderclient>=1.1.0,<1.2.0
@@ -10,9 +9,8 @@ oslo.i18n>=1.5.0,<1.6.0
 
 PyMySQL>=0.6.2  # MIT License
 pymongo>=2.6.3,<3.0
-# Not in global-requirements
-apscheduler
-# Not in global-requirements
-pep3143daemon
-paramiko>=1.13.0
 
+# Not in global-requirements
+apscheduler==3.0.3
+# pep3143daemon==0.0.5;sys_platform!='win32'
+paramiko>=1.13.0

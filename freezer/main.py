@@ -39,8 +39,11 @@ from freezer import winutils
 # Initialize backup options
 from freezer import validator
 
+from freezer.arguments import backup_arguments
 
-def freezer_main(backup_args, arg_parse):
+(backup_args, arg_parse) = backup_arguments()
+
+def freezer_main():
     """Freezer main loop for job execution.
     """
 
@@ -196,3 +199,19 @@ def fail(exit_code, e, quiet, do_log=True):
     if do_log:
         logging.critical(msg)
     return exit_code
+
+
+def entry_point():
+    try:
+        freezer_main()
+    except ValueError as err:
+        return fail(1, err, False)
+    except ImportError as err:
+        return fail(1, err, False)
+    except Exception as err:
+        return fail(1, err, False)
+
+    if winutils.is_windows():
+        return 1
+    else:
+        return os.EX_OK
