@@ -26,6 +26,7 @@ import logging
 import sys
 import json
 
+from freezer.arguments import backup_arguments
 from freezer.bandwidth import monkeypatch_socket_bandwidth
 from freezer import job
 from freezer.osclients import ClientManager
@@ -196,3 +197,17 @@ def fail(exit_code, e, quiet, do_log=True):
     if do_log:
         logging.critical(msg)
     return exit_code
+
+
+def main():
+    """Freezerc binary main execution"""
+
+    (backup_args, opt_args) = backup_arguments()
+    try:
+        freezer_main(backup_args, opt_args)
+    except ValueError as err:
+        return fail(1, err, backup_args.quiet)
+    except ImportError as err:
+        return fail(1, err, backup_args.quiet)
+    except Exception as err:
+        return fail(1, err, backup_args.quiet)
