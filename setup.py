@@ -13,9 +13,19 @@
 #limitations under the License.
 
 from setuptools import setup
+import sys
+
+
+install_requires = []
+if sys.platform.startswith('linux'):
+    install_requires = ['pep3143daemon']
+elif sys.platform.startswith('win32'):
+    install_requires = ['pywin32']
+
 
 setup(
-    setup_requires=['pbr>=0.6,!=0.7,<1.0'],
+    setup_requires=['pbr'],
     pbr=True,
+    install_requires = install_requires
 )
 
