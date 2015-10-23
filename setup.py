@@ -13,9 +13,22 @@
 #limitations under the License.
 
 from setuptools import setup
+import sys
+import subprocess
+
+# all this Machinery unfortunately is needed to support win32 platform
+install_requires = ''
+if sys.platform.startswith('linux'):
+    install_requires = 'pep3143daemon'
+elif sys.platform.startswith('win32'):
+    install_requires = 'pywin32'
+
+print install_requires
+subprocess.call(['easy_install', 'pip'])
+subprocess.call(['pip', 'install', install_requires])
 
 setup(
-    setup_requires=['pbr>=0.6,!=0.7,<1.0'],
-    pbr=True,
+    setup_requires='pbr',
+    pbr=True
 )
 
