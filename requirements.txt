@@ -1,5 +1,5 @@
 setuptools>=16.0
-pbr>=0.6,!=0.7,<1.0
+pbr>=1.0.0,<=1.3.0
 python-swiftclient>=2.2.0,<2.5.0
 python-keystoneclient>=1.2.0,<1.4.0
 python-cinderclient>=1.1.0,<1.2.0
@@ -14,6 +14,6 @@ pymongo>=2.6.3,<3.0
 # Not in global-requirements
 apscheduler
 # Not in global-requirements
-pep3143daemon
+pep3143daemon;sys_platform!='win32'
 paramiko>=1.13.0
 
