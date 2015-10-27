@@ -76,3 +76,20 @@ FAQ
 19) **What applications are supported in Windows for  consisten backups?**
     SQL Server (--mode sqlserver)
 
+20) **Are there examples of OpenStack projects that use Freezer that I can look at?**
+    Not currently
+
+21) **My service has it's own task scheduler. What is the recommended way to schedule Freezer runs?**
+    If you want to use the freezer-api and freezer-web-ui in horizon, you need to use the freezer-scheduler.
+    If you do not need the api and web ui, you can just execute the freezer-agent from crontab or any other scheduler.
+
+22) **What are the benefits of using the API and Web UI?**
+    - You can start backup and restore jobs on any node from the Web UI
+    - Backup jobs can be synchronized across multiple nodes
+    - The UI provides metrics and other info
+
+23) **How can I run user-defined scripts before and after a backup run?**
+    A simple solution is to implement your own script locally and execute
+    freezer-agent from it.
+    We recommend instead creating "exec"-type jobs in the UI and set up job
+    dependencies.
