@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1a26ad4f_2bd01f53",
+        "filename": "freezer/main.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 11151
+      },
+      "writtenOn": "2015-10-27T17:01:46Z",
+      "side": 1,
+      "message": "As per m3m0 feedback this needs to be placed on a different place to be caught.",
+      "revId": "6cbb21a37c516ea0c18685b702c09a0439a7baf2",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
