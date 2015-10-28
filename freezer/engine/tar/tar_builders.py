@@ -37,7 +37,7 @@ class TarCommandBuilder:
     # local windows template
     WINDOWS_TEMPLATE = (
         "{gnutar_path} -c {algo} --incremental --unlink-first "
-        "--ignore-zeros --force-local")
+        "--ignore-zeros")
 
     LISTED_TEMPLATE = "{tar_command} --listed-incremental={listed_incremental}"
 
@@ -46,7 +46,7 @@ class TarCommandBuilder:
                         'all': '--hard-dereference --dereference'}
 
     def __init__(self, filepath, compression_algo, is_windows, tar_path=None):
-        self.tar_path = tar_path or utils.tar_path()
+        self.tar_path = tar_path or utils.get_executable_path('tar')
         self.dereference = ''
         self.listed_incremental = None
         self.exclude = ''
@@ -110,7 +110,7 @@ class TarCommandBuilder:
 
 class TarCommandRestoreBuilder:
     WINDOWS_TEMPLATE = '{0} -x {1} --incremental --unlink-first ' \
-        '--ignore-zeros -force-local'
+        '--ignore-zeros'
     DRY_RUN_TEMPLATE = '{0} {1} --incremental --list ' \
         '--ignore-zeros --warning=none'
     UNIX_TEMPLATE = '{0} {1} --incremental --extract --unlink-first ' \
@@ -122,7 +122,7 @@ class TarCommandRestoreBuilder:
         self.is_windows = False
         self.openssl_path = None
         self.encrypt_pass_file = None
-        self.tar_path = tar_path or utils.tar_path()
+        self.tar_path = tar_path or utils.get_executable_path('tar')
         self.restore_path = restore_path
         self.compression_algo = get_tar_flag_from_algo(compression_algo)
         self.is_windows = is_windows
