@@ -367,8 +367,9 @@ def openssl_path():
 
 
 def tar_path():
-    tar = (get_executable_path('gnutar') or get_executable_path('gtar')
-           or get_executable_path('tar'))
+    """This function returns tar binary path"""
+    tar = (get_executable_path('tar') or get_executable_path('gtar')
+           or get_executable_path('gnutar'))
     if not tar:
         raise Exception('Please install gnu tar (gtar) as it is a '
                         'mandatory requirement to use freezer.')
