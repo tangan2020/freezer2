@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1a26ad4f_167c5171",
+        "filename": "tests/integration/common.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 14159
+      },
+      "writtenOn": "2015-10-28T11:12:04Z",
+      "side": 1,
+      "message": "not very readable IMO\n\nwhen must_fail\u003dFalse, returncode\u003d1\nit incorrectly return success instead of raising",
+      "revId": "4ef869da04f14d348591616d91007dcd453029a8",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
