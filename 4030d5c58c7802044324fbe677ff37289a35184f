@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1a26ad4f_c0f3269d",
+        "filename": "freezer/engine/tar/tar_builders.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 15358
+      },
+      "writtenOn": "2015-10-30T12:57:36Z",
+      "side": 1,
+      "message": "It will break MacOS compatibilities, because gnu_tar is gtar or gnutar command. Probably you should change tar_path instead of replacing it",
+      "revId": "4030d5c58c7802044324fbe677ff37289a35184f",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
