@@ -239,6 +239,7 @@ class BackupOs:
         copied_volume = client_manager.do_copy_volume(snapshot)
         logging.info("[*] Creation temporary glance image")
         image = client_manager.make_glance_image("name", copied_volume)
+        logging.info("Download temporary glance image {0}".format(image.id))
         stream = client_manager.download_image(image)
         package = "{0}/{1}".format(volume_id, utils.DateTime.now().timestamp)
         logging.info("[*] Uploading image to swift")
@@ -249,7 +250,7 @@ class BackupOs:
         logging.info("[*] Deleting temporary volume")
         cinder.volumes.delete(copied_volume)
         logging.info("[*] Deleting temporary image")
-        client_manager.get_glance().images.delete(image)
+        client_manager.get_glance().images.delete(image.id)
 
     def backup_cinder(self, volume_id, name=None, description=None):
         client_manager = self.client_manager
@@ -353,6 +354,6 @@ def backup(backup_opt_dict, storage, engine):
         backup_os.backup_cinder(backup_opt_dict.cindernative_vol_id)
     elif backup_media == 'cinder':
         logging.info('[*] Executing cinder snapshot')
-        backup_os.backup_cinder_by_glance(backup_opt_dict.cindernative_vol_id)
+        backup_os.backup_cinder_by_glance(backup_opt_dict.cinder_vol_id)
     else:
         raise Exception('unknown parameter backup_media %s' % backup_media)
