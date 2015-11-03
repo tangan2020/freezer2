@@ -89,7 +89,7 @@ class ClientManager:
             auth_url=options.auth_url,
             region_name=options.region_name,
             insecure=self.insecure,
-            endpoint_type=options.endpoint_type,
+            endpoint_type=options.endpoint_type or 'publicURL',
             service_type="volume")
         return self.cinder
 

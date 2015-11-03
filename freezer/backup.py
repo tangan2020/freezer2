@@ -353,6 +353,6 @@ def backup(backup_opt_dict, storage, engine):
         backup_os.backup_cinder(backup_opt_dict.cindernative_vol_id)
     elif backup_media == 'cinder':
         logging.info('[*] Executing cinder snapshot')
-        backup_os.backup_cinder_by_glance(backup_opt_dict.cindernative_vol_id)
+        backup_os.backup_cinder_by_glance(backup_opt_dict.cinder_vol_id)
     else:
         raise Exception('unknown parameter backup_media %s' % backup_media)
