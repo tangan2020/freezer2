@@ -100,6 +100,24 @@ These are just use case example using Swift in the HP Cloud.
 freezer will execute a backup on point-in-time data. This avoid risks of
 data inconsistencies and corruption.*
 
+* To use bandwidth limitations facility in freezer you need to run in freezer repo directory::
+
+$ bindep
+
+The output will be something like::
+
+Missing packages:
+    trickle
+
+You need then to go and install the missing library for example on ubuntu::
+
+$ sudo apt-get install -y trickle
+
+If you run again::
+
+$ bindep
+
+This time it will not show anything and this means your system met all dependencies and you are ready to use bandwidth limitations
 
 Windows
 -------

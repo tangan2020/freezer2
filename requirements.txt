@@ -14,3 +14,6 @@ pymongo>=2.6.3,<3.0
 # Not in global-requirements
 apscheduler
 paramiko>=1.13.0
+
+# for resolving binary dependencies
+bindep
