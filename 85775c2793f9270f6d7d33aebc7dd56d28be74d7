@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "fa80f949_4788fb22",
+        "filename": "freezer/backup.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 5202
+      },
+      "writtenOn": "2015-11-03T18:02:48Z",
+      "side": 1,
+      "message": "All the logging calls in this function should be DEBUG level.\nSee: https://wiki.openstack.org/wiki/LoggingStandards",
+      "revId": "85775c2793f9270f6d7d33aebc7dd56d28be74d7",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fa80f949_07b433f0",
         "filename": "freezer/osclients.py",
         "patchSetId": 2
