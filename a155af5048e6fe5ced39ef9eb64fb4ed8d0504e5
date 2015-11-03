@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fa80f949_b53c7430",
+        "filename": "README.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 11151
+      },
+      "writtenOn": "2015-11-03T17:44:59Z",
+      "side": 1,
+      "message": "I think it\u0027s worth adding that on Windows platform band limit is not supported.",
+      "revId": "a155af5048e6fe5ced39ef9eb64fb4ed8d0504e5",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa80f949_1560e034",
+        "filename": "requirements.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 11151
+      },
+      "writtenOn": "2015-11-03T17:44:59Z",
+      "side": 1,
+      "message": "what happen if you install this package form pip on windows?",
+      "revId": "a155af5048e6fe5ced39ef9eb64fb4ed8d0504e5",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
