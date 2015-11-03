@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fa80f949_07b433f0",
+        "filename": "freezer/osclients.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 5202
+      },
+      "writtenOn": "2015-11-03T18:00:47Z",
+      "side": 1,
+      "message": "Perhaps debug, see below.",
+      "revId": "85775c2793f9270f6d7d33aebc7dd56d28be74d7",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa80f949_c7206b4c",
+        "filename": "freezer/osclients.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 5202
+      },
+      "writtenOn": "2015-11-03T18:00:47Z",
+      "side": 1,
+      "message": "There is no image status \"error\", it\u0027s either [\u0027queued\u0027, \u0027saving\u0027, \u0027active\u0027, \u0027killed\u0027] in these situations (There is slight possibility of it being [\u0027pending_delete\u0027, \u0027deleted\u0027])\n\nThis will cause eternal loop if the upload fails and the image transitions to \u0027killed\u0027 (or if Image API v2 is used back to \u0027queued\u0027).",
+      "revId": "85775c2793f9270f6d7d33aebc7dd56d28be74d7",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa80f949_87f103d0",
+        "filename": "freezer/osclients.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 5202
+      },
+      "writtenOn": "2015-11-03T18:00:47Z",
+      "side": 1,
+      "message": "Please NO!\nhttps://wiki.openstack.org/wiki/LoggingStandards",
+      "revId": "85775c2793f9270f6d7d33aebc7dd56d28be74d7",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa80f949_47ba3be3",
+        "filename": "freezer/osclients.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 5202
+      },
+      "writtenOn": "2015-11-03T18:00:47Z",
+      "side": 1,
+      "message": "Ditto, maybe debug?",
+      "revId": "85775c2793f9270f6d7d33aebc7dd56d28be74d7",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
