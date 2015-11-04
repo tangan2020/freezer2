@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fa80f949_706efeca",
+        "filename": "freezer/osclients.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 5202
+      },
+      "writtenOn": "2015-11-04T11:00:41Z",
+      "side": 1,
+      "message": "Sorry missed this, no INFO level error logging, please. This looks like fatal enough situation that we should log WARN or even ERROR here.",
+      "revId": "061ce826a95d87a88a091e44624142e1fb4a1418",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
