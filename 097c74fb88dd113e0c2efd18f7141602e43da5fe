@@ -16,6 +16,24 @@
       "revId": "097c74fb88dd113e0c2efd18f7141602e43da5fe",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "da85f559_9aba9ae0",
+        "filename": "setup.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 11151
+      },
+      "writtenOn": "2015-11-09T15:30:39Z",
+      "side": 1,
+      "message": "Exactly : )",
+      "parentUuid": "da85f559_0f6d1804",
+      "revId": "097c74fb88dd113e0c2efd18f7141602e43da5fe",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
     }
   ]
 }
