@@ -597,6 +597,31 @@ allows create a glance image from volume and upload to swift.
 To use standard cinder backups please provide --cindernative-vol-id argument.
 
 
+Parallel backup
+---------------
+
+Test Config
+
+[default]
+action = backup
+mode = fs
+path_to_backup = /foo/
+backup_name = mytest6
+always_level = 2
+max_segment_size = 67108864
+container = /tmp/backup/
+storage = local
+[storage:first]
+storage=local
+container = /tmp/backup1/
+[storage:second]
+storage=local
+container = /tmp/backup2/
+[storage:swift]
+storage=swift
+container = test
+osrc = openrc.osrc
+
 freezer-scheduler
 -----------------
 The freezer-scheduler is one of the two freezer components which is run on
