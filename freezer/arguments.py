@@ -16,7 +16,11 @@
 
 from __future__ import print_function
 
+from freezer import winutils
+from freezer import config
+
 import argparse
+
 try:
     import configparser
 except ImportError:
@@ -31,7 +35,6 @@ from distutils import spawn as distspawn
 
 from oslo_utils import encodeutils
 
-from freezer import winutils
 from tempfile import NamedTemporaryFile
 
 home = expanduser("~")
@@ -69,25 +72,6 @@ DEFAULT_PARAMS = {
 }
 
 
-def enrich_defaults(config_path):
-    defaults = DEFAULT_PARAMS.copy()
-    if config_path:
-        if not os.path.exists(config_path):
-            logging.error("[*] Critical Error: Configuration file {0} not"
-                          " found".format(config_path))
-            raise Exception("Configuration file {0} not found !".format(
-                config_path))
-        config = configparser.SafeConfigParser()
-        config.read([config_path])
-        section = config.sections()[0]
-        for option in config.options(section):
-            option_value = config.get(section, option)
-            if option_value in ('False', 'None'):
-                option_value = False
-            defaults[option] = option_value
-    return defaults
-
-
 def backup_arguments(args_dict={}):
     """
     Default arguments and command line options interface. The function return
@@ -106,7 +90,10 @@ def backup_arguments(args_dict={}):
               "from command line provided take precedence."))
 
     args, remaining_argv = conf_parser.parse_known_args()
-    defaults = enrich_defaults(args.config)
+    defaults = DEFAULT_PARAMS.copy()
+    if args.config:
+        conf = config.Config.parse(args.config)
+        defaults.update(conf.default)
 
     # Generate a new argparse istance and inherit options from config parse
     arg_parser = argparse.ArgumentParser(
@@ -454,16 +441,6 @@ def backup_arguments(args_dict={}):
             # /var/lib/jenkins).
             print(encodeutils.safe_decode(
                 '{}'.format(err_msg)), file=sys.stderr)
-
-    # The containers used by freezer to executed backups needs to have
-    # freezer_ prefix in the name. If the user provider container doesn't
-    # have the prefix, it is automatically added also to the container
-    # segments name. This is done to quickly identify the containers
-    # that contain freezer generated backups
-    if not backup_args.container.startswith('freezer_') and \
-            backup_args.storage == 'swift':
-        backup_args.container = 'freezer_{0}'.format(
-            backup_args.container)
 
     # If hostname is not set, hostname of the current node will be used
     if not backup_args.hostname:

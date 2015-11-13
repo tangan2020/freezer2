@@ -1,6 +1,20 @@
 CHANGES
 =======
 
+* temporary log
+* Fix metadata storage
+* Updated python-keystoneclient requirement
+* Updated requirements to match Liberty's one
+* Fix tests
+* Fix versions for Liberty
+
+1.1.3
+-----
+
+* Add backup metadata fields
+* Updated LICENSE file and headers
+* PBR version needs to be explicitly set on setup.py
+* Fix bug on setup.cfg after bin removal
 * Fixes for cinder backup
 * Removed freezer/bin directory from the repo
 * Add cygwin source of cygwin .dll
@@ -31,7 +45,7 @@ CHANGES
 * Fix typo in freezer-agent help
 * Fix for race condition for parallel multi-level backup restore
 * Throttling bandwidth on Linux for HTTPS
-* Fix bug when freezer_main() raise exception
+* Fix bug when freezer_main(
 * Fixed deps in setup.py and a bug in tests
 * Configurable SSH-PORT
 * fix end result of jobs with multiple actions

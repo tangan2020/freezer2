@@ -28,6 +28,7 @@ from freezer.osclients import ClientManager
 from freezer.storage import swift
 from freezer.storage import local
 from freezer.storage import ssh
+from freezer.storage import multiple
 from freezer import utils
 from freezer.engine.tar import tar_engine
 from freezer import winutils
@@ -105,30 +106,11 @@ def freezer_main(backup_args, arg_parse):
 
     validator.validate(backup_args)
 
-    if backup_args.storage == "swift":
-        options = utils.OpenstackOptions.create_from_env()
-        identity_api_version = (backup_args.os_identity_api_version or
-                                options.identity_api_version)
-        client_manager = ClientManager(
-            options=options,
-            insecure=backup_args.insecure,
-            swift_auth_version=identity_api_version,
-            dry_run=backup_args.dry_run)
-
-        storage = swift.SwiftStorage(
-            client_manager, backup_args.container, backup_args.work_dir,
-            backup_args.max_segment_size)
-        backup_args.__dict__['client_manager'] = client_manager
-    elif backup_args.storage == "local":
-        storage = local.LocalStorage(backup_args.container,
-                                     backup_args.work_dir)
-    elif backup_args.storage == "ssh":
-        storage = ssh.SshStorage(
-            backup_args.container, backup_args.work_dir, backup_args.ssh_key,
-            backup_args.ssh_username, backup_args.ssh_host,
-            backup_args.ssh_port)
+    if backup_args.storage:
+        storage = storage_from_dict(backup_args)
     else:
-        raise Exception("Not storage found for name " + backup_args.storage)
+        storage = multiple.MultipleStorage(
+            [storage_from_dict(x) for x in backup_args.storages])
 
     backup_args.__dict__['engine'] = tar_engine.TarBackupEngine(
         backup_args.compression,
@@ -184,25 +166,53 @@ def fail(exit_code, e, quiet, do_log=True):
         logging.critical(msg)
     return exit_code
 
+def storage_from_dict(backup_args):
+    if backup_args.storage == "swift":
+        options = utils.OpenstackOptions.create_from_env()
+        identity_api_version = (backup_args.os_identity_api_version or
+                                options.identity_api_version)
+        client_manager = ClientManager(
+            options=options,
+            insecure=backup_args.insecure,
+            swift_auth_version=identity_api_version,
+            dry_run=backup_args.dry_run)
+
+        storage = swift.SwiftStorage(
+            client_manager, backup_args.container, backup_args.work_dir,
+            backup_args.max_segment_size)
+        backup_args.__dict__['client_manager'] = client_manager
+    elif backup_args.storage == "local":
+        storage = local.LocalStorage(backup_args.container,
+                                     backup_args.work_dir)
+    elif backup_args.storage == "ssh":
+        storage = ssh.SshStorage(
+            backup_args.container, backup_args.work_dir,
+            backup_args.ssh_key, backup_args.ssh_username,
+            backup_args.ssh_host, backup_args.ssh_port)
+    else:
+        raise Exception("Not storage found for name " + backup_args.storage)
+    return storage
+
+
 
 def main():
     """Freezerc binary main execution"""
 
     (backup_args, opt_args) = backup_arguments()
-    try:
-        if backup_args.version:
-            print "freezer version {0}".format(backup_args.__version__)
-            sys.exit(1)
+    # try:
+    if backup_args.version:
+        print "freezer version {0}".format(backup_args.__version__)
+        sys.exit(1)
 
-        if len(sys.argv) < 2:
-            opt_args.print_help()
-            sys.exit(1)
+    if len(sys.argv) < 2:
+        opt_args.print_help()
+        sys.exit(1)
 
-        freezer_main(backup_args, opt_args)
+    freezer_main(backup_args, opt_args)
 
-    except ValueError as err:
-        return fail(1, err, backup_args.quiet)
-    except ImportError as err:
-        return fail(1, err, backup_args.quiet)
-    except Exception as err:
-        return fail(1, err, backup_args.quiet)
+    # except ValueError as err:
+    #     return fail(1, err, backup_args.quiet)
+    # except ImportError as err:
+    #     return fail(1, err, backup_args.quiet)
+    # except Exception as err:
+    #     return fail(1, err, backup_args.quiet)

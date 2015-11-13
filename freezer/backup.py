@@ -298,7 +298,7 @@ def backup(backup_opt_dict, storage, engine):
 
     :param backup_opt_dict:
     :param storage:
-    :type storage: freezer.storage.Storage
+    :type storage: freezer.storage.base.Storage
     :param engine: Backup Engine
     :type engine: freezer.engine.engine.BackupEngine
     :return:
