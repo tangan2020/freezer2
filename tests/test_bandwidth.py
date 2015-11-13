@@ -16,8 +16,8 @@
 from freezer.bandwidth import ThrottledSocket, monkeypatch_bandwidth
 from commons import FakeSocket
 
-import unittest
 
+import unittest
 
 class TestBandwidth(unittest.TestCase):
 
