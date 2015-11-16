@@ -176,7 +176,8 @@ def main():
 
     if args.action is None:
         print ('No action')
-        return os.EX_DATAERR
+        # return os.EX_DATAERR
+        return 65
 
     apiclient = None
 
@@ -190,7 +191,8 @@ def main():
             return doers[args.action](apiclient, args)
         except Exception as e:
             print ('ERROR {0}'.format(e))
-            return os.EX_SOFTWARE
+            # return os.EX_SOFTWARE
+            return 70
 
     freezer_scheduler = FreezerScheduler(apiclient=apiclient,
                                          interval=int(args.interval),
@@ -211,8 +213,8 @@ def main():
     elif args.action == 'status':
         daemon.status()
 
-    return os.EX_OK
-
+    # return os.EX_OK
+    return 0
 
 if __name__ == '__main__':
     sys.exit(main())
