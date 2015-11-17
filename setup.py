@@ -10,11 +10,11 @@
 #distributed under the License is distributed on an "AS IS" BASIS,
 #WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 #See the License for the specific language governing permissions and
-#limitations under the License.
 
 from setuptools import setup
 import sys
 import subprocess
+import os
 
 # All this Machinery unfortunately is needed to support win32 platform.
 # We follow the advice from pbr as:
@@ -22,18 +22,20 @@ import subprocess
 # while we depend on setup_requires, for any install_requires we recommend
 # that they be installed prior to running setup.py install - either by hand,
 # or by using an install tool such as pip.
-install_requires = ''
 if sys.platform.startswith('linux'):
-    install_requires = 'pep3143daemon'
-elif sys.platform.startswith('win32'):
-    install_requires = 'pywin32'
-
-subprocess.call(['easy_install', 'pip'])
-if install_requires:
-  subprocess.call(['pip', 'install', install_requires])
+    try:
+        # Path modification is needed to support non-activated venvs
+        old_path = os.environ['PATH']
+        os.environ['PATH'] = os.path.dirname(sys.executable) + ':' + old_path
+        subprocess.call(['easy_install', 'pip'])
+        if install_requires:
+            subprocess.call(['pip', 'install', 'pep3143daemon'])
+    except:
+        raise
+    finally:
+        os.environ['PATH'] = old_path
 
 setup(
-    setup_requires='pbr>=0.6,!=0.7,<1.0',
+    setup_requires=['pbr'],
     pbr=True
 )
-

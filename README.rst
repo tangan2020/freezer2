@@ -70,6 +70,9 @@ binaries and dll needs to be installed:
 
 The .dll needs to on the Windows System Path.
 
+Finally, pywin32 needs to be installed manually.
+Link: http://sourceforge.net/projects/pywin32/files/pywin32/Build%20219/
+
 Installation & Env Setup
 ========================
 
