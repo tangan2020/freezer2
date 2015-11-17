@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ba8a016a_a612c560",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 5202
+      },
+      "writtenOn": "2015-11-17T18:57:54Z",
+      "side": 1,
+      "message": "Backports needs to be cherrypicks from master. Please see: https://wiki.openstack.org/wiki/StableBranch \"Processes\" section",
+      "revId": "51f4036c1e967c40f617c10b9e89686f7cee7953",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
