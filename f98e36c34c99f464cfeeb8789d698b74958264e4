@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "ba8a016a_3bd1e0fa",
+        "filename": "tests/test_vss.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 15358
+      },
+      "writtenOn": "2015-11-18T13:53:00Z",
+      "side": 1,
+      "message": "Yes, it actually makes no sense to test mocked winutils with fakedisalbefiesystemredirection on linux. Probably will rewrite it in the future",
+      "parentUuid": "ba8a016a_1b23bc57",
+      "revId": "f98e36c34c99f464cfeeb8789d698b74958264e4",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ba8a016a_5bb2a407",
         "filename": "tests/test_winutils.py",
         "patchSetId": 3
@@ -30,6 +48,24 @@
       "writtenOn": "2015-11-18T13:50:14Z",
       "side": 1,
       "message": "commented out ?",
+      "revId": "f98e36c34c99f464cfeeb8789d698b74958264e4",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba8a016a_9b06cc84",
+        "filename": "tests/test_winutils.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 15358
+      },
+      "writtenOn": "2015-11-18T13:53:00Z",
+      "side": 1,
+      "message": "Yes, it actually makes no sense to test mocked winutils with fakedisalbefiesystemredirection on linux. Probably will rewrite it in the future",
+      "parentUuid": "ba8a016a_5bb2a407",
       "revId": "f98e36c34c99f464cfeeb8789d698b74958264e4",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
