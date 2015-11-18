@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "ba8a016a_1b573c59",
+        "filename": "requirements.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 11151
+      },
+      "writtenOn": "2015-11-18T13:56:05Z",
+      "side": 1,
+      "message": "Please remove the white space at EOL.",
+      "revId": "44ae87ac3ba98a6aecfb3590ed57d36ffb95bf2a",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ba8a016a_1b6bbcb8",
         "filename": "setup.py",
         "patchSetId": 3
