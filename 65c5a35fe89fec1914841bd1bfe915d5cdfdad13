@@ -1,0 +1,10 @@
+Verified+2: Jenkins
+Code-Review+2: Fausto Marzi <fausto.marzi@gmail.com>
+Workflow+1: Fausto Marzi <fausto.marzi@gmail.com>
+Code-Review+1: Pierre Mathieu <pierre-arthur.mathieu@hpe.com>
+Code-Review+1: Gábor Antal <antal@inf.u-szeged.hu>
+Submitted-by: Jenkins
+Submitted-at: Wed, 18 Nov 2015 11:53:22 +0000
+Reviewed-on: https://review.openstack.org/246336
+Project: openstack/freezer
+Branch: refs/heads/stable/kilo
