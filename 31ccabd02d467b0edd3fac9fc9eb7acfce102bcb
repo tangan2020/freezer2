@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ba8a016a_e71ce46b",
+        "filename": "requirements.txt",
+        "patchSetId": 4
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 14159
+      },
+      "writtenOn": "2015-11-19T12:23:17Z",
+      "side": 1,
+      "message": "shouldn\u0027t it be\npython-keystoneclient\u003e\u003d1.6.0,!\u003d1.8.0",
+      "revId": "31ccabd02d467b0edd3fac9fc9eb7acfce102bcb",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
