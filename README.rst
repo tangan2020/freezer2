@@ -1,4 +1,3 @@
-
 =======
 Freezer
 =======
@@ -64,6 +63,25 @@ The following components support Windowd OS Platform:
 
 - freezer-agent
 - freezer-scheduler
+
+However Cygwin is required to execute backup and restore. The following
+binaries and dll needs to be installed:
+
+-  bunzip2.exe
+-  bzcat.exe
+-  bzip2.exe
+-  bzip2recover.exe
+-  cygbz2-1.dll
+-  cygiconv-2.dll
+-  cygintl-8.dll
+-  cygwin1.dll
+-  find.exe
+-  gzip.exe
+-  tar.exe
+
+The .dll needs to on the Windows System Path.
+
+Finally, pywin32 needs to be installed manually. `Link <http://sourceforge.net/projects/pywin32/files/pywin32/Build%20219/>`_
 
 Installation & Env Setup
 ========================
