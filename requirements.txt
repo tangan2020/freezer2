@@ -18,4 +18,3 @@ apscheduler
 
 # Platform specific
 pywin32; sys_platform == 'win32'
-pep3143daemon; sys_platform != 'win32'
