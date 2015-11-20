@@ -1,4 +1,3 @@
-
 =======
 Freezer
 =======
@@ -47,7 +46,7 @@ Windows Requirements
 ====================
 
   - Python 2.7
-  - GNU Tar (we recommend to follow [this guide](https://github.com/memogarcia/freezer-windows-binaries#windows-binaries-for-freezer) to install them)
+  - GNU Tar binaries (we recommend to follow [this guide](https://github.com/memogarcia/freezer-windows-binaries#windows-binaries-for-freezer) to install them)
   - [OpenSSL pre-compiled for windows](https://wiki.openssl.org/index.php/Binaries) or [direct download](https://indy.fulgan.com/SSL/openssl-1.0.1-i386-win32.zip)
   - [Sync](https://technet.microsoft.com/en-us/sysinternals/bb897438.aspx)
   - [Microsoft Visual C++ Compiler for Python 2.7](http://aka.ms/vcpython27)
@@ -60,10 +59,11 @@ Go to **Control Panel\System and Security\System** and then **Advanced System Se
   - ;C:\OpenSSL-Win64\bin
   - ;C:\Python27;C:\Python27\Lib\site-packages\;C:\Python27\Scripts\
 
-The following components support Windowd OS Platform:
+The following components support Windows OS Platform:
 
 - freezer-agent
 - freezer-scheduler
+
 
 Installation & Env Setup
 ========================
@@ -695,8 +695,18 @@ The scheduler could have already been started. As soon as the freezer-scheduler 
 it fetches the job and schedules it.
 
 
-Miscellanea
------------
+Misc
+====
+
+Dependencies notes
+------------------
+In stable/kilo and stable/liberty the module peppep3134daemon is imported
+from local path
+rather than pip. This generated many issues
+as the package is not in the global-requirements.txt
+of kilo and liberty. Also pbr in the kilo release
+does not support env markers which further complitated
+the installation
 
 Please check the FAQ to: FAQ.rst
 
