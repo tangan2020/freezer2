@@ -1,4 +1,3 @@
-
 =======
 Freezer
 =======
@@ -64,6 +63,9 @@ The following components support Windowd OS Platform:
 
 - freezer-agent
 - freezer-scheduler
+
+However Cygwin is required to execute backup and restore. The following
+binaries and dll needs to be installed:
 
 Installation & Env Setup
 ========================
