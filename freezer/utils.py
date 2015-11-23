@@ -26,6 +26,8 @@ from ConfigParser import ConfigParser
 from distutils import spawn as distspawn
 import sys
 
+from functools import wraps
+
 
 class OpenstackOptions:
     """
@@ -420,3 +422,20 @@ def alter_proxy(proxy):
 
 def is_bsd():
     return 'darwin' in sys.platform or 'bsd' in sys.platform
+
+
+def shield(func):
+    """Remove try except boilerplate code from functions"""
+    @wraps(func)
+    def wrapper(*args, **kwargs):
+        try:
+            return func(*args, **kwargs)
+        except Exception as error:
+            print(error)
+    return wrapper
+
+
+def prepare_dir(path):
+    """Create need it directory for freezer scheduler on windows"""
+    if not os.path.isdir(path):
+        os.makedirs(path)
