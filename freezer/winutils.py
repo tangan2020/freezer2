@@ -57,21 +57,6 @@ def use_shadow(to_backup, windows_volume):
                              .format(windows_volume))
 
 
-def clean_tar_command(tar_cmd):
-    """ Delete tar arguments that are not supported by GnuWin32 tar"""
-    tar_cmd = tar_cmd.replace('--hard-dereference', '')
-    tar_cmd = tar_cmd.replace('--no-check-device', '')
-    tar_cmd = tar_cmd.replace('--warning=none', '')
-    tar_cmd = tar_cmd.replace('--seek', '')
-    tar_cmd = tar_cmd.replace('-z', '')
-    return tar_cmd
-
-
-def add_gzip_to_command(tar_cmd):
-    gzip_cmd = 'gzip -7'
-    return '{0} | {1}'.format(tar_cmd, gzip_cmd)
-
-
 def stop_sql_server(sql_server_instance):
     """ Stop a SQL Server instance to perform the backup of the db files """
 
