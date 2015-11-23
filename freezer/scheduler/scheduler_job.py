@@ -281,7 +281,7 @@ class Job(object):
         action_name = freezer_action.get('action', '')
         while tries:
 
-            with tempfile.NamedTemporaryFile() as config_file:
+            with tempfile.NamedTemporaryFile(delete=False) as config_file:
                 self.save_action_to_file(freezer_action, config_file)
 
                 freezer_command = '{0} --metadata-out - --config {1}'.\
