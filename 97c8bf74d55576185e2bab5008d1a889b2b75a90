@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9a8ffd7b_6b7286e7",
+        "filename": "freezer/scheduler/freezer_scheduler.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 15358
+      },
+      "writtenOn": "2015-11-25T10:43:27Z",
+      "side": 1,
+      "message": "I would prefer to have just different instances for windows and linux. Approach with imports can be really difficult for test. But If you suppose it is the best option we have, I don\u0027t mind",
+      "revId": "97c8bf74d55576185e2bab5008d1a889b2b75a90",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a8ffd7b_471e9664",
+        "filename": "freezer/scheduler/win_service.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 15358
+      },
+      "writtenOn": "2015-11-25T10:43:27Z",
+      "side": 1,
+      "message": "How are we going to loop if have a break?",
+      "revId": "97c8bf74d55576185e2bab5008d1a889b2b75a90",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a8ffd7b_474c5670",
+        "filename": "freezer/utils.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 434,
+      "author": {
+        "id": 15358
+      },
+      "writtenOn": "2015-11-25T10:43:27Z",
+      "side": 1,
+      "message": "why print? not logging?",
+      "revId": "97c8bf74d55576185e2bab5008d1a889b2b75a90",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a8ffd7b_87979e8f",
+        "filename": "freezer/utils.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 438,
+      "author": {
+        "id": 15358
+      },
+      "writtenOn": "2015-11-25T10:43:27Z",
+      "side": 1,
+      "message": "you can use utils.create_dir_tree",
+      "revId": "97c8bf74d55576185e2bab5008d1a889b2b75a90",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
