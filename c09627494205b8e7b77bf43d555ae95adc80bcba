@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9a8ffd7b_682115b4",
+        "filename": "README.rst",
+        "patchSetId": 6
+      },
+      "lineNbr": 602,
+      "author": {
+        "id": 14340
+      },
+      "writtenOn": "2015-11-25T15:45:02Z",
+      "side": 1,
+      "message": "A complete example on how to use parallel backups could be nice",
+      "revId": "c09627494205b8e7b77bf43d555ae95adc80bcba",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
