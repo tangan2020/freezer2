@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "9a8ffd7b_2d081191",
+        "filename": "freezer/scheduler/freezer_scheduler.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 14340
+      },
+      "writtenOn": "2015-11-25T11:34:30Z",
+      "side": 1,
+      "message": "The main ideas was to have the same interface for both windows and linux so is easy to follow when reading the code, but what you are saying is that instead of Daemon it should be called WinDaemon?",
+      "parentUuid": "9a8ffd7b_6b7286e7",
+      "revId": "97c8bf74d55576185e2bab5008d1a889b2b75a90",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9a8ffd7b_471e9664",
         "filename": "freezer/scheduler/win_service.py",
         "patchSetId": 8
@@ -30,6 +48,24 @@
       "writtenOn": "2015-11-25T10:43:27Z",
       "side": 1,
       "message": "How are we going to loop if have a break?",
+      "revId": "97c8bf74d55576185e2bab5008d1a889b2b75a90",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a8ffd7b_2d2fb1f7",
+        "filename": "freezer/scheduler/win_service.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 14340
+      },
+      "writtenOn": "2015-11-25T11:34:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9a8ffd7b_471e9664",
       "revId": "97c8bf74d55576185e2bab5008d1a889b2b75a90",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "9a8ffd7b_8d8a5dbe",
+        "filename": "freezer/utils.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 434,
+      "author": {
+        "id": 14340
+      },
+      "writtenOn": "2015-11-25T11:34:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9a8ffd7b_474c5670",
+      "revId": "97c8bf74d55576185e2bab5008d1a889b2b75a90",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9a8ffd7b_87979e8f",
         "filename": "freezer/utils.py",
         "patchSetId": 8
@@ -64,6 +118,24 @@
       "writtenOn": "2015-11-25T10:43:27Z",
       "side": 1,
       "message": "you can use utils.create_dir_tree",
+      "revId": "97c8bf74d55576185e2bab5008d1a889b2b75a90",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a8ffd7b_eda2094b",
+        "filename": "freezer/utils.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 438,
+      "author": {
+        "id": 14340
+      },
+      "writtenOn": "2015-11-25T11:34:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9a8ffd7b_87979e8f",
       "revId": "97c8bf74d55576185e2bab5008d1a889b2b75a90",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
