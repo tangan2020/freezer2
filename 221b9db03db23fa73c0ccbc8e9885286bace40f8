@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9a8ffd7b_6f1028a9",
+        "filename": "README.rst",
+        "patchSetId": 7
+      },
+      "lineNbr": 603,
+      "author": {
+        "id": 14123
+      },
+      "writtenOn": "2015-11-26T16:43:37Z",
+      "side": 1,
+      "message": "Typo: bakcup -\u003e backup",
+      "revId": "221b9db03db23fa73c0ccbc8e9885286bace40f8",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a8ffd7b_8f7a2cf0",
+        "filename": "README.rst",
+        "patchSetId": 7
+      },
+      "lineNbr": 604,
+      "author": {
+        "id": 14123
+      },
+      "writtenOn": "2015-11-26T16:43:37Z",
+      "side": 1,
+      "message": "Typo: starts -\u003e start",
+      "revId": "221b9db03db23fa73c0ccbc8e9885286bace40f8",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
