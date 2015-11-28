@@ -187,7 +187,10 @@ class Client(object):
                  auth_url=None,
                  session=None,
                  endpoint=None,
-                 opts=None):
+                 opts=None,
+                 project_name=None,
+                 user_domain_name=None,
+                 project_domain_name=None):
 
         self.opts = opts or build_os_option_parser(
             argparse.ArgumentParser(description='Freezer Client')
@@ -204,6 +207,12 @@ class Client(object):
             self.opts.os_auth_url = auth_url
         if endpoint:
             self.opts.os_backup_url = endpoint
+        if project_name:
+            self.opts.os_project_name = project_name
+        if user_domain_name:
+            self.opts.user_domain_name = user_domain_name
+        if project_domain_name:
+            self.opts.project_domain_name = project_domain_name
 
         self._session = session
         self.version = version

@@ -68,12 +68,15 @@ class PySvc(win32serviceutil.ServiceFramework):
         set_environment(self.home)
 
         client = freezer.apiclient.client.Client(
-            version='2',
+            version='3',
             username=os.environ['OS_USERNAME'],
             password=os.environ['OS_PASSWORD'],
-            tenant_name=os.environ['OS_TENANT_NAME'],
+            project_name=os.environ['OS_PROJECT_NAME'],
             auth_url=os.environ['OS_AUTH_URL'],
-            endpoint=os.environ['OS_BACKUP_URL'])
+            endpoint=os.environ['OS_BACKUP_URL'],
+            user_domain_name=os.environ['OS_USER_DOMAIN_NAME'],
+            project_domain_name=os.environ['OS_PROJECT_DOMAIN_NAME']
+        )
 
         scheduler = FreezerScheduler(
             apiclient=client, interval=int(os.environ['SERVICE_INTERVAL']),
