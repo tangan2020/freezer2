@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9a8ffd7b_5e862bdc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 13111
+      },
+      "writtenOn": "2015-12-02T07:07:36Z",
+      "side": 1,
+      "message": "Your patch only removed \u0027my \u0027 from \"my scheduled backup 6\".\n\n\"Fix typo: my scheduled backup 6 \u003d\u003e scheduled backups 6\"\n seems to be  appropriate.",
+      "revId": "b1a38ad52f6d05fd772ac67ba9adf361ef17012d",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
