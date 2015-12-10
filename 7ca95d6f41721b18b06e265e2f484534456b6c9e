@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7a740942_b63533f8",
+        "filename": "freezer/config.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 11151
+      },
+      "writtenOn": "2015-12-10T10:37:05Z",
+      "side": 1,
+      "message": "can we move these imports at the top ?",
+      "revId": "7ca95d6f41721b18b06e265e2f484534456b6c9e",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7a740942_91eda190",
+        "filename": "freezer/storage/multiple.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 11151
+      },
+      "writtenOn": "2015-12-10T10:37:05Z",
+      "side": 1,
+      "message": "this should follow olso.log approach asap.",
+      "revId": "7ca95d6f41721b18b06e265e2f484534456b6c9e",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
