@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "7a740942_cc02aeb4",
+        "filename": "HACKING.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 13940
+      },
+      "writtenOn": "2015-12-10T10:42:28Z",
+      "side": 1,
+      "message": "check this https://github.com/openstack/nova/blob/master/HACKING.rst\nhttps://github.com/openstack/keystone/blob/master/HACKING.rst",
+      "parentUuid": "7a740942_a081694f",
+      "revId": "46071f6d15b60aede06d4c107652176fc4778071",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7a740942_1141b139",
         "filename": "freezer/scheduler/arguments.py",
         "patchSetId": 2
@@ -64,6 +82,24 @@
       "writtenOn": "2015-12-10T10:33:37Z",
       "side": 1,
       "message": "Either we need a version file, either we need to parse the setup.cfg.\nAnyway, we need the full version (1.3.10)",
+      "revId": "46071f6d15b60aede06d4c107652176fc4778071",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7a740942_6c2a9a2e",
+        "filename": "freezer/scheduler/arguments.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 13940
+      },
+      "writtenOn": "2015-12-10T10:42:28Z",
+      "side": 1,
+      "message": "version file will be used",
+      "parentUuid": "7a740942_31daad79",
       "revId": "46071f6d15b60aede06d4c107652176fc4778071",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
