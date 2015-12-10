@@ -19,6 +19,23 @@
     },
     {
       "key": {
+        "uuid": "7a740942_1141b139",
+        "filename": "freezer/scheduler/arguments.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 14509
+      },
+      "writtenOn": "2015-12-10T10:33:37Z",
+      "side": 1,
+      "message": "Please switch this to freezer-scheduler",
+      "revId": "46071f6d15b60aede06d4c107652176fc4778071",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7a740942_00007da9",
         "filename": "freezer/scheduler/arguments.py",
         "patchSetId": 2
@@ -30,6 +47,23 @@
       "writtenOn": "2015-12-10T09:40:31Z",
       "side": 1,
       "message": "why the version here is hardcoded?",
+      "revId": "46071f6d15b60aede06d4c107652176fc4778071",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7a740942_31daad79",
+        "filename": "freezer/scheduler/arguments.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 14509
+      },
+      "writtenOn": "2015-12-10T10:33:37Z",
+      "side": 1,
+      "message": "Either we need a version file, either we need to parse the setup.cfg.\nAnyway, we need the full version (1.3.10)",
       "revId": "46071f6d15b60aede06d4c107652176fc4778071",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
