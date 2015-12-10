@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7a740942_a081694f",
+        "filename": "HACKING.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 11151
+      },
+      "writtenOn": "2015-12-10T09:40:31Z",
+      "side": 1,
+      "message": "I think tenets here is better than commandments.",
+      "revId": "46071f6d15b60aede06d4c107652176fc4778071",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7a740942_00007da9",
+        "filename": "freezer/scheduler/arguments.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 11151
+      },
+      "writtenOn": "2015-12-10T09:40:31Z",
+      "side": 1,
+      "message": "why the version here is hardcoded?",
+      "revId": "46071f6d15b60aede06d4c107652176fc4778071",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7a740942_6025c15a",
+        "filename": "freezer/scheduler/arguments.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 11151
+      },
+      "writtenOn": "2015-12-10T09:40:31Z",
+      "side": 1,
+      "message": "Here too?",
+      "revId": "46071f6d15b60aede06d4c107652176fc4778071",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
