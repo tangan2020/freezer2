@@ -1,0 +1,10 @@
+Verified+2: Jenkins
+Code-Review+2: Fausto Marzi <fausto.marzi@ericsson.com>
+Code-Review+1: Hidekazu Nakamura <hid-nakamura@vf.jp.nec.com>
+Workflow+1: Memo Garcia <guillermo.ramirez-garcia@hp.com>
+Code-Review+2: Eldar Nugaev <eldar.nugaev@hp.com>
+Submitted-by: Jenkins
+Submitted-at: Fri, 11 Dec 2015 10:35:39 +0000
+Reviewed-on: https://review.openstack.org/254050
+Project: openstack/freezer
+Branch: refs/heads/master
