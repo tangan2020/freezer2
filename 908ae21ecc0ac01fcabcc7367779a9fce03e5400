@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7a740942_f8d281ff",
+        "filename": "README.rst",
+        "patchSetId": 10
+      },
+      "lineNbr": 614,
+      "author": {
+        "id": 11151
+      },
+      "writtenOn": "2015-12-11T12:47:15Z",
+      "side": 1,
+      "message": "typo",
+      "revId": "908ae21ecc0ac01fcabcc7367779a9fce03e5400",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
