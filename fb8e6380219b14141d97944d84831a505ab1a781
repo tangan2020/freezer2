@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fa69d971_b16d2906",
+        "filename": "tox.ini",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 8556
+      },
+      "writtenOn": "2016-01-04T09:02:29Z",
+      "side": 1,
+      "message": "you need to add those after L21",
+      "range": {
+        "startLine": 25,
+        "startChar": 65,
+        "endLine": 25,
+        "endChar": 73
+      },
+      "revId": "fb8e6380219b14141d97944d84831a505ab1a781",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
