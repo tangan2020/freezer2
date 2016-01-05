@@ -22,6 +22,29 @@
       "revId": "fb8e6380219b14141d97944d84831a505ab1a781",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa69d971_b2ae4f96",
+        "filename": "tox.ini",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 11151
+      },
+      "writtenOn": "2016-01-05T11:38:29Z",
+      "side": 1,
+      "message": "You are providing passenv twice, as it is already state at line 11, so Ghanshyman is right, env var definition should go after line 21, under the passenv statement at line 11.",
+      "range": {
+        "startLine": 25,
+        "startChar": 10,
+        "endLine": 25,
+        "endChar": 20
+      },
+      "revId": "fb8e6380219b14141d97944d84831a505ab1a781",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
     }
   ]
 }
