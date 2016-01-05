@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fa69d971_99b7aef4",
+        "filename": "specs/tenant_based_backups.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 14340
+      },
+      "writtenOn": "2016-01-05T13:30:57Z",
+      "side": 1,
+      "message": "is this a typo?",
+      "range": {
+        "startLine": 13,
+        "startChar": 61,
+        "endLine": 13,
+        "endChar": 62
+      },
+      "revId": "b464c0d14783d52909e750388c832576716fe32d",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa69d971_59a3769d",
+        "filename": "specs/tenant_based_backups.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 14340
+      },
+      "writtenOn": "2016-01-05T13:30:57Z",
+      "side": 1,
+      "message": "it does, swift replication could help but what if the new swift instance doesn\u0027t exists yet?",
+      "range": {
+        "startLine": 54,
+        "startChar": 9,
+        "endLine": 54,
+        "endChar": 49
+      },
+      "revId": "b464c0d14783d52909e750388c832576716fe32d",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa69d971_f9758af9",
+        "filename": "specs/tenant_based_backups.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 14340
+      },
+      "writtenOn": "2016-01-05T13:30:57Z",
+      "side": 1,
+      "message": "we need to define ui changes as well",
+      "range": {
+        "startLine": 159,
+        "startChar": 0,
+        "endLine": 159,
+        "endChar": 12
+      },
+      "revId": "b464c0d14783d52909e750388c832576716fe32d",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
