@@ -49,23 +49,33 @@ def freezer_main(backup_args):
         if backup_args.dry_run:
             dry_run_message = '[DRY_RUN] '
 
-        def configure_logging(file_name):
-            expanded_file_name = os.path.expanduser(file_name)
+        def configure_logging(log_file, str_level):
+            levels = {
+                'all': logging.NOTSET,
+                'debug': logging.DEBUG,
+                'warn': logging.WARN,
+                'info': logging.INFO,
+                'error': logging.ERROR,
+                'critical': logging.CRITICAL
+            }
+
+            expanded_file_name = os.path.expanduser(log_file)
             expanded_dir_name = os.path.dirname(expanded_file_name)
             utils.create_dir(expanded_dir_name, do_log=False)
             logging.basicConfig(
                 filename=expanded_file_name,
-                level=logging.INFO,
+                level=levels[str_level],
                 format=('%(asctime)s %(name)s %(levelname)s {0}%(message)s'.
                         format(dry_run_message)))
             return expanded_file_name
 
         if backup_args.log_file:
-            return configure_logging(backup_args.log_file)
+            return configure_logging(backup_args.log_file,
+                                     backup_args.log_level)
 
         for file_name in ['/var/log/freezer.log', '~/.freezer/freezer.log']:
             try:
-                return configure_logging(file_name)
+                return configure_logging(file_name, backup_args.log_level)
             except IOError:
                 pass
 

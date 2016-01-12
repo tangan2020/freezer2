@@ -63,7 +63,7 @@ DEFAULT_PARAMS = {
     'remove_older_than': None, 'restore_from_date': False,
     'upload_limit': None, 'always_level': False, 'version': False,
     'dry_run': False, 'lvm_snapsize': DEFAULT_LVM_SNAPSIZE,
-    'restore_abs_path': False, 'log_file': None,
+    'restore_abs_path': False, 'log_file': None, 'log_level': "info",
     'mode': 'fs', 'action': 'backup',
     'vssadmin': False, 'shadow': '', 'shadow_path': '',
     'windows_volume': '', 'command': None, 'metadata_out': False,
@@ -273,6 +273,12 @@ def backup_arguments():
                  'If that file is not writable, freezer tries to log'
                  'to ~/.freezer/freezer.log',
             dest='log_file', default=None)
+    arg_parser.add_argument(
+        '--log-level', action='store', dest="log_level",
+        default=DEFAULT_PARAMS['log_level'],
+        choices=['all', 'debug', 'info', 'warn', 'error', 'critical'],
+        help='Set logging level. Can be all, debug, info, warn,'
+             'error, critical. Default value - info')
     arg_parser.add_argument(
         '--exclude', action='store', help="Exclude files,\
         given as a PATTERN.Ex: --exclude '*.log' will exclude any file \
