@@ -15,28 +15,26 @@ See the License for the specific language governing permissions and
 limitations under the License.
 
 """
-import os
 import sys
 import threading
-from distutils import spawn
-
-from apscheduler.schedulers.blocking import BlockingScheduler
-
-from freezer.apiclient import client
-
-import arguments
 import shell
-import utils
-
-from freezer import winutils
-if winutils.is_windows():
-    from win_daemon import Daemon, NoDaemon
-else:
-    from daemon import Daemon, NoDaemon
+from apscheduler.schedulers.blocking import BlockingScheduler
+from distutils import spawn
 from scheduler_job import Job
 from oslo_config import cfg
 from oslo_log import log
 
+from freezer import winutils
+from freezer.apiclient import client
+from freezer.scheduler import arguments
+from freezer.scheduler import utils
+
+if winutils.is_windows():
+    from win_daemon import Daemon
+    from win_daemon import NoDaemon
+else:
+    from daemon import Daemon
+    from daemon import NoDaemon
 
 CONF = cfg.CONF
 LOG = log.getLogger(__name__)
@@ -159,7 +157,7 @@ class FreezerScheduler(object):
     def stop(self):
         try:
             self.scheduler.shutdown(wait=False)
-        except:
+        except Exception:
             pass
 
     def reload(self):
@@ -200,7 +198,7 @@ def main():
                 apiclient.client_id = CONF.client_id
         except Exception as e:
             LOG.error(e)
-            print e
+            print(e)
             sys.exit(1)
     else:
         if winutils.is_windows():
