@@ -1,0 +1,10 @@
+Code-Review+1: Ghanshyam Mann <ghanshyam.mann@nectechnologies.in>
+Code-Review+2: Fausto Marzi <fausto.marzi@ericsson.com>
+Code-Review+1: dharmendra kushwaha <dharmendra.kushwaha@nectechnologies.in>
+Workflow+1: Eldar Nugaev <eldar.nugaev@hp.com>
+Verified+2: Jenkins
+Submitted-by: Jenkins
+Submitted-at: Tue, 12 Jan 2016 10:07:10 +0000
+Reviewed-on: https://review.openstack.org/261442
+Project: openstack/freezer
+Branch: refs/heads/master
