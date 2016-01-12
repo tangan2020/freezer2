@@ -262,6 +262,12 @@ def backup_arguments():
         help='Set logging level. Can be all, debug, info, warn,'
              'error, critical. Default value - info')
     arg_parser.add_argument(
+        '--log-level', action='store', dest="log_level",
+        default=DEFAULT_PARAMS['log_level'],
+        choices=['all', 'debug', 'info', 'warn', 'error', 'critical'],
+        help='Set logging level. Can be all, debug, info, warn,'
+             'error, critical. Default value - info')
+    arg_parser.add_argument(
         '--exclude', action='store', help="Exclude files,\
         given as a PATTERN.Ex: --exclude '*.log' will exclude any file \
         with name ending with .log. Default no exclude", dest='exclude',
