@@ -150,7 +150,8 @@ def backup_arguments():
         '-s', '--snapshot', action='store_true',
         help=('Create a snapshot of the fs containing the resource to backup.'
               ' When used, the lvm parameters will be guessed and/or the '
-              'default values will be used'),
+              'default values will be used, on windows it will invoke '
+              'vssadmin'),
         dest='snapshot', default=False)
     arg_parser.add_argument(
         '--lvm-auto-snap', action='store',
@@ -386,11 +387,6 @@ def backup_arguments():
         instance = <db-instance>''',
         dest='sql_server_conf', default=False)
     arg_parser.add_argument(
-        '--vssadmin', action='store_true',
-        help='''Create a backup using a snapshot on windows
-        using vssadmin. Options are: True and False, default is True''',
-        dest='vssadmin', default=False)
-    arg_parser.add_argument(
         '--command', action='store',
         help='Command executed by exec action',
         dest='command', default=None)
@@ -465,6 +461,9 @@ def backup_arguments():
         if backup_args.path_to_backup:
             backup_args.__dict__['windows_volume'] = \
                 backup_args.path_to_backup[:3]
+
+        if backup_args.snapshot:
+            backup_args.__dict__['vssadmin'] = True
 
     # Freezer version
     backup_args.__dict__['__version__'] = '1.2.0'
