@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "da6ed579_9fbb7475",
+        "filename": "devstack/gate_hook.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 14084
+      },
+      "writtenOn": "2016-01-18T10:07:45Z",
+      "side": 1,
+      "message": "well I think this should be \u0027freezer\u0027, but not \u0027freezer-api\u0027",
+      "revId": "0e757fb7915816e8e1322bd887de8abd456dbab5",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "da6ed579_dfa9ec25",
+        "filename": "devstack/lib/freezer-api",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 14084
+      },
+      "writtenOn": "2016-01-18T10:07:45Z",
+      "side": 1,
+      "message": "freezer ?",
+      "revId": "0e757fb7915816e8e1322bd887de8abd456dbab5",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "da6ed579_ffa63052",
+        "filename": "devstack/lib/freezer-api",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 14084
+      },
+      "writtenOn": "2016-01-18T10:07:45Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "0e757fb7915816e8e1322bd887de8abd456dbab5",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
