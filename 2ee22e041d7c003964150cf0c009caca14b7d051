@@ -1,0 +1,9 @@
+Code-Review+2: Memo Garcia <guillermo.ramirez-garcia@hp.com>
+Code-Review+2: Fabrizio Fresco <fabrizio.fresco@hp.com>
+Workflow+1: Fabrizio Fresco <fabrizio.fresco@hp.com>
+Verified+2: Jenkins
+Submitted-by: Jenkins
+Submitted-at: Mon, 18 Jan 2016 15:46:24 +0000
+Reviewed-on: https://review.openstack.org/268954
+Project: openstack/freezer
+Branch: refs/heads/master
