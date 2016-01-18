@@ -4,10 +4,10 @@ FAQ
 
 1)  **What is freezer**?
     Is a tool to automate data backup and restore
-    process using OpenStack Swift and/or other media storage
+    process using OpenStack Swift and/or other media storage.
 
 2)  **Does freezer support incremental backup?**
-    Yes. Incremental backup are done using GNU tar incremental features
+    Yes. Incremental backup are done using GNU tar incremental features.
 
 3)  **Does freezer check the file contents to establish if a file was modified?**
     Freezer check for changes at mtime and ctime in
@@ -19,7 +19,7 @@ FAQ
     environment, we need to backup directories with size > 400GB and
     hundreds of thousands of files. Rsync approach is effective but slow.
     Tar is fast as it needs to check only the file inodes, rather then
-    the full file content. Rsync backup type will be added pretty soon
+    the full file content. Rsync backup type will be added pretty soon.
 
 5)  *Does freezer support encrypted backup?*
     Yes. Freezer encrypt data using OpenSSL (AES-256-CFB).
@@ -59,7 +59,7 @@ FAQ
     c. Directory in the local host (i.e. NFS/CIFS mounted volumes)
 
 14) **Does freezer has any Web UI or API?**
-    Yes. Freezer has REST API and a Web UI integrated with Horizon
+    Yes. Freezer has REST API and a Web UI integrated with Horizon.
 
 15) **Does Freezer detect removed files between incremental executions?**
     Yes.
@@ -68,16 +68,16 @@ FAQ
     We hope so, as soon as we can.
 
 17) **Does freezer support Windows?**
-    Yes. The freezer agent and scheduler can be executed on Windows
+    Yes. The freezer agent and scheduler can be executed on Windows.
 
 18) **What is being used on Windows to execute file system snapshots?**
-    Curretnly VSS are used to support point in time snapshots
+    Curretnly VSS are used to support point in time snapshots.
 
 19) **What applications are supported in Windows for  consisten backups?**
-    SQL Server (--mode sqlserver)
+    SQL Server (--mode sqlserver).
 
 20) **Are there examples of OpenStack projects that use Freezer that I can look at?**
-    Not currently
+    Not currently.
 
 21) **My service has it's own task scheduler. What is the recommended way to schedule Freezer runs?**
     If you want to use the freezer-api and freezer-web-ui in horizon, you need to use the freezer-scheduler.
