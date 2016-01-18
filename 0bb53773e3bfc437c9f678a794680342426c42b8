@@ -1,0 +1,10 @@
+Code-Review+2: Eldar Nugaev <eldar.nugaev@hp.com>
+Code-Review+2: Fausto Marzi <fausto.marzi@ericsson.com>
+Code-Review+1: Einst Crazy <yu.changcai@99cloud.net>
+Workflow+1: Fausto Marzi <fausto.marzi@ericsson.com>
+Verified+2: Jenkins
+Submitted-by: Jenkins
+Submitted-at: Mon, 18 Jan 2016 17:45:15 +0000
+Reviewed-on: https://review.openstack.org/267595
+Project: openstack/freezer
+Branch: refs/heads/master
