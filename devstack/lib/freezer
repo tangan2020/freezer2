@@ -82,14 +82,14 @@ function init_freezer_scheduler {
 
 # executed during: stack extra
 function start_freezer_scheduler {
-# Add scheduler starts here
-    :
+
+    run_process f-sch freezer-scheduler --no-daemon start
 }
 
 
 # executed during: stop
 function stop_freezer_scheduler {
-    stop_process freezer-scheduler
+    stop_process f-sch
 }
 
 
