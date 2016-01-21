@@ -1,0 +1,8 @@
+Code-Review+2: Fabrizio Fresco <fabrizio.fresco@hp.com>
+Workflow+1: Fabrizio Fresco <fabrizio.fresco@hp.com>
+Verified+2: Jenkins
+Submitted-by: Jenkins
+Submitted-at: Thu, 21 Jan 2016 13:24:24 +0000
+Reviewed-on: https://review.openstack.org/270753
+Project: openstack/freezer
+Branch: refs/heads/stable/liberty
