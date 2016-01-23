@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9a68dd71_4b0707ca",
+        "filename": "FAQ.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 11151
+      },
+      "writtenOn": "2016-01-23T14:59:44Z",
+      "side": 1,
+      "message": "Freezer is an official Openstack project as per:\n\n- https://governance.openstack.org/reference/projects/freezer.html",
+      "range": {
+        "startLine": 68,
+        "startChar": 33,
+        "endLine": 68,
+        "endChar": 34
+      },
+      "revId": "0aa1d352c880453a49b0a23aa48a58a87beb066b",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a68dd71_6b0c4bed",
+        "filename": "FAQ.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 11151
+      },
+      "writtenOn": "2016-01-23T14:59:44Z",
+      "side": 1,
+      "message": "+ However the binaries (i.e. tar, gzip, bzip, openssl) needs to be installed by the user.",
+      "range": {
+        "startLine": 71,
+        "startChar": 56,
+        "endLine": 71,
+        "endChar": 57
+      },
+      "revId": "0aa1d352c880453a49b0a23aa48a58a87beb066b",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
