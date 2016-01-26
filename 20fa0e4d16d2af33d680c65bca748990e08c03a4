@@ -1,0 +1,9 @@
+Code-Review+1: Deklan Dieterly <deklan.dieterly@hpe.com>
+Code-Review+2: Fabrizio Fresco <fabrizio.fresco@hp.com>
+Workflow+1: Fabrizio Fresco <fabrizio.fresco@hp.com>
+Verified+2: Jenkins
+Submitted-by: Jenkins
+Submitted-at: Tue, 26 Jan 2016 09:17:28 +0000
+Reviewed-on: https://review.openstack.org/271702
+Project: openstack/freezer
+Branch: refs/heads/stable/liberty
