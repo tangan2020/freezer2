@@ -182,11 +182,6 @@ def fail(exit_code, e, quiet, do_log=True):
     return exit_code
 
 
-def parse_osrc(file_name):
-    with open(file_name, 'r') as osrc_file:
-        return config.osrc_parse(osrc_file.read())
-
-
 def storage_from_dict(backup_args, work_dir, max_segment_size,
                       os_identity_api_version=None):
     storage_name = backup_args['storage']
@@ -194,7 +189,7 @@ def storage_from_dict(backup_args, work_dir, max_segment_size,
     if storage_name == "swift":
         if "osrc" in backup_args:
             options = utils.OpenstackOptions.create_from_dict(
-                parse_osrc(backup_args['osrc']))
+                config.osrc_parse(backup_args['osrc']))
         else:
             options = utils.OpenstackOptions.create_from_env()
         identity_api_version = (os_identity_api_version or
