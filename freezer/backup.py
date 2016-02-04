@@ -37,7 +37,7 @@ def backup_mode_sql_server(backup_opt_dict, storage):
     uploaded. A sql_server.conf_file is required for this operation.
     """
     with open(backup_opt_dict.sql_server_conf, 'r') as sql_conf_file_fd:
-        parsed_config = config.ini_parse(sql_conf_file_fd.read())
+        parsed_config = config.ini_parse(sql_conf_file_fd.readlines())
     sql_server_instance = parsed_config["instance"]
     # Dirty hack - please remove any modification of backup_opt_dict
     backup_opt_dict.sql_server_instance = sql_server_instance
@@ -70,7 +70,7 @@ def backup_mode_mysql(backup_opt_dict, storage):
     if not backup_opt_dict.mysql_conf:
         raise ValueError('MySQL: please provide a valid config file')
     with open(backup_opt_dict.mysql_conf, 'r') as mysql_file_fd:
-        parsed_config = config.ini_parse(mysql_file_fd.read())
+        parsed_config = config.ini_parse(mysql_file_fd.readlines())
 
     # Initialize the DB object and connect to the db according to
     # the db mysql backup file config

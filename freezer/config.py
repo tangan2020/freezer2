@@ -75,9 +75,24 @@ def osrc_parse(lines):
     """
     return find_all(EXPORT, lines)
 
-def ini_parse(lines):
-    return find_all(INI, lines)
+def ini_parse(path):
+    try:
+        parser = configparser.ConfigParser()
+        parser.read(path)
+        return dict(parser.items('default'))
+    except Exception as e:
+        try:
+            conf = find_all(INI, lines)
+            logging.warning("Using non-INI files for database configuration"
+                            "file is deprecated. Falling back to Regex.")
+            logging.warning("INI parser error was: {}".format(str(e)))
+            return conf
+        except Exception:
+            logging.warning("Couldn't parse non-INI config file using Regex")
+            raise
 
 def find_all(regex, lines):
-    return dict([(k.strip(), utils.dequote(v.strip())) for k, v in
-                 regex.findall(lines)])
+    regexed_lines = [regex.findall(line) for line in lines]
+    cleaned = [(i[0][0].strip(), utils.dequote(i[0][1].strip())) for
+               i in regexed_lines if i != []]
+    return dict(cleaned)

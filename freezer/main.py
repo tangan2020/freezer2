@@ -184,7 +184,7 @@ def fail(exit_code, e, quiet, do_log=True):
 
 def parse_osrc(file_name):
     with open(file_name, 'r') as osrc_file:
-        return config.osrc_parse(osrc_file.read())
+        return config.osrc_parse(osrc_file.readlines())
 
 
 def storage_from_dict(backup_args, work_dir, max_segment_size,
