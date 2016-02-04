@@ -13,6 +13,7 @@
 # limitations under the License.
 
 import unittest
+import StringIO
 
 from freezer import config
 
@@ -29,5 +30,31 @@ class TestConfig(unittest.TestCase):
         export OS_AUTH_VERSION=3
         export OS_CACERT=/etc/ssl/certs/ca-certificates.crt
         export OS_ENDPOINT_TYPE=internalURL"""
-        res = config.osrc_parse(str)
+        fd = StringIO.StringIO(str)
+        res = config.osrc_parse(fd)
         self.assertEqual("http://abracadabra/v3", res["OS_AUTH_URL"])
+
+
+    def test_database_non_ini(self):
+        str = """# This is a comment line
+        #
+        host = 127.0.0.1
+        port = 3306
+        user = openstack
+        password = 'aNiceQuotedPassword'"""
+        fd = StringIO.StringIO(str)
+        res = config.ini_parse(fd)
+        self.assertEqual("aNiceQuotedPassword", res["password"])
+
+
+    def test_database_ini(self):
+        str = """[default]
+        # This is a comment line
+        #
+        host = 127.0.0.1
+        port = 3306
+        user = openstack
+        password = 'aNiceQuotedPassword'"""
+        fd = StringIO.StringIO(str)
+        res = config.ini_parse(fd)
+        self.assertEqual("aNiceQuotedPassword", res["password"])
