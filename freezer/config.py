@@ -67,17 +67,39 @@ EXPORT = re.compile(r"^\s*export\s+([^=^#^\s]+)\s*=\s*([^#^\n]*)\s*$",
 
 INI = re.compile(r"^\s*([^=#\s]+)\s*=[\t]*([^#\n]*)\s*$")
 
-def osrc_parse(lines):
+def osrc_parse(path):
     """
-    :param lines:
-    :type lines: str
+    :param path:
+    :type path: str
     :return:
     """
+    with open(path, 'r') as f:
+        lines = f.readlines()
     return find_all(EXPORT, lines)
 
-def ini_parse(lines):
-    return find_all(INI, lines)
+def ini_parse(path):
+    """
+    :param path:
+    :type path: str
+    :return:
+    """
+    try:
+        parser = configparser.ConfigParser()
+        parser.read(path)
+        return dict(parser.items('default'))
+    except Exception as e:
+        try:
+            with open(path, 'r') as f:
+                lines = f.readlines()
+            conf = find_all(INI, lines)
+            logging.warning("Using non-INI files for database configuration"
+                            "file is deprecated. Falling back to Regex.")
+            logging.warning("INI parser error was: {}".format(str(e)))
+            return conf
+        except Exception:
+            logging.warning("Couldn't parse non-INI config file using Regex")
+            raise
 
 def find_all(regex, lines):
-    return dict([(k.strip(), utils.dequote(v.strip())) for k, v in
-                 regex.findall(lines)])
+    return dict([(i[0][0].strip(), utils.dequote(i[0][1].strip())) for
+                 i in [regex.findall(line) for line in lines] if i != []])
