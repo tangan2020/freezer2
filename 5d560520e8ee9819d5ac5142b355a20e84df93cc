@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5a5ae5dd_bd996e21",
+        "filename": "setup.cfg",
+        "patchSetId": 3
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 2467
+      },
+      "writtenOn": "2016-02-04T16:08:38Z",
+      "side": 1,
+      "message": "This version is 2.0.0 in master version.",
+      "range": {
+        "startLine": 3,
+        "startChar": 10,
+        "endLine": 3,
+        "endChar": 15
+      },
+      "revId": "5d560520e8ee9819d5ac5142b355a20e84df93cc",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
