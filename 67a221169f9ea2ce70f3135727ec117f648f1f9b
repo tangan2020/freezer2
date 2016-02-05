@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5a5ae5dd_d180a1c2",
+        "filename": "doc/Makefile",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 6547
+      },
+      "writtenOn": "2016-02-05T15:44:11Z",
+      "side": 1,
+      "message": "No need for this for OpenStack CI, it will not be used.",
+      "revId": "67a221169f9ea2ce70f3135727ec117f648f1f9b",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5a5ae5dd_3170150b",
+        "filename": "doc/make.bat",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 6547
+      },
+      "writtenOn": "2016-02-05T15:44:11Z",
+      "side": 1,
+      "message": "No need for this for OpenStack CI, it will not be used.",
+      "revId": "67a221169f9ea2ce70f3135727ec117f648f1f9b",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5a5ae5dd_7158cd8a",
+        "filename": "doc/source/conf.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 6547
+      },
+      "writtenOn": "2016-02-05T15:44:11Z",
+      "side": 1,
+      "message": "Do you really need intersphinx? Most projects don\u0027t - so don\u0027t add it to have a faster build.",
+      "revId": "67a221169f9ea2ce70f3135727ec117f648f1f9b",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
