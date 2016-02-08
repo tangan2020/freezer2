@@ -1,0 +1,174 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5a5ae5dd_78705b40",
+        "filename": "freezer/backup.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 15358
+      },
+      "writtenOn": "2016-02-08T18:06:45Z",
+      "side": 1,
+      "message": "We can leave .read() here",
+      "revId": "f816e62c053651f45ce174e43509850c14d6c123",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5a5ae5dd_1892874c",
+        "filename": "freezer/backup.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 15358
+      },
+      "writtenOn": "2016-02-08T18:06:45Z",
+      "side": 1,
+      "message": "We can leave .read() here",
+      "revId": "f816e62c053651f45ce174e43509850c14d6c123",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5a5ae5dd_78c29b54",
+        "filename": "freezer/config.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 15358
+      },
+      "writtenOn": "2016-02-08T18:06:45Z",
+      "side": 1,
+      "message": "And we can leave string here",
+      "revId": "f816e62c053651f45ce174e43509850c14d6c123",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5a5ae5dd_d8562fcd",
+        "filename": "freezer/config.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 15358
+      },
+      "writtenOn": "2016-02-08T18:06:45Z",
+      "side": 1,
+      "message": "Probably it is better to leave string here.",
+      "revId": "f816e62c053651f45ce174e43509850c14d6c123",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5a5ae5dd_18bda7d7",
+        "filename": "freezer/config.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 15358
+      },
+      "writtenOn": "2016-02-08T18:06:45Z",
+      "side": 1,
+      "message": "Probably it is better to create StringIO here from string\n\nhttp://stackoverflow.com/questions/21766451/how-to-read-config-from-string-or-list",
+      "revId": "f816e62c053651f45ce174e43509850c14d6c123",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5a5ae5dd_380bc3d7",
+        "filename": "freezer/config.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 15358
+      },
+      "writtenOn": "2016-02-08T18:06:45Z",
+      "side": 1,
+      "message": "If we have string here, we don\u0027t need to do seek and reread file",
+      "revId": "f816e62c053651f45ce174e43509850c14d6c123",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5a5ae5dd_f8ac4ba0",
+        "filename": "freezer/main.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 15358
+      },
+      "writtenOn": "2016-02-08T18:06:45Z",
+      "side": 1,
+      "message": "We can leave string here",
+      "revId": "f816e62c053651f45ce174e43509850c14d6c123",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5a5ae5dd_78993b78",
+        "filename": "tests/test_config.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 15358
+      },
+      "writtenOn": "2016-02-08T18:06:45Z",
+      "side": 1,
+      "message": "So we can work with string here as well",
+      "revId": "f816e62c053651f45ce174e43509850c14d6c123",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5a5ae5dd_188b6720",
+        "filename": "tests/test_config.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 15358
+      },
+      "writtenOn": "2016-02-08T18:06:45Z",
+      "side": 1,
+      "message": "So we can work with string here as well",
+      "revId": "f816e62c053651f45ce174e43509850c14d6c123",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5a5ae5dd_388e632e",
+        "filename": "tests/test_config.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 15358
+      },
+      "writtenOn": "2016-02-08T18:06:45Z",
+      "side": 1,
+      "message": "So we can work with string here as well",
+      "revId": "f816e62c053651f45ce174e43509850c14d6c123",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
