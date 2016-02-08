@@ -22,7 +22,7 @@ import subprocess
 import tempfile
 import time
 
-from freezer import utils
+from freezer.utils import utils
 from oslo_config import cfg
 from oslo_log import log
 from six.moves import configparser
@@ -273,6 +273,7 @@ class Job(object):
         try:
             metadata = json.loads(metadata_string)
             if metadata:
+                metadata['job_id'] = self.id
                 self.scheduler.upload_metadata(metadata)
                 logging.info("[*] Job {0}, freezer action metadata uploaded"
                              .format(self.id))
