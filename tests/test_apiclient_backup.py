@@ -26,6 +26,7 @@ class TestBackupManager(unittest.TestCase):
 
     def setUp(self):
         self.mock_client = Mock()
+        self.mock_client.client_id = "jumpingjack"
         self.mock_client.endpoint = 'http://testendpoint:9999'
         self.mock_client.auth_token = 'testtoken'
         self.b = backups.BackupsManager(self.mock_client)
@@ -42,6 +43,25 @@ class TestBackupManager(unittest.TestCase):
         mock_response.json.return_value = {'backup_id': 'qwerqwer'}
         mock_requests.post.return_value = mock_response
         retval = self.b.create(backup_metadata={'backup': 'metadata'})
+        mock_requests.post.assert_called_with(
+            'http://testendpoint:9999/v1/backups/',
+            data='{"backup": "metadata", "client_id": "jumpingjack"}',
+            headers={'X-Auth-Token': 'testtoken'},
+            verify=True)
+        self.assertEqual('qwerqwer', retval)
+
+    @patch('freezer.apiclient.backups.requests')
+    def test_create_ok_with_client_id(self, mock_requests):
+        mock_response = Mock()
+        mock_response.status_code = 201
+        mock_response.json.return_value = {'backup_id': 'qwerqwer'}
+        mock_requests.post.return_value = mock_response
+        retval = self.b.create(backup_metadata={'backup': 'metadata', 'client_id': 'wahwah'})
+        mock_requests.post.assert_called_with(
+            'http://testendpoint:9999/v1/backups/',
+            data='{"backup": "metadata", "client_id": "wahwah"}',
+            headers={'X-Auth-Token': 'testtoken'},
+            verify=True)
         self.assertEqual('qwerqwer', retval)
 
     @patch('freezer.apiclient.backups.requests')
@@ -115,7 +135,7 @@ class TestBackupManager(unittest.TestCase):
         mock_requests.get.assert_called_with(
             'http://testendpoint:9999/v1/backups/',
             params={'limit': 5, 'offset': 5},
-            data='{"time_before": 1428529956}',
+            data='{"time_before": 1428529956, "match": [{"client_id": "jumpingjack"}]}',
             headers={'X-Auth-Token': 'testtoken'},
             verify=True)
         self.assertEqual(backup_list, retval)
