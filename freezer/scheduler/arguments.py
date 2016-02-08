@@ -94,6 +94,10 @@ def getCommonOpts():
                default=False,
                dest='insecure',
                help='Initialize freezer scheduler with insecure mode'),
+    cfg.BoolOpt('all',
+               default=False,
+               dest='all',
+               help='Used when querying the API, to retrieve any document regardless of the client-id'),
     ]
 
     return common_opts
