@@ -20,6 +20,8 @@ import json
 import os
 import utils
 
+from freezer.utils import DateTime
+
 from prettytable import PrettyTable
 
 try:
@@ -190,16 +192,17 @@ def do_job_upload(client, args):
 
 
 def _job_list(client, args):
+    list_func = client.jobs.list_all if args.all else client.jobs.list
     search = {}
     if args.active_only:
         search = {"match_not": [{"status": "completed"}]}
-    client_docs = client.jobs.list(search=search)
+    client_docs = list_func(search=search)
     offset = 0
     while client_docs:
         offset += len(client_docs)
         for doc in client_docs:
             yield doc
-        client_docs = client.jobs.list(offset=offset, search=search)
+        client_docs = list_func(offset=offset, search=search)
     raise StopIteration
 
 
@@ -233,4 +236,33 @@ def do_client_list(client, args):
                            client_doc.get('hostname', ''),
                            client_doc.get('description', '')])
         l = client.registration.list(offset=offset)
+    print(table)
+
+
+def do_backup_list(client, args):
+    list_func = client.backups.list_all if args.all else client.backups.list
+    table = PrettyTable(["backup uuid",
+                         "job-id",
+                         "container",
+                         "hostname",
+                         "backup name",
+                         "timestamp",
+                         "level",
+                         "path"])
+    l = list_func()
+    offset = 0
+    while l:
+        offset += len(l)
+        for doc in l:
+            metadata_doc = doc['backup_metadata']
+            timestamp = int(metadata_doc.get('time_stamp', 0))
+            table.add_row([doc['backup_uuid'],
+                           metadata_doc.get('job_id', ''),
+                           metadata_doc.get('container', ''),
+                           metadata_doc.get('hostname', ''),
+                           metadata_doc.get('backup_name', ''),
+                           str(DateTime(timestamp)),
+                           metadata_doc.get('curr_backup_level', ''),
+                           metadata_doc.get('fs_real_path', '')])
+        l = list_func(offset=offset)
     print(table)
