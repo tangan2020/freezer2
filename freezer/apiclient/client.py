@@ -130,7 +130,19 @@ def build_os_options():
                         ' "admin" or "adminURL". Defaults to '
                         'env[OS_ENDPOINT_TYPE] or "public"',
                    dest='os_endpoint_type'),
-
+        cfg.StrOpt('os-cert',
+                   default=env('OS_CERT'),
+                   help='Specify a cert file to use in verifying a TLS '
+                        '(https) server certificate',
+                   dest='os_cert'),
+        cfg.StrOpt('os-insecure',
+                   default=env('OS_INSECURE'),
+                   help='Explicitly allow client to perform "insecure" TLS'
+                        '(https) requests. The servers certificate will'
+                        'not be verified against any certificate'
+                        'authorities. This option should be used with'
+                        'caution.',
+                   dest='os_insecure'),
     ]
 
     return osclient_opts
@@ -192,8 +204,8 @@ class Client(object):
                  project_name=None,
                  user_domain_name=None,
                  project_domain_name=None,
-                 verify=True,
-                 cacert=False):
+                 cacert=False,
+                 insecure=False):
 
         self.opts = opts
         # this creates a namespace for self.opts when the client is
@@ -218,18 +230,20 @@ class Client(object):
             self.opts.os_user_domain_name = user_domain_name
         if project_domain_name:
             self.opts.os_project_domain_name = project_domain_name
+        if cacert:
+            self.opts.os_cacert = cacert
 
         # flag to initialize freezer-scheduler with insecure mode
-        self.verify = verify
+        self.insecure = insecure
 
         self._session = session
         self.version = version
 
-        self.backups = backups.BackupsManager(self, verify=verify)
-        self.registration = registration.RegistrationManager(self, verify=verify)
-        self.jobs = jobs.JobManager(self, verify=verify)
-        self.actions = actions.ActionManager(self, verify=verify)
-        self.sessions = sessions.SessionManager(self, verify=verify)
+        self.backups = backups.BackupsManager(self, insecure=insecure)
+        self.registration = registration.RegistrationManager(self, insecure=insecure)
+        self.jobs = jobs.JobManager(self, insecure=insecure)
+        self.actions = actions.ActionManager(self, insecure=insecure)
+        self.sessions = sessions.SessionManager(self, insecure=insecure)
 
 
     @cached_property
@@ -237,7 +251,7 @@ class Client(object):
         if self._session:
             return self._session
         auth_plugin = get_auth_plugin(self.opts)
-        return ksc_session.Session(auth=auth_plugin, verify=self.verify)
+        return ksc_session.Session(auth=auth_plugin, verify=self.insecure)
 
     @cached_property
     def endpoint(self):

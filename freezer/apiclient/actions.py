@@ -23,10 +23,10 @@ import exceptions
 
 class ActionManager(object):
 
-    def __init__(self, client, verify=True):
+    def __init__(self, client, insecure=False):
         self.client = client
         self.endpoint = self.client.endpoint + '/v1/actions/'
-        self.verify = verify
+        self.insecure = insecure
 
     @property
     def headers(self):
@@ -38,7 +38,7 @@ class ActionManager(object):
         r = requests.post(endpoint,
                           data=json.dumps(doc),
                           headers=self.headers,
-                          verify=self.verify)
+                          verify=self.insecure)
         if r.status_code != 201:
             raise exceptions.ApiClientException(r)
         action_id = r.json()['action_id']
@@ -46,7 +46,9 @@ class ActionManager(object):
 
     def delete(self, action_id):
         endpoint = self.endpoint + action_id
-        r = requests.delete(endpoint, headers=self.headers, verify=self.verify)
+        r = requests.delete(endpoint,
+                            headers=self.headers,
+                            verify=self.insecure)
         if r.status_code != 204:
             raise exceptions.ApiClientException(r)
 
@@ -54,14 +56,14 @@ class ActionManager(object):
         data = json.dumps(search) if search else None
         query = {'limit': int(limit), 'offset': int(offset)}
         r = requests.get(self.endpoint, headers=self.headers,
-                         params=query, data=data, verify=self.verify)
+                         params=query, data=data, verify=self.insecure)
         if r.status_code != 200:
             raise exceptions.ApiClientException(r)
         return r.json()['actions']
 
     def get(self, action_id):
         endpoint = self.endpoint + action_id
-        r = requests.get(endpoint, headers=self.headers, verify=self.verify)
+        r = requests.get(endpoint, headers=self.headers, verify=self.insecure)
         if r.status_code == 200:
             return r.json()
         if r.status_code == 404:
@@ -72,7 +74,7 @@ class ActionManager(object):
         endpoint = self.endpoint + action_id
         r = requests.patch(endpoint,
                            headers=self.headers,
-                           data=json.dumps(update_doc), verify=self.verify)
+                           data=json.dumps(update_doc), verify=self.insecure)
         if r.status_code != 200:
             raise exceptions.ApiClientException(r)
         return r.json()['version']

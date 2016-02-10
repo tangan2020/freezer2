@@ -16,17 +16,12 @@ limitations under the License.
 """
 
 import os
-from oslo_config import cfg
-from oslo_log import log
 import sys
 
+from oslo_config import cfg
+from oslo_log import log
+
 from freezer import __version__ as FREEZER_VERSION
-
-CONF = cfg.CONF
-_LOG = log.getLogger(__name__)
-
-
-
 from freezer.apiclient import client as api_client
 from freezer import winutils
 
@@ -34,6 +29,10 @@ if winutils.is_windows():
     DEFAULT_FREEZER_SCHEDULER_CONF_D = r'C:\.freezer\scheduler\conf.d'
 else:
     DEFAULT_FREEZER_SCHEDULER_CONF_D = '/etc/freezer/scheduler/conf.d'
+
+
+CONF = cfg.CONF
+_LOG = log.getLogger(__name__)
 
 
 def getCommonOpts():
@@ -90,10 +89,6 @@ def getCommonOpts():
                default=False,
                dest='no_daemon',
                help='Prevents the scheduler from running in daemon mode'),
-    cfg.BoolOpt('insecure',
-               default=False,
-               dest='insecure',
-               help='Initialize freezer scheduler with insecure mode'),
     ]
 
     return common_opts
