@@ -130,6 +130,8 @@ class TestClientMock(unittest.TestCase):
                   'session': 'foxtrot',
                   'endpoint': 'golf',
                   'version': 'hotel',
+                  'cert': 'india',
+                  'verify': 'juliet',
                   'opts': Mock()}
         c = client.Client(**kwargs)
         self.assertIsInstance(c, client.Client)
@@ -142,6 +144,8 @@ class TestClientMock(unittest.TestCase):
         self.assertEqual('foxtrot', c.session)
         self.assertEqual('golf', c.endpoint)
         self.assertEqual('hotel', c.version)
+        self.assertEqual('india', c.cert)
+        self.assertEqual('juliet', c.verify)
 
     @patch('freezer.apiclient.client.ksc_session')
     @patch('freezer.apiclient.client.get_auth_plugin')
