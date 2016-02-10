@@ -163,6 +163,30 @@
       "revId": "cb9ba81b44235c77c56f53fbadc5c21ed2d07192",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3a57f1b5_3dfa95be",
+        "filename": "specs/DR.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 11151
+      },
+      "writtenOn": "2016-02-10T13:53:19Z",
+      "side": 1,
+      "message": "IMHO, we could support both, in case ipmitools are not available or the hardware is OEM, or the ipmi service is on a separate management network from the freezer-dr. Powering off the bare metal node is critical this dr process, it is positive if more options are provided.",
+      "parentUuid": "3a57f1b5_9e2f06a1",
+      "range": {
+        "startLine": 70,
+        "startChar": 4,
+        "endLine": 70,
+        "endChar": 39
+      },
+      "revId": "cb9ba81b44235c77c56f53fbadc5c21ed2d07192",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
     }
   ]
 }
