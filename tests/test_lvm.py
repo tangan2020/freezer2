@@ -78,7 +78,8 @@ class Test_lvm_snap(unittest.TestCase):
         with self.assertRaises(Exception) as cm:
             lvm.lvm_snap(backup_opt)
         the_exception = cm.exception
-        self.assertIn('Invalid value for option lvm-snap-perm', the_exception.message)
+        self.assertIn('Invalid value for option lvm-snap-perm',
+                      str(the_exception))
 
     @patch('freezer.lvm.validate_lvm_params')
     @patch('freezer.lvm.subprocess.Popen')
@@ -131,7 +132,7 @@ class Test_lvm_snap(unittest.TestCase):
         with self.assertRaises(Exception) as cm:
             lvm.lvm_snap(backup_opt)
         the_exception = cm.exception
-        self.assertIn('lvm snapshot creation error', the_exception.message)
+        self.assertIn('lvm snapshot creation error', str(the_exception))
 
     @patch('freezer.lvm.lvm_snap_remove')
     @patch('freezer.lvm.validate_lvm_params')
@@ -231,7 +232,7 @@ class Test_lvm_snap(unittest.TestCase):
         with self.assertRaises(Exception) as cm:
             lvm.lvm_snap(backup_opt)
         the_exception = cm.exception
-        self.assertIn('lvm snapshot mounting error', the_exception.message)
+        self.assertIn('lvm snapshot mounting error', str(the_exception))
 
         mock_lvm_snap_remove.assert_called_once_with(backup_opt)
 

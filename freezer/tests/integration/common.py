@@ -26,6 +26,7 @@ import paramiko
 
 FREEZERC = distutils.spawn.find_executable('freezerc')
 
+
 class CommandFailed(Exception):
 
     def __init__(self, returncode, cmd, output, stderr):
@@ -41,9 +42,11 @@ class CommandFailed(Exception):
                 "stderr:\n%s" % (self.cmd, self.returncode,
                                  self.stdout, self.stderr))
 
+
 def execute_freezerc(args, must_fail=False, merge_stderr=False):
     cmd_freezer = FREEZERC + " " + args
     return execute(cmd_freezer, must_fail=must_fail, merge_stderr=merge_stderr)
+
 
 def execute(cmd, must_fail=False, merge_stderr=False):
     """Executes specified command for the given action."""
@@ -65,7 +68,8 @@ class Temp_Tree(object):
     def __init__(self, suffix='', dir=None, create=True):
         self.create = create
         if create:
-            self.path = tempfile.mkdtemp(dir=dir, prefix='__freezer_', suffix=suffix)
+            self.path = tempfile.mkdtemp(dir=dir, prefix='__freezer_',
+                                         suffix=suffix)
         else:
             self.path = dir
         self.files = []
@@ -89,10 +93,11 @@ class Temp_Tree(object):
         :param size: size of files
         :return: None
         """
-        for x in xrange(ndir):
+        for x in range(ndir):
             subdir_path = tempfile.mkdtemp(dir=self.path)
-            for y in xrange(nfile):
-                abs_pathname = self.create_file_with_random_data(dir_path=subdir_path, size=size)
+            for y in range(nfile):
+                abs_pathname = self.create_file_with_random_data(
+                    dir_path=subdir_path, size=size)
                 rel_path_name = abs_pathname[len(self.path)+1:]
                 self.files.append(rel_path_name)
 
@@ -152,7 +157,8 @@ class Temp_Tree(object):
             return False
         for fname in lh_files:
             if os.path.isfile(fname):
-                if self.get_file_hash(fname) != other_tree.get_file_hash(fname):
+                if self.get_file_hash(fname) != \
+                        other_tree.get_file_hash(fname):
                     return False
         return True
 
@@ -163,13 +169,15 @@ class TestFS(unittest.TestCase):
 
     Type of tests depends (also) on the environment variables defined.
 
-    To enable the ssh storage testing, the following environment variables need to be defined:
+    To enable the ssh storage testing, the following environment
+    variables need to be defined:
      - FREEZER_TEST_SSH_KEY
      - FREEZER_TEST_SSH_USERNAME
      - FREEZER_TEST_SSH_HOST
      - FREEZER_TEST_CONTAINER
 
-    To enable the swift storage testing, the following environment variables need to be defined:
+    To enable the swift storage testing, the following environment
+    variables need to be defined:
      - FREEZER_TEST_OS_TENANT_NAME
      - FREEZER_TEST_OS_USERNAME
      - FREEZER_TEST_OS_REGION_NAME
@@ -213,7 +221,8 @@ class TestFS(unittest.TestCase):
         self.dest_tree = Temp_Tree()
         if TestFS.use_ssh:
             self.ssh_client = paramiko.SSHClient()
-            self.ssh_client.set_missing_host_key_policy(paramiko.AutoAddPolicy())
+            self.ssh_client.set_missing_host_key_policy(
+                paramiko.AutoAddPolicy())
             self.ssh_client.connect(TestFS.ssh_host,
                                     username=TestFS.ssh_username,
                                     key_filename=TestFS.ssh_key)
@@ -254,14 +263,15 @@ class TestFS(unittest.TestCase):
             cmd = '{0} list {1}'.format(self.swift_executable, container)
             result = execute(cmd)
             return result.split()
-        raise Exception("Unable to get container list using openstackclient/swiftclient")
+        raise Exception(
+            "Unable to get container list using openstackclient/swiftclient")
 
     def remove_swift_container(self, container):
         if self.openstack_executable:
-            execute('{0} container delete {1}'.format(self.openstack_executable,
-                                                      container))
-            execute('{0} container delete {1}_segments'.format(self.openstack_executable,
-                                                               container))
+            execute('{0} container delete {1}'.format(
+                self.openstack_executable, container))
+            execute('{0} container delete {1}_segments'.format(
+                self.openstack_executable, container))
         elif self.swift_executable:
             execute('{0} delete {1}'.format(self.swift_executable,
                                             container))
