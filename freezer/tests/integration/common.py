@@ -26,6 +26,7 @@ import paramiko
 
 FREEZERC = distutils.spawn.find_executable('freezerc')
 
+
 class CommandFailed(Exception):
 
     def __init__(self, returncode, cmd, output, stderr):
@@ -41,9 +42,11 @@ class CommandFailed(Exception):
                 "stderr:\n%s" % (self.cmd, self.returncode,
                                  self.stdout, self.stderr))
 
+
 def execute_freezerc(args, must_fail=False, merge_stderr=False):
     cmd_freezer = FREEZERC + " " + args
     return execute(cmd_freezer, must_fail=must_fail, merge_stderr=merge_stderr)
+
 
 def execute(cmd, must_fail=False, merge_stderr=False):
     """Executes specified command for the given action."""

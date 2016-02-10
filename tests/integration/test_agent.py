@@ -17,9 +17,9 @@ from copy import copy
 import json
 import os
 import unittest
-
-import common
 import uuid
+
+from freezer.tests.integration import common
 
 
 class TestSimpleExecution(common.TestFS):
