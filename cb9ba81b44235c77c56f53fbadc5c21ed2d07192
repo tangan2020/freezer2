@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "3a57f1b5_fe863ab8",
+        "filename": "specs/DR.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 12211
+      },
+      "writtenOn": "2016-02-10T13:02:06Z",
+      "side": 1,
+      "message": "Not sure to understand correctly. If this means to modify the nova/neutron api\u0027s I would try to avoid this approach.",
+      "parentUuid": "3a57f1b5_45e9c119",
+      "range": {
+        "startLine": 38,
+        "startChar": 11,
+        "endLine": 38,
+        "endChar": 19
+      },
+      "revId": "cb9ba81b44235c77c56f53fbadc5c21ed2d07192",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3a57f1b5_45d0e153",
         "filename": "specs/DR.rst",
         "patchSetId": 2
@@ -71,6 +95,30 @@
     },
     {
       "key": {
+        "uuid": "3a57f1b5_7e4faa92",
+        "filename": "specs/DR.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 12211
+      },
+      "writtenOn": "2016-02-10T13:02:06Z",
+      "side": 1,
+      "message": "Monasca is only one option, and as stated this should be pluggable so multiple \"plugins\" can be used.",
+      "parentUuid": "3a57f1b5_45d0e153",
+      "range": {
+        "startLine": 44,
+        "startChar": 2,
+        "endLine": 45,
+        "endChar": 15
+      },
+      "revId": "cb9ba81b44235c77c56f53fbadc5c21ed2d07192",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3a57f1b5_0558a9f9",
         "filename": "specs/DR.rst",
         "patchSetId": 2
@@ -82,6 +130,30 @@
       "writtenOn": "2016-02-10T11:46:01Z",
       "side": 1,
       "message": "can we leverage cobbler?",
+      "range": {
+        "startLine": 70,
+        "startChar": 4,
+        "endLine": 70,
+        "endChar": 39
+      },
+      "revId": "cb9ba81b44235c77c56f53fbadc5c21ed2d07192",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3a57f1b5_9e2f06a1",
+        "filename": "specs/DR.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 12211
+      },
+      "writtenOn": "2016-02-10T13:02:06Z",
+      "side": 1,
+      "message": "Using cobbler would introduce a big dependency.\nIpmitools should be preferred IMHO.",
+      "parentUuid": "3a57f1b5_0558a9f9",
       "range": {
         "startLine": 70,
         "startChar": 4,
