@@ -24,9 +24,9 @@ import subprocess
 import sys
 import time
 
-from ConfigParser import ConfigParser
 from distutils import spawn as distspawn
 from functools import wraps
+from six.moves import configparser
 
 
 class OpenstackOptions:
@@ -122,7 +122,7 @@ def create_dir(directory, do_log=True):
 
 
 def save_config_to_file(config, f, section='freezer_default'):
-    parser = ConfigParser()
+    parser = configparser.ConfigParser()
     parser.add_section(section)
     for option, option_value in config.items():
         parser.set(section, option, option_value)
