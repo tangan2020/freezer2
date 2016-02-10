@@ -14,10 +14,7 @@
 
 from freezer import utils
 
-try:
-    import configparser
-except ImportError:
-    import ConfigParser as configparser
+from six.moves import configparser
 import logging
 import os
 import re
