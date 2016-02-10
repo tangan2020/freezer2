@@ -187,6 +187,30 @@
       "revId": "cb9ba81b44235c77c56f53fbadc5c21ed2d07192",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3a57f1b5_da49fcd1",
+        "filename": "specs/DR.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 11151
+      },
+      "writtenOn": "2016-02-10T16:21:26Z",
+      "side": 1,
+      "message": "Can we use ironic first, to poweroff nodes, and if Ironic is not available use impitools or cobbler?\n\nI see a possible conflict with Ironic here. He we poweroff the nodes, we might generate inconsistencies with the nodes states in Ironic.",
+      "parentUuid": "3a57f1b5_3dfa95be",
+      "range": {
+        "startLine": 70,
+        "startChar": 4,
+        "endLine": 70,
+        "endChar": 39
+      },
+      "revId": "cb9ba81b44235c77c56f53fbadc5c21ed2d07192",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
     }
   ]
 }
