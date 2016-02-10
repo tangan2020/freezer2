@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3a57f1b5_851d7968",
+        "filename": "specs/DR.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 14340
+      },
+      "writtenOn": "2016-02-10T11:46:01Z",
+      "side": 1,
+      "message": "reducing the line lenght could be great",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 22
+      },
+      "revId": "cb9ba81b44235c77c56f53fbadc5c21ed2d07192",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3a57f1b5_45e9c119",
+        "filename": "specs/DR.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 14340
+      },
+      "writtenOn": "2016-02-10T11:46:01Z",
+      "side": 1,
+      "message": "question, instead of polling nova and neutron api, is it possible to get the status by pushing it from those apis?",
+      "range": {
+        "startLine": 38,
+        "startChar": 11,
+        "endLine": 38,
+        "endChar": 19
+      },
+      "revId": "cb9ba81b44235c77c56f53fbadc5c21ed2d07192",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3a57f1b5_45d0e153",
+        "filename": "specs/DR.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 14340
+      },
+      "writtenOn": "2016-02-10T11:46:01Z",
+      "side": 1,
+      "message": "are we going to implement this or should we leverage monasca?",
+      "range": {
+        "startLine": 44,
+        "startChar": 2,
+        "endLine": 45,
+        "endChar": 15
+      },
+      "revId": "cb9ba81b44235c77c56f53fbadc5c21ed2d07192",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3a57f1b5_0558a9f9",
+        "filename": "specs/DR.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 14340
+      },
+      "writtenOn": "2016-02-10T11:46:01Z",
+      "side": 1,
+      "message": "can we leverage cobbler?",
+      "range": {
+        "startLine": 70,
+        "startChar": 4,
+        "endLine": 70,
+        "endChar": 39
+      },
+      "revId": "cb9ba81b44235c77c56f53fbadc5c21ed2d07192",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
