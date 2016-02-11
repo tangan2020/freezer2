@@ -1,0 +1,9 @@
+Code-Review+2: Fausto Marzi <fausto.marzi@ericsson.com>
+Code-Review+2: Fabrizio Fresco <fabrizio.fresco@hp.com>
+Workflow+1: Fabrizio Fresco <fabrizio.fresco@hp.com>
+Verified+2: Jenkins
+Submitted-by: Jenkins
+Submitted-at: Thu, 11 Feb 2016 00:57:55 +0000
+Reviewed-on: https://review.openstack.org/277875
+Project: openstack/freezer
+Branch: refs/heads/stable/kilo
