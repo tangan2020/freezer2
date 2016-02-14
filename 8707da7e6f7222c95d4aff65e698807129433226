@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dae33548_27e4fe0b",
+        "filename": "specs/DR.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 2467
+      },
+      "writtenOn": "2016-02-14T01:21:25Z",
+      "side": 1,
+      "message": "If oneline is longer than 80 characters, its items should be split with newlines. referance:http://docs.openstack.org/developer/hacking/",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 98
+      },
+      "revId": "8707da7e6f7222c95d4aff65e698807129433226",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
