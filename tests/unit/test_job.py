@@ -18,7 +18,6 @@ limitations under the License.
 
 from freezer.tests.commons import *
 from freezer.job import ExecJob
-from freezer import backup
 
 from freezer.job import Job, InfoJob, AdminJob, BackupJob, RestoreJob, \
     create_job
@@ -26,21 +25,7 @@ from mock import patch, Mock
 import unittest
 
 
-
-class FakeBackup:
-    def __init__(self):
-        pass
-
-    def fake_backup_mode_mongo(self, *args, **kwargs):
-        return True
-
-    def fake_backup_mode_mysql(self, *args, **kwargs):
-        return True
-
-
 class TestJob(unittest.TestCase):
-    fakebackup = FakeBackup()
-
     def test_execute(self):
         opt = BackupOpt1()
         job = Job(opt, opt.storage)
@@ -68,22 +53,6 @@ class TestBackupJob(TestJob):
         backup_opt.no_incremental = True
         job = BackupJob(backup_opt, backup_opt.storage)
         self.assertRaises(Exception, job.execute)
-
-    def test_execute_backup_mongo(self):
-        backup.backup_mode_mongo = self.fakebackup.fake_backup_mode_mongo
-        backup_opt = BackupOpt1()
-        backup_opt.no_incremental = False
-        backup_opt.mode = 'mongo'
-        job = BackupJob(backup_opt, backup_opt.storage)
-        assert job.execute() is None
-
-    def test_execute_backup_mysql(self):
-        backup.backup_mode_mysql = self.fakebackup.fake_backup_mode_mysql
-        backup_opt = BackupOpt1()
-        backup_opt.no_incremental = False
-        backup_opt.mode = 'mysql'
-        job = BackupJob(backup_opt, backup_opt.storage)
-        assert job.execute() is None
 
     def test_execute_raise(self):
         backup_opt = BackupOpt1()

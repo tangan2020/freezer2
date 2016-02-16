@@ -191,10 +191,10 @@ def main():
             CONF.print_help()
             sys.exit(1)
         freezer_main(backup_args)
-    except ValueError as err:
-        return fail(1, err, backup_args.quiet)
-    except ImportError as err:
-        return fail(1, err, backup_args.quiet)
-    except Exception as err:
+    # except ValueError as err:
+    #     return fail(1, err, backup_args.quiet)
+    # except ImportError as err:
+    #     return fail(1, err, backup_args.quiet)
+    # except Exception as err:
         return fail(1, err, backup_args.quiet)
 
