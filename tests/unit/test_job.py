@@ -26,21 +26,7 @@ from mock import patch, Mock
 import unittest
 
 
-
-class FakeBackup:
-    def __init__(self):
-        pass
-
-    def fake_backup_mode_mongo(self, *args, **kwargs):
-        return True
-
-    def fake_backup_mode_mysql(self, *args, **kwargs):
-        return True
-
-
 class TestJob(unittest.TestCase):
-    fakebackup = FakeBackup()
-
     def test_execute(self):
         opt = BackupOpt1()
         job = Job(opt, opt.storage)
