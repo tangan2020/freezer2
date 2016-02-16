@@ -21,6 +21,10 @@ import time
 
 from freezer import backup
 from freezer import exec_cmd
+from freezer.hook import dummy
+from freezer.hook import mongo
+from freezer.hook import mysql
+from freezer.hook import sqlserver
 from freezer import restore
 from freezer import utils
 
@@ -79,15 +83,17 @@ class BackupJob(Job):
             logging.error('Error while sync exec: {0}'.format(error))
 
         if self.conf.mode == 'fs':
-            backup.backup(self.conf, self.storage, self.engine)
+            app_hook = dummy.DummyHook()
         elif self.conf.mode == 'mongo':
-            backup.backup_mode_mongo(self.conf, self.storage)
+            app_hook = mongo.MongoDbHook(self.conf.hostname)
         elif self.conf.mode == 'mysql':
-            backup.backup_mode_mysql(self.conf, self.storage)
+            app_hook = mysql.MySqlHook(self.conf.mysql_conf)
         elif self.conf.mode == 'sqlserver':
-            backup.backup_mode_sql_server(self.conf, self.storage)
+            app_hook = sqlserver.SqlServerHook(self.conf.sql_server_conf)
         else:
             raise ValueError('Please provide a valid backup mode')
+
+        backup.backup(self.conf, self.storage, self.engine, app_hook)
 
     def get_metadata(self):
         metadata = {
