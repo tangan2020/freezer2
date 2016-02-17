@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dae33548_e90ee039",
+        "filename": "freezer/hook/__init__.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 13940
+      },
+      "writtenOn": "2016-02-17T09:35:12Z",
+      "side": 1,
+      "message": "We need to rename this folder to mods as we will have multiple hooks in freezer like hooks for storage, engine,db, ... so I think I could be better to rename this to mods",
+      "revId": "8562249495b4ec863973d58067935683b237e3ce",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dae33548_c44ae325",
+        "filename": "freezer/hook/hook.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 13940
+      },
+      "writtenOn": "2016-02-17T09:35:12Z",
+      "side": 1,
+      "message": "Can we rename Hook to Mod ?\n\nDo We need an initialization function that takes configuration because some hooks needs some conf to be passed through the init function ?\n\nWhat about adding a function that retrieves mod information ?\nlike hook name, version ??\n\nDo we need to make the hook to register it\u0027s own configurations to freezer conf ?\n\nDo we need to define a hard coded default hook ? or we can provide configuration file for this ? (We can say fs is the default mod if no mod is available ?)\n\nCan we use six and abc to abstract this class, just to enforce the Mod developers to follow the design guide lines and implements these functions ? \nUseful link (why we need six and abc ): https://dzone.com/articles/python-six-abc-and-functoolswraps-1",
+      "revId": "8562249495b4ec863973d58067935683b237e3ce",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dae33548_44c1b353",
+        "filename": "freezer/job.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 13940
+      },
+      "writtenOn": "2016-02-17T09:35:12Z",
+      "side": 1,
+      "message": "Can we use oslo.utils to automatically import mods if the mod is available instead of hard coding the mods ?",
+      "range": {
+        "startLine": 85,
+        "startChar": 8,
+        "endLine": 94,
+        "endChar": 66
+      },
+      "revId": "8562249495b4ec863973d58067935683b237e3ce",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
