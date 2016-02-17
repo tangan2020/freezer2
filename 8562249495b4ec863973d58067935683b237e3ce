@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "dae33548_82d56a1d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 14340
+      },
+      "writtenOn": "2016-02-17T10:02:29Z",
+      "side": 1,
+      "message": "could you elaborate more in the bp? and could be a good idea to sync with the team to define the general architecture for this.",
+      "range": {
+        "startLine": 9,
+        "startChar": 22,
+        "endLine": 9,
+        "endChar": 33
+      },
+      "revId": "8562249495b4ec863973d58067935683b237e3ce",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dae33548_e90ee039",
         "filename": "freezer/hook/__init__.py",
         "patchSetId": 4
@@ -36,6 +59,75 @@
     },
     {
       "key": {
+        "uuid": "dae33548_e2f8b6c5",
+        "filename": "freezer/hook/mongo.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 14340
+      },
+      "writtenOn": "2016-02-17T10:02:29Z",
+      "side": 1,
+      "message": "we need to find a way to not hardcode this.",
+      "range": {
+        "startLine": 39,
+        "startChar": 24,
+        "endLine": 39,
+        "endChar": 29
+      },
+      "revId": "8562249495b4ec863973d58067935683b237e3ce",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dae33548_c2977238",
+        "filename": "freezer/hook/mysql.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 14340
+      },
+      "writtenOn": "2016-02-17T10:02:29Z",
+      "side": 1,
+      "message": "we should find a way to not fail on this part if mysql is already shutdown",
+      "range": {
+        "startLine": 38,
+        "startChar": 13,
+        "endLine": 38,
+        "endChar": 19
+      },
+      "revId": "8562249495b4ec863973d58067935683b237e3ce",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dae33548_42f1a294",
+        "filename": "freezer/job.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 14340
+      },
+      "writtenOn": "2016-02-17T10:02:29Z",
+      "side": 1,
+      "message": "as saad said, this should be called modes or hooks.mode",
+      "range": {
+        "startLine": 24,
+        "startChar": 13,
+        "endLine": 24,
+        "endChar": 17
+      },
+      "revId": "8562249495b4ec863973d58067935683b237e3ce",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dae33548_44c1b353",
         "filename": "freezer/job.py",
         "patchSetId": 4
@@ -52,6 +144,53 @@
         "startChar": 8,
         "endLine": 94,
         "endChar": 66
+      },
+      "revId": "8562249495b4ec863973d58067935683b237e3ce",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dae33548_e2255609",
+        "filename": "freezer/job.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 14340
+      },
+      "writtenOn": "2016-02-17T10:02:29Z",
+      "side": 1,
+      "message": "+1 on this",
+      "parentUuid": "dae33548_44c1b353",
+      "range": {
+        "startLine": 85,
+        "startChar": 8,
+        "endLine": 94,
+        "endChar": 66
+      },
+      "revId": "8562249495b4ec863973d58067935683b237e3ce",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dae33548_628026c1",
+        "filename": "freezer/lvm.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 14340
+      },
+      "writtenOn": "2016-02-17T10:02:29Z",
+      "side": 1,
+      "message": "we should mode snapshots to a hooks.snapshot as well",
+      "range": {
+        "startLine": 114,
+        "startChar": 4,
+        "endLine": 114,
+        "endChar": 15
       },
       "revId": "8562249495b4ec863973d58067935683b237e3ce",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
