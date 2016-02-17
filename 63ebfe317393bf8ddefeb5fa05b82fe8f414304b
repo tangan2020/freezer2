@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dae33548_629ca60f",
+        "filename": "freezer/common/__init__.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 14340
+      },
+      "writtenOn": "2016-02-17T10:08:22Z",
+      "side": 1,
+      "message": "this should be empty",
+      "range": {
+        "startLine": 1,
+        "startChar": 12,
+        "endLine": 1,
+        "endChar": 13
+      },
+      "revId": "63ebfe317393bf8ddefeb5fa05b82fe8f414304b",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
