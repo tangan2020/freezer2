@@ -293,10 +293,9 @@ def backup_arguments():
         dest='hostname', default=False)
     arg_parser.add_argument(
         '--restore-from-date', action='store',
-        help='''Set the absolute path where you want your data restored.
-        Please provide datetime in format "YYYY-MM-DDThh:mm:ss"
-        i.e. "1979-10-03T23:23:23". Make sure the "T" is between date and time
-        Default None.''', dest='restore_from_date', default=None)
+        help='''Please provide datetime in this format: "YYYY-MM-DDThh:mm:ss"
+        Example: "2015-12-31T23:40:35". Make sure the "T" is between date and
+        time. Default is None.''', dest='restore_from_date', default=None)
     arg_parser.add_argument(
         '--max-priority', action='store_true',
         help='''Set the cpu process to the highest priority (i.e. -20 on Linux)
