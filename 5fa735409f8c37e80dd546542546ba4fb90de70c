@@ -1,0 +1,9 @@
+Code-Review+2: Pierre Mathieu <pierre-arthur.mathieu@hpe.com>
+Code-Review+2: Fausto Marzi <fausto.marzi@ericsson.com>
+Workflow+1: Fausto Marzi <fausto.marzi@ericsson.com>
+Verified+2: Jenkins
+Submitted-by: Jenkins
+Submitted-at: Mon, 22 Feb 2016 11:43:18 +0000
+Reviewed-on: https://review.openstack.org/280827
+Project: openstack/freezer
+Branch: refs/heads/master
