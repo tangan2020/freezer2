@@ -1,0 +1,8 @@
+Code-Review+2: Fabrizio Vanni <fabrizio.vanni@hp.com>
+Workflow+1: Eldar Nugaev <eldar.nugaev@hp.com>
+Verified+2: Jenkins
+Submitted-by: Jenkins
+Submitted-at: Tue, 23 Feb 2016 15:28:58 +0000
+Reviewed-on: https://review.openstack.org/283577
+Project: openstack/freezer
+Branch: refs/heads/stable/liberty
