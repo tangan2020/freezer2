@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bae84128_aa30e556",
+        "filename": "freezer/common/config.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 448,
+      "author": {
+        "id": 2472
+      },
+      "writtenOn": "2016-02-24T15:13:32Z",
+      "side": 1,
+      "message": "This line violates the \"privacy policy\" of oslo.config (and all Oslo libs). You\u0027re using a private attribute _namespace and *it\u0027s* private attribute _cli, which has either been renamed or never existed. It\u0027s not clear why you\u0027re doing that, so I\u0027m not sure how to help you fix it. If you need to know what the command line arguments to a program are we\u0027ll need to expose a public API in oslo.config, but you really shouldn\u0027t need that information because I think you\u0027re reproducing some of the features that oslo.config already has. Communicating via IRC seems to be spotty (maybe we\u0027re in different time zones) so why don\u0027t you start a mailing list thread on the openstack-dev list with \"[oslo][freezer]\" in the subject so both teams will see it. Describe what you need to be doing with oslo.config, and we\u0027ll try to find a way to make that work for you without breaking our API rules like this.\n\nI should also point out that because of the exception triggered here, the rest of this function isn\u0027t even being run in some cases. I don\u0027t know if that has anything to do with the problem you initially reported of having log output go to the console and to the file.",
+      "revId": "19e458095c6e91f38967ff08efd8112f186905c2",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
