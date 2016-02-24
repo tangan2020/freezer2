@@ -409,6 +409,9 @@ def setup_logging():
         '%(levelname)s %(name)s [%(request_id)s '
         '%(user_identity)s] %(instance)s'
         '%(message)s')
+    # disable freezer from logging to stderr
+    CONF.set_default('use_stderr', False)
+    CONF.set_default('log_file', prepare_logging())
     log.set_defaults(_DEFAULT_LOGGING_CONTEXT_FORMAT, _DEFAULT_LOG_LEVELS)
     log.setup(CONF, 'freezer', version=FREEZER_VERSION)
 
@@ -437,13 +440,25 @@ def get_backup_args():
             'error': log.ERROR,
             'critical': log.CRITICAL
         }
-        CONF.set_override('log_file', levels.get(defaults['log_file'],
-                                                 log.NOTSET))
+        if not CONF.get('log_file'):
+            CONF.set_override('log_file', levels.get(defaults['log_file'],
+                                                     log.NOTSET))
         CONF.set_override('default_log_levels', defaults['log_level'])
     else:
-        cli_opts = dict([(x,y) for x, y in CONF._namespace._cli.iteritems()
-                         if y is not None])
-        defaults.update(cli_opts)
+        if hasattr(CONF._namespace, '_cli'):
+            cli_opts = dict([(x,y) for x, y in CONF._namespace._cli.iteritems()
+                             if y is not None])
+            defaults.update(cli_opts)
+    opts = {}
+    # if an options provided twice, we take the one from the cli and ignore
+    # the one from config file
+    if hasattr(CONF._namespace, '_cli'):
+        opts = dict([(x,y) for x,y in CONF._namespace._cli.iteritems() if y !=
+                     defaults.get(x)and y is not None])
+    # Freezer calls __version__ from backup_args everywhere, we have to
+    # hardcode it here !
+    opts['__version__'] = FREEZER_VERSION
+    defaults.update(opts)
 
     if not CONF.get('log_file'):
         log_file = None
@@ -453,7 +468,7 @@ def get_backup_args():
             except IOError:
                 pass
         if log_file:
-            CONF.set_override('log_file', log_file)
+            CONF.set_default('log_file', log_file)
         else:
             LOG.warn("log file cannot be created. Freezer will proceed with "
                      "default stdout and stderr")
