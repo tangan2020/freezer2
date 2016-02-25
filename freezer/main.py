@@ -125,10 +125,14 @@ def run_job(backup_args, storage):
     freezer_job = job.create_job(backup_args, storage)
     freezer_job.execute()
 
-    if backup_args.metadata_out == '-':
+    if backup_args.metadata_out:
         metadata = freezer_job.get_metadata()
         if metadata:
-            sys.stdout.write(json.dumps(metadata))
+            if backup_args.metadata_out == '-':
+                sys.stdout.write(json.dumps(metadata))
+            else:
+                with open(backup_args.metadata_out, 'w') as outfile:
+                    outfile.write(json.dumps(metadata))
 
 
 def fail(exit_code, e, quiet, do_log=True):
