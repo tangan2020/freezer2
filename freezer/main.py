@@ -173,7 +173,7 @@ def storage_from_dict(backup_args, work_dir, max_segment_size,
         storage = ssh.SshStorage(
             container, work_dir,
             backup_args['ssh_key'], backup_args['ssh_username'],
-            backup_args['ssh_host'], int(backup_args.get('ssh_port', 22)))
+            backup_args['ssh_host'], int(backup_args['ssh_port']))
     else:
         raise Exception("Not storage found for name {0}".format(
             backup_args['storage']))
