@@ -146,7 +146,7 @@ def backup_arguments():
         '--lvm-snapname', action='store',
         help="Set the lvm snapshot name to use. If the snapshot name already\
         exists, the old one will be used a no new one will be created. Default\
-        freezer_backup_snap.", dest='lvm_snapname', default=False)
+        freezer_backup_snap.", dest='lvm_snapname', default=None)
     arg_parser.add_argument(
         '--lvm-snap-perm', action='store', choices=['ro', 'rw'],
         help="Set the lvm snapshot permission to use. If the permission\
@@ -163,7 +163,7 @@ def backup_arguments():
         '--lvm-dirmount', action='store',
         help=("Set the directory you want to mount the lvm snapshot to. "
               "Default to {0}".format(DEFAULT_LVM_DIRMOUNT)),
-        dest='lvm_dirmount', default=DEFAULT_LVM_DIRMOUNT)
+        dest='lvm_dirmount', default=None)
     arg_parser.add_argument(
         '--lvm-volgroup', action='store',
         help="Specify the volume group of your logical volume.\
@@ -447,7 +447,7 @@ def backup_arguments():
                 backup_args.path_to_backup[:3]
 
     # Freezer version
-    backup_args.__dict__['__version__'] = '1.2.13'
+    backup_args.__dict__['__version__'] = '1.2.14'
 
     # todo(enugaev) move it to new command line param backup_media
     backup_media = 'fs'
