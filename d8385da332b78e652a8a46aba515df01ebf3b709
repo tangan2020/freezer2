@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7af24918_71a03744",
+        "filename": "freezer/backup.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 14084
+      },
+      "writtenOn": "2016-03-02T10:16:50Z",
+      "side": 1,
+      "message": "This comment should be deleted too",
+      "revId": "d8385da332b78e652a8a46aba515df01ebf3b709",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7af24918_8cab28d6",
+        "filename": "freezer/mod/mysql.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 14084
+      },
+      "writtenOn": "2016-03-02T10:16:50Z",
+      "side": 1,
+      "message": "Is \"self.released \u003d False\" needed here?",
+      "revId": "d8385da332b78e652a8a46aba515df01ebf3b709",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7af24918_477299ae",
+        "filename": "freezer/tests/integration/common.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 14084
+      },
+      "writtenOn": "2016-03-02T10:16:50Z",
+      "side": 1,
+      "message": "I think this function name to be test_backup_and_restore follow other Openstack project",
+      "revId": "d8385da332b78e652a8a46aba515df01ebf3b709",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
