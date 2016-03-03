@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7af24918_fad14924",
+        "filename": "freezer/scheduler/scheduler_job.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 350,
+      "author": {
+        "id": 12512
+      },
+      "writtenOn": "2016-03-03T18:35:52Z",
+      "side": 1,
+      "message": "\u0027pass\u0027 -\u003e \u0027passes\u0027",
+      "range": {
+        "startLine": 350,
+        "startChar": 64,
+        "endLine": 350,
+        "endChar": 68
+      },
+      "revId": "133a68c1bd7075ac8b7f2cf60efcaa17667281c0",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7af24918_7aa419b9",
+        "filename": "freezer/scheduler/scheduler_job.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 353,
+      "author": {
+        "id": 12512
+      },
+      "writtenOn": "2016-03-03T18:35:52Z",
+      "side": 1,
+      "message": "\u0027becuase\u0027 -\u003e \u0027because\u0027",
+      "range": {
+        "startLine": 353,
+        "startChar": 45,
+        "endLine": 353,
+        "endChar": 52
+      },
+      "revId": "133a68c1bd7075ac8b7f2cf60efcaa17667281c0",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
