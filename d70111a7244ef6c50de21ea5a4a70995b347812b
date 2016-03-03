@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "7af24918_686ab6ef",
+        "filename": "freezer/job.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 15358
+      },
+      "writtenOn": "2016-03-03T10:01:20Z",
+      "side": 1,
+      "message": "Probably yes, but it is not my line. I suppose it is better to keep my changes small. Only that is related to my commit.",
+      "parentUuid": "7af24918_49e432e0",
+      "revId": "d70111a7244ef6c50de21ea5a4a70995b347812b",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7af24918_09734a16",
         "filename": "freezer/job.py",
         "patchSetId": 11
