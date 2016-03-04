@@ -464,8 +464,8 @@ def get_backup_args():
 
     backup_args.__dict__['time_stamp'] = None
 
-    if backup_args.upload_limit or backup_args.download_limit and not\
-            winutils.is_windows():
+    if backup_args.upload_limit != -1 or backup_args.download_limit != -1 and \
+            not winutils.is_windows():
         if backup_args.config:
             conf_file = NamedTemporaryFile(prefix='freezer_job_', delete=False)
             defaults['upload_limit'] = defaults['download_limit'] = -1
@@ -489,18 +489,8 @@ def get_backup_args():
             if trickle_executable is None:
                         trickle_executable = distspawn.find_executable(
                             'trickle', path=":".join(os.environ.get('PATH')))
-
-        trickle_lib = distspawn.find_executable('trickle-overload.so')
-        if trickle_lib is None:
-            trickle_lib = distspawn.find_executable(
-                'trickle-overload.so', path=":".join(sys.path))
-            if trickle_lib is None:
-                trickle_lib = distspawn.find_executable(
-                    'trickle-overload.so', path=":".join(
-                        os.environ.get('PATH')))
-        if trickle_executable and trickle_lib:
+        if trickle_executable:
             LOG.info("[*] Info: Starting trickle ...")
-            os.environ['LD_PRELOAD'] = trickle_lib
             trickle_command = '{0} -d {1} -u {2} '.\
                 format(trickle_executable,
                        getattr(backup_args, 'download_limit') or -1,
