@@ -102,6 +102,10 @@ MongoDB backup::
 
     $ sudo apt-get install -y python-pymongo
 
+Bandwidth limiting (Trickle) ::
+
+    $ sudo apt-get install -y trickle
+
 MySQL backup::
 
     $ sudo pip install pymysql

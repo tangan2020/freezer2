@@ -104,6 +104,7 @@ def freezer_main(backup_args):
 
         freezer_command = '{0} {1}'.format(backup_args.trickle_command,
                                            ' '.join(sys.argv))
+        LOG.info('Trickle Command: {0}'.format(freezer_command))
         process = subprocess.Popen(freezer_command.split(),
                                    stdout=subprocess.PIPE,
                                    stderr=subprocess.PIPE,
