@@ -16,8 +16,8 @@
 import unittest
 import mock
 
-from freezer import osclients
-from freezer import utils
+from freezer.openstack import osclients
+from freezer.utils import utils
 
 
 class TestOsClients(unittest.TestCase):

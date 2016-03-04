@@ -23,7 +23,7 @@ import subprocess
 import uuid
 
 from freezer.common import config as freezer_config
-from freezer import utils
+from freezer.utils import utils
 
 
 def lvm_snap_remove(backup_opt_dict):
