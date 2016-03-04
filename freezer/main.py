@@ -17,24 +17,25 @@ Freezer main execution function
 """
 import json
 import os
-from oslo_config import cfg
-from oslo_log import log
 import subprocess
 import sys
 
-from freezer import bandwidth
+from oslo_config import cfg
+from oslo_log import log
+
 from freezer.common import config as freezer_config
-from freezer import config
 from freezer.engine.tar import tar_engine
 from freezer import job
-from freezer import osclients
+from freezer.openstack import osclients
 from freezer.storage import local
 from freezer.storage import multiple
 from freezer.storage import ssh
 from freezer.storage import swift
-from freezer import utils
-from freezer import validator
-from freezer import winutils
+from freezer.utils import bandwidth
+from freezer.utils import config
+from freezer.utils import utils
+from freezer.utils import validator
+from freezer.utils import winutils
 
 CONF = cfg.CONF
 LOG = log.getLogger(__name__)

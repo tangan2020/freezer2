@@ -361,7 +361,7 @@ def find_executable(name):
 
 
 def openssl_path():
-    from freezer import winutils
+    from freezer.utils import winutils
     if winutils.is_windows():
         return 'openssl'
     else:
@@ -370,7 +370,7 @@ def openssl_path():
 
 def tar_path():
     """This function returns tar binary path"""
-    from freezer import winutils
+    from freezer.utils import winutils
     if winutils.is_windows():
         path_to_binaries = os.path.dirname(os.path.abspath(__file__))
         return '{0}\\bin\\tar.exe'.format(path_to_binaries)
@@ -392,7 +392,7 @@ def get_executable_path(binary):
     :rtype: str
     :return: Absoulte Path to the executable file
     """
-    from freezer import winutils
+    from freezer.utils import winutils
     if winutils.is_windows():
         path_to_binaries = os.path.dirname(os.path.abspath(__file__))
         return '{0}\\bin\\{1}.exe'.format(path_to_binaries, binary)

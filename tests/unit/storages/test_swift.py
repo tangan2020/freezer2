@@ -14,10 +14,11 @@
 
 
 import unittest
-from freezer import osclients
-from freezer import utils
+
+from freezer.openstack import osclients
 from freezer.storage import swift
 from freezer.storage import base
+from freezer.utils import utils
 
 
 class TestSwiftStorage(unittest.TestCase):
