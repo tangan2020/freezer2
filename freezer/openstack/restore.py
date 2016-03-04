@@ -16,9 +16,13 @@ limitations under the License.
 Freezer restore modes related functions
 """
 
-import logging
+from oslo_config import cfg
+from oslo_log import log
 
-from freezer import utils
+from freezer.utils import utils
+
+CONF = cfg.CONF
+logging = log.getLogger(__name__)
 
 
 class RestoreOs:

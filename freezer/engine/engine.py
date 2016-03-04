@@ -19,8 +19,14 @@ import logging
 import multiprocessing
 import time
 
-from freezer import streaming
-from freezer import utils
+from oslo_config import cfg
+from oslo_log import log
+
+from freezer.utils import streaming
+from freezer.utils import utils
+
+CONF = cfg.CONF
+logging = log.getLogger(__name__)
 
 
 class BackupEngine(object):

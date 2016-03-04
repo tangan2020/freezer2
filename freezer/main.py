@@ -21,92 +21,34 @@ import os
 import subprocess
 import sys
 
-from freezer import arguments
-from freezer import bandwidth
-from freezer import config
+from oslo_config import cfg
+from oslo_log import log
+
+from freezer.common import config as freezer_config
 from freezer.engine.tar import tar_engine
 from freezer import job
-from freezer import osclients
+from freezer.openstack import openstack
+from freezer.openstack import osclients
 from freezer.storage import local
 from freezer.storage import multiple
 from freezer.storage import ssh
 from freezer.storage import swift
-from freezer import utils
-from freezer import validator
-from freezer import winutils
+from freezer.utils import bandwidth
+from freezer.utils import config
+from freezer.utils import utils
+from freezer.utils import validator
+from freezer.utils import winutils
 
 
 def freezer_main(backup_args):
     """Freezer main loop for job execution.
     """
 
-    def configure_log_file_using_defaults():
-        """ Configure log file for freezer """
-
-        dry_run_message = ''
-        if backup_args.dry_run:
-            dry_run_message = '[DRY_RUN] '
-
-        def configure_logging(log_file, str_level):
-            levels = {
-                'all': logging.NOTSET,
-                'debug': logging.DEBUG,
-                'warn': logging.WARN,
-                'info': logging.INFO,
-                'error': logging.ERROR,
-                'critical': logging.CRITICAL
-            }
-
-            expanded_file_name = os.path.expanduser(log_file)
-            expanded_dir_name = os.path.dirname(expanded_file_name)
-            utils.create_dir(expanded_dir_name, do_log=False)
-            logging.basicConfig(
-                filename=expanded_file_name,
-                level=levels[str_level],
-                format=('%(asctime)s %(name)s %(levelname)s {0}%(message)s'.
-                        format(dry_run_message)))
-            return expanded_file_name
-
-        if backup_args.log_file:
-            return configure_logging(backup_args.log_file,
-                                     backup_args.log_level)
-
-        for file_name in ['/var/log/freezer.log', '~/.freezer/freezer.log']:
-            try:
-                return configure_logging(file_name, backup_args.log_level)
-            except IOError:
-                pass
-
-        raise Exception("Unable to write to log file")
-
-    def set_max_process_priority():
-        """ Set freezer in max priority on the os """
-        # children processes inherit niceness from father
-        try:
-            logging.warning(
-                '[*] Setting freezer execution with high CPU and I/O priority')
-            PID = os.getpid()
-            # Set cpu priority
-            os.nice(-19)
-            # Set I/O Priority to Real Time class with level 0
-            subprocess.call([
-                u'{0}'.format(utils.find_executable("ionice")),
-                u'-c', u'1', u'-n', u'0', u'-t',
-                u'-p', u'{0}'.format(PID)
-            ])
-        except Exception as priority_error:
-            logging.warning('[*] Priority: {0}'.format(priority_error))
-
-    try:
-        log_file_name = configure_log_file_using_defaults()
-    except Exception as err:
-        fail(1, err, quiet=backup_args.quiet, do_log=False)
-
     if not backup_args.quiet:
         logging.info('log file at {0}'.format(log_file_name))
 
     if backup_args.max_priority:
-        set_max_process_priority()
+        utils.set_max_process_priority()
 
     bandwidth.monkeypatch_socket_bandwidth(backup_args)
 
@@ -197,10 +139,10 @@ def storage_from_dict(backup_args, work_dir, max_segment_size,
     container = backup_args['container']
     if storage_name == "swift":
         if "osrc" in backup_args:
-            options = utils.OpenstackOptions.create_from_dict(
+            options = openstack.OpenstackOptions.create_from_dict(
                 parse_osrc(backup_args['osrc']))
         else:
-            options = utils.OpenstackOptions.create_from_env()
+            options = openstack.OpenstackOptions.create_from_env()
         identity_api_version = (os_identity_api_version or
                                 options.identity_api_version)
         client_manager = osclients.ClientManager(
@@ -238,14 +180,5 @@ def main():
             sys.exit(1)
 
         freezer_main(backup_args)
-
-    except ValueError as err:
-        return fail(1, err, backup_args.quiet)
-    except ImportError as err:
-        return fail(1, err, backup_args.quiet)
     except Exception as err:
         return fail(1, err, backup_args.quiet)
-
-if __name__ == '__main__':
-
-    sys.exit(main())
