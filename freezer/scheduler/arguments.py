@@ -23,7 +23,7 @@ from oslo_log import log
 
 from freezer import __version__ as FREEZER_VERSION
 from freezer.apiclient import client as api_client
-from freezer import winutils
+from freezer.utils import winutils
 
 if winutils.is_windows():
     DEFAULT_FREEZER_SCHEDULER_CONF_D = r'C:\.freezer\scheduler\conf.d'
