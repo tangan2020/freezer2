@@ -24,7 +24,7 @@ import subprocess
 import tempfile
 import time
 
-from freezer import utils
+from freezer.utils import utils
 
 
 class StopState(object):
