@@ -17,11 +17,12 @@ import time
 from cinderclient import client as cclient
 from glanceclient import client as gclient
 from novaclient import client as nclient
-import swiftclient
-
-from freezer import utils
 from oslo_config import cfg
 from oslo_log import log
+import swiftclient
+
+from freezer.utils import utils
+
 
 CONF = cfg.CONF
 logging = log.getLogger(__name__)
