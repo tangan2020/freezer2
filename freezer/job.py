@@ -119,9 +119,6 @@ class BackupJob(Job):
         """
         backup_media = self.conf.backup_media
 
-        time_stamp = utils.DateTime.now().timestamp
-        self.conf.time_stamp = time_stamp
-
         if backup_media == 'fs':
             app_mode.prepare()
             snapshot_taken = snapshot.snapshot_create(self.conf)
@@ -142,7 +139,8 @@ class BackupJob(Job):
                     self.conf.max_level,
                     self.conf.always_level,
                     self.conf.restart_always_level,
-                    time_stamp=time_stamp)
+                    time_stamp=self.conf.time_stamp)
+
                 self.engine.backup(filepath, backup_instance)
                 return backup_instance
             finally:

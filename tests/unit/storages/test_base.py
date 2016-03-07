@@ -19,6 +19,10 @@ import mock
 
 
 class TestBackup(unittest.TestCase):
+
+    tar_incremental_engine = 'tar'
+    rsync_incremental_engine = 'rsync'
+
     def test_backup_parse(self):
         self.assertRaises(ValueError, base.Backup._parse, "asdfasdfasdf")
         backup = base.Backup._parse("test_name_host_1234_0")
@@ -154,13 +158,16 @@ class TestBackup(unittest.TestCase):
         assert t.find_one("host_backup", 3234) == increment
 
     def test__get_backups_wrong_name(self):
-        result = base.Backup.parse_backups(["hostname"], None)
+        result = base.Backup.parse_backups(
+            ["hostname"], None, self.tar_incremental_engine)
         assert len(result) == 0
-        result = base.Backup.parse_backups(["hostname_100_2"], None)
+        result = base.Backup.parse_backups(
+            ["hostname_100_2"], None, self.tar_incremental_engine)
         assert len(result) == 0
 
     def test__get_backups_good_name(self):
-        result = base.Backup.parse_backups(["host_backup_100_0"], None)
+        result = base.Backup.parse_backups(
+            ["host_backup_100_0"], None, self.tar_incremental_engine)
         assert len(result) == 1
         result = result[0]
         assert result.hostname_backup_name == "host_backup"
@@ -191,12 +198,12 @@ class TestBackup(unittest.TestCase):
         t.find_all.return_value = []
         t._find_previous_backup = mock.Mock()
         t._find_previous_backup.return_value = \
-            base.Backup(None, "host_backup", 3000, tar_meta=True)
+            base.Backup(None, "host_backup", 3000, incremental_meta=True)
         t.create_backup("", True, 12, False, False)
 
     def test_restart_always_level(self):
         t = base.Storage(None, skip_prepare=True)
         t.find_all = mock.Mock()
         t.find_all.return_value = []
-        backup = base.Backup(None, "host_backup", 3000, tar_meta=True)
+        backup = base.Backup(None, "host_backup", 3000, incremental_meta=True)
         t._find_previous_backup([backup], False, None, None, 10)
