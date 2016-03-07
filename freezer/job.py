@@ -119,9 +119,6 @@ class BackupJob(Job):
         """
         backup_media = self.conf.backup_media
 
-        time_stamp = utils.DateTime.now().timestamp
-        self.conf.time_stamp = time_stamp
-
         if backup_media == 'fs':
             app_mode.prepare()
             snapshot_taken = snapshot.snapshot_create(self.conf)
@@ -135,14 +132,15 @@ class BackupJob(Job):
                     filepath = os.path.basename(chdir_path)
                     chdir_path = os.path.dirname(chdir_path)
                 os.chdir(chdir_path)
-                hostname_backup_name = self.conf.hostname_backup_name
+
                 backup_instance = self.storage.create_backup(
-                    hostname_backup_name,
+                    self.conf.hostname_backup_name,
                     self.conf.no_incremental,
                     self.conf.max_level,
                     self.conf.always_level,
                     self.conf.restart_always_level,
-                    time_stamp=time_stamp)
+                    time_stamp=self.conf.time_stamp)
+
                 self.engine.backup(filepath, backup_instance)
                 return backup_instance
             finally:

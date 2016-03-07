@@ -57,7 +57,7 @@ class MultipleStorage(base.Storage):
         for storage in self.storages:
             storage.upload_meta_file(backup, meta_file)
 
-    def __init__(self, work_dir, storages):
+    def __init__(self, work_dir, storages, incremental_engine):
         """
         :param storages:
         :type storages: list[freezer.storage.base.Storage]
@@ -65,6 +65,7 @@ class MultipleStorage(base.Storage):
         """
         super(MultipleStorage, self).__init__(work_dir)
         self.storages = storages
+        self.incremental_engine = incremental_engine
 
 
 class StorageManager:

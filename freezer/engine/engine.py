@@ -119,16 +119,18 @@ class BackupEngine(object):
         """
         :type backup: freezer.storage.Backup
         """
-        logging.info("Creation restore path: {0}".format(restore_path))
+        logging.info("Creation restore path: {}".format(restore_path))
         utils.create_dir_tree(restore_path)
         if not overwrite and not utils.is_empty_dir(restore_path):
             raise Exception(
                 "Restore dir is not empty. "
-                "Please use --overwrite or provide different path.")
+                "Please use --overwrite, provide different path "
+                "or remove the content of {}".format(restore_path))
+
         logging.info("Creation restore path completed")
         for level in range(0, backup.level + 1):
             b = backup.full_backup.increments[level]
-            logging.info("Restore backup {0}".format(b))
+            logging.info("Restore backup {}".format(b))
             read_pipe, write_pipe = multiprocessing.Pipe()
             process_stream = multiprocessing.Process(
                 target=self.read_blocks,
@@ -138,23 +140,24 @@ class BackupEngine(object):
             write_pipe.close()
 
             # Start the tar pipe consumer process
-            tar_stream = multiprocessing.Process(
-                target=self.restore_level, args=(restore_path, read_pipe))
-            tar_stream.daemon = True
-            tar_stream.start()
+            engine_stream = multiprocessing.Process(
+                target=self.restore_level,
+                args=(restore_path, read_pipe, backup.level))
+            engine_stream.daemon = True
+            engine_stream.start()
             read_pipe.close()
             write_pipe.close()
             process_stream.join()
-            tar_stream.join()
+            engine_stream.join()
 
-            if tar_stream.exitcode:
+            if engine_stream.exitcode:
                 raise Exception('failed to restore file')
 
         logging.info(
-            '[*] Restore execution successfully executed \
-             for backup name {0}'.format(backup))
+            'Restore execution successfully executed'
+            'for backup name {}'.format(backup))
 
-    def restore_level(self, restore_path, read_pipe):
+    def restore_level(self, restore_path, read_pipe, level=None):
         raise NotImplementedError("Should have implemented this")
 
     def backup_data(self, backup_path, manifest_path):

@@ -21,9 +21,11 @@ class FsLikeStorage(base.Storage):
     DEFAULT_CHUNK_SIZE = 10000000
 
     def __init__(self, storage_directory, work_dir,
-                 chunk_size=DEFAULT_CHUNK_SIZE, skip_prepare=False):
+                 chunk_size=DEFAULT_CHUNK_SIZE, skip_prepare=False,
+                 incremental_engine='tar'):
         self.storage_directory = storage_directory
         self.chunk_size = chunk_size
+        self.incremental_engine = incremental_engine
         super(FsLikeStorage, self).__init__(work_dir,
                                             skip_prepare=skip_prepare)
 
@@ -54,7 +56,7 @@ class FsLikeStorage(base.Storage):
 
     def meta_file_abs_path(self, backup):
         zero_backup = self._zero_backup_dir(backup)
-        return utils.path_join(zero_backup, backup.tar())
+        return utils.path_join(zero_backup, backup.incremental_meta())
 
     def upload_meta_file(self, backup, meta_file):
         """
@@ -65,7 +67,7 @@ class FsLikeStorage(base.Storage):
         :return:
         """
         zero_backup = self._zero_backup_dir(backup)
-        to_path = utils.path_join(zero_backup, backup.tar())
+        to_path = utils.path_join(zero_backup, backup.incremental_meta())
         self.put_file(meta_file, to_path)
 
     def find_all(self, hostname_backup_name):
@@ -75,9 +77,11 @@ class FsLikeStorage(base.Storage):
         self.create_dirs(backup_dir)
         timestamps = self.listdir(backup_dir)
         for timestamp in timestamps:
-            increments = \
-                self.listdir(utils.path_join(backup_dir, timestamp))
-            backups.extend(base.Backup.parse_backups(increments, self))
+            increments = self.listdir(
+                utils.path_join(backup_dir, timestamp))
+            backups.extend(
+                base.Backup.parse_backups(
+                    increments, self, self.incremental_engine))
         return backups
 
     def remove_backup(self, backup):

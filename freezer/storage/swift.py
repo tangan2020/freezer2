@@ -35,7 +35,8 @@ class SwiftStorage(base.Storage):
     RESP_CHUNK_SIZE = 10000000
 
     def __init__(self, client_manager, container, work_dir, max_segment_size,
-                 chunk_size=RESP_CHUNK_SIZE, skip_prepare=False):
+                 chunk_size=RESP_CHUNK_SIZE, skip_prepare=False,
+                 incremental_engine='tar'):
         """
         :type client_manager: freezer.osclients.ClientManager
         :type container: str
@@ -53,7 +54,8 @@ class SwiftStorage(base.Storage):
         self.segments = u'{0}_segments'.format(container)
         self.max_segment_size = max_segment_size
         self.chunk_size = chunk_size
-        super(SwiftStorage, self).__init__(work_dir, skip_prepare)
+        super(SwiftStorage, self).__init__(
+            work_dir, skip_prepare, incremental_engine=incremental_engine)
 
     def swift(self):
         """
@@ -86,7 +88,8 @@ class SwiftStorage(base.Storage):
                 logging.info(
                     '[*] Retrying to upload file chunk index: {0}'.format(
                         path))
-                time.sleep(60)
+                # time.sleep(60)
+                time.sleep(1)
                 self.client_manager.create_swift()
                 count += 1
                 if count == 10:
@@ -112,15 +115,14 @@ class SwiftStorage(base.Storage):
     def upload_meta_file(self, backup, meta_file):
         # Upload swift manifest for segments
         # Request a new auth client in case the current token
-        # is expired before uploading tar meta data or the swift manifest
+        # is expired before uploading meta data or the swift manifest
         self.client_manager.create_swift()
-
-        # Upload tar incremental meta data file and remove it
-        logging.info('[*] Uploading tar meta data file: {0}'.format(
-            backup.tar()))
+        # Upload incremental meta data file and remove it
+        logging.info('[*] Uploading {} meta data file: {}'.format(
+            self.incremental_engine, backup.incremental_meta_name()))
         with open(meta_file, 'r') as meta_fd:
             self.swift().put_object(
-                self.container, backup.tar(), meta_fd)
+                self.container, backup.incremental_meta_name(), meta_fd)
 
     def prepare(self):
         """
@@ -130,6 +132,7 @@ class SwiftStorage(base.Storage):
         account.
         """
         containers_list = [c['name'] for c in self.swift().get_account()[1]]
+
         if self.container not in containers_list:
             self.swift().put_container(self.container)
         if self.segments not in containers_list:
@@ -151,7 +154,7 @@ class SwiftStorage(base.Storage):
                 separators=(',', ': '), sort_keys=True))
 
     def meta_file_abs_path(self, backup):
-        return backup.tar()
+        return backup.incremental_meta_name()
 
     def get_file(self, from_path, to_path):
         with open(to_path, 'ab') as obj_fd:
@@ -166,7 +169,7 @@ class SwiftStorage(base.Storage):
 
     def remove_backup(self, backup):
         """
-            Removes backup, all increments, tar_meta and segments
+            Removes backup, all increments, (tar|rsync)_meta and segments
             :param backup:
             :type backup: freezer.storage.base.Backup
             :return:
@@ -175,8 +178,9 @@ class SwiftStorage(base.Storage):
             if i in backup.increments:
                 # remove segment
                 self.remove(self.segments, backup.increments[i])
-                # remove tar
-                self.remove(self.container, backup.increments[i].tar())
+                # remove incremental meta
+                self.remove(
+                    self.container, backup.increments[i].incremental_meta_name())
                 # remove manifest
                 self.remove(self.container, backup.increments[i])
 
@@ -202,8 +206,10 @@ class SwiftStorage(base.Storage):
         try:
             files = self.swift().get_container(self.container)[1]
             names = [x['name'] for x in files if 'name' in x]
-            return [b for b in base.Backup.parse_backups(names, self)
-                    if b.hostname_backup_name == hostname_backup_name]
+            return [
+                b for b in base.Backup.parse_backups(
+                    names, self, self.incremental_engine)
+                if b.hostname_backup_name == hostname_backup_name]
         except Exception as error:
             raise Exception('[*] Error: get_object_list: {0}'.format(error))
 
