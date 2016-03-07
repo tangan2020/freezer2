@@ -34,6 +34,9 @@ class TestSwiftStorage(unittest.TestCase):
             100, skip_prepare=True
         )
 
+        self.tar_incremental_engine = 'tar'
+        self.rsync_incremental_engine = 'rsync'
+
         self.files = [
             "tar_metadata_hostname_backup_1000_0",
             "hostname_backup_1000_0",
@@ -58,49 +61,56 @@ class TestSwiftStorage(unittest.TestCase):
         ]
 
         self.backup = base.Backup(self.storage,
-                                  "hostname_backup", 1000, tar_meta=True,)
+                                  "hostname_backup", 1000,
+                                  incremental_meta=True)
         self.backup_2 = base.Backup(self.storage,
-                                    "hostname_backup", 3000, tar_meta=True)
+                                    "hostname_backup", 3000,
+                                    incremental_meta=True)
         self.increment = base.Backup(self.storage,
                                      "hostname_backup", 2000,
                                      full_backup=self.backup,
                                      level=1,
-                                     tar_meta=True)
+                                     incremental_meta=True)
         self.increment_2 = base.Backup(self.storage,
                                        "hostname_backup", 4000,
                                        full_backup=self.backup_2,
                                        level=1,
-                                       tar_meta=True)
+                                       incremental_meta=True)
 
     def test__get_backups(self):
-        backups = base.Backup.parse_backups(self.files, self.storage)
+        backups = base.Backup.parse_backups(
+            self.files, self.storage,
+            self.tar_incremental_engine)
         self.assertEqual(1, len(backups))
         backup = backups[0]
         self.assertEqual(self.backup, backup)
 
     def test__get_backups_with_tar_only(self):
         backups = base.Backup.parse_backups(
-            ["tar_metadata_hostname_backup_1000_0"], self.storage)
+            ["tar_metadata_hostname_backup_1000_0"],
+            self.storage, self.tar_incremental_engine)
         self.assertEqual(0, len(backups))
 
     def test__get_backups_without_tar(self):
-        backups = base.Backup.parse_backups(["hostname_backup_1000_0"],
-                                            self.storage)
+        backups = base.Backup.parse_backups(
+            ["hostname_backup_1000_0"],
+            self.storage, self.tar_incremental_engine)
         self.assertEqual(1, len(backups))
-        self.backup.tar_meta = False
+        self.backup.incremental_meta = False
         backup = backups[0]
         self.assertEqual(self.backup, backup)
 
     def test__get_backups_increment(self):
-        backups = base.Backup.parse_backups(self.increments, self.storage)
+        backups = base.Backup.parse_backups(
+            self.increments, self.storage, self.tar_incremental_engine)
         self.assertEqual(1, len(backups))
         self.backup.add_increment(self.increment)
         backup = backups[0]
         self.assertEqual(self.backup, backup)
 
     def test__get_backups_increments(self):
-        backups = base.Backup.parse_backups(self.cycles_increments,
-                                            self.storage)
+        backups = base.Backup.parse_backups(
+            self.cycles_increments, self.storage, self.tar_incremental_engine)
         self.assertEqual(2, len(backups))
         self.backup.add_increment(self.increment)
         self.backup_2.add_increment(self.increment_2)

@@ -33,7 +33,7 @@ class SshStorage(fslike.FsLikeStorage):
 
     def __init__(self, storage_directory, work_dir, ssh_key_path,
                  remote_username, remote_ip, port,
-                 chunk_size=DEFAULT_CHUNK_SIZE):
+                 chunk_size=DEFAULT_CHUNK_SIZE, incremental_engine='tar'):
         """
             :param storage_directory: directory of storage
             :type storage_directory: str
@@ -45,6 +45,7 @@ class SshStorage(fslike.FsLikeStorage):
         self.port = port
         self.ssh = None
         self.ftp = None
+        self.incremental_engine = incremental_engine
         self.init()
         super(SshStorage, self).__init__(storage_directory, work_dir,
                                          chunk_size)
