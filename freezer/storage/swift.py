@@ -34,7 +34,8 @@ class SwiftStorage(base.Storage):
     RESP_CHUNK_SIZE = 10000000
 
     def __init__(self, client_manager, container, work_dir, max_segment_size,
-                 chunk_size=RESP_CHUNK_SIZE, skip_prepare=False):
+                 chunk_size=RESP_CHUNK_SIZE, skip_prepare=False,
+                 incremental_engine='tar'):
         """
         :type client_manager: freezer.osclients.ClientManager
         :type container: str
@@ -52,6 +53,7 @@ class SwiftStorage(base.Storage):
         self.segments = u'{0}_segments'.format(container)
         self.max_segment_size = max_segment_size
         self.chunk_size = chunk_size
+        self.incremental_engine = incremental_engine
         super(SwiftStorage, self).__init__(work_dir, skip_prepare)
 
     def swift(self):
@@ -201,8 +203,10 @@ class SwiftStorage(base.Storage):
         try:
             files = self.swift().get_container(self.container)[1]
             names = [x['name'] for x in files if 'name' in x]
-            return [b for b in base.Backup.parse_backups(names, self)
-                    if b.hostname_backup_name == hostname_backup_name]
+            return [
+                b for b in base.Backup.parse_backups(
+                    names, self, self.incremental_engine)
+                if b.hostname_backup_name == hostname_backup_name]
         except Exception as error:
             raise Exception('[*] Error: get_object_list: {0}'.format(error))
 

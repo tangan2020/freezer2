@@ -26,6 +26,7 @@ from freezer import bandwidth
 from freezer.common import config as freezer_config
 from freezer import config
 from freezer.engine.tar import tar_engine
+from freezer.engine.rsync import rsync_engine
 from freezer import job
 from freezer import osclients
 from freezer.storage import local
@@ -86,14 +87,27 @@ def freezer_main(backup_args):
         storage = storage_from_dict(backup_args.__dict__, work_dir,
                                     max_segment_size, os_identity)
 
-    backup_args.__dict__['engine'] = tar_engine.TarBackupEngine(
-        backup_args.compression,
-        backup_args.dereference_symlink,
-        backup_args.exclude,
-        storage,
-        winutils.is_windows(),
-        backup_args.encrypt_pass_file,
-        backup_args.dry_run)
+    if backup_args.incremental_engine == 'tar':
+        backup_args.__dict__['engine'] = tar_engine.TarBackupEngine(
+            backup_args.compression,
+            backup_args.dereference_symlink,
+            backup_args.exclude,
+            storage,
+            winutils.is_windows(),
+            backup_args.encrypt_pass_file,
+            backup_args.dry_run)
+    elif backup_args.incremental_engine == 'rsync':
+        backup_args.__dict__['engine'] = rsync_engine.RsyncBackupEngine(
+            backup_args.compression,
+            backup_args.dereference_symlink,
+            backup_args.exclude,
+            storage,
+            winutils.is_windows(),
+            backup_args.encrypt_pass_file,
+            backup_args.dry_run)
+    else:
+        raise ValueError(
+            'Please provide a valid engine such as tar or rsync')
 
     if hasattr(backup_args, 'trickle_command'):
         if "tricklecount" in os.environ:
@@ -169,7 +183,7 @@ def storage_from_dict(backup_args, work_dir, max_segment_size,
             dry_run=backup_args.get('dry_run') or False)
 
         storage = swift.SwiftStorage(
-            client_manager, container, work_dir,max_segment_size)
+            client_manager, container, work_dir, max_segment_size)
         backup_args['client_manager'] = client_manager
     elif storage_name == "local":
         storage = local.LocalStorage(container, work_dir)

@@ -47,7 +47,7 @@ DEFAULT_PARAMS = {
     'max_segment_size': 33554432, 'lvm_srcvol': False,
     'download_limit': -1, 'hostname': False, 'remove_from_date': False,
     'restart_always_level': False, 'lvm_dirmount': None,
-    'dereference_symlink': '',
+    'dereference_symlink': '', 'incremental_engine': 'tar',
     'config': False, 'mysql_conf': False,
     'insecure': False, 'lvm_snapname': None,
     'lvm_snapperm': 'ro', 'snapshot': False,
@@ -93,6 +93,19 @@ _COMMON = [
                help="Set the technology to back from. Options are, fs "
                     "(filesystem),mongo (MongoDB), mysql (MySQL), sqlserver "
                     "(SQL Server) Default set to fs"),
+    cfg.StrOpt('incremental-engine',
+               short='I',
+               choices=['tar', 'rsync'],
+               dest='incremental_engine',
+               default='tar',
+               help="Set the incremental engine used for incremental backups."
+                    "With tar, the file inode will be checked for changes "
+                    "amid backup execution. If the file inode changed, the "
+                    "whole file will be backed up. With rsync, the data blocks "
+                    "changes will be verified and only the changed blocks "
+                    "will be backed up. Tar is faster, but is uses more space "
+                    "and bandwidth. Rsync is slower, but uses less space and "
+                    "bandwidth."),
     cfg.StrOpt('container',
                short='C',
                default='freezer_backups',
