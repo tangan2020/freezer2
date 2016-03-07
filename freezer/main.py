@@ -15,6 +15,8 @@ limitations under the License.
 
 Freezer main execution function
 """
+
+from __future__ import print_function
 import json
 import os
 import subprocess
@@ -25,6 +27,7 @@ from oslo_log import log
 
 from freezer.common import config as freezer_config
 from freezer.engine.tar import tar_engine
+from freezer.engine.rsync import rsync_engine
 from freezer import job
 from freezer.openstack import openstack
 from freezer.openstack import osclients
@@ -71,14 +74,30 @@ def freezer_main(backup_args):
         storage = storage_from_dict(backup_args.__dict__, work_dir,
                                     max_segment_size, os_identity)
 
-    backup_args.__dict__['engine'] = tar_engine.TarBackupEngine(
-        backup_args.compression,
-        backup_args.dereference_symlink,
-        backup_args.exclude,
-        storage,
-        winutils.is_windows(),
-        backup_args.encrypt_pass_file,
-        backup_args.dry_run)
+    # The following code needs to be abstracted in a single engine class
+    # and the incremental_engine conditionals will be evaluated inside
+    # that class!!!!!!
+    if backup_args.incremental_engine == 'tar':
+        backup_args.__dict__['engine'] = tar_engine.TarBackupEngine(
+            backup_args.compression,
+            backup_args.dereference_symlink,
+            backup_args.exclude,
+            storage,
+            winutils.is_windows(),
+            backup_args.encrypt_pass_file,
+            backup_args.dry_run)
+    elif backup_args.incremental_engine == 'rsync':
+        backup_args.__dict__['engine'] = rsync_engine.RsyncBackupEngine(
+            backup_args.compression,
+            backup_args.dereference_symlink,
+            backup_args.exclude,
+            storage,
+            winutils.is_windows(),
+            backup_args.encrypt_pass_file,
+            backup_args.dry_run)
+    else:
+        raise ValueError(
+            'Please provide a valid engine such as tar or rsync')
 
     if hasattr(backup_args, 'trickle_command'):
         if "tricklecount" in os.environ:
@@ -137,8 +156,11 @@ def parse_osrc(file_name):
 
 def storage_from_dict(backup_args, work_dir, max_segment_size,
                       os_identity_api_version=None):
+
     storage_name = backup_args['storage']
     container = backup_args['container']
+    incremental_engine = backup_args['incremental_engine']
+
     if storage_name == "swift":
         if "osrc" in backup_args:
             options = openstack.OpenstackOptions.create_from_dict(
@@ -154,19 +176,23 @@ def storage_from_dict(backup_args, work_dir, max_segment_size,
             dry_run=backup_args.get('dry_run') or False)
 
         storage = swift.SwiftStorage(
-            client_manager, container, work_dir,max_segment_size)
+            client_manager, container, work_dir,
+            max_segment_size, incremental_engine=incremental_engine)
         backup_args['client_manager'] = client_manager
     elif storage_name == "local":
-        storage = local.LocalStorage(container, work_dir)
+        storage = local.LocalStorage(
+            container, work_dir, incremental_engine=incremental_engine)
     elif storage_name == "ssh":
         storage = ssh.SshStorage(
             container, work_dir,
             backup_args['ssh_key'], backup_args['ssh_username'],
             backup_args['ssh_host'],
-            int(backup_args.get('ssh_port', freezer_config.DEFAULT_SSH_PORT)))
+            int(backup_args.get('ssh_port', freezer_config.DEFAULT_SSH_PORT)),
+            incremental_engine=incremental_engine)
     else:
         raise Exception("Not storage found for name {0}".format(
             backup_args['storage']))
+
     return storage
 
 

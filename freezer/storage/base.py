@@ -25,8 +25,11 @@ class Storage(object):
     class.
     """
 
-    def __init__(self, work_dir, skip_prepare=False):
+    def __init__(
+            self, work_dir, skip_prepare=False, incremental_engine='tar'):
         self.work_dir = work_dir
+        self.incremental_engine = incremental_engine
+
         if not skip_prepare:
             self.prepare()
 
@@ -40,12 +43,26 @@ class Storage(object):
         :return:
         """
         utils.create_dir(self.work_dir)
-        if backup.level == 0:
-            return utils.path_join(self.work_dir, backup.tar())
-        meta_backup = backup.full_backup.increments[backup.level - 1]
-        if not meta_backup.tar_meta:
-            raise ValueError('Latest update have no tar_meta')
-        to_path = utils.path_join(self.work_dir, meta_backup.tar())
+
+        meta_backup_name = None
+
+        if self.incremental_engine == 'tar':
+            backup_name = backup.tar()
+            if backup.level == 0:
+                return utils.path_join(self.work_dir, backup_name)
+            meta_backup = backup.full_backup.increments[backup.level - 1]
+            meta_backup_name = meta_backup.tar()
+        elif self.incremental_engine == 'rsync':
+            backup_name = backup.rsync()
+            if backup.level == 0:
+                return utils.path_join(self.work_dir, backup_name)
+            meta_backup = backup.full_backup.increments[backup.level - 1]
+            meta_backup_name = meta_backup.rsync()
+            raise Exception("meta_backup_name in rsync: {}".format(meta_backup_name))
+
+        if not meta_backup_name:
+            raise ValueError('Latest update have no incremental meta')
+        to_path = utils.path_join(self.work_dir, meta_backup_name)
         if os.path.exists(to_path):
             os.remove(to_path)
         meta_backup.storage.get_file(
@@ -156,13 +173,15 @@ class Storage(object):
             backups, no_incremental, max_level, always_level,
             restart_always_level)
         time_stamp = time_stamp or utils.DateTime.now().timestamp
-        if prev_backup and prev_backup.tar_meta:
+        if prev_backup and prev_backup.incremental_meta:
             return Backup(
                 self, hostname_backup_name, time_stamp,
-                prev_backup.level + 1, prev_backup.full_backup)
+                prev_backup.level + 1, prev_backup.full_backup,
+                incremental_engine=self.incremental_engine)
         else:
             return Backup(
-                self, hostname_backup_name, time_stamp)
+                self, hostname_backup_name, time_stamp,
+                incremental_engine=self.incremental_engine)
 
     @staticmethod
     def _find_previous_backup(backups, no_incremental, max_level, always_level,
@@ -214,7 +233,8 @@ class Backup:
     PATTERN = r'(.*)_(\d+)_(\d+?)$'
 
     def __init__(self, storage, hostname_backup_name, timestamp, level=0,
-                 full_backup=None, tar_meta=False):
+                 full_backup=None, incremental_meta=False,
+                 incremental_engine='tar'):
         """
         :type storage: freezer.storage.base.Storage
         :param hostname_backup_name: name (hostname_backup_name) of backup
@@ -225,20 +245,21 @@ class Backup:
         :type full_backup: Backup
         :param level: current incremental level of backup
         :type level: int
-        :param tar_meta: Is backup has or has not an attached meta
+        :param incremental_meta: Is backup has or has not an attached meta
         tar file in storage. Default = False
-        :type tar_meta: bool
+        :type incremental_meta: bool
         :return:
         """
         if level == 0 and full_backup:
             raise ValueError("Detected incremental backup without level")
         self.hostname_backup_name = hostname_backup_name
         self._timestamp = timestamp
-        self.tar_meta = tar_meta
+        self.incremental_meta = incremental_meta
         self._increments = {0: self}
         self._latest_update = self
         self._level = level
         self.storage = storage
+        self.incremental_engine = incremental_engine
         if not full_backup:
             self._full_backup = self
         else:
@@ -265,7 +286,16 @@ class Backup:
         return self._latest_update
 
     def tar(self):
-        return "tar_metadata_{0}".format(self)
+        return "{}_metadata_{}".format(self.incremental_engine, self)
+
+    def rsync(self):
+        return "{}_metadata_{}".format(self.incremental_engine, self)
+
+    def incremental_meta_name(self):
+        if self.incremental_engine == 'tar':
+            return self.tar()
+        elif self.incremental_engine == 'rsync':
+            return self.rsync()
 
     def add_increment(self, increment):
         """
@@ -293,7 +323,7 @@ class Backup:
         return self.__repr__()
 
     @staticmethod
-    def parse_backups(names, storage):
+    def parse_backups(names, storage, incremental_engine):
         """
         :param names:
         :type names: list[str] - file names of backups.
@@ -302,16 +332,17 @@ class Backup:
         :rtype: list[freezer.storage.base.Backup]
         :return: list of zero level backups
         """
-        prefix = 'tar_metadata_'
-        tar_names = set([x[len(prefix):]
-                         for x in names if x.startswith(prefix)])
+        prefix = '{}_metadata_'.format(incremental_engine)
+        incr_meta_names = set([x[len(prefix):]
+                               for x in names if x.startswith(prefix)])
         backup_names = [x for x in names if not x.startswith(prefix)]
         backups = []
+
         """:type: list[freezer.storage.base.BackupRepr]"""
         for name in backup_names:
             try:
                 backup = Backup._parse(name)
-                backup.tar_meta = name in tar_names
+                backup.incr_meta_name = name in incr_meta_names
                 backups.append(backup)
             except Exception as e:
                 logging.exception(e)
@@ -354,10 +385,11 @@ class Backup:
     def __eq__(self, other):
         if self is other:
             return True
+        print("DENTRO storage.base __eq__ other methods: {}".format(dir(other)))
         return type(other) is type(self) and \
             self.hostname_backup_name == other.hostname_backup_name and \
             self._timestamp == other.timestamp and \
-            self.tar_meta == other.tar_meta and \
+            self.incremental_meta == other.incremental_meta and \
             self._level == other.level and \
             len(self.increments) == len(other.increments)
 
@@ -368,7 +400,7 @@ class BackupRepr:
     Difference between Backup and BackupRepr - backupRepr can be parsed from
     str and doesn't require information about full_backup
     """
-    def __init__(self, hostname_backup_name, timestamp, level, tar_meta=False):
+    def __init__(self, hostname_backup_name, timestamp, level, incremental_meta=False):
         """
 
         :param hostname_backup_name:
@@ -384,7 +416,7 @@ class BackupRepr:
         self.hostname_backup_name = hostname_backup_name
         self.timestamp = timestamp
         self.level = level
-        self.tar_meta = tar_meta
+        self.incremental_meta = incremental_meta
 
     def backup(self, storage, full_backup=None):
         """
@@ -396,4 +428,4 @@ class BackupRepr:
         """
         return Backup(storage, self.hostname_backup_name, self.timestamp,
                       level=self.level, full_backup=full_backup,
-                      tar_meta=self.tar_meta)
+                      incremental_meta=self.incremental_meta)
