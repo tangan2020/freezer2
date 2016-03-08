@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5aef4532_97cfb77e",
+        "filename": "README.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 14509
+      },
+      "writtenOn": "2016-03-08T11:28:13Z",
+      "side": 1,
+      "message": "I\u0027d add, \"Only available on Unix systems\"",
+      "range": {
+        "startLine": 105,
+        "startChar": 0,
+        "endLine": 105,
+        "endChar": 31
+      },
+      "revId": "1483c720faea077ea9c5b48c144b8ea93d7e74be",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
