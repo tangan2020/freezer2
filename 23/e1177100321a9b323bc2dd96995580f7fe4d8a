@@ -1,0 +1,8 @@
+Code-Review+2: Fabrizio Vanni <fabrizio.vanni@hp.com>
+Workflow+1: Fausto Marzi <fausto.marzi@ericsson.com>
+Verified+2: Jenkins
+Submitted-by: Jenkins
+Submitted-at: Tue, 08 Mar 2016 09:10:33 +0000
+Reviewed-on: https://review.openstack.org/288542
+Project: openstack/freezer
+Branch: refs/heads/stable/liberty
