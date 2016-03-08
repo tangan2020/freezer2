@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5aef4532_b25e38e7",
+        "filename": "HACKING.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 2467
+      },
+      "writtenOn": "2016-03-08T15:06:00Z",
+      "side": 1,
+      "message": "one line is too long.",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 122
+      },
+      "revId": "63a451cd935f142f10a2d5adcca3675307cc342d",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5aef4532_d212e408",
+        "filename": "HACKING.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 2467
+      },
+      "writtenOn": "2016-03-08T15:06:00Z",
+      "side": 1,
+      "message": "one line is too long.",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 131
+      },
+      "revId": "63a451cd935f142f10a2d5adcca3675307cc342d",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
