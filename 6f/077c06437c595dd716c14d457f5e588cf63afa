@@ -1,0 +1,9 @@
+Code-Review+2: Eldar Nugaev <eldar.nugaev@hp.com>
+Code-Review+2: Fausto Marzi <fausto.marzi@ericsson.com>
+Workflow+1: Pierre Mathieu <pierre-arthur.mathieu@hpe.com>
+Verified+2: Jenkins
+Submitted-by: Jenkins
+Submitted-at: Tue, 08 Mar 2016 11:48:29 +0000
+Reviewed-on: https://review.openstack.org/288008
+Project: openstack/freezer
+Branch: refs/heads/master
