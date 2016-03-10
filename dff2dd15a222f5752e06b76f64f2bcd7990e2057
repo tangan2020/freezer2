@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5aef4532_44db3b1b",
+        "filename": "specs/DR.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 14101
+      },
+      "writtenOn": "2016-03-10T09:17:21Z",
+      "side": 1,
+      "message": "remove more space",
+      "range": {
+        "startLine": 8,
+        "startChar": 72,
+        "endLine": 8,
+        "endChar": 73
+      },
+      "revId": "dff2dd15a222f5752e06b76f64f2bcd7990e2057",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5aef4532_640ab78b",
+        "filename": "specs/DR.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 14101
+      },
+      "writtenOn": "2016-03-10T09:17:21Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 11,
+        "startChar": 71,
+        "endLine": 11,
+        "endChar": 72
+      },
+      "revId": "dff2dd15a222f5752e06b76f64f2bcd7990e2057",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5aef4532_848b831e",
+        "filename": "specs/DR.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 14101
+      },
+      "writtenOn": "2016-03-10T09:17:21Z",
+      "side": 1,
+      "message": "remove  more  space",
+      "range": {
+        "startLine": 38,
+        "startChar": 78,
+        "endLine": 38,
+        "endChar": 79
+      },
+      "revId": "dff2dd15a222f5752e06b76f64f2bcd7990e2057",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5aef4532_e4a1a795",
+        "filename": "specs/DR.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 14101
+      },
+      "writtenOn": "2016-03-10T09:17:21Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 46,
+        "startChar": 70,
+        "endLine": 46,
+        "endChar": 71
+      },
+      "revId": "dff2dd15a222f5752e06b76f64f2bcd7990e2057",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5aef4532_44adfb86",
+        "filename": "specs/DR.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 14101
+      },
+      "writtenOn": "2016-03-10T09:17:21Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 103,
+        "startChar": 72,
+        "endLine": 103,
+        "endChar": 73
+      },
+      "revId": "dff2dd15a222f5752e06b76f64f2bcd7990e2057",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5aef4532_24a8af76",
+        "filename": "specs/DR.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 14101
+      },
+      "writtenOn": "2016-03-10T09:17:21Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 128,
+        "startChar": 73,
+        "endLine": 128,
+        "endChar": 74
+      },
+      "revId": "dff2dd15a222f5752e06b76f64f2bcd7990e2057",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
