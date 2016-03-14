@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3afc51ec_5e8d5430",
+        "filename": "tests/freezer_tempest_plugin/tests/api/test_version.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 2467
+      },
+      "writtenOn": "2016-03-14T00:38:58Z",
+      "side": 1,
+      "message": "A real test maybe good.",
+      "range": {
+        "startLine": 23,
+        "startChar": 8,
+        "endLine": 23,
+        "endChar": 49
+      },
+      "revId": "96c1571fa47b053f657b052c586606254ffec7bd",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
