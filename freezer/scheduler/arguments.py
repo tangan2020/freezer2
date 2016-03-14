@@ -36,6 +36,14 @@ else:
 def get_common_opts():
     scheduler_conf_d = os.environ.get('FREEZER_SCHEDULER_CONF_D',
                                       DEFAULT_FREEZER_SCHEDULER_CONF_D)
+    if not os.path.exists(DEFAULT_FREEZER_SCHEDULER_CONF_D):
+        try:
+            os.makedirs(DEFAULT_FREEZER_SCHEDULER_CONF_D)
+        except OSError as err:
+            print("OS error: {0}".format(err))
+        except IOError:
+            print("cannot mkdir the directory,IOError")
+
     _COMMON = [
         cfg.StrOpt('job',
                    default=None,
