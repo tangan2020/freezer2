@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1af94dfe_97798e96",
+        "filename": "freezer/scheduler/arguments.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 2467
+      },
+      "writtenOn": "2016-03-16T05:49:11Z",
+      "side": 1,
+      "message": "_LOG.error is correct.",
+      "range": {
+        "startLine": 45,
+        "startChar": 12,
+        "endLine": 45,
+        "endChar": 22
+      },
+      "revId": "427a35abe7a25b2e15ba4d4e159a8192841ede0b",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
