@@ -2,6 +2,75 @@
   "comments": [
     {
       "key": {
+        "uuid": "1af94dfe_28572227",
+        "filename": "test-requirements.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 14885
+      },
+      "writtenOn": "2016-03-17T14:51:05Z",
+      "side": 1,
+      "message": "Would this still be required? tempest-lib got back to tempest and now you can access its libraries under tempest.lib",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 33
+      },
+      "revId": "96c1571fa47b053f657b052c586606254ffec7bd",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1af94dfe_c3714178",
+        "filename": "tests/freezer_tempest_plugin/plugin.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 14885
+      },
+      "writtenOn": "2016-03-17T14:51:05Z",
+      "side": 1,
+      "message": "Wouldn\u0027t you be passing any options?",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 12
+      },
+      "revId": "96c1571fa47b053f657b052c586606254ffec7bd",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1af94dfe_a33fd585",
+        "filename": "tests/freezer_tempest_plugin/tests/api/test_version.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 14885
+      },
+      "writtenOn": "2016-03-17T14:51:05Z",
+      "side": 1,
+      "message": "Why are you adding tempest-lib as a requirement if you\u0027re not using it in any test?",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 24
+      },
+      "revId": "96c1571fa47b053f657b052c586606254ffec7bd",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3afc51ec_5e8d5430",
         "filename": "tests/freezer_tempest_plugin/tests/api/test_version.py",
         "patchSetId": 3
