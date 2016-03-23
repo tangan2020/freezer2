@@ -78,7 +78,9 @@ def freezer_main(backup_args):
         storage,
         winutils.is_windows(),
         backup_args.encrypt_pass_file,
-        backup_args.dry_run)
+        backup_args.dry_run,
+        backup_args.tar_overwrite,
+        backup_args.tar_skip_old_files)
 
     if hasattr(backup_args, 'trickle_command'):
         if "tricklecount" in os.environ:

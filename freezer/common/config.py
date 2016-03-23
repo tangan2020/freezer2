@@ -62,7 +62,8 @@ DEFAULT_PARAMS = {
     'mode': 'fs', 'action': 'backup', 'shadow': '', 'shadow_path': '',
     'windows_volume': '', 'command': None, 'metadata_out': False,
     'storage': 'swift', 'ssh_key': '', 'ssh_username': '', 'ssh_host': '',
-    'ssh_port': DEFAULT_SSH_PORT, 'compression': 'gzip'
+    'ssh_port': DEFAULT_SSH_PORT, 'compression': 'gzip',
+    'tar_overwrite': False, 'tar_skip_old_files': False
 }
 
 
@@ -332,8 +333,15 @@ _COMMON = [
                dest='config',
                help="Config file abs path. Option arguments are provided from "
                     "config file. When config file is used any option from "
-                    "command line provided take precedence."
-               )
+                    "command line provided take precedence."),
+    cfg.BoolOpt('tar-overwrite',
+                dest='tar_overwrite',
+                help='With overwrite removes files from restore path before '
+                     'restore. See "tar --overwrite" for more.'),
+    cfg.BoolOpt('tar-skip-old-files',
+                dest='tar_skip_old_files',
+                help='Don\'t updates existing files. For more information see'
+                     'tar --skip-old-files')
 ]
 
 
