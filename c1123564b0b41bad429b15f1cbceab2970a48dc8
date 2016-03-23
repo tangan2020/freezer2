@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fa0719c6_9e2ac88e",
+        "filename": "freezer/engine/rsync/rsync_engine.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 12512
+      },
+      "writtenOn": "2016-03-23T22:07:52Z",
+      "side": 1,
+      "message": "Might be a good idea to call the super class constructor even if it does nothing. Add no-arg constructor to BackupEngine so that future changes to BackupEngine might do something in the constructor.",
+      "range": {
+        "startLine": 53,
+        "startChar": 35,
+        "endLine": 53,
+        "endChar": 38
+      },
+      "revId": "c1123564b0b41bad429b15f1cbceab2970a48dc8",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa0719c6_316c8dcf",
+        "filename": "freezer/engine/rsync/rsync_engine.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 641,
+      "author": {
+        "id": 12512
+      },
+      "writtenOn": "2016-03-23T22:07:52Z",
+      "side": 1,
+      "message": "This method might be improved if it was broken into smaller methods.",
+      "range": {
+        "startLine": 641,
+        "startChar": 8,
+        "endLine": 641,
+        "endChar": 22
+      },
+      "revId": "c1123564b0b41bad429b15f1cbceab2970a48dc8",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa0719c6_516781e8",
+        "filename": "freezer/engine/tar/tar_engine.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 12512
+      },
+      "writtenOn": "2016-03-23T22:07:52Z",
+      "side": 1,
+      "message": "Call super class constructor?",
+      "range": {
+        "startLine": 35,
+        "startChar": 35,
+        "endLine": 35,
+        "endChar": 38
+      },
+      "revId": "c1123564b0b41bad429b15f1cbceab2970a48dc8",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa0719c6_11850906",
+        "filename": "freezer/utils/config.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 12512
+      },
+      "writtenOn": "2016-03-23T22:07:52Z",
+      "side": 1,
+      "message": "Might want to explain what these regexes do and give examples.",
+      "range": {
+        "startLine": 26,
+        "startChar": 60,
+        "endLine": 26,
+        "endChar": 61
+      },
+      "revId": "c1123564b0b41bad429b15f1cbceab2970a48dc8",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa0719c6_11ea29ac",
+        "filename": "tests/unit/storages/test_base.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 12512
+      },
+      "writtenOn": "2016-03-23T22:07:52Z",
+      "side": 1,
+      "message": "Constants are usually uppercase for visual separation and recognition.",
+      "range": {
+        "startLine": 23,
+        "startChar": 30,
+        "endLine": 23,
+        "endChar": 33
+      },
+      "revId": "c1123564b0b41bad429b15f1cbceab2970a48dc8",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa0719c6_51f7818a",
+        "filename": "tests/unit/storages/test_swift.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 12512
+      },
+      "writtenOn": "2016-03-23T22:07:52Z",
+      "side": 1,
+      "message": "Uppercase?",
+      "range": {
+        "startLine": 37,
+        "startChar": 13,
+        "endLine": 37,
+        "endChar": 35
+      },
+      "revId": "c1123564b0b41bad429b15f1cbceab2970a48dc8",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
