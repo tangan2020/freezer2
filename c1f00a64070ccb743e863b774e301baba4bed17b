@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fa0719c6_0af18095",
+        "filename": "README.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 14084
+      },
+      "writtenOn": "2016-03-23T09:57:06Z",
+      "side": 1,
+      "message": "I think these lines is too long",
+      "revId": "c1f00a64070ccb743e863b774e301baba4bed17b",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
