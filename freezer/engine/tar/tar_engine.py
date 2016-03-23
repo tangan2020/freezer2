@@ -30,7 +30,7 @@ class TarBackupEngine(engine.BackupEngine):
 
     def __init__(
             self, compression_algo, dereference_symlink, exclude, main_storage,
-            is_windows, encrypt_pass_file=None, dry_run=False,
+            is_windows, encrypt_pass_file=None, dry_run=False, overwrite=False,
             chunk_size=DEFAULT_CHUNK_SIZE):
         self.compression_algo = compression_algo
         self.encrypt_pass_file = encrypt_pass_file
@@ -40,6 +40,7 @@ class TarBackupEngine(engine.BackupEngine):
         self.is_windows = is_windows
         self.dry_run = dry_run
         self.chunk_size = chunk_size
+        self.overwrite = overwrite
 
     @property
     def main_storage(self):
@@ -109,6 +110,9 @@ class TarBackupEngine(engine.BackupEngine):
 
         if self.dry_run:
             tar_command.set_dry_run()
+
+        if self.overwrite:
+            tar_command.set_overwrite()
 
         command = tar_command.build()
 
