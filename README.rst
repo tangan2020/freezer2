@@ -58,12 +58,13 @@ Freezer Components
 | Component         | Description                                                                                                                                    |
 +===================+================================================================================================================================================+
 | Freezer Web UI    | Web interface that interacts with the Freezer API to configure and change settings.                                                            |
-|                   | It provides most of the features from the freezerc CLI, advanced scheduler settings such as multi-node backup synchronization,                 |
-|                   | metrics, and reporting.                                                                                                                        |
+|                   | It provides most of the features from the freezerc CLI, advanced scheduler                                                                     |
+|                   | settings such as multi-node backup synchronization,metrics, and reporting.                                                                     |
 +-------------------+------------------------------------------------------------------------------------------------------------------------------------------------+
 | Freezer Scheduler | A client side component, running on the node where the data backup is to be executed.                                                          |
-|                   | It consists of a daemon that retrieves the data from the freezer API and executes jobs (i.e. backups, restore, admin actions, info actions,    |
-|                   | pre and/or post job scripts) by running the Freezer Agent.                                                                                     |
+|                   | It consists of a daemon that retrieves the data from the freezer API and executes jobs                                                         |
+|                   | (i.e. backups, restore, admin actions, info actions,  pre and/or post job scripts)                                                             |
+|                   | by running the Freezer Agent.                                                                                                                  |
 |                   | The metrics and exit codes returned by the freezer agent are captured and sent to the Freezer API.                                             |
 |                   | The scheduler manages the execution and synchronization of multiple jobs executed on a single or multiple nodes.                               |
 |                   | The status of the execution of all the nodes is saved through the API.                                                                         |
