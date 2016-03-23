@@ -104,11 +104,11 @@ class TarCommandBuilder:
 
 class TarCommandRestoreBuilder:
     WINDOWS_TEMPLATE = '{0} -x {1} --incremental --unlink-first ' \
-        '--ignore-zeros'
+        '--ignore-zeros{2}{3}'
     DRY_RUN_TEMPLATE = '{0} {1} --incremental --list ' \
         '--ignore-zeros --warning=none'
     UNIX_TEMPLATE = '{0} {1} --incremental --extract --unlink-first ' \
-        '--ignore-zeros --warning=none --overwrite --directory {2}'
+        '--ignore-zeros --warning=none{2}{3} --directory {4}'
     OPENSSL_DEC = "{openssl_path} enc -d -aes-256-cfb -pass file:{file}"
 
     def __init__(self, restore_path, compression_algo, is_windows,
@@ -121,9 +121,17 @@ class TarCommandRestoreBuilder:
         self.restore_path = restore_path
         self.compression_algo = get_tar_flag_from_algo(compression_algo)
         self.is_windows = is_windows
+        self.overwrite = False
+        self.skip_old = False
+
+    def set_overwrite(self):
+        self.overwrite = True
 
     def set_dry_run(self):
         self.dry_run = True
+
+    def set_skip_old_files(self):
+        self.skip_old = True
 
     def set_encryption(self, encrypt_pass_file, openssl_path=None):
         self.openssl_path = openssl_path or utils.openssl_path()
@@ -131,15 +139,19 @@ class TarCommandRestoreBuilder:
 
     def build(self):
         if self.dry_run:
-            tar_command = self.DRY_RUN_TEMPLATE.format(self.tar_path,
-                                                       self.compression_algo)
+            tar_command = self.DRY_RUN_TEMPLATE.format(
+                self.tar_path, self.compression_algo)
         elif self.is_windows:
-            tar_command = self.WINDOWS_TEMPLATE.format(self.tar_path,
-                                                       self.compression_algo)
+            tar_command = self.WINDOWS_TEMPLATE.format(
+                self.tar_path, self.compression_algo,
+                " --overwrite" if self.overwrite else "",
+                " --skip-old-files" if self.skip_old else "")
         else:
-            tar_command = self.UNIX_TEMPLATE.format(self.tar_path,
-                                                    self.compression_algo,
-                                                    self.restore_path)
+            tar_command = self.UNIX_TEMPLATE.format(
+                self.tar_path, self.compression_algo,
+                " --overwrite" if self.overwrite else "",
+                " --skip-old-files" if self.skip_old else "",
+                self.restore_path)
 
         # Check if encryption file is provided and set the openssl decrypt
         # command accordingly
