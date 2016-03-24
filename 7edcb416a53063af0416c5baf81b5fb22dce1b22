@@ -2,6 +2,52 @@
   "comments": [
     {
       "key": {
+        "uuid": "fa0719c6_4f586a56",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 14101
+      },
+      "writtenOn": "2016-03-24T08:42:13Z",
+      "side": 1,
+      "message": "I think, we shoud have a written specification,https://wiki.openstack.org/wiki/GitCommitMessages\nCloses-Bug: #1524749",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 21
+      },
+      "revId": "7edcb416a53063af0416c5baf81b5fb22dce1b22",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa0719c6_b20b6d23",
+        "filename": "freezer/common/config.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 14101
+      },
+      "writtenOn": "2016-03-24T08:42:13Z",
+      "side": 1,
+      "message": "create_at or update_at   the backup file have two date, I think shoud be craete_at",
+      "range": {
+        "startLine": 240,
+        "startChar": 48,
+        "endLine": 240,
+        "endChar": 49
+      },
+      "revId": "7edcb416a53063af0416c5baf81b5fb22dce1b22",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fa0719c6_34a806db",
         "filename": "freezer/common/config.py",
         "patchSetId": 1
