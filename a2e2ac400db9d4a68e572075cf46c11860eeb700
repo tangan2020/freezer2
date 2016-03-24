@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fa0719c6_f2f7a5d0",
+        "filename": "README.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 14101
+      },
+      "writtenOn": "2016-03-24T09:17:14Z",
+      "side": 1,
+      "message": "Warning or NOTE?",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 5,
+        "endChar": 7
+      },
+      "revId": "a2e2ac400db9d4a68e572075cf46c11860eeb700",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa0719c6_ad2e6ef8",
+        "filename": "README.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 14101
+      },
+      "writtenOn": "2016-03-24T09:17:14Z",
+      "side": 1,
+      "message": ":ref: \u0027https://github.com/openstack/freezer-api/blob/master/README.rst\u0027  or  ``freezer_api/README.rst``",
+      "range": {
+        "startLine": 94,
+        "startChar": 66,
+        "endLine": 94,
+        "endChar": 67
+      },
+      "revId": "a2e2ac400db9d4a68e572075cf46c11860eeb700",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
