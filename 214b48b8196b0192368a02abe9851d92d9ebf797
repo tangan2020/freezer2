@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "da0c15f0_11046515",
+        "filename": "freezer/arguments.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 384,
+      "author": {
+        "id": 14123
+      },
+      "writtenOn": "2016-03-25T23:23:14Z",
+      "side": 1,
+      "message": "IHMO this help is hard to understand, I suggest: Empty the restore directory before restoring backup. Default behaviour is to not empty.",
+      "range": {
+        "startLine": 384,
+        "startChar": 14,
+        "endLine": 384,
+        "endChar": 18
+      },
+      "revId": "214b48b8196b0192368a02abe9851d92d9ebf797",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
