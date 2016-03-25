@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "da0c15f0_613d0ebb",
+        "filename": "freezer/tests/freezer_tempest_plugin/config.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 14123
+      },
+      "writtenOn": "2016-03-25T23:27:28Z",
+      "side": 1,
+      "message": "Specify the copyright",
+      "range": {
+        "startLine": 1,
+        "startChar": 2,
+        "endLine": 1,
+        "endChar": 11
+      },
+      "revId": "2bd452a3a24f4b1800ae7ed7eb2324498057a2d6",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "da0c15f0_e1775e9d",
+        "filename": "freezer/tests/freezer_tempest_plugin/plugin.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 14123
+      },
+      "writtenOn": "2016-03-25T23:27:28Z",
+      "side": 1,
+      "message": "Please specify the copyright",
+      "range": {
+        "startLine": 1,
+        "startChar": 12,
+        "endLine": 1,
+        "endChar": 16
+      },
+      "revId": "2bd452a3a24f4b1800ae7ed7eb2324498057a2d6",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
