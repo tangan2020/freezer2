@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "da0c15f0_015ff2e5",
+        "filename": "freezer/common/config.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 14123
+      },
+      "writtenOn": "2016-03-25T23:44:13Z",
+      "side": 1,
+      "message": "IMHO this needs to be: Set the engine used for incremental backups.",
+      "range": {
+        "startLine": 102,
+        "startChar": 29,
+        "endLine": 102,
+        "endChar": 40
+      },
+      "revId": "b6b88192fffb4d4424c5c08c60d78d0909d34d6f",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "da0c15f0_215cb6ec",
+        "filename": "freezer/common/config.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 14123
+      },
+      "writtenOn": "2016-03-25T23:44:13Z",
+      "side": 1,
+      "message": "... and this: Tar is faster but uses more space",
+      "range": {
+        "startLine": 107,
+        "startChar": 47,
+        "endLine": 107,
+        "endChar": 53
+      },
+      "revId": "b6b88192fffb4d4424c5c08c60d78d0909d34d6f",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "da0c15f0_81e822e4",
+        "filename": "freezer/storage/swift.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 14123
+      },
+      "writtenOn": "2016-03-25T23:44:13Z",
+      "side": 1,
+      "message": "Comment does not match with code.",
+      "range": {
+        "startLine": 42,
+        "startChar": 8,
+        "endLine": 42,
+        "endChar": 11
+      },
+      "revId": "b6b88192fffb4d4424c5c08c60d78d0909d34d6f",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "da0c15f0_a1c4465f",
+        "filename": "tests/unit/storages/test_swift.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 14123
+      },
+      "writtenOn": "2016-03-25T23:44:13Z",
+      "side": 1,
+      "message": "It looks unused",
+      "range": {
+        "startLine": 38,
+        "startChar": 13,
+        "endLine": 38,
+        "endChar": 37
+      },
+      "revId": "b6b88192fffb4d4424c5c08c60d78d0909d34d6f",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
