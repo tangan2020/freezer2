@@ -213,8 +213,15 @@ class SwiftStorage(base.Storage):
         :type backup: freezer.storage.base.Backup
         :return:
         """
-        for chunk in self.swift().get_object(
-                self.container, str(backup), resp_chunk_size=self.chunk_size)[1]:
+        try:
+            chunks = self.swift().get_object(
+                self.container, str(backup),
+                resp_chunk_size=self.chunk_size)[1]
+        except Exception:
+            chunks = self.swift().get_object(
+                self.container, str(backup),
+                resp_chunk_size=self.chunk_size)[1]
+        for chunk in chunks:
             yield chunk
 
     def write_backup(self, rich_queue, backup):
