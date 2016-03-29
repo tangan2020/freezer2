@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ba0121b8_4a5c5ced",
+        "filename": "freezer/storage/swift.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 11151
+      },
+      "writtenOn": "2016-03-29T19:51:10Z",
+      "side": 1,
+      "message": "Would the following work?\nIn this case the client is regenerated only when there\u0027s an SSL issue.\n\nswift_client \u003d self.client_manager.create_swift()\nretry_counter \u003d 10\nsleep_time_secs \u003d 3\nwhile True:\n    try:\n        for chunk in swift_client.get_object():\n            yield chunk\n        break\n    except SSLError:\n         swift_client \u003d self.client_manager.create_swift()\n         retry_count -\u003d 1\n         if retry_count \u003d\u003d 0:\n             raise Exception(\"....\")\n         time.sleep(sleep_time_secs)",
+      "revId": "4e1bc563cd36706ab25293e98e67dbe3296a5a5e",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
