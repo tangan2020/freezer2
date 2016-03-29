@@ -213,7 +213,7 @@ class SwiftStorage(base.Storage):
         :type backup: freezer.storage.base.Backup
         :return:
         """
-        for chunk in self.swift().get_object(
+        for chunk in self.client_manager.create_swift().get_object(
                 self.container, str(backup), resp_chunk_size=self.chunk_size)[1]:
             yield chunk
 
