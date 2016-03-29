@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ba0121b8_86bafddf",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 20996
+      },
+      "writtenOn": "2016-03-29T15:27:18Z",
+      "side": 1,
+      "message": "add the bug ID that you are fixing and also add the test script on how you are testing this.",
+      "revId": "85a343f0eb67632e9ae4682ce25d22d433023c23",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
