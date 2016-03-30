@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ba0121b8_cf4dde3f",
+        "filename": "freezer/storage/swift.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 11151
+      },
+      "writtenOn": "2016-03-30T17:06:37Z",
+      "side": 1,
+      "message": "Would be good to have 1 line of log that let us know an exception occurred.",
+      "revId": "1f703b68c65137cb91b6091ef0c19b9057760231",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
