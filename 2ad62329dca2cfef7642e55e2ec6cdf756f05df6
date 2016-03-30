@@ -22,6 +22,30 @@
       "revId": "2ad62329dca2cfef7642e55e2ec6cdf756f05df6",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba0121b8_ae735ae6",
+        "filename": "freezer/common/config.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 13940
+      },
+      "writtenOn": "2016-03-30T14:20:29Z",
+      "side": 1,
+      "message": "String concatenation :)",
+      "parentUuid": "da0c15f0_840dd040",
+      "range": {
+        "startLine": 266,
+        "startChar": 27,
+        "endLine": 266,
+        "endChar": 31
+      },
+      "revId": "2ad62329dca2cfef7642e55e2ec6cdf756f05df6",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
     }
   ]
 }
