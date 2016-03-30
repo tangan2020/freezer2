@@ -1,0 +1,164 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ba0121b8_c39dae0b",
+        "filename": "README.rst",
+        "patchSetId": 9
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 14123
+      },
+      "writtenOn": "2016-03-30T21:58:52Z",
+      "side": 1,
+      "message": "s/installed/are installed",
+      "range": {
+        "startLine": 14,
+        "startChar": 30,
+        "endLine": 14,
+        "endChar": 31
+      },
+      "revId": "f7f9235287ab33b6ce42dcdf5c8ba61e8d145967",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba0121b8_238f4acd",
+        "filename": "README.rst",
+        "patchSetId": 9
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 14123
+      },
+      "writtenOn": "2016-03-30T21:58:52Z",
+      "side": 1,
+      "message": "Why are you referring to github and not git.openstack.org?",
+      "range": {
+        "startLine": 22,
+        "startChar": 14,
+        "endLine": 22,
+        "endChar": 15
+      },
+      "revId": "f7f9235287ab33b6ce42dcdf5c8ba61e8d145967",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba0121b8_ae07c116",
+        "filename": "README.rst",
+        "patchSetId": 9
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 14123
+      },
+      "writtenOn": "2016-03-30T21:58:52Z",
+      "side": 1,
+      "message": "s/The Freezer scheduler/Freezer scheduler",
+      "revId": "f7f9235287ab33b6ce42dcdf5c8ba61e8d145967",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba0121b8_ee153940",
+        "filename": "README.rst",
+        "patchSetId": 9
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 14123
+      },
+      "writtenOn": "2016-03-30T21:58:52Z",
+      "side": 1,
+      "message": "s/The Freezer scheduler/Freezer scheduler",
+      "revId": "f7f9235287ab33b6ce42dcdf5c8ba61e8d145967",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba0121b8_0e198d79",
+        "filename": "README.rst",
+        "patchSetId": 9
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 14123
+      },
+      "writtenOn": "2016-03-30T21:58:52Z",
+      "side": 1,
+      "message": "s/the Freezer scheduler/Freezer scheduler",
+      "revId": "f7f9235287ab33b6ce42dcdf5c8ba61e8d145967",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba0121b8_ae5501fb",
+        "filename": "README.rst",
+        "patchSetId": 9
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 14123
+      },
+      "writtenOn": "2016-03-30T21:58:52Z",
+      "side": 1,
+      "message": "What\u0027s freezerc? I think it\u0027s better introduce it as the freezer client command line interface.",
+      "revId": "f7f9235287ab33b6ce42dcdf5c8ba61e8d145967",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba0121b8_eeb1b948",
+        "filename": "doc/source/admin/agent-scheduler-install.rst",
+        "patchSetId": 9
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 14123
+      },
+      "writtenOn": "2016-03-30T21:58:52Z",
+      "side": 1,
+      "message": "I don\u0027t see the point into this introductory sentence. IMHO it is worth deleting it.",
+      "range": {
+        "startLine": 5,
+        "startChar": 24,
+        "endLine": 5,
+        "endChar": 25
+      },
+      "revId": "f7f9235287ab33b6ce42dcdf5c8ba61e8d145967",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba0121b8_8e447d1b",
+        "filename": "doc/source/index.rst",
+        "patchSetId": 9
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 14123
+      },
+      "writtenOn": "2016-03-30T21:58:52Z",
+      "side": 1,
+      "message": "remove this the",
+      "range": {
+        "startLine": 13,
+        "startChar": 9,
+        "endLine": 13,
+        "endChar": 12
+      },
+      "revId": "f7f9235287ab33b6ce42dcdf5c8ba61e8d145967",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
