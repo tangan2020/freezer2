@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ba0121b8_554b2d87",
+        "filename": "freezer/storage/swift.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 15358
+      },
+      "writtenOn": "2016-03-30T13:41:17Z",
+      "side": 1,
+      "message": "try:\n   chunks \u003d self.swift().get_object(self.container, str(backup), resp_chunk_size\u003dself.chunk_size)[1])\nexcept SSlError:\n   chunks \u003d self.client_manager.create_swift().get_object(self.container, str(backup), resp_chunk_size\u003dself.chunk_size)[1]\n\nfor chunk in chunks:\n   yield chunk",
+      "revId": "25bdf1bc69867a4d7d165d953c38f6ac4c4db556",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
