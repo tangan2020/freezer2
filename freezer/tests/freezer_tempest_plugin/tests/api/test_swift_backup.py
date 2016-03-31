@@ -108,4 +108,5 @@ class TestFreezerSwiftBackup(base.BaseFreezerTest):
         diff_rc = subprocess.call(diff_args,
                                   shell=False)
 
-        self.assertEqual(0, diff_rc, "Test backup to swift and restore")
+        self.assertEqual(0, diff_rc, "Test backup to swift and restore. diff "
+                                     "result {0}".format(diff_rc))
