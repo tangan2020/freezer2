@@ -17,6 +17,7 @@ Freezer general utils functions
 """
 import datetime
 import errno
+import fnmatch
 import logging
 import os
 import subprocess
@@ -362,6 +363,33 @@ def delete_file(path_to_file):
     except Exception:
         logging.warning("Error deleting file {0}".format(path_to_file))
 
+def walk_path(path,exclude,callback,*kargs,**kwargs):
+    """
+    Walk a directory to find a list of all files on it.
+    If path to a single file is given, returns a list with the path to this
+    file.
+    :return: int with the number of files walked
+    """
+    count = 1
+    if os.path.isfile(path):
+        return count
+
+    os.chdir(path)
+    for root, dirs, files in os.walk('.', topdown=True):
+        if not exclude_path(root,exclude):
+            if not files:
+                kwargs["filepath"] = root
+                callback(*kargs,**kwargs)
+            for fname in files:
+                f = os.path.join(root,fname)
+                if not exclude_path(f,exclude):
+                    kwargs["filepath"] = f
+                    callback(*kargs,**kwargs)
+                    count = count + 1
+    return count
+
+def exclude_path(path,exclude):
+     return (fnmatch.fnmatch(path,exclude) or os.path.basename(path) == exclude)
 
 class Namespace(dict):
     """A dict subclass that exposes its items as attributes.
