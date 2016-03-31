@@ -1,5 +1,6 @@
 """
 (c) Copyright 2014,2015 Hewlett-Packard Development Company, L.P.
+(C) Copyright 2016 Hewlett Packard Enterprise Development Company LP
 
 Licensed under the Apache License, Version 2.0 (the "License");
 you may not use this file except in compliance with the License.
@@ -24,6 +25,7 @@ import time
 from freezer.openstack import backup
 from freezer.openstack import restore
 from freezer.snapshot import snapshot
+from freezer.utils.checksum import CheckSum
 from freezer.utils import exec_cmd
 from freezer.utils import utils
 
@@ -98,7 +100,7 @@ class BackupJob(Job):
                 self.conf.path_to_backup if self.conf.lvm_auto_snap else '',
             'client_os': sys.platform,
             'client_version': self.conf.__version__,
-            'time_stamp': self.conf.time_stamp
+            'time_stamp': self.conf.time_stamp,
         }
         fields = ['action', 'always_level', 'backup_media', 'backup_name',
                   'container', 'container_segments',
@@ -106,7 +108,7 @@ class BackupJob(Job):
                   'mode', 'backup_name', 'hostname',
                   'time_stamp', 'log_file', 'storage', 'mode',
                   'os_auth_version', 'proxy', 'compression', 'ssh_key',
-                  'ssh_username', 'ssh_host', 'ssh_port']
+                  'ssh_username', 'ssh_host', 'ssh_port', 'consistency_checksum']
         for field_name in fields:
             metadata[field_name] = self.conf.__dict__.get(field_name, '') or ''
         return metadata
@@ -131,6 +133,14 @@ class BackupJob(Job):
                 filepath = '.'
                 chdir_path = os.path.expanduser(
                     os.path.normpath(self.conf.path_to_backup.strip()))
+
+                #Checksum for Backup Consistency
+                if self.conf.consistency_check:
+                    consistency_checksum = CheckSum(chdir_path).compute()
+                    logging.debug('[*] Computed checksum for consistency %s' % consistency_checksum)
+                    self.conf.consistency_checksum = consistency_checksum
+
+
                 if not os.path.isdir(chdir_path):
                     filepath = os.path.basename(chdir_path)
                     chdir_path = os.path.dirname(chdir_path)
@@ -185,7 +195,19 @@ class RestoreJob(Job):
             backup = self.storage.find_one(conf.hostname_backup_name,
                                            restore_timestamp)
 
+
             self.engine.restore(backup, restore_abs_path, conf.overwrite)
+
+            try:
+                if conf.consistency_checksum:
+                    backup_checksum = conf.consistency_checksum
+                    restore_checksum = CheckSum(restore_abs_path)
+                    if restore_checksum.compare(backup_checksum):
+                        logging.info('[*] Consistency check success.')
+                    else:
+                        raise ConsistencyCheckException("Backup Consistency Check failed: backup checksum (%s) and restore checksum (%s) did not match." % (backup_checksum, restore_checksum.checksum) )
+            except OSError as e:
+                raise ConsistencyCheckException("Backup Consistency Check failed: could not checksum file %s (%s)" % (e.filename, e.strerror))
             return {}
 
         res = restore.RestoreOs(conf.client_manager, conf.container)
@@ -199,6 +221,8 @@ class RestoreJob(Job):
             raise Exception("unknown backup type: %s" % conf.backup_media)
         return {}
 
+class ConsistencyCheckException(Exception):
+    pass
 
 class AdminJob(Job):
     @Job.executemethod
