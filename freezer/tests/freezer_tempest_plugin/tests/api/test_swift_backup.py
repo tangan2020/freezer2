@@ -104,8 +104,10 @@ class TestFreezerSwiftBackup(base.BaseFreezerTest):
                      '-q',
                      self.backup_source_dir,
                      self.restore_target_dir]
-
-        diff_rc = subprocess.call(diff_args,
-                                  shell=False)
-
-        self.assertEqual(0, diff_rc, "Test backup to swift and restore")
+        process = subprocess.Popen(diff_args, stdin=subprocess.PIPE,
+                                   stdout=subprocess.PIPE, shell=False,
+                                   stderr=subprocess.PIPE)
+        output, error = process.communicate()
+        self.assertEqual(0, len(output.strip()),
+                         "Test backup to swift and restore. Output: {0}. "
+                         "Error: {1} ".format(output, error))
