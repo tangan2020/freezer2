@@ -26,6 +26,7 @@ from freezer.openstack import restore
 from freezer.snapshot import snapshot
 from freezer.utils import exec_cmd
 from freezer.utils import utils
+from freezer.utils.checksum import CheckSum
 
 from oslo_config import cfg
 from oslo_log import log
@@ -98,7 +99,8 @@ class BackupJob(Job):
                 self.conf.path_to_backup if self.conf.lvm_auto_snap else '',
             'client_os': sys.platform,
             'client_version': self.conf.__version__,
-            'time_stamp': self.conf.time_stamp
+            'time_stamp': self.conf.time_stamp,
+            'consistency_checksum': self.conf.consistency_checksum
         }
         fields = ['action', 'always_level', 'backup_media', 'backup_name',
                   'container', 'container_segments',
@@ -106,7 +108,7 @@ class BackupJob(Job):
                   'mode', 'backup_name', 'hostname',
                   'time_stamp', 'log_file', 'storage', 'mode',
                   'os_auth_version', 'proxy', 'compression', 'ssh_key',
-                  'ssh_username', 'ssh_host', 'ssh_port']
+                  'ssh_username', 'ssh_host', 'ssh_port', 'consistency_checksum']
         for field_name in fields:
             metadata[field_name] = self.conf.__dict__.get(field_name, '') or ''
         return metadata
@@ -131,6 +133,14 @@ class BackupJob(Job):
                 filepath = '.'
                 chdir_path = os.path.expanduser(
                     os.path.normpath(self.conf.path_to_backup.strip()))
+
+                #Checksum for Backup Consistency
+                if self.conf.consistency_check:
+                    consistency_checksum = CheckSum(chdir_path).compute()
+                    logging.debug('[*] Computed checksum for consistency %s' % consistency_checksum)
+                    self.conf.consistency_checksum = consistency_checksum
+
+
                 if not os.path.isdir(chdir_path):
                     filepath = os.path.basename(chdir_path)
                     chdir_path = os.path.dirname(chdir_path)
@@ -185,7 +195,20 @@ class RestoreJob(Job):
             backup = self.storage.find_one(conf.hostname_backup_name,
                                            restore_timestamp)
 
+
+
+#            if not conf.overwrite:
+ #               reschks.exclude_files = reschks.get_files_in_path()
+
             self.engine.restore(backup, restore_abs_path, conf.overwrite)
+
+            if conf.consistency_checksum:
+                backup_checksum = conf.consistency_checksum
+                restore_checksum = CheckSum(restore_abs_path)
+                if restore_checksum.compare(backup_checksum):
+                    logging.info('[*] Consistency check success.')
+                else:
+                    raise Exception("Backup Consistency Check failed: backup checksum (%s) and restore checksum (%s) did not match." % (backup_checksum, restore_checksum.checksum) )
             return {}
 
         res = restore.RestoreOs(conf.client_manager, conf.container)

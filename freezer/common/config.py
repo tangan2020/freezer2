@@ -64,6 +64,7 @@ DEFAULT_PARAMS = {
     'storage': 'swift', 'ssh_key': '', 'ssh_username': '', 'ssh_host': '',
     'ssh_port': DEFAULT_SSH_PORT, 'compression': 'gzip',
     'overwrite': False,
+    'consistency_check': False, 'consistency_checksum': None,
 }
 
 
@@ -347,6 +348,20 @@ _COMMON = [
                 dest='overwrite',
                 help='With overwrite removes files from restore path before '
                      'restore.'),
+    cfg.BoolOpt('consistency_check',
+                dest='consistency_check',
+                help="When true will checksum the files before backup. "
+                     "On restore it is possible to check for consistency. "
+                     "Please note this option is currently only available "
+                     "for file system backups. "
+                     "Please also note backup consistency is a resource "
+                     "consuming operation so use it carefully."),
+    cfg.StrOpt('consistency_checksum',
+               dest='consistency_checksum',
+               help="Checksum the restored file(s) and compares to the "
+                    "backup consistency_checksum provided. "
+                    "Allows to verify that the restored file(s) matches "
+                    "to the original file(s) before backup. "),
 ]
 
 
