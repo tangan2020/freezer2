@@ -11,6 +11,7 @@
 # WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the
 # License for the specific language governing permissions and limitations
 # under the License.
+import os
 
 from freezer.tests.freezer_tempest_plugin.tests.api import base
 from tempest import test
@@ -19,5 +20,7 @@ class TestFreezerVersion(base.BaseFreezerTest):
 
     @test.attr(type="gate")
     def test_api_version(self):
-        # See if tempest plugin tests run.
-        self.assertEqual(1, 1, 'First test case')
+
+       return_code = os.system("freezerc --version")
+
+       self.assertEqual(0, return_code)
