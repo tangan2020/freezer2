@@ -114,5 +114,13 @@ class BackupOs:
     def backup_cinder(self, volume_id, name=None, description=None):
         client_manager = self.client_manager
         cinder = client_manager.get_cinder()
-        cinder.backups.create(volume_id, self.container, name, description,
-                              incremental=True, force=True)
+        try:
+            cinder.backups.create(volume_id, self.container, name, description,
+                                  incremental=True, force=True)
+        except Exception:
+            logging.warn("Cannot implement incremental backup, "
+                         "going to execute non incremental")
+            # If we are unable to implement incremental,
+            # let's implement non incremental
+            cinder.backups.create(volume_id, self.container, name, description,
+                                  force=True)
