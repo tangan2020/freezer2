@@ -12,12 +12,16 @@
 # License for the specific language governing permissions and limitations
 # under the License.
 
+import subprocess
+
 from freezer.tests.freezer_tempest_plugin.tests.api import base
 from tempest import test
 
 class TestFreezerVersion(base.BaseFreezerTest):
 
     @test.attr(type="gate")
-    def test_api_version(self):
-        # See if tempest plugin tests run.
-        self.assertEqual(1, 1, 'First test case')
+    def test_version(self):
+
+        version = subprocess.check_output(['freezer-agent', '--version'],
+                                          stderr=subprocess.STDOUT)
+        self.assertEqual("2.0.0\n", version)
