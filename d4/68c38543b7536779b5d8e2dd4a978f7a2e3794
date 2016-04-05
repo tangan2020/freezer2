@@ -1,0 +1,10 @@
+Code-Review+2: Fausto Marzi <fausto.marzi@ericsson.com>
+Code-Review+1: yapeng Yang <yang.yapeng@99cloud.net>
+Code-Review+1: Deklan Dieterly <deklan.dieterly@hpe.com>
+Workflow+1: Pierre Mathieu <pierre-arthur.mathieu@hpe.com>
+Verified+2: Jenkins
+Submitted-by: Jenkins
+Submitted-at: Tue, 05 Apr 2016 13:53:37 +0000
+Reviewed-on: https://review.openstack.org/301549
+Project: openstack/freezer
+Branch: refs/heads/master
