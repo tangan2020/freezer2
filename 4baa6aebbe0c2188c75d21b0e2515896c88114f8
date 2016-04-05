@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9a061dce_844ad5aa",
+        "filename": "freezer/utils/checksum.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 14159
+      },
+      "writtenOn": "2016-04-05T16:58:32Z",
+      "side": 1,
+      "message": "exclude_files needs to be a tuple. may be worthwhile to accept lists and convert to tuple ?",
+      "revId": "4baa6aebbe0c2188c75d21b0e2515896c88114f8",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
