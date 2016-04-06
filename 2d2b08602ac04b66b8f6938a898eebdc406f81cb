@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9a061dce_9f55cefb",
+        "filename": "freezer/utils/checksum.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 14101
+      },
+      "writtenOn": "2016-04-06T13:05:31Z",
+      "side": 1,
+      "message": "The blank space",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 4
+      },
+      "revId": "2d2b08602ac04b66b8f6938a898eebdc406f81cb",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a061dce_dfb10649",
+        "filename": "freezer/utils/checksum.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 14101
+      },
+      "writtenOn": "2016-04-06T13:05:31Z",
+      "side": 1,
+      "message": "Same as above",
+      "range": {
+        "startLine": 16,
+        "startChar": 35,
+        "endLine": 16,
+        "endChar": 43
+      },
+      "revId": "2d2b08602ac04b66b8f6938a898eebdc406f81cb",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a061dce_5f84d65c",
+        "filename": "freezer/utils/checksum.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 14101
+      },
+      "writtenOn": "2016-04-06T13:05:31Z",
+      "side": 1,
+      "message": "Same as above",
+      "range": {
+        "startLine": 19,
+        "startChar": 68,
+        "endLine": 19,
+        "endChar": 69
+      },
+      "revId": "2d2b08602ac04b66b8f6938a898eebdc406f81cb",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a061dce_df98e6c2",
+        "filename": "freezer/utils/checksum.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 14101
+      },
+      "writtenOn": "2016-04-06T13:05:31Z",
+      "side": 1,
+      "message": "Same as above",
+      "range": {
+        "startLine": 90,
+        "startChar": 21,
+        "endLine": 90,
+        "endChar": 22
+      },
+      "revId": "2d2b08602ac04b66b8f6938a898eebdc406f81cb",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
