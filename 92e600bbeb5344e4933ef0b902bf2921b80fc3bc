@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9a061dce_e39b8664",
+        "filename": "freezer/job.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 14101
+      },
+      "writtenOn": "2016-04-06T17:22:19Z",
+      "side": 1,
+      "message": "how to exclud_file or dirs",
+      "range": {
+        "startLine": 139,
+        "startChar": 20,
+        "endLine": 139,
+        "endChar": 40
+      },
+      "revId": "92e600bbeb5344e4933ef0b902bf2921b80fc3bc",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a061dce_c3900246",
+        "filename": "freezer/job.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 14101
+      },
+      "writtenOn": "2016-04-06T17:22:19Z",
+      "side": 1,
+      "message": "this is a too long line .",
+      "range": {
+        "startLine": 208,
+        "startChar": 30,
+        "endLine": 208,
+        "endChar": 55
+      },
+      "revId": "92e600bbeb5344e4933ef0b902bf2921b80fc3bc",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
