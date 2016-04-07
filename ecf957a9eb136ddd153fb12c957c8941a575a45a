@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9a061dce_8c1e0e6e",
+        "filename": "INSTALL.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 13940
+      },
+      "writtenOn": "2016-04-07T12:14:00Z",
+      "side": 1,
+      "message": "Please, stop using freezerc and instead use freezer-agent.\nfreezerc will be deprecated in next releases !",
+      "range": {
+        "startLine": 13,
+        "startChar": 4,
+        "endLine": 13,
+        "endChar": 12
+      },
+      "revId": "ecf957a9eb136ddd153fb12c957c8941a575a45a",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
