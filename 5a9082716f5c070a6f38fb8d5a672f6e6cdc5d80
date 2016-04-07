@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9a061dce_3ef1edcd",
+        "filename": "freezer/openstack/backup.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 15358
+      },
+      "writtenOn": "2016-04-07T10:16:16Z",
+      "side": 1,
+      "message": "incremental \u003d len(backups) \u003e 0",
+      "revId": "5a9082716f5c070a6f38fb8d5a672f6e6cdc5d80",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
