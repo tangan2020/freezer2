@@ -37,7 +37,7 @@ class TestFreezerSwiftBackup(base.BaseFreezerTest):
             + now_in_secs)
 
         freezer_container_name = 'freezer-test-container-0'
-        freezer_backup_name = 'freezer-test-backup-0'
+        freezer_backup_name = 'freezer-test-backup-swift-0'
 
         shutil.rmtree(backup_source_dir, True)
         os.makedirs(backup_source_dir)
@@ -63,8 +63,13 @@ class TestFreezerSwiftBackup(base.BaseFreezerTest):
         os.environ['PYTHONUNBUFFERED'] = '1'
         os.environ['OS_TENANT_NAME'] = 'demo'
         os.environ['OS_TENANT_ID'] = ''
-        os.environ['OS_AUTH_URL'] = 'http://localhost:5000/v2.0'
-        # Mac OS X uses gtar located in /urs/local/bin
+
+        # Allow developers to set OS_AUTH_URL when developing so that
+        # Keystone may be on a host other than localhost.
+        if not 'OS_AUTH_URL' in os.environ:
+                os.environ['OS_AUTH_URL'] = 'http://localhost:5000/v2.0'
+
+        # Mac OS X uses gtar located in /usr/local/bin
         os.environ['PATH'] = '/usr/local/bin:' + os.environ['PATH']
 
         backup_args = ['freezer-agent',
