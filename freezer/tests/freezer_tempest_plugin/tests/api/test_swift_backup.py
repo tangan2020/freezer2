@@ -23,88 +23,89 @@ from tempest import test
 
 class TestFreezerSwiftBackup(base.BaseFreezerTest):
 
-    @test.attr(type="gate")
-    def test_freezer_swift_backup(self):
+    def __init__(self, *args, **kwargs):
+
+        super(TestFreezerSwiftBackup, self).__init__(*args, **kwargs)
+
+    def setUp(self):
+
+        super(TestFreezerSwiftBackup, self).setUp()
 
         now_in_secs = datetime.datetime.now().strftime("%s")
 
-        backup_source_dir = ("/tmp/freezer-test-backup-source/"
+        self.backup_source_dir = ("/tmp/freezer-test-backup-source/"
                              + now_in_secs)
-        backup_source_sub_dir = backup_source_dir + "/subdir"
+        self.backup_source_sub_dir = self.backup_source_dir + "/subdir"
 
-        restore_target_dir = (
+        self.restore_target_dir = (
             "/tmp/freezer-test-backup-restore/"
             + now_in_secs)
 
-        freezer_container_name = 'freezer-test-container-0'
-        freezer_backup_name = 'freezer-test-backup-0'
+        self.freezer_container_name = 'freezer-test-container-0'
+        self.freezer_backup_name = 'freezer-test-backup-swift-0'
 
-        shutil.rmtree(backup_source_dir, True)
-        os.makedirs(backup_source_dir)
-        open(backup_source_dir + "/a", 'w').close()
-        open(backup_source_dir + "/b", 'w').close()
-        open(backup_source_dir + "/c", 'w').close()
+        shutil.rmtree(self.backup_source_dir, True)
+        os.makedirs(self.backup_source_dir)
+        open(self.backup_source_dir + "/a", 'w').close()
+        open(self.backup_source_dir + "/b", 'w').close()
+        open(self.backup_source_dir + "/c", 'w').close()
 
-        os.makedirs(backup_source_sub_dir)
-        open(backup_source_sub_dir + "/x", 'w').close()
-        open(backup_source_sub_dir + "/y", 'w').close()
-        open(backup_source_sub_dir + "/z", 'w').close()
+        os.makedirs(self.backup_source_sub_dir)
+        open(self.backup_source_sub_dir + "/x", 'w').close()
+        open(self.backup_source_sub_dir + "/y", 'w').close()
+        open(self.backup_source_sub_dir + "/z", 'w').close()
 
-        shutil.rmtree(restore_target_dir, True)
-        os.makedirs(restore_target_dir)
+        shutil.rmtree(self.restore_target_dir, True)
+        os.makedirs(self.restore_target_dir)
 
-        os.environ['OS_REGION_NAME'] = 'RegionOne'
-        os.environ['OS_PASSWORD'] = 'secretadmin'
-        os.environ['OS_IDENTITY_API_VERSION'] = '2.0'
-        os.environ['OS_NO_CACHE'] = '1'
-        os.environ['OS_USERNAME'] = 'demo'
-        os.environ['OS_VOLUME_API_VERSION'] = '2'
-        os.environ['OS_PROJECT_NAME'] = 'demo'
-        os.environ['PYTHONUNBUFFERED'] = '1'
-        os.environ['OS_TENANT_NAME'] = 'demo'
-        os.environ['OS_TENANT_ID'] = ''
-        os.environ['OS_AUTH_URL'] = 'http://localhost:5000/v2.0'
-        # Mac OS X uses gtar located in /urs/local/bin
-        os.environ['PATH'] = '/usr/local/bin:' + os.environ['PATH']
+        self.environ = super(TestFreezerSwiftBackup, self).get_environ()
+
+    def tearDown(self):
+
+        super(TestFreezerSwiftBackup, self).tearDown()
+
+        shutil.rmtree(self.backup_source_dir, True)
+        shutil.rmtree(self.restore_target_dir, True)
+
+
+    @test.attr(type="gate")
+    def test_freezer_swift_backup(self):
 
         backup_args = ['freezer-agent',
                        '--path-to-backup',
-                       backup_source_dir,
+                       self.backup_source_dir,
                        '--container',
-                       freezer_container_name,
+                       self.freezer_container_name,
                        '--backup-name',
-                       freezer_backup_name]
+                       self.freezer_backup_name]
 
         output = subprocess.check_output(backup_args,
                                          stderr=subprocess.STDOUT,
-                                         env=os.environ, shell=False)
+                                         env=self.environ, shell=False)
 
         restore_args = ['freezer-agent',
                         '--action',
                         'restore',
                         '--restore-abs-path',
-                        restore_target_dir,
+                        self.restore_target_dir,
                         '--container',
-                        freezer_container_name,
+                        self.freezer_container_name,
                         '--backup-name',
-                        freezer_backup_name,
+                        self.freezer_backup_name,
                         '--storage',
                         'swift']
 
         output = subprocess.check_output(restore_args,
                                          stderr=subprocess.STDOUT,
-                                         env=os.environ, shell=False)
+                                         env=self.environ, shell=False)
 
         diff_args = ['diff',
                      '-r',
                      '-q',
-                     backup_source_dir,
-                     restore_target_dir]
+                     self.backup_source_dir,
+                     self.restore_target_dir]
 
         diff_rc = subprocess.call(diff_args,
                                   shell=False)
 
         self.assertEqual(0, diff_rc, "Test backup to swift and restore")
-
-        shutil.rmtree(backup_source_dir, True)
-        shutil.rmtree(restore_target_dir, True)
