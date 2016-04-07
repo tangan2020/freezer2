@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9a061dce_c982bdc7",
+        "filename": "freezer/tests/freezer_tempest_plugin/tests/api/test_version.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 14509
+      },
+      "writtenOn": "2016-04-07T10:36:17Z",
+      "side": 1,
+      "message": "Do we want to hardcode that? \nAny chance we can get it from the setup.cfg?\nLike it is done in freezer/common/config.py",
+      "range": {
+        "startLine": 27,
+        "startChar": 29,
+        "endLine": 27,
+        "endChar": 30
+      },
+      "revId": "272c098b44b13409c3434ec71fbddf20bfcb9269",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
