@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "9a061dce_a8af302a",
+        "filename": "freezer/utils/utils.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 14101
+      },
+      "writtenOn": "2016-04-08T14:40:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9a061dce_63fee039",
+      "range": {
+        "startLine": 377,
+        "startChar": 32,
+        "endLine": 377,
+        "endChar": 36
+      },
+      "revId": "65aa2efa8646d3dc36d953a2965ba597d96a82ec",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9a061dce_23cea8b4",
         "filename": "freezer/utils/utils.py",
         "patchSetId": 9
