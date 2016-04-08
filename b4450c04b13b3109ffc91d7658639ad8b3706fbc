@@ -22,6 +22,30 @@
       "revId": "b4450c04b13b3109ffc91d7658639ad8b3706fbc",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a061dce_e09cb85f",
+        "filename": "freezer/tests/commons.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 14084
+      },
+      "writtenOn": "2016-04-08T08:13:46Z",
+      "side": 1,
+      "message": "In the cinder api, it is list(). Here should keep same with cinder api",
+      "parentUuid": "9a061dce_2f7fe2e0",
+      "range": {
+        "startLine": 133,
+        "startChar": 16,
+        "endLine": 133,
+        "endChar": 17
+      },
+      "revId": "b4450c04b13b3109ffc91d7658639ad8b3706fbc",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
     }
   ]
 }
