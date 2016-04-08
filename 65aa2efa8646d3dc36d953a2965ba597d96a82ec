@@ -25,6 +25,29 @@
     },
     {
       "key": {
+        "uuid": "9a061dce_63fee039",
+        "filename": "freezer/utils/utils.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 11151
+      },
+      "writtenOn": "2016-04-08T13:36:32Z",
+      "side": 1,
+      "message": "I was thinking about using os.scan, what do you think?\n\n- https://www.python.org/dev/peps/pep-0471/",
+      "range": {
+        "startLine": 377,
+        "startChar": 32,
+        "endLine": 377,
+        "endChar": 36
+      },
+      "revId": "65aa2efa8646d3dc36d953a2965ba597d96a82ec",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9a061dce_23cea8b4",
         "filename": "freezer/utils/utils.py",
         "patchSetId": 9
