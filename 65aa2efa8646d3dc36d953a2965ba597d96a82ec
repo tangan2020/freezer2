@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9a061dce_639260a1",
+        "filename": "freezer/utils/utils.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 366,
+      "author": {
+        "id": 14340
+      },
+      "writtenOn": "2016-04-08T13:28:18Z",
+      "side": 1,
+      "message": "does this name make sense?",
+      "range": {
+        "startLine": 366,
+        "startChar": 4,
+        "endLine": 366,
+        "endChar": 13
+      },
+      "revId": "65aa2efa8646d3dc36d953a2965ba597d96a82ec",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a061dce_23cea8b4",
+        "filename": "freezer/utils/utils.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 14340
+      },
+      "writtenOn": "2016-04-08T13:28:18Z",
+      "side": 1,
+      "message": "is it not better to ask for this dict explicitly?",
+      "range": {
+        "startLine": 382,
+        "startChar": 20,
+        "endLine": 382,
+        "endChar": 26
+      },
+      "revId": "65aa2efa8646d3dc36d953a2965ba597d96a82ec",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
