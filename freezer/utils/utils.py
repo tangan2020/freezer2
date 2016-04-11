@@ -72,9 +72,9 @@ def create_dir(directory, do_log=True):
 
 def save_config_to_file(config, f, section='freezer_default'):
     parser = configparser.ConfigParser()
-    parser.add_section(section)
     for option, option_value in config.items():
-        parser.set(section, option, option_value)
+        parser.set(configparser.DEFAULTSECT, option, option_value)
+    configparser.DEFAULTSECT = section
     parser.write(f)
     f.close()
 
