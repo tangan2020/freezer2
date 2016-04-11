@@ -85,7 +85,7 @@ def freezer_main(backup_args):
             if int(os.environ.get("tricklecount")) > 1:
                 LOG.critical("[*] Trickle seems to be not working,  Switching "
                              "to normal mode ")
-                run_job(backup_args, storage)
+                return run_job(backup_args, storage)
 
         freezer_command = '{0} {1}'.format(backup_args.trickle_command,
                                            ' '.join(sys.argv))
@@ -96,14 +96,15 @@ def freezer_main(backup_args):
         while process.poll() is None:
             print(process.stdout.readline().rstrip())
         output, error = process.communicate()
+        utils.delete_file(backup_args['tmp_file'])
 
         if process.returncode:
             LOG.error("[*] Trickle Error: {0}".format(error))
             LOG.critical("[*] Switching to work without trickle ...")
-            run_job(backup_args, storage)
+            return run_job(backup_args, storage)
 
     else:
-        run_job(backup_args, storage)
+        return run_job(backup_args, storage)
 
 
 def run_job(conf, storage):
