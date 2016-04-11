@@ -483,10 +483,13 @@ def get_backup_args():
             winutils.is_windows():
         if backup_args.config:
             conf_file = NamedTemporaryFile(prefix='freezer_job_', delete=False)
+            conf_file_name = conf_file.name
             defaults['upload_limit'] = defaults['download_limit'] = -1
             utils.save_config_to_file(defaults, conf_file)
             conf_index = sys.argv.index('--config') + 1
             sys.argv[conf_index] = conf_file.name
+            #delete the tempfile "freezer_job_$temp"
+            utils.delete_file(conf_file_name)
 
         if '--upload-limit' in sys.argv:
             index = sys.argv.index('--upload-limit')
