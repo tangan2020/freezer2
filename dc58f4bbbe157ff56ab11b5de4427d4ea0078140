@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7a1b2928_ac762c3c",
+        "filename": "freezer/common/config.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 492,
+      "author": {
+        "id": 14084
+      },
+      "writtenOn": "2016-04-11T08:26:42Z",
+      "side": 1,
+      "message": "the file should not be deleted here, I think should be deleted at the point  that sys.argv is released",
+      "revId": "dc58f4bbbe157ff56ab11b5de4427d4ea0078140",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
