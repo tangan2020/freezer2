@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "7a1b2928_c7c41e42",
+        "filename": "freezer/common/config.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 491,
+      "author": {
+        "id": 13940
+      },
+      "writtenOn": "2016-04-11T09:43:25Z",
+      "side": 1,
+      "message": "As Einst said file shouldn\u0027t be deleted here and tmp files will be removed automatically why would we care about deleting it ?!!",
+      "range": {
+        "startLine": 491,
+        "startChar": 13,
+        "endLine": 491,
+        "endChar": 19
+      },
+      "revId": "dc58f4bbbe157ff56ab11b5de4427d4ea0078140",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7a1b2928_ac762c3c",
         "filename": "freezer/common/config.py",
         "patchSetId": 1
