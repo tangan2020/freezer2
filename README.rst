@@ -64,10 +64,12 @@ Go to **Control Panel\System and Security\System** and then **Advanced System Se
 - ;C:\\OpenSSL-Win64\\bin
 - ;C:\\Python27;C:\\Python27\\Lib\\site-packages\\;C:\\Python27\\Scripts\\
 
-The following components support Windows OS Platform:
+The following components are supported on Windows OS Platforms:
 
 - freezer-agent
 - freezer-scheduler
+
+*Note* only python 2.7 is currently supported due to 
 
 Install Windows Scheduler
 -------------------------
