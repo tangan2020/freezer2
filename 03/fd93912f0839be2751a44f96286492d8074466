@@ -1,0 +1,11 @@
+Code-Review+1: Einst Crazy <yu.changcai@99cloud.net>
+Code-Review+2: Fausto Marzi <fausto.marzi@ericsson.com>
+Code-Review+1: melissaml <ma.lei@99cloud.net>
+Code-Review+1: yejiawei <ye.jiawei@99cloud.net>
+Workflow+1: Pierre Mathieu <pierre-arthur.mathieu@hpe.com>
+Verified+2: Jenkins
+Submitted-by: Jenkins
+Submitted-at: Mon, 18 Apr 2016 10:25:30 +0000
+Reviewed-on: https://review.openstack.org/293244
+Project: openstack/freezer
+Branch: refs/heads/master
