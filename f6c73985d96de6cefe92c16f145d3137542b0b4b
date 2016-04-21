@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1a122d0e_f20f6186",
+        "filename": "README.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 1108,
+      "author": {
+        "id": 14084
+      },
+      "writtenOn": "2016-04-21T14:47:37Z",
+      "side": 1,
+      "message": "I think ‘#. ’ to generate the number is better",
+      "range": {
+        "startLine": 1108,
+        "startChar": 0,
+        "endLine": 1108,
+        "endChar": 2
+      },
+      "revId": "f6c73985d96de6cefe92c16f145d3137542b0b4b",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a122d0e_9276ed04",
+        "filename": "README.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 1137,
+      "author": {
+        "id": 14084
+      },
+      "writtenOn": "2016-04-21T14:47:37Z",
+      "side": 1,
+      "message": "a blank line better here?",
+      "revId": "f6c73985d96de6cefe92c16f145d3137542b0b4b",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
