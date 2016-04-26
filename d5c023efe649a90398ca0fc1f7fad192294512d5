@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1a122d0e_fdee97eb",
+        "filename": "README.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 14123
+      },
+      "writtenOn": "2016-04-26T08:10:03Z",
+      "side": 1,
+      "message": "due to what? ;-)",
+      "range": {
+        "startLine": 72,
+        "startChar": 1,
+        "endLine": 72,
+        "endChar": 5
+      },
+      "revId": "d5c023efe649a90398ca0fc1f7fad192294512d5",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a122d0e_9dccc38a",
+        "filename": "freezer/scheduler/win_rpc.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 14123
+      },
+      "writtenOn": "2016-04-26T08:10:03Z",
+      "side": 1,
+      "message": "(c) Copyright 2015 Hewlett-Packard Development Company, L.P.\n(c) Copyright 2016 Hewlett Packard Enterprise Development Company, L.P.",
+      "range": {
+        "startLine": 1,
+        "startChar": 17,
+        "endLine": 1,
+        "endChar": 21
+      },
+      "revId": "d5c023efe649a90398ca0fc1f7fad192294512d5",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
