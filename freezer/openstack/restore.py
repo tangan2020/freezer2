@@ -18,6 +18,7 @@ Freezer restore modes related functions
 
 from oslo_config import cfg
 from oslo_log import log
+import os
 
 from freezer.utils import utils
 
@@ -26,9 +27,11 @@ logging = log.getLogger(__name__)
 
 
 class RestoreOs:
-    def __init__(self, client_manager, container):
+    def __init__(self, client_manager, container, storage,backup_storage):
+        self.storage = storage
         self.client_manager = client_manager
         self.container = container
+        self.backup_storage = backup_storage
 
     def _get_backups(self, path, restore_from_timestamp):
         """
@@ -43,33 +46,56 @@ class RestoreOs:
         backups = sorted(map(lambda x: int(x["name"].rsplit("/", 1)[-1]),
                              backups))
         backups = list(filter(lambda x: x >= restore_from_timestamp, backups))
-
         if not backups:
             msg = "Cannot find backups for path: %s" % path
             logging.error(msg)
             raise BaseException(msg)
         return backups[-1]
 
-    def _create_image(self, path, restore_from_timestamp):
+    def _create_image(self, path, restore_from_timestamp,
+                      container):
         """
-        :param path:
+        :param path: backup path
         :param restore_from_timestamp:
+        :param container: get the container of backup
         :type restore_from_timestamp: int
         :return:
         """
-        swift = self.client_manager.get_swift()
+        container = self.container.rstrip("/")
         glance = self.client_manager.get_glance()
-        backup = self._get_backups(path, restore_from_timestamp)
-        stream = swift.get_object(
-            self.container, "%s/%s" % (path, backup), resp_chunk_size=10000000)
-        length = int(stream[0]["x-object-meta-length"])
         logging.info("[*] Creation glance image")
-        image = glance.images.create(
+        if self.backup_storage == 'swift':
+            swift = self.client_manager.get_swift()
+            backup = self._get_backups(path, restore_from_timestamp)
+            stream = swift.get_object(
+                self.container, "%s/%s" % (path, backup), resp_chunk_size=10000000)
+            length = int(stream[0]["x-object-meta-length"])
+            image = glance.images.create(
             data=utils.ReSizeStream(stream[1], length, 1),
             container_format="bare",
-            disk_format="raw")
-        return stream[0], image
-
+            disk_format="qcow2")
+            return stream[0], image
+        else :
+            image_dir = "{0}/{1}".format(container, path)
+            if not image_dir:
+                msg = "Cannot find backups for path: %s" % image_dir
+                logging.error(msg)
+            l = os.listdir(image_dir)
+            backuplist = [int(x) for x in l if x.isdigit()]
+            get_restore_timestamp = [x for x in backuplist if x >= restore_from_timestamp]
+            if not get_restore_timestamp:
+                backupdir = max(backuplist)
+            else:
+                backupdir = min(get_restore_timestamp)
+            image_dir = "{0}/{1}/{2}".format(container, path, backupdir)
+            image_file = "{0}/instance-{1}".format(image_dir, path)
+        with open(image_file) as instance_file :
+            image = glance.images.create(
+                data=instance_file,
+                container_format="bare",
+                disk_format="qcow2",
+                name=backupdir)
+            return image
     def restore_cinder(self, volume_id, restore_from_timestamp):
         """
         Restoring cinder backup using
@@ -112,15 +138,24 @@ class RestoreOs:
         logging.info("[*] Deleting temporary image")
         self.client_manager.get_glance().images.delete(image)
 
-    def restore_nova(self, instance_id, restore_from_timestamp):
+    def restore_nova(self, instance_id, restore_from_timestamp,container):
         """
         :param restore_from_timestamp:
         :type restore_from_timestamp: int
         :param instance_id: id of attached nova instance
         :return:
         """
-        (info, image) = self._create_image(instance_id, restore_from_timestamp)
-        nova = self.client_manager.get_nova()
-        flavor = nova.flavors.get(info['x-object-meta-flavor-id'])
+        container = self.container
+        client_manager = self.client_manager
+        instance_id = instance_id
+        nova = client_manager.get_nova()
+        instance = nova.servers.get(instance_id)
+        flavor = instance._info['flavor']['id']
+        #(info, image) = self._create_image(instance_id, restore_from_timestamp)
+        image = self._create_image(instance_id, restore_from_timestamp,container=self.container)
+        #image = image.id
+       # nova = self.client_manager.get_nova()
+       # flavor = nova.flavors.get(info['x-object-meta-flavor-id'])
         logging.info("[*] Creation an instance")
-        nova.servers.create(info['x-object-meta-name'], image, flavor)
+        #nova.servers.create(info['x-object-meta-name'], image, flavor)
+        nova.servers.create(instance._info['name'], image, flavor)
