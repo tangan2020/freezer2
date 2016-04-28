@@ -25,15 +25,18 @@ class TestRestore(unittest.TestCase):
 
     def test_restore_cinder_by_glance(self):
         backup_opt = commons.BackupOpt1()
-        ros = restore.RestoreOs(backup_opt.client_manager, backup_opt.container)
+        ros = restore.RestoreOs(backup_opt.client_manager, backup_opt.container,
+                                backup_opt.storage)
         ros.restore_cinder_by_glance(35, 34)
 
     def test_restore_cinder(self):
         backup_opt = commons.BackupOpt1()
-        ros = restore.RestoreOs(backup_opt.client_manager, backup_opt.container)
+        ros = restore.RestoreOs(backup_opt.client_manager, backup_opt.container,
+                                backup_opt.storage)
         ros.restore_cinder(35, 34)
 
     def test_restore_nova(self):
         backup_opt = commons.BackupOpt1()
-        ros = restore.RestoreOs(backup_opt.client_manager, backup_opt.container)
-        ros.restore_nova(35, 34)
+        ros = restore.RestoreOs(backup_opt.client_manager, backup_opt.container,
+                                backup_opt.storage)
+        ros.restore_nova(35, 34,backup_opt.container)
