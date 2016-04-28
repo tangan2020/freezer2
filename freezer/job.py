@@ -152,10 +152,10 @@ class BackupJob(Job):
                     snapshot.snapshot_remove(
                         self.conf, self.conf.shadow,
                         self.conf.windows_volume)
-
         backup_os = backup.BackupOs(self.conf.client_manager,
                                     self.conf.container,
-                                    self.storage)
+                                    self.storage,
+                                    backup_storage=self.conf.storage)
 
         if backup_media == 'nova':
             logging.info('[*] Executing nova backup')
@@ -188,9 +188,11 @@ class RestoreJob(Job):
             self.engine.restore(backup, restore_abs_path, conf.overwrite)
             return {}
 
-        res = restore.RestoreOs(conf.client_manager, conf.container)
+        res = restore.RestoreOs(conf.client_manager, conf.container,
+                                self.storage,
+                                backup_storage=self.conf.storage)
         if conf.backup_media == 'nova':
-            res.restore_nova(conf.nova_inst_id, restore_timestamp)
+            res.restore_nova(conf.nova_inst_id, restore_timestamp, container=conf.container)
         elif conf.backup_media == 'cinder':
             res.restore_cinder_by_glance(conf.cinder_vol_id, restore_timestamp)
         elif conf.backup_media == 'cindernative':
