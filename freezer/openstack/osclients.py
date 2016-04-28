@@ -12,14 +12,17 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+import os
+import swiftclient
 import time
 
-from cinderclient import client as cclient
-from glanceclient import client as gclient
-from novaclient import client as nclient
+from cinderclient.client import Client as cinder_client
+from glanceclient.client import Client as glance_client
+from keystoneauth1 import loading
+from keystoneauth1 import session
+from novaclient.client import Client as nova_client
 from oslo_config import cfg
 from oslo_log import log
-import swiftclient
 
 from freezer.utils import utils
 
@@ -27,158 +30,122 @@ CONF = cfg.CONF
 logging = log.getLogger(__name__)
 
 
-class ClientManager:
-    
-    """
-    :type swift: swiftclient.Connection
-    :type glance: glanceclient.v1.client.Client
-    :type nova: novaclient.v2.client.Client
-    :type cinder: cinderclient.v1.client.Client
-    """
-    def __init__(self, options, insecure=True,
-                 swift_auth_version=2, dry_run=False):
-        """
-        Creates manager of connections to swift, nova, glance and cinder
-        :param options: OpenstackOptions
-        :type options: freezer.openstack.openstack.OpenstackOptions
-        :param insecure:
-        :param swift_auth_version:
-        :param dry_run:
-        :return:
-        """
-        self.options = options
-        self.insecure = insecure
-        self.swift_auth_version = swift_auth_version
-        self.dry_run = dry_run
-        self.cinder = None
+class OSClientManager:
+
+    def __init__(self, auth_url, auth_method='password', **kwargs):
         self.swift = None
         self.glance = None
         self.nova = None
+        self.cinder = None
+        self.dry_run = kwargs.pop('dry_run', None)
+        loader = loading.get_plugin_loader(auth_method)
+        # copy the args for swift authentication !
+        self.swift_args = kwargs.copy()
+        self.swift_args['auth_url'] = auth_url
+        # client specific arguments !
+        self.client_kwargs = {}
+        # session specific arguments
+        session_kwargs = {}
+        if 'verify' in kwargs.keys():
+            session_kwargs['verify'] = kwargs.pop('verify')
+        if 'cacert' in kwargs.keys():
+            session_kwargs['cert'] = kwargs.pop('cacert')
+        # client specific args
+        if 'insecure' in kwargs.keys():
+            self.client_kwargs['insecure'] = kwargs.pop('insecure')
+            session_kwargs['verify'] = False
+        if 'region_name' in kwargs.keys():
+            self.client_kwargs['region_name'] = kwargs.pop('region_name')
+        if 'endpoint_type' in kwargs.keys():
+            self.client_kwargs['endpoint_type'] = kwargs.pop('endpoint_type')
+        if 'identity_api_version' in kwargs.keys():
+            kwargs.pop('identity_api_version')
+        if 'auth_version' in kwargs.keys():
+            kwargs.pop('auth_version')
+        if 'interface' in kwargs.keys():
+            self.client_kwargs['interface'] = kwargs.pop('interface')
 
-    def get_cinder(self):
-        """
-        :rtype cinderclient.v1.client.Client
-        :return:
-        """
-        if not self.cinder:
-            self.create_cinder()
-        return self.cinder
+        self.compute_version = kwargs.pop('compute_api_version', 2)
+        self.image_version = kwargs.pop('image_api_version', 2)
+        self.volume_version = kwargs.pop('volume_api_version', 2)
+        self.auth = loader.load_from_options(auth_url=auth_url, **kwargs)
 
-    def get_swift(self):
-        """
-        :rtype swiftclient.Connection
-        :return: instance of swift client
-        """
-        if not self.swift:
-            self.create_swift()
-        return self.swift
+        self.sess = session.Session(auth=self.auth, **session_kwargs)
 
-    def get_glance(self):
-        """
-        :rtype glanceclient.v1.client.Client
-        :return:
-        """
-        if not self.glance:
-            self.create_glance()
-        return self.glance
-
-    def get_nova(self):
-        """
-        :rtype
-        :return:
-        """
-        if not self.nova:
-            self.create_nova()
+    def create_nova(self):
+        self.nova = nova_client(self.compute_version, session=self.sess,
+                                **self.client_kwargs)
         return self.nova
 
+    def create_glance(self):
+        self.glance = glance_client(self.image_version, session=self.sess,
+                                    **self.client_kwargs)
+        return self.glance
+
     def create_cinder(self):
-        """
-        Creates client for cinder and caches it
-        :rtype cinderclient.v1.client.Client
-        :return: instance of cinder client
-        """
-        options = self.options
-        logging.info("[*] Creation of cinder client")
-        self.cinder = cclient.Client(
-            version="2",
-            username=options.user_name,
-            api_key=options.password,
-            project_id=options.tenant_name,
-            auth_url=options.auth_url,
-            region_name=options.region_name,
-            insecure=self.insecure,
-            endpoint_type=options.endpoint_type or 'publicURL',
-            service_type="volume",
-            cacert=options.cert)
+        self.cinder = cinder_client(self.volume_version, session=self.sess,
+                                    **self.client_kwargs)
         return self.cinder
 
     def create_swift(self):
         """
-        Creates client for swift and caches it
-        :rtype swiftclient.Connection
-        :return: instance of swift client
+        Swift client needs to be treated differently so we need to copy the
+        arguments and provide it to swiftclient the correct way !
         """
-        options = self.options
-        logging.info("[*] Creation of swift client")
+        os_options = {}
+        auth_version = None
+        if 'region_name' in self.swift_args.keys():
+            os_options['region_name'] = self.swift_args.get('region_name')
+        if 'endpoint_type' in self.swift_args.keys():
+            os_options['endpoint_type'] = self.swift_args.pop('endpoint_type')
+        if 'tenant_id' in self.swift_args.keys():
+            os_options['tenant_id'] = self.swift_args.pop('tenant_id')
+        if 'identity_api_version' in self.swift_args.keys():
+            os_options['identity_api_version'] = \
+                self.swift_args.pop('identity_api_version')
+            auth_version = os_options['identity_api_version']
 
+        if 'token' in self.swift_args.keys():
+            os_options['auth_token'] = self.swift_args.pop('token')
+        if 'auth_version' in self.swift_args.keys():
+            auth_version = self.swift_args.get('auth_version')
+
+        tenant_name = self.swift_args.get('project_name') or self.swift_args.\
+            get('tenant_name')
         self.swift = swiftclient.client.Connection(
-            authurl=options.auth_url,
-            user=options.user_name, key=options.password,
-            tenant_name=options.tenant_name,
-            os_options=options.os_options,
-            auth_version=self.swift_auth_version,
-            insecure=self.insecure, retries=6,
-            cacert=options.cert)
+            authurl=self.swift_args.get('auth_url'),
+            user=self.swift_args.get('username'),
+            key=self.swift_args.get('password'),
+            tenant_name=tenant_name,
+            insecure=self.swift_args.get('insecure', False),
+            cacert=self.swift_args.get('cacert', None),
+            os_options=os_options,
+            auth_version=auth_version
+        )
 
         if self.dry_run:
             self.swift = DryRunSwiftclientConnectionWrapper(self.swift)
         return self.swift
 
-    def create_glance(self):
-        """
-        Creates client for glance and caches it
-        :rtype glanceclient.v1.client.Client
-        :return: instance of glance client
-        """
+    def get_nova(self):
+        if not self.nova:
+            self.nova = self.create_nova()
+        return self.nova
 
-        from glanceclient.shell import OpenStackImagesShell
-
-        options = self.options
-
-        logging.info("[*] Creation of glance client")
-
-        self.glance = OpenStackImagesShell()._get_versioned_client('1',
-            utils.Bunch(os_username=options.user_name,
-                        os_password=options.password,
-                        os_tenant_name=options.tenant_name,
-                        os_project_name=options.project_name,
-                        os_auth_url=options.auth_url,
-                        os_region_name=options.region_name,
-                        endpoint_type=options.endpoint_type,
-                        force_auth=False,
-                        cacert=options.cert))
-
+    def get_glance(self):
+        if not self.glance:
+            self.glance = self.create_glance()
         return self.glance
 
-    def create_nova(self):
-        """
-        Creates client for nova and caches it
-        :return:
-        """
-        options = self.options
-        logging.info("[*] Creation of nova client")
+    def get_cinder(self):
+        if not self.cinder:
+            self.cinder = self.create_cinder()
+        return self.cinder
 
-        self.nova = nclient.Client(
-            version='2',
-            username=options.user_name,
-            api_key=options.password,
-            project_id=options.tenant_name,
-            auth_url=options.auth_url,
-            region_name=options.region_name,
-            insecure=self.insecure,
-            cacert=options.cert)
-
-        return self.nova
+    def get_swift(self):
+        if not self.swift:
+            self.swift = self.create_swift()
+        return self.swift
 
     def provide_snapshot(self, volume, snapshot_name):
         """
@@ -273,6 +240,141 @@ class ClientManager:
         stream = self.get_glance().images.data(image.id)
         logging.debug("Stream with size {0}".format(image.size))
         return utils.ReSizeStream(stream, image.size, 1000000)
+
+
+
+class OpenstackOpts:
+    def __init__(self, auth_url, auth_method='password', auth_version=None,
+                 username=None, password=None, region_name=None, cacert=None,
+                 identity_api_version=None, project_id=None, project_name=None,
+                 tenant_id=None, tenant_name=None, token=None, insecure=False,
+                 endpoint_type='internalUrl', interface='internal',
+                 compute_api_version=2, image_api_version=2,
+                 volume_api_version=2, user_domain_name=None, domain_id=None,
+                 user_domain_id=None, project_domain_id=None, domain_name=None,
+                 project_domain_name=None):
+        self.auth_url = auth_url
+        self.auth_method = auth_method
+        self.auth_version = auth_version
+        self.username = username
+        self.password = password
+        self.region_name = region_name
+        self.cacert = cacert
+        self.identity_api_version = identity_api_version
+        self.tenant_id = tenant_id or project_id
+        self.project_id = project_id or tenant_id
+        self.project_name = project_name or tenant_name
+        self.tenant_name = tenant_name or project_name
+        self.token = token
+        self.insecure = insecure
+        self.endpoint_type = endpoint_type
+        self.interface = interface
+        self.compute_api_version = compute_api_version
+        self.image_api_version = image_api_version
+        self.volume_api_version = volume_api_version
+        self.user_domain_id = user_domain_id
+        self.user_domain_name = user_domain_name
+        self.project_domain_id = project_domain_id
+        self.project_domain_name = project_domain_name
+        self.domain_id = domain_id
+        self.domain_name = domain_name
+        if auth_url is None:
+            raise Exception('auth_url required to authenticate. Make sure to '
+                            'export OS_AUTH_URL=http://keystone_url:5000/v3')
+        if auth_version is None and identity_api_version is None:
+            version = auth_url.rstrip('/').rsplit('/')[-1]
+            if version == 'v3':
+                self.auth_version = self.identity_api_version = str('3')
+            elif version == 'v2.0':
+                self.auth_version = self.identity_api_version = str('2.0')
+            else:
+                raise Exception('Keystone Auth version {0} is not supported!. '
+                                'Generated from auth_url: {1}'.format(version,
+                                                                      auth_url))
+        logging.info('Authenticating with Keystone version: {0}, auth_url: {1},'
+                     ' username: {2}, project: {3}'.format(self.auth_version,
+                                                           self.auth_url,
+                                                           self.username,
+                                                           self.project_name))
+
+    def get_opts_dicts(self):
+        """
+        Return opentack auth arguments as dict
+        detects the auth version from url if not provided
+        handles certificate issues
+        """
+        opts = self.__dict__
+        if self.auth_method == 'password':
+            opts.pop('token', None)
+        elif self.auth_method == 'token':
+            opts.pop('username', None)
+            opts.pop('password', None)
+
+        if not self.cacert:
+            opts['verify'] = False
+            opts['insecure'] = True
+        self.auth_version = str(self.auth_version)
+        self.identity_api_version = str(self.identity_api_version)
+
+        if self.auth_version == '3' or self.identity_api_version == '3':
+            opts['auth_version'] = opts['identity_api_version'] = '3'
+            opts.pop('tenant_id', None)
+            opts.pop('tenant_name', None)
+
+        elif self.auth_version in ['2.0', '2'] or self.identity_api_version in \
+                ['2.0', '2']:
+            opts['auth_version'] = opts['identity_api_version'] = '2.0'
+            # these parameters won't work with keystone v2.0
+            opts.pop('project_id', None)
+            opts.pop('project_name', None)
+            opts.pop('project_domain_id', None)
+            opts.pop('project_domain_name', None)
+            opts.pop('user_domain_id', None)
+            opts.pop('user_domain_name', None)
+            opts.pop('domain_id', None)
+            opts.pop('domain_name', None)
+        else:
+            raise Exception('Keystone Auth version {0} is not supported!. '
+                            'Generated from auth_url: {1}'.
+                            format(self.auth_version, self.auth_url))
+        for i in opts.copy().keys():
+            if opts.get(i) is None:
+                opts.pop(i)
+        return opts
+
+    @staticmethod
+    def create_from_env():
+        return OpenstackOpts.create_from_dict(os.environ)
+
+    @staticmethod
+    def create_from_dict(src_dict):
+        return OpenstackOpts(
+            auth_url=src_dict.get('OS_AUTH_URL'),
+            auth_method=src_dict.get('OS_AUTH_METHOD', 'password'),
+            auth_version=src_dict.get('OS_AUTH_VERSION', None),
+            username=src_dict.get('OS_USERNAME', None),
+            password=src_dict.get('OS_PASSWORD', None),
+            tenant_id=src_dict.get('OS_TENANT_ID', None),
+            tenant_name=src_dict.get('OS_TENANT_NAME', None),
+            project_id=src_dict.get('OS_PROJECT_ID', None),
+            project_name=src_dict.get('OS_PROJECT_NAME', None),
+            region_name=src_dict.get('OS_REGION_NAME', None),
+            endpoint_type=src_dict.get('OS_ENDPOINT_TYPE', 'publicURL'),
+            cacert=src_dict.get('OS_CERT', None),
+            identity_api_version=src_dict.get('OS_IDENTITY_API_VERSION', None),
+            insecure=src_dict.get('OS_INSECURE', False),
+            token=src_dict.get('OS_TOKEN', None),
+            interface=src_dict.get('OS_INTERFACE', None),
+            user_domain_name=src_dict.get('OS_USER_DOMAIN_NAME', None),
+            user_domain_id=src_dict.get('OS_USER_DOMAIN_ID', None),
+            project_domain_id=src_dict.get('OS_PROJECT_DOMAIN_ID', None),
+            project_domain_name=src_dict.get('OS_PROJECT_DOMAIN_NAME', None),
+            domain_id=src_dict.get('OS_DOMAIN_ID'),
+            domain_name=src_dict.get('OS_DOMAIN_NAME'),
+            compute_api_version=src_dict.get('OS_COMPUTE_API_VERSION', 2),
+            volume_api_version=src_dict.get('OS_VOLUME_API_VERSION', 2),
+            image_api_version=src_dict.get('OS_IMAGE_API_VERSION', 2)
+                             )
 
 
 class DryRunSwiftclientConnectionWrapper:
