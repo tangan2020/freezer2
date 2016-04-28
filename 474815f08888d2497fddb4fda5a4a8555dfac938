@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1a122d0e_1a999979",
+        "filename": "freezer/job.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 14084
+      },
+      "writtenOn": "2016-04-28T09:16:57Z",
+      "side": 1,
+      "message": "backup?",
+      "range": {
+        "startLine": 194,
+        "startChar": 16,
+        "endLine": 194,
+        "endChar": 21
+      },
+      "revId": "474815f08888d2497fddb4fda5a4a8555dfac938",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a122d0e_5a94b135",
+        "filename": "freezer/openstack/restore.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 14084
+      },
+      "writtenOn": "2016-04-28T09:16:57Z",
+      "side": 1,
+      "message": "a space is needed here",
+      "range": {
+        "startLine": 30,
+        "startChar": 57,
+        "endLine": 30,
+        "endChar": 58
+      },
+      "revId": "474815f08888d2497fddb4fda5a4a8555dfac938",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
