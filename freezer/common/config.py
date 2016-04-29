@@ -40,7 +40,7 @@ DEFAULT_SSH_PORT = 22
 
 DEFAULT_PARAMS = {
     'os_identity_api_version': None,
-    'lvm_auto_snap': False, 'lvm_volgroup': False,
+    'lvm_volgroup': False,
     'exclude': False, 'sql_server_conf': False,
     'backup_name': False, 'quiet': False,
     'container': 'freezer_backups', 'no_incremental': False,
@@ -107,10 +107,6 @@ _COMMON = [
                     "backup. When used, the lvm parameters will be guessed "
                     "and/or the  default values will be used, on windows it "
                     "will invoke  vssadmin"),
-    cfg.StrOpt('lvm-auto-snap',
-               dest='lvm_auto_snap',
-               help="Automatically guess the volume group and volume name for "
-                    "given PATH."),
     cfg.StrOpt('lvm-srcvol',
                dest='lvm_srcvol',
                help="Set the lvm volume you want to take a snaphost from. "
