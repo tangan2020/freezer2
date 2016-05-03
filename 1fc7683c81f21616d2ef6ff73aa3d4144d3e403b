@@ -16,6 +16,24 @@
       "revId": "1fc7683c81f21616d2ef6ff73aa3d4144d3e403b",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a122d0e_582e0ba6",
+        "filename": "tests/integration/test_agent.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 15358
+      },
+      "writtenOn": "2016-05-03T09:16:02Z",
+      "side": 1,
+      "message": "Hi Einst.\n\nHere is no modifications. I just removed test_backup_local_storage_lvm_raises_path_mismatch\n\nIt is just crazy result of diff.",
+      "parentUuid": "1a122d0e_07ae2681",
+      "revId": "1fc7683c81f21616d2ef6ff73aa3d4144d3e403b",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
     }
   ]
 }
