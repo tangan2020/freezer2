@@ -63,7 +63,7 @@ DEFAULT_PARAMS = {
     'windows_volume': '', 'command': None, 'metadata_out': False,
     'storage': 'swift', 'ssh_key': '', 'ssh_username': '', 'ssh_host': '',
     'ssh_port': DEFAULT_SSH_PORT, 'compression': 'gzip',
-    'overwrite': False,
+    'overwrite': False, 'restore_nova_nic': None,
 }
 
 
@@ -349,6 +349,12 @@ _COMMON = [
                 dest='overwrite',
                 help='With overwrite removes files from restore path before '
                      'restore.'),
+    cfg.StrOpt('restore-nova-nic',
+               dest='restore_nova_nic',
+               help="ID of the network to attach to the restored VM. "
+                    "In the case of a project containing multiple network, "
+                    "it is necessary to provide the Id of the network to "
+                    "attach to the restored VM.")
 ]
 
 
