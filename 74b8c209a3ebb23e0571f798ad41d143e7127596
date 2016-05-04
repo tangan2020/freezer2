@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1a122d0e_498435d2",
+        "filename": "freezer/tests/freezer_tempest_plugin/tests/api/test_swift_backup.py",
+        "patchSetId": 21
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 12512
+      },
+      "writtenOn": "2016-05-04T20:06:00Z",
+      "side": 1,
+      "message": "I think that this will always pass regardless of the output.\n\n\u003e\u003e\u003e p \u003d subprocess.Popen([\u0027ls\u0027, \u0027foo\u0027], stdin\u003dsubprocess.PIPE, stdout\u003dsubprocess.PIPE, stderr\u003dsubprocess.PIPE, shell\u003dFalse)\n\u003e\u003e\u003e o, e \u003d p.communicate()\n\u003e\u003e\u003e o\n\u0027\u0027\n\u003e\u003e\u003e e\n\u0027ls: foo: No such file or directory\\n\u0027\n\u003e\u003e\u003e if 0 \u003d\u003d len(o):\n...   print \"False negative!\"\n... \nFalse negative!",
+      "range": {
+        "startLine": 113,
+        "startChar": 0,
+        "endLine": 113,
+        "endChar": 61
+      },
+      "revId": "74b8c209a3ebb23e0571f798ad41d143e7127596",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
