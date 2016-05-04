@@ -78,6 +78,7 @@ DEFAULT_PARAMS = {
     'ssh_port': DEFAULT_SSH_PORT, 'compression': 'gzip',
     'overwrite': False,
     'consistency_check': False, 'consistency_checksum': None,
+    'restore_nova_nic': None,
 }
 
 
@@ -384,6 +385,12 @@ _COMMON = [
                     "backup consistency_checksum provided. "
                     "Allows verification that the restored file(s) matches "
                     "the original file(s) before backup. "),
+    cfg.StrOpt('restore-nova-nic',
+               dest='restore_nova_nic',
+               help="ID of the network to attach to the restored VM. "
+                    "In the case of a project containing multiple networks, "
+                    "it is necessary to provide the ID of the network to "
+                    "attach to the restored VM.")
 ]
 
 

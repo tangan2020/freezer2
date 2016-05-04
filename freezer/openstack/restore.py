@@ -111,15 +111,25 @@ class RestoreOs(object):
         LOG.info("Deleting temporary image")
         self.client_manager.get_glance().images.delete(image)
 
-    def restore_nova(self, instance_id, restore_from_timestamp):
+    def restore_nova(self, instance_id, restore_from_timestamp, restore_nic=None):
         """
         :param restore_from_timestamp:
         :type restore_from_timestamp: int
         :param instance_id: id of attached nova instance
+        :param restore_nic: id of network
         :return:
         """
-        (info, image) = self._create_image(instance_id, restore_from_timestamp)
         nova = self.client_manager.get_nova()
+        nic_list = nova.networks.findall()
+        if len(nic_list) > 1 and (restore_nic is None):
+            raise Exception("The parameter --restore-nova-nic is required")
+        if restore_nic and (restore_nic not in nic_list):
+            raise Exception("The network %s is invalid" %restore_nic)
+        (info, image) = self._create_image(instance_id, restore_from_timestamp)
         flavor = nova.flavors.get(info['x-object-meta-flavor-id'])
         LOG.info("Creation an instance")
-        nova.servers.create(info['x-object-meta-name'], image, flavor)
+        if  restore_nic is None:
+            nova.servers.create(info['x-object-meta-name'], image, flavor)
+        else:
+            nova.servers.create(info['x-object-meta-name'], image, flavor,
+                                nics=[{'net-id':restore_nic}])

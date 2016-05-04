@@ -229,7 +229,10 @@ class RestoreJob(Job):
 
         res = restore.RestoreOs(conf.client_manager, conf.container)
         if conf.backup_media == 'nova':
-            res.restore_nova(conf.nova_inst_id, restore_timestamp)
+            nova_nic = None
+            if conf.restore_nova_nic:
+                nova_nic = conf.restore_nova_nic
+            res.restore_nova(conf.nova_inst_id, restore_timestamp, nova_nic)
         elif conf.backup_media == 'cinder':
             res.restore_cinder_by_glance(conf.cinder_vol_id, restore_timestamp)
         elif conf.backup_media == 'cindernative':
