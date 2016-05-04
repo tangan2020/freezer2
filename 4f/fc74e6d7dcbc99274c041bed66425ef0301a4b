@@ -1,0 +1,10 @@
+Code-Review+2: Eldar Nugaev <eldar.nugaev@hp.com>
+Code-Review+1: Saad Zaher <saad.zaher@hpe.com>
+Code-Review+1: yapeng Yang <yang.yapeng@99cloud.net>
+Workflow+1: Saad Zaher <saad.zaher@hpe.com>
+Verified+2: Jenkins
+Submitted-by: Jenkins
+Submitted-at: Wed, 04 May 2016 10:34:12 +0000
+Reviewed-on: https://review.openstack.org/266813
+Project: openstack/freezer
+Branch: refs/heads/master
