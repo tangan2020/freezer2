@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1a122d0e_1ef7285a",
+        "filename": "freezer/common/config.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 14159
+      },
+      "writtenOn": "2016-05-04T13:11:00Z",
+      "side": 0,
+      "message": "should this option be \"deprecated\" for some time before removing ?",
+      "revId": "8fd790837cdaeba16648e52154e5b431cc067dfa",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
