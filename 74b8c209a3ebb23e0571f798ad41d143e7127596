@@ -22,6 +22,30 @@
       "revId": "74b8c209a3ebb23e0571f798ad41d143e7127596",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a122d0e_17a094f3",
+        "filename": "freezer/tests/freezer_tempest_plugin/tests/api/test_swift_backup.py",
+        "patchSetId": 21
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 12512
+      },
+      "writtenOn": "2016-05-04T20:47:52Z",
+      "side": 1,
+      "message": "Did some more testing and it looks like it will work with diff.\n\n\u003e\u003e\u003e p \u003d subprocess.Popen([\u0027diff\u0027, \u0027dir1\u0027, \u0027dir3\u0027], stdin\u003dsubprocess.PIPE, stdout\u003dsubprocess.PIPE, stderr\u003dsubprocess.PIPE, shell\u003dFalse)\n\u003e\u003e\u003e o,e \u003d p.communicate()\n\u003e\u003e\u003e o\n\u0027Only in dir3: foo\\n\u0027\n\u003e\u003e\u003e e\n\u0027\u0027\n\u003e\u003e\u003e if 0 \u003d\u003d len(o.strip()):\n...   print \"False negative!\"\n... \n\u003e\u003e\u003e p \u003d subprocess.Popen([\u0027diff\u0027, \u0027dir1\u0027, \u0027dir2\u0027], stdin\u003dsubprocess.PIPE, stdout\u003dsubprocess.PIPE, stderr\u003dsubprocess.PIPE, shell\u003dFalse)\n\u003e\u003e\u003e o,e \u003d p.communicate()\n\u003e\u003e\u003e o\n\u0027\u0027\n\u003e\u003e\u003e e\n\u0027\u0027\n\u003e\u003e\u003e p \u003d subprocess.Popen([\u0027diff\u0027, \u0027dir1\u0027, \u0027dir3\u0027], stdin\u003dsubprocess.PIPE, stdout\u003dsubprocess.PIPE, stderr\u003dsubprocess.PIPE, shell\u003dFalse)\n\u003e\u003e\u003e o,e \u003d p.communicate()\n\u003e\u003e\u003e o\n\u0027Only in dir3: foo\\n\u0027\n\u003e\u003e\u003e e\n\u0027\u0027\n\u003e\u003e\u003e if 0 !\u003d len(o.strip()):\n...   print \u0027Failed test!\u0027\n... \nFailed test!",
+      "parentUuid": "1a122d0e_498435d2",
+      "range": {
+        "startLine": 113,
+        "startChar": 0,
+        "endLine": 113,
+        "endChar": 61
+      },
+      "revId": "74b8c209a3ebb23e0571f798ad41d143e7127596",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
     }
   ]
 }
