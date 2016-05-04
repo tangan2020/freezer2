@@ -68,6 +68,98 @@
       "revId": "15ef35f2c5cc94289868fecdd20e95f5a9d53958",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a122d0e_6184c15c",
+        "filename": "freezer/utils/utils.py",
+        "patchSetId": 18
+      },
+      "lineNbr": 379,
+      "author": {
+        "id": 14509
+      },
+      "writtenOn": "2016-05-04T13:18:43Z",
+      "side": 1,
+      "message": "trailing spaces",
+      "range": {
+        "startLine": 378,
+        "startChar": 0,
+        "endLine": 379,
+        "endChar": 4
+      },
+      "revId": "15ef35f2c5cc94289868fecdd20e95f5a9d53958",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a122d0e_218be969",
+        "filename": "tests/benchmark/utils/bench_checksum.py",
+        "patchSetId": 18
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 14509
+      },
+      "writtenOn": "2016-05-04T13:18:43Z",
+      "side": 1,
+      "message": "trailing space",
+      "range": {
+        "startLine": 42,
+        "startChar": 14,
+        "endLine": 42,
+        "endChar": 16
+      },
+      "revId": "15ef35f2c5cc94289868fecdd20e95f5a9d53958",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a122d0e_81e8fd17",
+        "filename": "tests/benchmark/utils/bench_checksum.py",
+        "patchSetId": 18
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 14509
+      },
+      "writtenOn": "2016-05-04T13:18:43Z",
+      "side": 1,
+      "message": "trailing space",
+      "range": {
+        "startLine": 79,
+        "startChar": 26,
+        "endLine": 79,
+        "endChar": 39
+      },
+      "revId": "15ef35f2c5cc94289868fecdd20e95f5a9d53958",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a122d0e_c1f2f505",
+        "filename": "tests/unit/utils/test_utils.py",
+        "patchSetId": 18
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 14509
+      },
+      "writtenOn": "2016-05-04T13:18:43Z",
+      "side": 1,
+      "message": "trailing space",
+      "range": {
+        "startLine": 152,
+        "startChar": 0,
+        "endLine": 152,
+        "endChar": 4
+      },
+      "revId": "15ef35f2c5cc94289868fecdd20e95f5a9d53958",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
     }
   ]
 }
