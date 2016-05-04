@@ -1169,4 +1169,18 @@ EX::
 
  $ freezer-agent --config /home/user/job2.ini --upload-limit 1k
 
+
+Documentation
+=============
+
+Freezer includes documentation in the repo.
+In order to create a HTML version of the docs to access by the web browser::
+
+    cd doc
+    sphinx-build -b html source build
+
+
+after this a new directory named build will be available with the HTML for the docs.
+
+
 The Freezer logo is released under the licence Attribution 3.0 Unported (CC BY3.0).
