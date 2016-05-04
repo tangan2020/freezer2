@@ -112,7 +112,7 @@ class RestoreOs:
         logging.info("[*] Deleting temporary image")
         self.client_manager.get_glance().images.delete(image)
 
-    def restore_nova(self, instance_id, restore_from_timestamp):
+    def restore_nova(self, instance_id, restore_from_timestamp, restore_nic=None):
         """
         :param restore_from_timestamp:
         :type restore_from_timestamp: int
@@ -123,4 +123,9 @@ class RestoreOs:
         nova = self.client_manager.get_nova()
         flavor = nova.flavors.get(info['x-object-meta-flavor-id'])
         logging.info("[*] Creation an instance")
-        nova.servers.create(info['x-object-meta-name'], image, flavor)
+        if not restore_nic:
+            nova.servers.create(info['x-object-meta-name'], image, flavor)
+        else:
+            nova.servers.create(info['x-object-meta-name'], image, flavor,
+                                nic=[{'nwt-id':restore_nic}])
+            

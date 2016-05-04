@@ -63,7 +63,7 @@ DEFAULT_PARAMS = {
     'windows_volume': '', 'command': None, 'metadata_out': False,
     'storage': 'swift', 'ssh_key': '', 'ssh_username': '', 'ssh_host': '',
     'ssh_port': DEFAULT_SSH_PORT, 'compression': 'gzip',
-    'overwrite': False,
+    'overwrite': False, 'restore_nova_nic': '',
 }
 
 
@@ -349,6 +349,11 @@ _COMMON = [
                 dest='overwrite',
                 help='With overwrite removes files from restore path before '
                      'restore.'),
+    cfg.StrOpt('restore_nova_nic',
+               dest='restore_nova_nic',
+               help="ID of networks. Config restore the nova used by the network. If there is "
+                    "only one network on the tenants, it don't need to configure the parameters. "
+                    "If not, config the parameters to restore nova.")
 ]
 
 
