@@ -17,7 +17,7 @@
 # Install and start Freezer service
 
 # add the following to localrc:
-#   enable_service freezer
+#   enable_service freezer, freezer-scheduler
 #
 # Dependencies:
 # - functions
@@ -45,12 +45,15 @@
 XTRACE=$(set +o | grep xtrace)
 set +o xtrace
 
+# Defaults
+
+FREEZER_SCHEDULER_LOG_FILE=${FREEZER_SCHEDULER_LOG_FILE:-~/.freezer/freezer-scheduler.log}
 
 # Functions
 # ---------
 
 function is_freezer_enabled {
-    [[ ,${ENABLED_SERVICES} =~ ,"freezer" ]] && return 0
+    [[ ,${ENABLED_SERVICES} =~ ,"freezer-" ]] && return 0
 }
 
 
@@ -66,6 +69,7 @@ function configure_freezer_scheduler {
 
     [ ! -d $FREEZER_CONF_DIR ] && sudo mkdir -m 755 -p $FREEZER_CONF_DIR
     sudo cp -p  $FREEZER_DIR/etc/scheduler.conf.sample $FREEZER_CONF_FILE
+    iniset $FREEZER_CONF_FILE 'DEFAULT' log_file $FREEZER_SCHEDULER_LOG_FILE
     sudo chown $STACK_USER $FREEZER_CONF_DIR
     [ ! -d $FREEZER_LOG_DIR ] &&  sudo mkdir -m 755 -p $FREEZER_LOG_DIR
     sudo chown $STACK_USER $FREEZER_LOG_DIR
@@ -75,21 +79,35 @@ function configure_freezer_scheduler {
 
 # executed during: stack extra
 function init_freezer_scheduler {
-# Add scheduler settings here
-    :
+    #delete exist log file
+    rm -rf $FREEZER_SCHEDULER_LOG_FILE
+    # delete exist config file
+    sudo rm -rf $FREEZER_CONF_DIR
 }
 
 
 # executed during: stack extra
 function start_freezer_scheduler {
-# Add scheduler starts here
-    :
+# The normal operation of freezer-scheduler depend on freezer-api,
+# so ,it shoud be add to local.conf enable_service freezer-api
+    run_process freezer-scheduler "freezer-scheduler start --no-daemon --config-file $FREEZER_CONF_FILE"
+    tail_log freezer $FREEZER_SCHEDULER_LOG_FILE
 }
 
 
 # executed during: stop
 function stop_freezer_scheduler {
     stop_process freezer-scheduler
+}
+
+# executed during: clean
+# clean_freezer_scheduler() - Remove resisual data file, anything left over from previous
+# runs that a clean run would need to clean up
+function clean_freezer_scheduler {
+    #Clear the remaining process
+    sudo killall -9 freezer-scheduler
+    # Delete the legacy job config file
+    sudo rm -rf $FREEZER_CONF_DIR/scheduler/*
 }
 
 
