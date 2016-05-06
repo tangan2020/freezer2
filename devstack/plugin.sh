@@ -33,5 +33,6 @@ if is_service_enabled freezer; then
 
     if [[ "$1" == "unstack" ]]; then
         stop_freezer_scheduler
+        clean_freezer_scheduler
     fi
 fi
