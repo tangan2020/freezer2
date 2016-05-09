@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dab17558_81d75dbe",
+        "filename": "devstack/lib/freezer",
+        "patchSetId": 4
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 14084
+      },
+      "writtenOn": "2016-05-09T01:42:21Z",
+      "side": 1,
+      "message": "this space should be deleted. And you may need to clear the scheduler jobs",
+      "revId": "82115c5f59351329c66259f0db5f0efbb78da779",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
