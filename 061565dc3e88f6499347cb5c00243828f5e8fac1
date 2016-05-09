@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dab17558_44a567b3",
+        "filename": "freezer/main.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 12512
+      },
+      "writtenOn": "2016-05-09T17:22:09Z",
+      "side": 1,
+      "message": "Why is __dict__ being used instead of just \u0027.\u0027?",
+      "range": {
+        "startLine": 62,
+        "startChar": 27,
+        "endLine": 62,
+        "endChar": 28
+      },
+      "revId": "061565dc3e88f6499347cb5c00243828f5e8fac1",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dab17558_24c66348",
+        "filename": "freezer/openstack/osclients.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 12512
+      },
+      "writtenOn": "2016-05-09T17:22:09Z",
+      "side": 1,
+      "message": "Why aren\u0027t new style classes being used?",
+      "range": {
+        "startLine": 275,
+        "startChar": 19,
+        "endLine": 275,
+        "endChar": 20
+      },
+      "revId": "061565dc3e88f6499347cb5c00243828f5e8fac1",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
