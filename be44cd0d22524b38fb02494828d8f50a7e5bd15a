@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dab17558_5554cec8",
+        "filename": "freezer/common/config.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 356,
+      "author": {
+        "id": 14509
+      },
+      "writtenOn": "2016-05-10T10:20:33Z",
+      "side": 1,
+      "message": "This help message needs to be reworked.\n\nHow about:\n\nId of the network to attach to the restored VM. In the case of a project containing multiple network, it is necessary to provide the Id of the network to attach to the restored VM.",
+      "range": {
+        "startLine": 354,
+        "startChar": 20,
+        "endLine": 356,
+        "endChar": 68
+      },
+      "revId": "be44cd0d22524b38fb02494828d8f50a7e5bd15a",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
