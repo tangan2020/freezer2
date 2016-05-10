@@ -112,12 +112,25 @@ class BackupOs:
         copied_volume = client_manager.do_copy_volume(snapshot)
         logging.debug("Creation temporary glance image")
         image = client_manager.make_glance_image("name", copied_volume)
-        logging.debug("Download temporary glance image {0}".format(image.id))
-        stream = client_manager.download_image(image)
-        package = "{0}/{1}".format(volume_id, utils.DateTime.now().timestamp)
-        logging.debug("Uploading image to swift")
-        headers = {}
-        self.storage.add_stream(stream, package, headers=headers)
+        if self.backup_storage != "swift" :
+            try:
+                container = self.container.rstrip("/")
+                path = "{0}/{1}/{2}".format(container, volume_id,
+                                            utils.DateTime.now().timestamp)
+                os.makedirs(path)
+                dest = "{0}/volume-{1}".format(path, volume_id)
+                client_manager.save_image_dest(image, dest)
+            except Exception:
+                msg = "Cannot save image %s to %s" %(image, dest)
+                logging.error(msg)
+                raise BaseException(msg)
+        else:
+            logging.debug("Download temporary glance image {0}".format(image.id))
+            stream = client_manager.download_image(image)
+            package = "{0}/{1}".format(volume_id, utils.DateTime.now().timestamp)
+            logging.debug("Uploading image to swift")
+            headers = {}
+            self.storage.add_stream(stream, package, headers=headers)
         logging.debug("Deleting temporary snapshot")
         client_manager.clean_snapshot(snapshot)
         logging.debug("Deleting temporary volume")
