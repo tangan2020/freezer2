@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dab17558_034ca39c",
+        "filename": "specs/DR.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 14101
+      },
+      "writtenOn": "2016-05-11T01:57:52Z",
+      "side": 1,
+      "message": "rst grammner  we can use “#.”",
+      "range": {
+        "startLine": 17,
+        "startChar": 2,
+        "endLine": 17,
+        "endChar": 3
+      },
+      "revId": "3b505b219554c4fcb73ba6dd700d08cc5436a1cf",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
