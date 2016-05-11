@@ -26,6 +26,7 @@ import pymongo
 import re
 from glanceclient.common.utils import IterableWithLength
 from freezer.storage import swift
+from freezer.storage import local
 from freezer.utils import utils
 from freezer.openstack import openstack
 from freezer.engine.tar import tar_engine
