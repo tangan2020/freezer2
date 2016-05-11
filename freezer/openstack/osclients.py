@@ -276,6 +276,22 @@ class OSClientManager(object):
         logging.debug("Stream with size {0}".format(image.size))
         return utils.ReSizeStream(stream, image.size, 1000000)
 
+    def save_image_dest(self, image, dest):
+        """
+        Download a specific image, and
+        save the image to specified dest.
+
+        :param image:  ID of image
+        :param dest:   path to save the image to
+        """
+        image_data = image.data()
+        logging.debug("Saving %s to %s" %(image, dest))
+        with open(dest, 'wb') as f:
+            try:
+                for chunk in image_data:
+                    f.write(chunk)
+            except OSError as err:
+                logging.error('OS error: {0}'.format(err))
 
 class OpenstackOpts(object):
     """

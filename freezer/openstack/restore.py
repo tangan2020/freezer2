@@ -15,6 +15,8 @@ limitations under the License.
 
 Freezer restore modes related functions
 """
+import json
+import os
 
 from oslo_config import cfg
 from oslo_log import log
@@ -26,9 +28,11 @@ logging = log.getLogger(__name__)
 
 
 class RestoreOs:
-    def __init__(self, client_manager, container):
+    def __init__(self, client_manager, container, storage=None, backup_storage='swift'):
         self.client_manager = client_manager
         self.container = container
+        self.storage = storage
+        self.backup_storage = backup_storage
 
     def _get_backups(self, path, restore_from_timestamp):
         """
@@ -57,18 +61,48 @@ class RestoreOs:
         :type restore_from_timestamp: int
         :return:
         """
-        swift = self.client_manager.get_swift()
+        container = self.container.rstrip("/")
         glance = self.client_manager.get_glance()
-        backup = self._get_backups(path, restore_from_timestamp)
-        stream = swift.get_object(
-            self.container, "%s/%s" % (path, backup), resp_chunk_size=10000000)
-        length = int(stream[0]["x-object-meta-length"])
         logging.info("[*] Creation glance image")
-        image = glance.images.create(
-            data=utils.ReSizeStream(stream[1], length, 1),
-            container_format="bare",
-            disk_format="raw")
-        return stream[0], image
+        if self.backup_storage == 'swift':
+            swift = self.client_manager.get_swift()
+            backup = self._get_backups(path, restore_from_timestamp)
+            stream = swift.get_object(
+                self.container, "%s/%s" % (path, backup), resp_chunk_size=10000000)
+            length = int(stream[0]["x-object-meta-length"])
+            logging.info("[*] Creation glance image")
+            image = glance.images.create(
+                data=utils.ReSizeStream(stream[1], length, 1),
+                container_format="bare",
+                disk_format="raw")
+            return stream[0], image
+        else:
+            image_dir = "{0}/{1}".format(container, path)
+            if image_dir:
+                # list backup dir
+                backuplist = [int(x) for x in os.listdir(image_dir) if x.isdigit()]
+                # list backup file available
+                get_restore_timestamp = [x for x in backuplist if x >= restore_from_timestamp]
+                if not get_restore_timestamp:
+                    backupdir = max(backuplist)
+                else:
+                    backupdir = min(get_restore_timestamp)
+                image_dir = "{0}/{1}/{2}".format(container, path, backupdir)
+                image_file = "{0}/{1}".format(image_dir, path)
+                metadata_file = "%s-meta" % image_file
+                #import pdb;pdb.set_trace()
+                with open(image_file) as backup_file:
+                    image = glance.images.create(
+                        data=backup_file,
+                        container_format="bare",
+                        disk_format="raw",
+                        name=backupdir)
+                metadata = json.load(file(metadata_file))
+                return metadata, image
+            if not image_dir:
+                msg = "Cannot find backups for path: %s" % image_dir
+                logging.error(msg)
+
 
     def restore_cinder(self, volume_id, restore_from_timestamp):
         """
@@ -101,11 +135,14 @@ class RestoreOs:
         :param volume_id - id of attached cinder volume
         """
         (info, image) = self._create_image(volume_id, restore_from_timestamp)
-        length = int(info["x-object-meta-length"])
-        gb = 1073741824
-        size = length / gb
-        if length % gb > 0:
-            size += 1
+        if self.backup_storage == 'swift':
+            length = int(info["x-object-meta-length"])
+            gb = 1073741824
+            size = length / gb
+            if length % gb > 0:
+                size += 1
+        else :
+            size = int(info["volume-size"])
         logging.info("[*] Creation volume from image")
         self.client_manager.get_cinder().volumes.create(size,
                                                         imageRef=image.id)
