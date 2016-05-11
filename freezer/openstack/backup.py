@@ -15,6 +15,7 @@ limitations under the License.
 
 Freezer Backup modes related functions
 """
+import json
 import os
 import time
 
@@ -30,7 +31,7 @@ home = os.path.expanduser("~")
 
 class BackupOs(object):
 
-    def __init__(self, client_manager, container, storage):
+    def __init__(self, client_manager, container, storage, backup_storage=None):
         """
 
         :param client_manager:
@@ -42,6 +43,7 @@ class BackupOs(object):
         self.client_manager = client_manager
         self.container = container
         self.storage = storage
+        self.backup_storage = backup_storage
 
     def backup_nova(self, instance_id):
         """
@@ -99,11 +101,34 @@ class BackupOs(object):
         logging.debug("Creation temporary glance image")
         image = client_manager.make_glance_image("name", copied_volume)
         logging.debug("Download temporary glance image {0}".format(image.id))
-        stream = client_manager.download_image(image)
-        package = "{0}/{1}".format(volume_id, utils.DateTime.now().timestamp)
-        logging.debug("Uploading image to swift")
-        headers = {}
-        self.storage.add_stream(stream, package, headers=headers)
+        if self.backup_storage == "local" :
+            try:
+                container = self.container.rstrip("/")
+                path = "{0}/{1}/{2}".format(container, volume_id,
+                                            utils.DateTime.now().timestamp)
+                os.makedirs(path)
+                dest = "{0}/{1}".format(path, volume_id)
+                # backup metadata of volume
+                headers = {'volume-name': volume.display_name,
+                           'volume-size': volume.size,
+                           'volume-availability_zone': volume.availability_zone,
+                           'volume-type': volume.volume_type}
+                with open("%s-meta" % dest, 'wb') as mata_file:
+                    mata_file.write(json.dumps(headers))
+                client_manager.save_image_dest(image, dest)
+            except Exception:
+                msg = "Cannot save image %s to %s" %(image, dest)
+                logging.error(msg)
+                raise BaseException(msg)
+        elif self.backup_storage == "swift":
+            stream = client_manager.download_image(image)
+            package = "{0}/{1}".format(volume_id, utils.DateTime.now().timestamp)
+            logging.debug("Uploading image to swift")
+            headers = {}
+            self.storage.add_stream(stream, package, headers=headers)
+        else:
+            #if self.backup_storage == 'ssh', it is supported later
+            pass
         logging.debug("Deleting temporary snapshot")
         client_manager.clean_snapshot(snapshot)
         logging.debug("Deleting temporary volume")
