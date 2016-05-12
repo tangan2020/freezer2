@@ -1,0 +1,9 @@
+Code-Review+2: Saad Zaher <saad.zaher@hpe.com>
+Workflow+1: Eldar Nugaev <eldar.nugaev@hp.com>
+Code-Review-1: Jin Nan Zhang <zhang.jinnan@99cloud.net>
+Verified+2: Jenkins
+Submitted-by: Jenkins
+Submitted-at: Thu, 12 May 2016 15:34:09 +0000
+Reviewed-on: https://review.openstack.org/315250
+Project: openstack/freezer
+Branch: refs/heads/master
