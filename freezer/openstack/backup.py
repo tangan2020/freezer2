@@ -71,13 +71,29 @@ class BackupOs:
                 image = glance.images.get(image_id)
             except Exception as e:
                 logging.error(e)
-
-        stream = client_manager.download_image(image)
-        package = "{0}/{1}".format(instance_id, utils.DateTime.now().timestamp)
-        logging.info("[*] Uploading image to swift")
         headers = {"x-object-meta-name": instance._info['name'],
                    "x-object-meta-flavor-id": instance._info['flavor']['id']}
-        self.storage.add_stream(stream, package, headers)
+        if self.backup_storage != "swift" :
+            try:
+                container = self.container.rstrip("/")
+                path = "{0}/{1}/{2}".format(container, instance_id,
+                                            utils.DateTime.now().timestamp)
+                os.makedirs(path)
+                dest = "{0}/{1}".format(path, instance_id)
+                with open("%s-meta" % dest, 'wb') as mata_file:
+                    mata_file.write(json.dumps(headers))
+                client_manager.save_image_dest(image, dest)
+            except Exception:
+                msg = "Cannot save image %s to %s" %(image, dest)
+                logging.error(msg)
+                raise BaseException(msg)
+        else:
+            stream = client_manager.download_image(image)
+            package = "{0}/{1}".format(instance_id, utils.DateTime.now().timestamp)
+            logging.info("[*] Uploading image to swift")
+        #headers = {"x-object-meta-name": instance._info['name'],
+        #           "x-object-meta-flavor-id": instance._info['flavor']['id']}
+            self.storage.add_stream(stream, package, headers)
         logging.info("[*] Deleting temporary image")
         glance.images.delete(image)
 
