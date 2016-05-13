@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dab17558_9dbe9d62",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 14159
+      },
+      "writtenOn": "2016-05-13T13:48:18Z",
+      "side": 1,
+      "message": "Does this implement the blueprint or just a part of it ?",
+      "revId": "76918c81ff94ff4c6bd36a3165943cf367b6b5c9",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
