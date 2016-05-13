@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dab17558_5d90c34e",
+        "filename": "freezer/openstack/restore.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 15358
+      },
+      "writtenOn": "2016-05-13T09:32:23Z",
+      "side": 1,
+      "message": "Probably here we should have backups_filter?",
+      "revId": "5748a5b34d2fc3f49ae6fa58ec6ad69780110528",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
