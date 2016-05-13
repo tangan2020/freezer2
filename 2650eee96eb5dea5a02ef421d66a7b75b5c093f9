@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dab17558_cf87be10",
+        "filename": "freezer/engine/engine.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 12512
+      },
+      "writtenOn": "2016-05-13T16:42:26Z",
+      "side": 1,
+      "message": "For a long time...\n..had only one mechanism...",
+      "range": {
+        "startLine": 38,
+        "startChar": 28,
+        "endLine": 38,
+        "endChar": 32
+      },
+      "revId": "2650eee96eb5dea5a02ef421d66a7b75b5c093f9",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dab17558_0f99c66e",
+        "filename": "freezer/engine/engine.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 12512
+      },
+      "writtenOn": "2016-05-13T16:42:26Z",
+      "side": 1,
+      "message": "..and it was very heavily hard-coded.",
+      "range": {
+        "startLine": 39,
+        "startChar": 37,
+        "endLine": 39,
+        "endChar": 46
+      },
+      "revId": "2650eee96eb5dea5a02ef421d66a7b75b5c093f9",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dab17558_6fa85278",
+        "filename": "freezer/engine/engine.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 12512
+      },
+      "writtenOn": "2016-05-13T16:42:26Z",
+      "side": 1,
+      "message": "..abstraction over all implementations.",
+      "range": {
+        "startLine": 45,
+        "startChar": 38,
+        "endLine": 45,
+        "endChar": 39
+      },
+      "revId": "2650eee96eb5dea5a02ef421d66a7b75b5c093f9",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dab17558_cfdcde1a",
+        "filename": "freezer/engine/tar/tar_engine.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 12512
+      },
+      "writtenOn": "2016-05-13T16:42:26Z",
+      "side": 1,
+      "message": "Some description of each parameter would be nice.",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 8
+      },
+      "revId": "2650eee96eb5dea5a02ef421d66a7b75b5c093f9",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
