@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dab17558_5d3563d9",
+        "filename": "tests/unit/storages/test_base.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 14101
+      },
+      "writtenOn": "2016-05-13T09:26:31Z",
+      "side": 1,
+      "message": "about local storage for test, it is skip all?",
+      "range": {
+        "startLine": 18,
+        "startChar": 28,
+        "endLine": 18,
+        "endChar": 33
+      },
+      "revId": "e828aca64e24394976c70317f5990c4e1808498f",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
