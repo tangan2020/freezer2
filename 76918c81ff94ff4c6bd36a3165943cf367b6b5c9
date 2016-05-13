@@ -16,6 +16,98 @@
       "revId": "76918c81ff94ff4c6bd36a3165943cf367b6b5c9",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dab17558_8006321e",
+        "filename": "freezer/engine/engine.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 12512
+      },
+      "writtenOn": "2016-05-13T16:26:34Z",
+      "side": 1,
+      "message": "For a long time...\nhad only one...\nand it was very heavily hard-coded...",
+      "range": {
+        "startLine": 38,
+        "startChar": 23,
+        "endLine": 38,
+        "endChar": 27
+      },
+      "revId": "76918c81ff94ff4c6bd36a3165943cf367b6b5c9",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dab17558_0b91c39a",
+        "filename": "freezer/engine/engine.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 12512
+      },
+      "writtenOn": "2016-05-13T16:26:34Z",
+      "side": 1,
+      "message": "requires an abstraction level.",
+      "range": {
+        "startLine": 43,
+        "startChar": 24,
+        "endLine": 43,
+        "endChar": 29
+      },
+      "revId": "76918c81ff94ff4c6bd36a3165943cf367b6b5c9",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dab17558_cb285b36",
+        "filename": "freezer/engine/engine.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 12512
+      },
+      "writtenOn": "2016-05-13T16:26:34Z",
+      "side": 1,
+      "message": "over all implementations.",
+      "range": {
+        "startLine": 45,
+        "startChar": 33,
+        "endLine": 45,
+        "endChar": 38
+      },
+      "revId": "76918c81ff94ff4c6bd36a3165943cf367b6b5c9",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dab17558_d4a0f7a7",
+        "filename": "freezer/engine/tar/tar_engine.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 12512
+      },
+      "writtenOn": "2016-05-13T16:26:34Z",
+      "side": 1,
+      "message": "Some description of each parameter would be nice.",
+      "range": {
+        "startLine": 45,
+        "startChar": 8,
+        "endLine": 45,
+        "endChar": 11
+      },
+      "revId": "76918c81ff94ff4c6bd36a3165943cf367b6b5c9",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
     }
   ]
 }
