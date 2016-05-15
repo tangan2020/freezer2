@@ -22,6 +22,40 @@
       "revId": "3b505b219554c4fcb73ba6dd700d08cc5436a1cf",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dab17558_01b97bcb",
+        "filename": "specs/DR.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 6491
+      },
+      "writtenOn": "2016-05-15T16:53:08Z",
+      "side": 1,
+      "message": "So you have one cinder-volume node managing one storage backend that is shared by the 2 DC\u0027s?  Are these 2 different DC\u0027s geographically dispersed?  By reading the spec below, you are using Ceph.  Are you using one Ceph cluster in this configuration?",
+      "revId": "3b505b219554c4fcb73ba6dd700d08cc5436a1cf",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dab17558_61e7a7e4",
+        "filename": "specs/DR.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 6491
+      },
+      "writtenOn": "2016-05-15T16:53:08Z",
+      "side": 1,
+      "message": "How many cinder-volume nodes are running in this 2-DC configuration?  Is it one Ceph cluster managed by one cinder-volume node?",
+      "revId": "3b505b219554c4fcb73ba6dd700d08cc5436a1cf",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
     }
   ]
 }
