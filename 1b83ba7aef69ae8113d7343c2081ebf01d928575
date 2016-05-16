@@ -46,6 +46,30 @@
       "revId": "1b83ba7aef69ae8113d7343c2081ebf01d928575",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dab17558_d02b91e9",
+        "filename": "freezer/openstack/backup.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 11151
+      },
+      "writtenOn": "2016-05-16T17:14:48Z",
+      "side": 1,
+      "message": "Not a bad idea, can we log image name and image id?",
+      "parentUuid": "dab17558_df0a821f",
+      "range": {
+        "startLine": 79,
+        "startChar": 63,
+        "endLine": 79,
+        "endChar": 68
+      },
+      "revId": "1b83ba7aef69ae8113d7343c2081ebf01d928575",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
     }
   ]
 }
