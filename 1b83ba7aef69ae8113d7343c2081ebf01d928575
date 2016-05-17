@@ -70,6 +70,30 @@
       "revId": "1b83ba7aef69ae8113d7343c2081ebf01d928575",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dab17558_0e579f58",
+        "filename": "freezer/openstack/backup.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 14084
+      },
+      "writtenOn": "2016-05-17T06:53:59Z",
+      "side": 1,
+      "message": "I think only image id and image name is need to log, but not the image class",
+      "parentUuid": "dab17558_df0a821f",
+      "range": {
+        "startLine": 79,
+        "startChar": 63,
+        "endLine": 79,
+        "endChar": 68
+      },
+      "revId": "1b83ba7aef69ae8113d7343c2081ebf01d928575",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
     }
   ]
 }
