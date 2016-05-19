@@ -15,6 +15,7 @@ limitations under the License.
 
 Freezer restore modes related functions
 """
+import time
 
 from oslo_config import cfg
 from oslo_log import log
@@ -107,8 +108,15 @@ class RestoreOs:
         if length % gb > 0:
             size += 1
         logging.info("[*] Creation volume from image")
-        self.client_manager.get_cinder().volumes.create(size,
-                                                        imageRef=image.id)
+        cinder =  self.client_manager.get_cinder()
+        cinder_volume = cinder.volumes.create(size, imageRef=image.id)
+        cinder_id = cinder.volumes.get(cinder_volume.id)
+        while cinder_id.status != 'available':
+            time.sleep(5)
+            try:
+                cinder_id = cinder.volumes.get(cinder_volume.id)
+            except Exception as e:
+                logging.error(e)
         logging.info("[*] Deleting temporary image")
         self.client_manager.get_glance().images.delete(image)
 
