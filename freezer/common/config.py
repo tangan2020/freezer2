@@ -354,7 +354,7 @@ _COMMON = [
     cfg.BoolOpt('consistency_check',
                 dest='consistency_check',
                 help="When true will checksum the files before backup. "
-                     "The commuted backup checksum is stored as bakcup metadata"
+                     "The commuted backup checksum is stored as backup metadata"
                      " and can be retrieved through the freezer-api. "
                      "On restore it is possible to check for consistency. "
                      "Please note this option is currently only available "
@@ -383,12 +383,12 @@ def config():
 
 def setup_logging():
     """Set some oslo log defaults."""
-    _DEFAULT_LOG_LEVELS = ['amqp=WARN', 'amqplib=WARN', 'boto=WARN',
-                           'qpid=WARN', 'stevedore=WARN', 'oslo_log=INFO',
-                           'iso8601=WARN',
-                           'requests.packages.urllib3.connectionpool=WARN',
-                           'urllib3.connectionpool=WARN', 'websocket=WARN',
-                           'keystonemiddleware=WARN', 'freezer=INFO']
+    _DEFAULT_LOG_LEVELS = ['amqp=WARNING', 'amqplib=WARNING', 'boto=WARNING',
+                           'qpid=WARNING', 'stevedore=WARNING', 'oslo_log=INFO',
+                           'iso8601=WARNING','websocket=WARNING',
+                           'requests.packages.urllib3.connectionpool=WARNING',
+                           'urllib3.connectionpool=WARNING', 'freezer=INFO'
+                           'keystonemiddleware=WARNING']
 
     _DEFAULT_LOGGING_CONTEXT_FORMAT = (
         '%(asctime)s.%(msecs)03d %(process)d '
@@ -422,7 +422,8 @@ def get_backup_args():
         levels = {
             'all': log.NOTSET,
             'debug': log.DEBUG,
-            'warn': log.WARN,
+            'warnning': log.WARNING,
+            'warn': log.WARNING,
             'info': log.INFO,
             'error': log.ERROR,
             'critical': log.CRITICAL
@@ -441,8 +442,8 @@ def get_backup_args():
         if log_file:
             CONF.set_default('log_file', log_file)
         else:
-            LOG.warn("log file cannot be created. Freezer will proceed with "
-                     "default stdout and stderr")
+            LOG.warning("log file cannot be created. Freezer will proceed with "
+                        "default stdout and stderr")
 
     backup_args = FreezerConfig(defaults)
     # Set default working directory to ~/.freezer. If the directory
@@ -555,8 +556,8 @@ def get_backup_args():
             else:
                 os.environ["tricklecount"] = str(1)
         else:
-            LOG.warn("[*] Trickle not found. Switching to normal mode without "
-                     "limiting bandwidth")
+            LOG.warning("[*] Trickle not found. Switching to normal mode "
+                        "without limiting bandwidth")
             if backup_args.config:
                 # remove index tmp_file from backup arguments dict
                 backup_args.__dict__.pop('tmp_file')
