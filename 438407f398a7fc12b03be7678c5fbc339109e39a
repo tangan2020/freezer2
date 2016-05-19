@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bab6814e_b9139f0c",
+        "filename": "freezer/common/config.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 542,
+      "author": {
+        "id": 18602
+      },
+      "writtenOn": "2016-05-19T14:48:47Z",
+      "side": 1,
+      "message": "Line break should be after \"normal mode\". That would be luckier.",
+      "range": {
+        "startLine": 541,
+        "startChar": 12,
+        "endLine": 542,
+        "endChar": 58
+      },
+      "revId": "438407f398a7fc12b03be7678c5fbc339109e39a",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
