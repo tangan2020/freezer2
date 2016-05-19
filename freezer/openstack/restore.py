@@ -15,6 +15,7 @@ limitations under the License.
 
 Freezer restore modes related functions
 """
+import time
 
 from oslo_log import log
 
@@ -106,9 +107,20 @@ class RestoreOs(object):
         if length % gb > 0:
             size += 1
         LOG.info("Creation volume from image")
-        self.client_manager.get_cinder().volumes.create(size,
-                                                        imageRef=image.id)
-        LOG.info("Deleting temporary image")
+        cinder = self.client_manager.get_cinder()
+        cinder_volume = cinder.volumes.create(size, imageRef=image.id)
+        cinder_id = cinder.volumes.get(cinder_volume.id)
+        while cinder_id.status != 'available':
+            try:
+                cinder_id = cinder.volumes.get(cinder_volume.id)
+                if cinder_id.status == 'error':
+                    raise Exception("restore volume fails, volume %s has"
+                                    "error state" % cinder_id)
+                time.sleep(5)
+            except Exception as e:
+                LOG.error(e)
+                raise
+        LOG.info("[*] Deleting temporary image")
         self.client_manager.get_glance().images.delete(image)
 
     def restore_nova(self, instance_id, restore_from_timestamp):
