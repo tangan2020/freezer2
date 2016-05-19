@@ -226,7 +226,7 @@ class OSClientManager(object):
                 time.sleep(5)
             except Exception as e:
                 logging.exception(e)
-                logging.warn("[*] Exception getting volume status")
+                logging.warning("[*] Exception getting volume status")
         return volume
 
     def make_glance_image(self, image_volume_name, copy_volume):
@@ -254,7 +254,7 @@ class OSClientManager(object):
                 if image.status in ("killed", "deleted"):
                     raise e
                 logging.exception(e)
-                logging.warn("Exception getting image status")
+                logging.warning("Exception getting image status")
         return image
 
     def clean_snapshot(self, snapshot):
