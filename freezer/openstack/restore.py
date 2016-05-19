@@ -15,6 +15,7 @@ limitations under the License.
 
 Freezer restore modes related functions
 """
+import time
 
 import time
 
@@ -126,9 +127,20 @@ class RestoreOs(object):
         size = length / gb
         if length % gb > 0:
             size += 1
-        LOG.info("Creating volume from image")
-        self.client_manager.get_cinder().volumes.create(size,
-                                                        imageRef=image.id)
+        LOG.info("Creation volume from image")
+        cinder = self.client_manager.get_cinder()
+        cinder_volume = cinder.volumes.create(size, imageRef=image.id)
+        cinder_id = cinder.volumes.get(cinder_volume.id)
+        while cinder_id.status != 'available':
+            try:
+                cinder_id = cinder.volumes.get(cinder_volume.id)
+                if cinder_id.status == 'error':
+                    raise Exception("restore volume fails, volume %s has"
+                                    "error state" % cinder_id)
+                time.sleep(5)
+            except Exception as e:
+                LOG.error(e)
+                raise
         LOG.info("Deleting temporary image")
         self.client_manager.get_glance().images.delete(image)
 
