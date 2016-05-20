@@ -16,6 +16,24 @@
       "revId": "cf6c71d95763bf8ca4418798dc239a66775aab57",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bab6814e_43e9a1e5",
+        "filename": "freezer/common/config.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 427,
+      "author": {
+        "id": 18602
+      },
+      "writtenOn": "2016-05-20T15:36:54Z",
+      "side": 1,
+      "message": "As I\u0027ve seen, in freezer, localization is nowhere used.",
+      "parentUuid": "bab6814e_033f9987",
+      "revId": "cf6c71d95763bf8ca4418798dc239a66775aab57",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
     }
   ]
 }
