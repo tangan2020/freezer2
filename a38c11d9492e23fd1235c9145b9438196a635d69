@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bab6814e_f7bcc407",
+        "filename": "freezer/utils/streaming.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 12512
+      },
+      "writtenOn": "2016-05-20T19:42:58Z",
+      "side": 1,
+      "message": "Where will this print in prod? Does it need to be logged instead?",
+      "range": {
+        "startLine": 109,
+        "startChar": 19,
+        "endLine": 109,
+        "endChar": 28
+      },
+      "revId": "a38c11d9492e23fd1235c9145b9438196a635d69",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
