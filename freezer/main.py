@@ -56,7 +56,6 @@ def freezer_main(backup_args):
 
     validator.validate(backup_args)
 
-    work_dir = backup_args.work_dir
     max_segment_size = backup_args.max_segment_size
     if (backup_args.storage ==
             'swift' or
@@ -66,12 +65,10 @@ def freezer_main(backup_args):
 
     if backup_args.storages:
         storage = multiple.MultipleStorage(
-            work_dir,
-            [storage_from_dict(x, work_dir, max_segment_size)
+            [storage_from_dict(x, max_segment_size)
              for x in backup_args.storages])
     else:
-        storage = storage_from_dict(backup_args.__dict__, work_dir,
-                                    max_segment_size)
+        storage = storage_from_dict(backup_args.__dict__, max_segment_size)
 
     backup_args.engine = tar_engine.TarBackupEngine(
         backup_args.compression,
@@ -86,7 +83,7 @@ def freezer_main(backup_args):
     if hasattr(backup_args, 'trickle_command'):
         if "tricklecount" in os.environ:
             if int(os.environ.get("tricklecount")) > 1:
-                LOG.critical("[*] Trickle seems to be not working,  Switching "
+                LOG.critical("Trickle seems to be not working,  Switching "
                              "to normal mode ")
                 return run_job(backup_args, storage)
 
@@ -107,8 +104,8 @@ def freezer_main(backup_args):
             utils.delete_file(backup_args.tmp_file)
 
         if process.returncode:
-            LOG.warn("[*] Trickle Error: {0}".format(error))
-            LOG.info("[*] Switching to work without trickle ...")
+            LOG.warn("Trickle Error: {0}".format(error))
+            LOG.info("Switching to work without trickle ...")
             return run_job(backup_args, storage)
 
     else:
@@ -122,7 +119,13 @@ def run_job(conf, storage):
         'info': job.InfoJob,
         'admin': job.AdminJob,
         'exec': job.ExecJob}[conf.action](conf, storage)
+
+    start_time = utils.DateTime.now()
+    LOG.info('Job execution Started at: {0}'.format(start_time))
     response = freezer_job.execute()
+    end_time = utils.DateTime.now()
+    LOG.info('Job execution Finished, at: {0}'.format(end_time))
+    LOG.info('Job time Elapsed: {0}'.format(end_time - start_time))
 
     if conf.metadata_out and response:
         if conf.metadata_out == '-':
@@ -134,7 +137,7 @@ def run_job(conf, storage):
 
 def fail(exit_code, e, quiet, do_log=True):
     """ Catch the exceptions and write it to log """
-    msg = '[*] Critical Error: {0}\n'.format(e)
+    msg = 'Critical Error: {0}\n'.format(e)
     if not quiet:
         sys.stderr.write(msg)
     if do_log:
@@ -163,22 +166,25 @@ def get_client_manager(backup_args):
     return client_manager
 
 
-def storage_from_dict(backup_args, work_dir, max_segment_size):
+def storage_from_dict(backup_args, max_segment_size):
     storage_name = backup_args['storage']
     container = backup_args['container']
     if storage_name == "swift":
         client_manager = backup_args['client_manager']
 
         storage = swift.SwiftStorage(
-            client_manager, container, work_dir, max_segment_size)
+            client_manager, container, max_segment_size)
     elif storage_name == "local":
-        storage = local.LocalStorage(container, work_dir)
+        storage = local.LocalStorage(
+            storage_path=container,
+            max_segment_size=max_segment_size)
     elif storage_name == "ssh":
         storage = ssh.SshStorage(
-            container, work_dir,
+            container,
             backup_args['ssh_key'], backup_args['ssh_username'],
             backup_args['ssh_host'],
-            int(backup_args.get('ssh_port', freezer_config.DEFAULT_SSH_PORT)))
+            int(backup_args.get('ssh_port', freezer_config.DEFAULT_SSH_PORT)),
+            max_segment_size=max_segment_size)
     else:
         raise Exception("Not storage found for name {0}".format(
             backup_args['storage']))
@@ -201,6 +207,7 @@ def main():
             sys.exit(1)
         freezer_main(backup_args)
     except Exception as err:
+        LOG.exception(err)
         quiet = backup_args.quiet if backup_args else False
         return fail(1, err, quiet)
 

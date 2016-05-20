@@ -15,8 +15,14 @@ limitations under the License.
 
 Freezer general utils functions
 """
+from oslo_log import log
 from six.moves import queue
+
+import sys
 import threading
+import traceback
+
+LOG = log.getLogger(__name__)
 
 
 class Wait(Exception):
@@ -107,4 +113,5 @@ class QueuedThread(threading.Thread):
             self._exception_queue.put_nowait(e)
             self.rich_queue.force_stop()
             # Thread will exit at this point.
+            LOG.error((traceback.print_exc(file=sys.stdout)))
             raise e
