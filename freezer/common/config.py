@@ -17,7 +17,6 @@ from distutils import spawn as distspawn
 import os
 from oslo_config import cfg
 from oslo_log import log
-from oslo_utils import encodeutils
 import socket
 import sys
 from tempfile import NamedTemporaryFile
@@ -170,9 +169,7 @@ _COMMON = [
                  help="Checks in the specified container for object older than "
                       "the specified days. If i.e. 30 is specified, it will "
                       "remove the remote object older than 30 days. Default "
-                      "False (Disabled) The option --remove-older-then is "
-                      "deprecated and will be removed soon",
-                 deprecated_for_removal=True),
+                      "False (Disabled)"),
     cfg.StrOpt('remove-from-date',
                dest='remove_from_date',
                help="Checks the specified container and removes objects older "
@@ -428,20 +425,6 @@ def get_backup_args():
                      "default stdout and stderr")
 
     backup_args = FreezerConfig(defaults)
-    # Set default working directory to ~/.freezer. If the directory
-    # does not exists it is created
-    work_dir = os.path.join(home, '.freezer')
-    backup_args.__dict__['work_dir'] = work_dir
-    if not os.path.exists(work_dir):
-        try:
-            os.makedirs(work_dir)
-        except (OSError, IOError) as err_msg:
-            # This avoids freezer-agent to crash if it can't write to
-            # ~/.freezer, which may happen on some env (for me,
-            # it happens in Jenkins, as freezer-agent can't write to
-            # /var/lib/jenkins).
-            print(encodeutils.safe_decode('{}'.format(err_msg)),
-                  file=sys.stderr)
 
     # If hostname is not set, hostname of the current node will be used
     if not backup_args.hostname:
