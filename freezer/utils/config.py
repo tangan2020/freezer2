@@ -68,6 +68,7 @@ EXPORT = re.compile(r"^\s*export\s+([^=^#^\s]+)\s*=\s*([^#^\n]*)\s*$",
 
 INI = re.compile(r"^\s*([^=#\s]+)\s*=[\t]*([^#\n]*)\s*$", re.MULTILINE)
 
+
 def osrc_parse(lines):
     """
     :param lines:
@@ -75,6 +76,7 @@ def osrc_parse(lines):
     :return:
     """
     return find_all(EXPORT, lines)
+
 
 def ini_parse(lines):
     """
@@ -98,6 +100,7 @@ def ini_parse(lines):
         except Exception:
             logging.warning("Couldn't parse non-INI config file using Regex")
             raise
+
 
 def find_all(regex, lines):
     return dict([(k.strip(), utils.dequote(v.strip())) for k, v in
