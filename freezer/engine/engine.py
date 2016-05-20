@@ -17,13 +17,17 @@ Freezer general utils functions
 """
 
 import abc
+import json
 import multiprocessing
+import shutil
 import six
+import tempfile
 import time
 
 from oslo_config import cfg
 from oslo_log import log
 
+from freezer.storage import base
 from freezer.utils import streaming
 from freezer.utils import utils
 
@@ -63,45 +67,87 @@ class BackupEngine(object):
             Restore stream is a consumer, that is actually does restore (for
             tar it is a thread that creates gnutar subprocess and feeds chunks
             to stdin of this thread.
+
+    :type storage: freezer.storage.base.Storage
     """
+
+    def __init__(self, storage):
+        """
+        :type storage: freezer.storage.base.Storage
+        :param storage:
+        :return:
+        """
+        self.storage = storage
+
+    @abc.abstractproperty
+    def name(self):
+        """
+        :rtype: str
+        :return: Engine name
+        """
+        pass
+
     def backup_stream(self, backup_path, rich_queue, manifest_path):
         """
         :param rich_queue:
         :type rich_queue: freezer.streaming.RichQueue
+        :type manifest_path: list[str]
         :param manifest_path:
         :return:
         """
         rich_queue.put_messages(self.backup_data(backup_path, manifest_path))
 
-    def backup(self, backup_path, backup, queue_size=2):
+    def backup(self, backup_path, hostname_backup_name, no_incremental,
+               max_level, always_level, restart_always_level, queue_size=2):
         """
         Here we now location of all interesting artifacts like metadata
         Should return stream for storing data.
         :return: stream
         """
-        manifest = backup.storage.download_meta_file(backup)
-        input_queue = streaming.RichQueue(queue_size)
-        read_stream = streaming.QueuedThread(
-            self.backup_stream, input_queue,
-            kwargs={"backup_path": backup_path, "manifest_path": manifest})
-        write_stream = streaming.QueuedThread(
-            backup.storage.write_backup, input_queue,
-            kwargs={"backup": backup})
-        read_stream.daemon = True
-        write_stream.daemon = True
-        read_stream.start()
-        write_stream.start()
-        read_stream.join()
-        write_stream.join()
-        self.post_backup(backup, manifest)
+        prev_backup = self.storage.previous_backup(
+            engine=self,
+            hostname_backup_name=hostname_backup_name,
+            no_incremental=no_incremental,
+            max_level=max_level,
+            always_level=always_level,
+            restart_always_level=restart_always_level
+        )
+        tmpdir = tempfile.mkdtemp()
+        try:
+            engine_meta = utils.path_join(tmpdir, "engine_meta")
+            freezer_meta = utils.path_join(tmpdir, "freezer_meta")
+            if prev_backup is not None:
+                prev_backup.storage.get_file(prev_backup.engine_metadata_path,
+                                             engine_meta)
+            timestamp = utils.DateTime.now().timestamp
+            backup = base.Backup(
+                engine=self,
+                hostname_backup_name=hostname_backup_name,
+                level_zero_timestamp=prev_backup.level_zero_timestamp
+                if prev_backup else timestamp,
+                timestamp=timestamp,
+                level=prev_backup.level + 1 if prev_backup else 0
+            )
+            input_queue = streaming.RichQueue(queue_size)
+            read_stream = streaming.QueuedThread(
+                self.backup_stream, input_queue,
+                kwargs={"backup_path": backup_path,
+                        "manifest_path": engine_meta})
+            write_stream = streaming.QueuedThread(
+                self.storage.write_backup, input_queue,
+                kwargs={"backup": backup})
+            read_stream.daemon = True
+            write_stream.daemon = True
+            read_stream.start()
+            write_stream.start()
+            read_stream.join()
+            write_stream.join()
 
-    @abc.abstractmethod
-    def post_backup(self, backup, manifest_file):
-        """
-        Uploading manifest, cleaning temporary files
-        :return:
-        """
-        pass
+            with open(freezer_meta, mode='wb') as b_file:
+                b_file.write(json.dumps(self.metadata()))
+            self.storage.put_metadata(engine_meta, freezer_meta, backup)
+        finally:
+            shutil.rmtree(tmpdir)
 
     def read_blocks(self, backup, write_pipe, read_pipe):
         # Close the read pipe in this child as it is unneeded
@@ -120,9 +166,16 @@ class BackupEngine(object):
                 break
             time.sleep(1)
 
-    def restore(self, backup, restore_path, overwrite):
+    def restore(self, hostname_backup_name, restore_path,
+                overwrite,
+                recent_to_date):
         """
-        :type backup: freezer.storage.Backup
+
+        :param hostname_backup_name:
+        :param restore_path:
+        :param overwrite:
+        :param recent_to_date:
+        :return:
         """
         logging.info("Creation restore path: {0}".format(restore_path))
         utils.create_dir_tree(restore_path)
@@ -131,13 +184,21 @@ class BackupEngine(object):
                 "Restore dir is not empty. "
                 "Please use --overwrite or provide different path.")
         logging.info("Creation restore path completed")
-        for level in range(0, backup.level + 1):
-            b = backup.full_backup.increments[level]
-            logging.info("Restore backup {0}".format(b))
+
+        backups = self.storage.get_latest_level_zero_increments(
+                engine=self,
+                hostname_backup_name=hostname_backup_name,
+                recent_to_date=recent_to_date)
+
+        max_level = max(backups.keys())
+
+        for level in range(0, max_level + 1):
+            backup = backups[level]
+            logging.info("Restore backup {0}".format(backup))
             read_pipe, write_pipe = multiprocessing.Pipe()
             process_stream = multiprocessing.Process(
                 target=self.read_blocks,
-                args=(b, write_pipe, read_pipe))
+                args=(backup, write_pipe, read_pipe))
             process_stream.daemon = True
             process_stream.start()
             write_pipe.close()
@@ -158,7 +219,7 @@ class BackupEngine(object):
 
         logging.info(
             '[*] Restore execution successfully executed \
-             for backup name {0}'.format(backup))
+             for backup name {0}'.format(backups[max_level]))
 
     @abc.abstractmethod
     def restore_level(self, restore_path, read_pipe, backup):
@@ -172,3 +233,8 @@ class BackupEngine(object):
         :return:
         """
         pass
+
+    @abc.abstractmethod
+    def metadata(self):
+        pass
+

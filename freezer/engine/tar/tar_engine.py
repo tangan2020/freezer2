@@ -22,36 +22,39 @@ import sys
 
 from freezer.engine import engine
 from freezer.engine.tar import tar_builders
-from freezer.utils import winutils
+from oslo_log import log
+
+LOG = log.getLogger(__name__)
 
 
 class TarBackupEngine(engine.BackupEngine):
+    @property
+    def name(self):
+        return "tar"
 
     def __init__(
             self, compression_algo, dereference_symlink, exclude, storage,
-            is_windows, chunk_size, encrypt_pass_file=None, dry_run=False):
+            is_windows, max_segment_size, encrypt_pass_file=None,
+            dry_run=False):
         """
-            :type storage: freezer.storage.base.Storage
-        :return:
+        :type storage: freezer.storage.base.Storage
         """
         self.compression_algo = compression_algo
         self.encrypt_pass_file = encrypt_pass_file
         self.dereference_symlink = dereference_symlink
         self.exclude = exclude
-        self.storage = storage
         self.is_windows = is_windows
         self.dry_run = dry_run
-        self.chunk_size = chunk_size
+        self.max_segment_size = max_segment_size
+        super(TarBackupEngine, self).__init__(storage=storage)
 
-    def post_backup(self, backup, manifest):
-        self.storage.upload_meta_file(backup, manifest)
-        metadata = {
-            "engine": "tar",
+    def metadata(self):
+        return {
+            "engine_name": self.name,
             "compression": self.compression_algo,
-            "encryption": self.encrypt_pass_file is not None
-        }
-
-        self.storage.upload_freezer_meta_data(backup, metadata)
+            # the encrypt_pass_file might be key content so we need to covert
+            # to boolean
+            "encryption": not not self.encrypt_pass_file}
 
     def backup_data(self, backup_path, manifest_path):
         logging.info("Tar engine backup stream enter")
@@ -71,10 +74,10 @@ class TarBackupEngine(engine.BackupEngine):
         tar_process = subprocess.Popen(command, stdout=subprocess.PIPE,
                                        stderr=subprocess.PIPE, shell=True)
         read_pipe = tar_process.stdout
-        tar_chunk = read_pipe.read(self.chunk_size)
+        tar_chunk = read_pipe.read(self.max_segment_size)
         while tar_chunk:
             yield tar_chunk
-            tar_chunk = read_pipe.read(self.chunk_size)
+            tar_chunk = read_pipe.read(self.max_segment_size)
         tar_err = tar_process.communicate()[1]
         if 'error' in tar_err.lower():
             logging.exception('[*] Backup error: {0}'.format(tar_err))
@@ -100,9 +103,17 @@ class TarBackupEngine(engine.BackupEngine):
         """
         Restore the provided file into backup_opt_dict.restore_abs_path
         Decrypt the file if backup_opt_dict.encrypt_pass_file key is provided
+
+        :param restore_path:
+        :param read_pipe:
+        :type backup: freezer.storage.base.Backup
+        :param backup:
+        :return:
         """
 
         metadata = backup.metadata()
+        LOG.info("restore metadata {}".format(metadata))
+
         if not self.encrypt_pass_file and metadata.get("encryption", False):
             raise Exception("Cannot restore encrypted backup without key")
 
@@ -118,17 +129,15 @@ class TarBackupEngine(engine.BackupEngine):
             tar_command.set_dry_run()
 
         command = tar_command.build()
-
-        if winutils.is_windows():
-            # on windows, chdir to restore path.
-            os.chdir(restore_path)
-
+        # on windows, chdir to restore path.
+        os.chdir(restore_path)
         tar_process = subprocess.Popen(
             command, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
             stderr=subprocess.PIPE, shell=True)
         # Start loop reading the pipe and pass the data to the tar std input.
         # If EOFError exception is raised, the loop end the std err will be
         # checked for errors.
+
         try:
             while True:
                 tar_process.stdin.write(read_pipe.recv_bytes())
