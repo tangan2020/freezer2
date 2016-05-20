@@ -16,7 +16,10 @@ limitations under the License.
 Freezer general utils functions
 """
 from six.moves import queue
+
+import sys
 import threading
+import traceback
 
 
 class Wait(Exception):
@@ -103,4 +106,5 @@ class QueuedThread(threading.Thread):
             super(QueuedThread, self).run()
         except Exception as e:
             self.rich_queue.force_stop()
+            print (traceback.print_exc(file=sys.stdout))
             raise e
