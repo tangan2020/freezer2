@@ -15,7 +15,18 @@
 
 set -ex
 
+echo "Start Gate Hook"
+
 # Install freezer devstack integration
 export DEVSTACK_LOCAL_CONFIG="enable_plugin freezer https://git.openstack.org/openstack/freezer"
+export DEVSTACK_LOCAL_CONFIG+=$'\n'"enable_plugin freezer-api https://git.openstack.org/openstack/freezer-api"
+export DEVSTACK_LOCAL_CONFIG+=$'\n'"enable_service s-proxy s-object s-container s-account"
 
-$BASE/new/devstack-gate/devstack-vm-gate.sh
+ls -R
+echo "--------"
+pwd
+echo "--------"
+id
+echo "--------"
+
+echo "End Gate Hook"
