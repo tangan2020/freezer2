@@ -13,12 +13,10 @@
 # License for the specific language governing permissions and limitations
 # under the License.
 
-# This script is executed inside post_test_hook function in devstack gate.
+set -ex
 
-# Install packages from test-requirements.txt
-sudo pip install -r /opt/stack/new/freezer-api/test-requirements.txt
+echo "Start Post-Gate Hook"
 
-cd /opt/stack/new/freezer-api/tests
-echo 'Running freezer integration tests'
-# Here it goes the command to execute integration tests
-# sudo ./run_tests.sh
+sudo mv $HOME/.freezer/freezer.log /opt/stack/logs/
+
+echo "End Post-Gate Hook"
