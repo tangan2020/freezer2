@@ -510,14 +510,12 @@ def get_backup_args():
             index = sys.argv.index('--download-limit')
             sys.argv.pop(index)
             sys.argv.pop(index)
-        # locate trickle
-        trickle_executable = distspawn.find_executable('trickle')
-        if trickle_executable is None:
+        # locate trickle - path arg not defined means use os.environ['PATH']
+        for tsp in ([], sys.path):
             trickle_executable = distspawn.find_executable(
-                'trickle', path=":".join(sys.path))
-            if trickle_executable is None:
-                        trickle_executable = distspawn.find_executable(
-                            'trickle', path=":".join(os.environ.get('PATH')))
+                'trickle', path=(os.pathsep.join(tsp) if tsp else None))
+            if trickle_executable is not None:
+                break
 
         if trickle_executable:
             LOG.info("[*] Info: Starting trickle ...")
