@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bab6814e_d3fe2dad",
+        "filename": "freezer/common/config.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 514,
+      "author": {
+        "id": 12512
+      },
+      "writtenOn": "2016-05-25T17:07:33Z",
+      "side": 1,
+      "message": "What does the empty array do? I.e., why is [] there?\n\nWould this be clearer?\n\ntrickle_executable \u003d None\n\n    trickle_executable \u003d distspawn.find_executable(\n                \u0027trickle\u0027, path\u003d(os.pathsep.join(sys.path)\n\nif trickle_executable:\n...",
+      "range": {
+        "startLine": 514,
+        "startChar": 0,
+        "endLine": 514,
+        "endChar": 34
+      },
+      "revId": "acc28c5e34551dfeb76f4dd487382c6964c5d884",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
