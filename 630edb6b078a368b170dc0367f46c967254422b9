@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bab6814e_301b3282",
+        "filename": "freezer/tests/freezer_tempest_plugin/tests/scenario/test_backups.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 12512
+      },
+      "writtenOn": "2016-05-25T16:09:50Z",
+      "side": 1,
+      "message": "Does this need to be a class method? Could this method just access the class variables withouth being class method?",
+      "range": {
+        "startLine": 37,
+        "startChar": 5,
+        "endLine": 37,
+        "endChar": 16
+      },
+      "revId": "630edb6b078a368b170dc0367f46c967254422b9",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bab6814e_b907151c",
+        "filename": "freezer/tests/freezer_tempest_plugin/tests/scenario/test_backups.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 12512
+      },
+      "writtenOn": "2016-05-25T16:09:50Z",
+      "side": 1,
+      "message": "Could we refactor these kinds of manipulations into a method that has a meaningful name?",
+      "range": {
+        "startLine": 41,
+        "startChar": 78,
+        "endLine": 41,
+        "endChar": 81
+      },
+      "revId": "630edb6b078a368b170dc0367f46c967254422b9",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
