@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bab6814e_375c934a",
+        "filename": "freezer/common/config.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 13940
+      },
+      "writtenOn": "2016-05-26T14:39:58Z",
+      "side": 1,
+      "message": "It\u0027s better to use None",
+      "range": {
+        "startLine": 66,
+        "startChar": 44,
+        "endLine": 66,
+        "endChar": 47
+      },
+      "revId": "6c1ac248f74287af0726d0161578e63d9a640eb3",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bab6814e_d2ff15ff",
+        "filename": "freezer/common/config.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 354,
+      "author": {
+        "id": 13940
+      },
+      "writtenOn": "2016-05-26T14:39:58Z",
+      "side": 1,
+      "message": "I would say \"ID\" not \"Id\"",
+      "range": {
+        "startLine": 354,
+        "startChar": 21,
+        "endLine": 354,
+        "endChar": 23
+      },
+      "revId": "6c1ac248f74287af0726d0161578e63d9a640eb3",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
