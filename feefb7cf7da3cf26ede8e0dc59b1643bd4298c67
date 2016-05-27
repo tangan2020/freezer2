@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bab6814e_223d57c4",
+        "filename": "freezer/common/config.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 374,
+      "author": {
+        "id": 12512
+      },
+      "writtenOn": "2016-05-27T02:06:57Z",
+      "side": 1,
+      "message": "\"In the case of a project containing multiple networks, \"\n\nNeed to add an \u0027s\u0027 to \u0027network\u0027.",
+      "revId": "feefb7cf7da3cf26ede8e0dc59b1643bd4298c67",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bab6814e_4245fb40",
+        "filename": "freezer/openstack/restore.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 12512
+      },
+      "writtenOn": "2016-05-27T02:06:57Z",
+      "side": 1,
+      "message": "\"The parameter --restore-nova-nic is required\"",
+      "range": {
+        "startLine": 125,
+        "startChar": 62,
+        "endLine": 125,
+        "endChar": 70
+      },
+      "revId": "feefb7cf7da3cf26ede8e0dc59b1643bd4298c67",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
