@@ -15,7 +15,8 @@
 
 
 import datetime
-import unittest
+import fixtures
+import testtools
 
 from mock import patch
 
@@ -23,7 +24,7 @@ from freezer.tests.commons import *
 from freezer.utils import utils
 
 
-class TestUtils(unittest.TestCase):
+class TestUtils(testtools.TestCase):
 
     def test_create_dir(self):
 
@@ -104,8 +105,8 @@ class TestUtils(unittest.TestCase):
                utils.date_to_timestamp("2014-12-03T23:23:23")
 
     def prepare_env(self):
-        os.environ["HTTP_PROXY"] = 'http://proxy.original.domain:8080'
-        os.environ.pop("HTTPS_PROXY", None)
+        self.useFixture(fixtures.EnvironmentVariable("HTTP_PROXY", 'http://proxy.original.domain:8080'))
+        self.useFixture(fixtures.EnvironmentVariable("HTTPS_PROXY"))
 
     def test_alter_proxy(self):
         """
@@ -194,4 +195,3 @@ class TestDateTime:
         d2 = datetime.datetime(2015, 3, 7, 18, 18, 38, 508411)
         ts2 = utils.DateTime(d2)
         assert '0:30:53.791612' == '{}'.format(ts2 - self.datetime)
-
