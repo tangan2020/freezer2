@@ -19,6 +19,23 @@
     },
     {
       "key": {
+        "uuid": "9abb7d3a_defcd240",
+        "filename": "freezer/openstack/restore.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 14084
+      },
+      "writtenOn": "2016-05-27T15:38:28Z",
+      "side": 1,
+      "message": "I think here should verify the restore_nic is available",
+      "revId": "feefb7cf7da3cf26ede8e0dc59b1643bd4298c67",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bab6814e_4245fb40",
         "filename": "freezer/openstack/restore.py",
         "patchSetId": 7
