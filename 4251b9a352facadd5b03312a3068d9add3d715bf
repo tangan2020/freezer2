@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9abb7d3a_3eb6acdc",
+        "filename": "freezer/openstack/backup.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 14084
+      },
+      "writtenOn": "2016-05-28T01:53:26Z",
+      "side": 1,
+      "message": "I think use self.storage.__name__ instead a new argumentation is better",
+      "revId": "4251b9a352facadd5b03312a3068d9add3d715bf",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9abb7d3a_1e1768a4",
+        "filename": "freezer/openstack/restore.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 14084
+      },
+      "writtenOn": "2016-05-28T01:53:26Z",
+      "side": 1,
+      "message": "duplicate with line 66. I think only one is needed",
+      "revId": "4251b9a352facadd5b03312a3068d9add3d715bf",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9abb7d3a_1e7e48e4",
+        "filename": "freezer/openstack/restore.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 14084
+      },
+      "writtenOn": "2016-05-28T01:53:26Z",
+      "side": 1,
+      "message": "Does this work in ssh client?",
+      "range": {
+        "startLine": 83,
+        "startChar": 46,
+        "endLine": 83,
+        "endChar": 67
+      },
+      "revId": "4251b9a352facadd5b03312a3068d9add3d715bf",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9abb7d3a_7e0cb494",
+        "filename": "freezer/openstack/restore.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 14084
+      },
+      "writtenOn": "2016-05-28T01:53:26Z",
+      "side": 1,
+      "message": "the debug should not keep here",
+      "revId": "4251b9a352facadd5b03312a3068d9add3d715bf",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
