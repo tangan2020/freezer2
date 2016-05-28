@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9abb7d3a_fee7043e",
+        "filename": "freezer/openstack/restore.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 14084
+      },
+      "writtenOn": "2016-05-28T01:30:03Z",
+      "side": 1,
+      "message": "what if the status comes to error? I think you should take this into consideration. And maybe some timeout is better to avoid dead loop",
+      "revId": "e9567125cabc4e77b653d1bfd7204acb084a5f9c",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
