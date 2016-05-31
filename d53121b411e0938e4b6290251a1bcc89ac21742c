@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9abb7d3a_4619c221",
+        "filename": "freezer/storage/base.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 14084
+      },
+      "writtenOn": "2016-05-31T15:12:46Z",
+      "side": 1,
+      "message": "I think move these 2 lines into if condition is better.",
+      "revId": "d53121b411e0938e4b6290251a1bcc89ac21742c",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9abb7d3a_da7102aa",
+        "filename": "freezer/storage/base.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 14084
+      },
+      "writtenOn": "2016-05-31T15:12:46Z",
+      "side": 1,
+      "message": "As in the function  tempfile.NamedTemporaryFile\u0027s help says, \u0027delete\u0027 -- whether the file is deleted on close (default True). So does we need delete file here also?",
+      "revId": "d53121b411e0938e4b6290251a1bcc89ac21742c",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
