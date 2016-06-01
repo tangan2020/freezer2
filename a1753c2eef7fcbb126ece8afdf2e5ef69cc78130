@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9abb7d3a_3662d03e",
+        "filename": "freezer/openstack/backup.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 14084
+      },
+      "writtenOn": "2016-06-01T01:52:59Z",
+      "side": 1,
+      "message": "self.storage.create_dirs()",
+      "revId": "a1753c2eef7fcbb126ece8afdf2e5ef69cc78130",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9abb7d3a_565dd477",
+        "filename": "freezer/openstack/restore.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 14084
+      },
+      "writtenOn": "2016-06-01T01:52:59Z",
+      "side": 1,
+      "message": "self.storage.listdir()",
+      "range": {
+        "startLine": 83,
+        "startChar": 46,
+        "endLine": 83,
+        "endChar": 67
+      },
+      "revId": "a1753c2eef7fcbb126ece8afdf2e5ef69cc78130",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
