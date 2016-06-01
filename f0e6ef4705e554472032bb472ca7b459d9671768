@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9abb7d3a_8267f6e7",
+        "filename": "freezer/openstack/backup.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 14084
+      },
+      "writtenOn": "2016-06-01T04:43:50Z",
+      "side": 1,
+      "message": "yourname\n http://docs.openstack.org/developer/hacking/",
+      "range": {
+        "startLine": 130,
+        "startChar": 17,
+        "endLine": 130,
+        "endChar": 23
+      },
+      "revId": "f0e6ef4705e554472032bb472ca7b459d9671768",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
