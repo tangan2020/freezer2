@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7aa08908_913b7e9c",
+        "filename": "freezer/common/config.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 14084
+      },
+      "writtenOn": "2016-06-04T02:14:21Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 357,
+        "startChar": 64,
+        "endLine": 357,
+        "endChar": 70
+      },
+      "revId": "87cbfdc82ee5ed6282a71f37492d146bf62b8cc0",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
