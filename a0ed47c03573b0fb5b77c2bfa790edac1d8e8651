@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7aa08908_e6acad8e",
+        "filename": "devstack/gate_hook.sh",
+        "patchSetId": 18
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 12512
+      },
+      "writtenOn": "2016-06-09T16:36:28Z",
+      "side": 1,
+      "message": "Would a space be better than a newline? newline is a bit confusing if you just need white space. Not sure why you chose a newline. Is that what other projects do?",
+      "revId": "a0ed47c03573b0fb5b77c2bfa790edac1d8e8651",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
