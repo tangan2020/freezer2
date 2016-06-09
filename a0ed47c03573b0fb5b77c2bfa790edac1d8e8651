@@ -16,6 +16,24 @@
       "revId": "a0ed47c03573b0fb5b77c2bfa790edac1d8e8651",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7aa08908_dc2ea4a4",
+        "filename": "devstack/gate_hook.sh",
+        "patchSetId": 18
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 14028
+      },
+      "writtenOn": "2016-06-09T17:05:02Z",
+      "side": 1,
+      "message": "I just copied this from other projects. I assume the newline is necessary because everyone else does it that way but I\u0027m not sure.",
+      "parentUuid": "7aa08908_e6acad8e",
+      "revId": "a0ed47c03573b0fb5b77c2bfa790edac1d8e8651",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
     }
   ]
 }
