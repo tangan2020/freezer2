@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "7aa08908_3d0b7b2d",
+        "filename": "freezer/tests/freezer_tempest_plugin/tests/scenario/test_backups.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 14028
+      },
+      "writtenOn": "2016-06-09T11:33:52Z",
+      "side": 1,
+      "message": "I believe this has to be a class method. Reason: the superclass calls this function from the setupClass function which itself is a class method.\nThe benefit is that all this initialisation stuff is only done once when the class is set up and not for every single test.",
+      "parentUuid": "bab6814e_301b3282",
+      "range": {
+        "startLine": 37,
+        "startChar": 5,
+        "endLine": 37,
+        "endChar": 16
+      },
+      "revId": "630edb6b078a368b170dc0367f46c967254422b9",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bab6814e_b907151c",
         "filename": "freezer/tests/freezer_tempest_plugin/tests/scenario/test_backups.py",
         "patchSetId": 2
@@ -36,6 +60,30 @@
       "writtenOn": "2016-05-25T16:09:50Z",
       "side": 1,
       "message": "Could we refactor these kinds of manipulations into a method that has a meaningful name?",
+      "range": {
+        "startLine": 41,
+        "startChar": 78,
+        "endLine": 41,
+        "endChar": 81
+      },
+      "revId": "630edb6b078a368b170dc0367f46c967254422b9",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7aa08908_4812035a",
+        "filename": "freezer/tests/freezer_tempest_plugin/tests/scenario/test_backups.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 14028
+      },
+      "writtenOn": "2016-06-09T11:33:52Z",
+      "side": 1,
+      "message": "Absolutely. I\u0027m fixing this in the next patchset",
+      "parentUuid": "bab6814e_b907151c",
       "range": {
         "startLine": 41,
         "startChar": 78,
