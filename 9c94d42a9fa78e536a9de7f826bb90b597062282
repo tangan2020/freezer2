@@ -22,6 +22,40 @@
       "revId": "9c94d42a9fa78e536a9de7f826bb90b597062282",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7aa08908_1834b1dc",
+        "filename": "doc/source/tests.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 12512
+      },
+      "writtenOn": "2016-06-09T18:40:24Z",
+      "side": 1,
+      "message": "Did you look at the README that already exists in the tempest test dir? A review to improve it is here https://review.openstack.org/#/c/327241/",
+      "revId": "9c94d42a9fa78e536a9de7f826bb90b597062282",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7aa08908_582599ac",
+        "filename": "doc/source/tests.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 12512
+      },
+      "writtenOn": "2016-06-09T18:40:24Z",
+      "side": 1,
+      "message": "Need to remove space that shows up as red.",
+      "revId": "9c94d42a9fa78e536a9de7f826bb90b597062282",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
     }
   ]
 }
