@@ -76,7 +76,7 @@ class TarBackupEngine(engine.BackupEngine):
             yield tar_chunk
             tar_chunk = read_pipe.read(self.chunk_size)
         tar_err = tar_process.communicate()[1]
-        if 'error' in tar_err.lower():
+        if tar_err:
             logging.exception('[*] Backup error: {0}'.format(tar_err))
             sys.exit(1)
         if tar_process.returncode:
@@ -88,7 +88,7 @@ class TarBackupEngine(engine.BackupEngine):
     def check_process_output(process):
         tar_err = process.communicate()[1]
 
-        if 'error' in tar_err.lower():
+        if tar_err:
             logging.exception('[*] Restore error: {0}'.format(tar_err))
             sys.exit(1)
 
