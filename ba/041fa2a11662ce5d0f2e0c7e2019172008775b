@@ -1,0 +1,8 @@
+Code-Review+2: Memo Garcia <guillermo.ramirez-garcia@hp.com>
+Workflow+1: Fausto Marzi <fausto.marzi@ericsson.com>
+Verified+2: Jenkins
+Submitted-by: Jenkins
+Submitted-at: Fri, 10 Jun 2016 14:51:05 +0000
+Reviewed-on: https://review.openstack.org/328188
+Project: openstack/freezer
+Branch: refs/heads/stable/mitaka
