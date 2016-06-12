@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7aa08908_625a092c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 14101
+      },
+      "writtenOn": "2016-06-12T01:28:10Z",
+      "side": 1,
+      "message": "this shoud have a associated the bug.\n\nCloses-Bug: #1591347",
+      "range": {
+        "startLine": 18,
+        "startChar": 11,
+        "endLine": 18,
+        "endChar": 16
+      },
+      "revId": "30970519a1ccbfbd759973eb42810813b6412c98",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
