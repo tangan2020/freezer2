@@ -380,6 +380,11 @@ _COMMON = [
                     "backup consistency_checksum provided. "
                     "Allows verification that the restored file(s) matches "
                     "the original file(s) before backup. "),
+    cfg.BoolOpt('incremental',
+               default=False,
+               help="Default False, if this is set to True, Enable incremental"
+                    "backup, This parameter mainly used in that when backup"
+                    "cinder volume for cindernative,now."),
 ]
 
 
