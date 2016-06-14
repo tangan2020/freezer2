@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7aa08908_a0d5bb1c",
+        "filename": "freezer/tests/freezer_tempest_plugin/tests/api/base.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 14028
+      },
+      "writtenOn": "2016-06-14T10:07:52Z",
+      "side": 1,
+      "message": "tempest has some code for running cli commands. Have you had a look at this yet? Would it make sense to use it here?\n\n\nSee the CLIClientWithFreezer here https://review.openstack.org/#/c/320591/18/freezer/tests/freezer_tempest_plugin/tests/scenario/test_backups.py",
+      "revId": "b9b15f73d3f4602471b12d8fa75bb877e380fd47",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
