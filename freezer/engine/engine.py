@@ -154,7 +154,7 @@ class BackupEngine(object):
             tar_stream.join()
 
             if tar_stream.exitcode:
-                raise Exception('failed to restore file')
+                raise Exception('failed to restore file. tar failed with exit code: {}'.format(tar_stream.exitcode))
 
         logging.info(
             '[*] Restore execution successfully executed \
