@@ -16,6 +16,24 @@
       "revId": "b9b15f73d3f4602471b12d8fa75bb877e380fd47",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7aa08908_ba515532",
+        "filename": "freezer/tests/freezer_tempest_plugin/tests/api/base.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 12512
+      },
+      "writtenOn": "2016-06-14T15:54:15Z",
+      "side": 1,
+      "message": "Cool. We can start moving toward using that. For this patch, I\u0027d like to get it in to move forward.",
+      "parentUuid": "7aa08908_a0d5bb1c",
+      "revId": "b9b15f73d3f4602471b12d8fa75bb877e380fd47",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
     }
   ]
 }
