@@ -1,0 +1,8 @@
+Code-Review+2: Jonas Pfannschmidt <jonas.pfannschmidt@hp.com>
+Workflow+1: Memo Garcia <guillermo.ramirez-garcia@hp.com>
+Verified+2: Jenkins
+Submitted-by: Jenkins
+Submitted-at: Wed, 15 Jun 2016 14:38:35 +0000
+Reviewed-on: https://review.openstack.org/296448
+Project: openstack/freezer
+Branch: refs/heads/master
