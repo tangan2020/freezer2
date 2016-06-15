@@ -1,0 +1,9 @@
+Code-Review+2: Memo Garcia <guillermo.ramirez-garcia@hp.com>
+Code-Review+2: Fausto Marzi <fausto.marzi@ericsson.com>
+Workflow+1: Fausto Marzi <fausto.marzi@ericsson.com>
+Verified+2: Jenkins
+Submitted-by: Jenkins
+Submitted-at: Wed, 15 Jun 2016 13:18:55 +0000
+Reviewed-on: https://review.openstack.org/327914
+Project: openstack/freezer
+Branch: refs/heads/master
