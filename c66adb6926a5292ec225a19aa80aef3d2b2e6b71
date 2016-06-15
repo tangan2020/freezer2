@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7aa08908_773ce9bf",
+        "filename": "freezer/tests/freezer_tempest_plugin/tests/api/test_metadata_checksum.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 14028
+      },
+      "writtenOn": "2016-06-15T15:35:38Z",
+      "side": 1,
+      "message": "This is dangerous. The OpenStack CI will run tests in parallel. If two tests use the same directory the can interfere with each other.\n\nHave a look at the Temp_Tree class in freezer/tests/integration/common.py. This class creates and deletes test data in /tmp. Could you re-use this code here?",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 59
+      },
+      "revId": "c66adb6926a5292ec225a19aa80aef3d2b2e6b71",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7aa08908_771b491d",
+        "filename": "freezer/tests/freezer_tempest_plugin/tests/api/test_metadata_checksum.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 14028
+      },
+      "writtenOn": "2016-06-15T15:35:38Z",
+      "side": 1,
+      "message": "See comment above, you may be able to replace all of this with the Temp_Tree class.",
+      "range": {
+        "startLine": 50,
+        "startChar": 0,
+        "endLine": 79,
+        "endChar": 48
+      },
+      "revId": "c66adb6926a5292ec225a19aa80aef3d2b2e6b71",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
