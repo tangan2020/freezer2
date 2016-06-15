@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "7aa08908_124810cc",
+        "filename": "freezer/tests/freezer_tempest_plugin/tests/api/test_metadata_checksum.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 17001
+      },
+      "writtenOn": "2016-06-15T16:47:09Z",
+      "side": 1,
+      "message": "For what it\u0027s worth the tests are actually working in a random subdirectory (see the uuid call below) so they should be safe? This should work identically to test_fs_backup.py and test_swift_backup.py (I just pulled these path prefixes up into module constants).\n\nI\u0027ll take a look at Test_Tree, though, it looks like it could reduce some code duplication here.",
+      "parentUuid": "7aa08908_773ce9bf",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 59
+      },
+      "revId": "c66adb6926a5292ec225a19aa80aef3d2b2e6b71",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7aa08908_771b491d",
         "filename": "freezer/tests/freezer_tempest_plugin/tests/api/test_metadata_checksum.py",
         "patchSetId": 2
