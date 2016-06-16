@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7aa08908_14958a87",
+        "filename": "freezer/tests/freezer_tempest_plugin/tests/api/test_metadata_checksum.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 14101
+      },
+      "writtenOn": "2016-06-16T01:54:36Z",
+      "side": 1,
+      "message": "why have the define function touch?",
+      "range": {
+        "startLine": 30,
+        "startChar": 4,
+        "endLine": 30,
+        "endChar": 9
+      },
+      "revId": "0f33ffbc06d0f07535dbe06f03099714fbcb25c6",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
