@@ -67,7 +67,7 @@ class MultipleStorage(base.Storage):
         self.storages = storages
 
 
-class StorageManager:
+class StorageManager(object):
 
     def __init__(self, input_queue, output_queues):
         """

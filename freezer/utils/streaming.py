@@ -23,7 +23,7 @@ class Wait(Exception):
     pass
 
 
-class RichQueue:
+class RichQueue(object):
     """
         :type data_queue: Queue.Queue
     """

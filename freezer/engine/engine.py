@@ -35,8 +35,8 @@ logging = log.getLogger(__name__)
 class BackupEngine(object):
     """
     The main part of making a backup and making a restore is the mechanism of
-    implementing it. For a long time Freezer had only one mechanism of doing it -
-    invoking gnutar and it was heavy hard-coded.
+    implementing it. For a long time Freezer had only one mechanism of
+    doing it - invoking gnutar and it was heavy hard-coded.
 
     Currently we are going to support many different approaches.
     One of them is rsync. Having many different implementations requires to
