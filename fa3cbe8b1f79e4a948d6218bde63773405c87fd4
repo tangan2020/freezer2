@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7aa08908_e9b44383",
+        "filename": "tests/unit/openstack/test_restore.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 14084
+      },
+      "writtenOn": "2016-06-16T15:24:28Z",
+      "side": 1,
+      "message": "I think you may split this test to test_restore_cinder_by_id and test_restore_cinder_without id",
+      "revId": "fa3cbe8b1f79e4a948d6218bde63773405c87fd4",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
