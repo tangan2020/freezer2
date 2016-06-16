@@ -22,6 +22,30 @@
       "revId": "a8f915e373606dc4c1c378c595dec763e3b4f045",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7aa08908_c5c24e34",
+        "filename": "freezer/openstack/backup.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 14101
+      },
+      "writtenOn": "2016-06-16T02:56:35Z",
+      "side": 1,
+      "message": "Hi Yao,  search_opts ,  the status available is backup_volume , not volume status.  the status of backup_volume is available. thanks",
+      "parentUuid": "7aa08908_75f7d759",
+      "range": {
+        "startLine": 120,
+        "startChar": 23,
+        "endLine": 120,
+        "endChar": 32
+      },
+      "revId": "a8f915e373606dc4c1c378c595dec763e3b4f045",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
     }
   ]
 }
