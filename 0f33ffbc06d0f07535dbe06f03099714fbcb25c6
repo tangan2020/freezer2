@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "7aa08908_6f7b492a",
+        "filename": "freezer/tests/freezer_tempest_plugin/tests/api/test_metadata_checksum.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 14028
+      },
+      "writtenOn": "2016-06-16T09:46:09Z",
+      "side": 1,
+      "message": "I think those can be removed now, right?",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 59
+      },
+      "revId": "0f33ffbc06d0f07535dbe06f03099714fbcb25c6",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7aa08908_14958a87",
         "filename": "freezer/tests/freezer_tempest_plugin/tests/api/test_metadata_checksum.py",
         "patchSetId": 3
