@@ -16,6 +16,24 @@
       "revId": "fa3cbe8b1f79e4a948d6218bde63773405c87fd4",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7aa08908_5b78a5f8",
+        "filename": "tests/unit/openstack/test_restore.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 12952
+      },
+      "writtenOn": "2016-06-17T01:17:31Z",
+      "side": 1,
+      "message": "yeah, I will try my best to achieve it.",
+      "parentUuid": "7aa08908_e9b44383",
+      "revId": "fa3cbe8b1f79e4a948d6218bde63773405c87fd4",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
     }
   ]
 }
