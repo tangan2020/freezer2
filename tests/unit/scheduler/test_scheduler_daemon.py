@@ -23,13 +23,13 @@ from freezer.scheduler import daemon
 
 class TestLogging(unittest.TestCase):
 
-    @patch('freezer.scheduler.daemon.logging')
+    @patch('freezer.scheduler.daemon.LOG')
     def test_setup_logging_default(self, mock_logging):
         res = daemon.setup_logging(None)
         self.assertEqual('/var/log/freezer-scheduler.log', res)
 
     @patch('freezer.utils.utils.create_dir')
-    @patch('freezer.scheduler.daemon.logging')
+    @patch('freezer.scheduler.daemon.LOG')
     def test_setup_logging_userdefined(self, mock_logging, mock_createdir):
         res = daemon.setup_logging('mylogfile')
         self.assertEqual('mylogfile', res)
@@ -45,21 +45,21 @@ class TestNoDaemon(unittest.TestCase):
     def test_create(self):
         self.assertIsInstance(self.daemon, daemon.NoDaemon)
 
-    @patch('freezer.scheduler.daemon.logging')
+    @patch('freezer.scheduler.daemon.LOG')
     def test_exit_handler(self, mock_logging):
         daemon.NoDaemon.exit_flag = False
         self.daemon.handle_program_exit(33, None)
         self.assertEquals(daemon.NoDaemon.exit_flag, True)
         self.assertTrue(self.daemonizable.stop.called)
 
-    @patch('freezer.scheduler.daemon.logging')
+    @patch('freezer.scheduler.daemon.LOG')
     def test_reload_handler(self, mock_logging):
         daemon.NoDaemon.exit_flag = False
         self.daemon.handle_reload(33, None)
         self.assertEquals(daemon.NoDaemon.exit_flag, False)
         self.assertTrue(self.daemonizable.reload.called)
 
-    @patch('freezer.scheduler.daemon.logging')
+    @patch('freezer.scheduler.daemon.LOG')
     def test_start_exit_ok(self, mock_logging):
         daemon.NoDaemon.exit_flag = False
         res = self.daemon.start(log_file=None, dump_stack_trace=False)
@@ -67,7 +67,7 @@ class TestNoDaemon(unittest.TestCase):
         self.assertEquals(daemon.NoDaemon.exit_flag, True)
         self.assertTrue(self.daemonizable.start.called)
     #
-    # @patch('freezer.scheduler.daemon.logging')
+    # @patch('freezer.scheduler.daemon.LOG')
     # def test_start_restarts_daemonizable_on_Exception(self, mock_logging):
     #     daemon.NoDaemon.exit_flag = False
     #     self.daemonizable.start.side_effect = [Exception('test'), lambda: DEFAULT]
@@ -135,7 +135,7 @@ class TestDaemon(unittest.TestCase):
     #
     #     self.assertEquals(res, 125)
 
-    @patch('freezer.scheduler.daemon.logging')
+    @patch('freezer.scheduler.daemon.LOG')
     @patch('freezer.scheduler.daemon.PidFile')
     @patch('freezer.scheduler.daemon.DaemonContext')
     def test_start(self, mock_DaemonContext, mock_PidFile, mock_logging):
@@ -145,7 +145,7 @@ class TestDaemon(unittest.TestCase):
         self.assertEquals(daemon.Daemon.exit_flag, True)
         self.assertTrue(self.daemonizable.start.called)
     #
-    # @patch('freezer.scheduler.daemon.logging')
+    # @patch('freezer.scheduler.daemon.LOG')
     # @patch('freezer.scheduler.daemon.PidFile')
     # @patch('freezer.scheduler.daemon.DaemonContext')
     # def test_start_restarts_daemonizable_on_Exception(self, mock_DaemonContext, mock_PidFile, mock_logging):
