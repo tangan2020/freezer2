@@ -15,23 +15,26 @@ limitations under the License.
 
 """
 
-import logging
 import os
 import signal
 import traceback
 
+
 from tempfile import gettempdir
 from time import sleep
 
+from oslo_log import log
 
 from freezer.lib.pep3143daemon import DaemonContext
 from freezer.lib.pep3143daemon import PidFile
 from freezer.utils import utils
 
+LOG = log.getLogger(__name__)
+
 
 def setup_logging(log_file):
 
-    class NoLogFilter(logging.Filter):
+    class NoLogFilter(LOG.Filter):
         def filter(self, record):
             return False
 
@@ -39,18 +42,18 @@ def setup_logging(log_file):
         expanded_file_name = os.path.expanduser(file_name)
         expanded_dir_name = os.path.dirname(expanded_file_name)
         utils.create_dir(expanded_dir_name, do_log=False)
-        logging.basicConfig(
+        LOG.basicConfig(
             filename=expanded_file_name,
-            level=logging.INFO,
+            level=LOG.INFO,
             format=('%(asctime)s %(name)s %(levelname)s %(message)s'))
         # filter out some annoying messages
         # not the best position for this code
         log_filter = NoLogFilter()
-        logging.getLogger("apscheduler.scheduler").\
+        LOG.getLogger("apscheduler.scheduler").\
             addFilter(log_filter)
-        logging.getLogger("apscheduler.executors.default").\
+        LOG.getLogger("apscheduler.executors.default").\
             addFilter(log_filter)
-        logging.getLogger("requests.packages.urllib3.connectionpool").\
+        LOG.getLogger("requests.packages.urllib3.connectionpool").\
             addFilter(log_filter)
         return expanded_file_name
 
@@ -95,7 +98,7 @@ class NoDaemon:
 
     @staticmethod
     def handle_program_exit(signum, frame):
-        logging.info('[*] Got signal {0}. Exiting ...'.format(signum))
+        LOG.info('Got signal {0}. Exiting ...'.format(signum))
         NoDaemon.exit_flag = True
         NoDaemon.instance.daemonizable.stop()
 
@@ -107,16 +110,16 @@ class NoDaemon:
         setup_logging(log_file)
         while not NoDaemon.exit_flag:
             try:
-                logging.info('[*] Starting in no-daemon mode')
+                LOG.info('Starting in no-daemon mode')
                 self.daemonizable.start()
                 NoDaemon.exit_flag = True
             except Exception as e:
                 if dump_stack_trace:
-                    logging.error(traceback.format_exc(e))
-                logging.error('[*] Restarting procedure in no-daemon mode '
+                    LOG.error(traceback.format_exc(e))
+                LOG.error('Restarting procedure in no-daemon mode '
                               'after Fatal Error: {0}'.format(e))
                 sleep(10)
-        logging.info('[*] Done exiting')
+        LOG.info('Done exiting')
 
     def stop(self):
         pass
@@ -178,17 +181,17 @@ class Daemon:
             setup_logging(log_file)
             while not Daemon.exit_flag:
                 try:
-                    logging.info('[*] freezer daemon starting, pid: {0}'.
+                    LOG.info('freezer daemon starting, pid: {0}'.
                                  format(self.pid))
                     self.daemonizable.start()
                     Daemon.exit_flag = True
                 except Exception as e:
                     if dump_stack_trace:
-                        logging.error(traceback.format_exc(e))
-                    logging.error('[*] Restarting daemonized procedure '
+                        LOG.error(traceback.format_exc(e))
+                    LOG.error('Restarting daemonized procedure '
                                   'after Fatal Error: {0}'.format(e))
                     sleep(10)
-            logging.info('[*] freezer daemon done, pid: {0}'.format(self.pid))
+            LOG.info('freezer daemon done, pid: {0}'.format(self.pid))
 
     def stop(self):
         pid = self.pid

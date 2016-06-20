@@ -19,10 +19,13 @@ import json
 import os
 import socket
 import uuid
+from oslo_log import log
 
 import freezer.apiclient.exceptions
 
 CONFIG_FILE_EXT = '.conf'
+
+LOG = log.getLogger(__name__)
 
 
 def do_register(client, args=None):

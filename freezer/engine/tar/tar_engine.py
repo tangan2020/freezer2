@@ -15,13 +15,16 @@ limitations under the License.
 
 Freezer general utils functions
 """
-import logging
 import os
 import subprocess
+
+from oslo_log import log
 
 from freezer.engine import engine
 from freezer.engine.tar import tar_builders
 from freezer.utils import winutils
+
+LOG = log.getLogger(__name__)
 
 
 class TarBackupEngine(engine.BackupEngine):
@@ -53,7 +56,7 @@ class TarBackupEngine(engine.BackupEngine):
         self.storage.upload_freezer_meta_data(backup, metadata)
 
     def backup_data(self, backup_path, manifest_path):
-        logging.info("Tar engine backup stream enter")
+        LOG.info("Tar engine backup stream enter")
         tar_command = tar_builders.TarCommandBuilder(
             backup_path, self.compression_algo, self.is_windows)
         if self.encrypt_pass_file:
@@ -65,7 +68,7 @@ class TarBackupEngine(engine.BackupEngine):
 
         command = tar_command.build()
 
-        logging.info("Execution command: \n{}".format(command))
+        LOG.info("Execution command: \n{}".format(command))
 
         tar_process = subprocess.Popen(command, stdout=subprocess.PIPE,
                                        stderr=subprocess.PIPE, shell=True)
@@ -76,23 +79,23 @@ class TarBackupEngine(engine.BackupEngine):
             tar_chunk = read_pipe.read(self.chunk_size)
         tar_err = tar_process.communicate()[1]
         if tar_err:
-            logging.exception('[*] Backup error: {0}'.format(tar_err))
+            LOG.exception('Backup error: {0}'.format(tar_err))
             os._exit(1)
         if tar_process.returncode:
-            logging.error('[*] Backup return code is not 0')
+            LOG.error('Backup return code is not 0')
             os._exit(1)
-        logging.info("Tar engine streaming end")
+        LOG.info("Tar engine streaming end")
 
     @staticmethod
     def check_process_output(process):
         tar_err = process.communicate()[1]
 
         if tar_err:
-            logging.exception('[*] Restore error: {0}'.format(tar_err))
+            LOG.exception('Restore error: {0}'.format(tar_err))
             os._exit(1)
 
         if process.returncode:
-            logging.error('[*] Restore return code is not 0')
+            LOG.error('Restore return code is not 0')
             os._exit(1)
 
     def restore_level(self, restore_path, read_pipe, backup, except_queue):
@@ -134,10 +137,11 @@ class TarBackupEngine(engine.BackupEngine):
                 while True:
                     tar_process.stdin.write(read_pipe.recv_bytes())
             except EOFError:
-                logging.info('[*] Pipe closed as EOF reached. '
+                LOG.info('Pipe closed as EOF reached. '
                              'Data transmitted successfully')
 
             self.check_process_output(tar_process)
 
         except Exception as e:
+            LOG.exception(e)
             except_queue.put(e)
