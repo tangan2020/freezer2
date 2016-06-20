@@ -17,12 +17,15 @@ limitations under the License.
 
 import json
 import os
+from oslo_log import log
 import socket
 import uuid
 
 import freezer.apiclient.exceptions
 
 CONFIG_FILE_EXT = '.conf'
+
+LOG = log.getLogger(__name__)
 
 
 def do_register(client, args=None):
