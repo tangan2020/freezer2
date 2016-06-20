@@ -12,18 +12,21 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-import logging
 import os
 
 import win32serviceutil
 
+from oslo_log import log
+
 from freezer.utils import utils
 from freezer.utils import winutils
+
+LOG = log.getLogger(__name__)
 
 
 def setup_logging(log_file):
 
-    class NoLogFilter(logging.Filter):
+    class NoLogFilter(LOG.Filter):
         def filter(self, record):
             return False
 
@@ -31,18 +34,18 @@ def setup_logging(log_file):
         expanded_file_name = os.path.expanduser(file_name)
         expanded_dir_name = os.path.dirname(expanded_file_name)
         utils.create_dir(expanded_dir_name, do_log=False)
-        logging.basicConfig(
+        LOG.basicConfig(
             filename=expanded_file_name,
-            level=logging.INFO,
+            level=LOG.INFO,
             format=('%(asctime)s %(name)s %(levelname)s %(message)s'))
         # filter out some annoying messages
         # not the best position for this code
         log_filter = NoLogFilter()
-        logging.getLogger("apscheduler.scheduler").\
+        LOG.getLogger("apscheduler.scheduler").\
             addFilter(log_filter)
-        logging.getLogger("apscheduler.executors.default").\
+        LOG.getLogger("apscheduler.executors.default").\
             addFilter(log_filter)
-        logging.getLogger("requests.packages.urllib3.connectionpool").\
+        LOG.getLogger("requests.packages.urllib3.connectionpool").\
             addFilter(log_filter)
         return expanded_file_name
 
