@@ -17,6 +17,10 @@ Freezer Tar related functions
 """
 from freezer.utils import utils
 
+from oslo_log import log
+
+LOG = log.getLogger(__name__)
+
 
 class TarCommandBuilder(object):
     """
@@ -107,7 +111,7 @@ class TarCommandRestoreBuilder(object):
         '--ignore-zeros'
     DRY_RUN_TEMPLATE = '{0} {1} --incremental --list ' \
         '--ignore-zeros --warning=none'
-    UNIX_TEMPLATE = '{0} {1} --incremental --extract --unlink-first ' \
+    UNIX_TEMPLATE = '{0} {1} --incremental --extract  ' \
         '--ignore-zeros --warning=none --overwrite --directory {2}'
     OPENSSL_DEC = "{openssl_path} enc -d -aes-256-cfb -pass file:{file}"
 
@@ -159,6 +163,6 @@ def get_tar_flag_from_algo(compression):
     }
     compression_exec = utils.get_executable_path(compression)
     if not compression_exec:
-        raise Exception("[*] Critical Error: [*] {0} executable not found ".
+        raise Exception("Critical Error: {0} executable not found ".
                         format(compression))
     return algo.get(compression)
