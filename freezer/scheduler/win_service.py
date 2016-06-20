@@ -19,7 +19,11 @@ import win32event
 import win32service
 import win32serviceutil
 
+from oslo_log import log
+
 from freezer.utils import winutils
+
+LOG = log.getLogger(__name__)
 
 
 class PySvc(win32serviceutil.ServiceFramework):
