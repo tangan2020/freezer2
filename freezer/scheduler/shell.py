@@ -21,6 +21,8 @@ import os
 import six
 import utils
 
+from oslo_log import log
+
 from freezer.utils.utils import DateTime
 
 from prettytable import PrettyTable
@@ -32,6 +34,8 @@ except Exception:
         print(json.dumps(doc, indent=4))
 
 from freezer.utils import utils as freezer_utils
+
+LOG = log.getLogger(__name__)
 
 
 def do_session_remove_job(client, args):
