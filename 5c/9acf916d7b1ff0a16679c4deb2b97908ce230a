@@ -1,0 +1,9 @@
+Code-Review+2: Jonas Pfannschmidt <jonas.pfannschmidt@hp.com>
+Code-Review+1: yapeng Yang <yang.yapeng@99cloud.net>
+Workflow+1: Deklan Dieterly <deklan.dieterly@hpe.com>
+Verified+2: Jenkins
+Submitted-by: Jenkins
+Submitted-at: Tue, 21 Jun 2016 22:52:31 +0000
+Reviewed-on: https://review.openstack.org/329113
+Project: openstack/freezer
+Branch: refs/heads/master
