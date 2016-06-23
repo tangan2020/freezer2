@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "3aaa91ec_470d7b3d",
+        "filename": "freezer/engine/engine.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 14101
+      },
+      "writtenOn": "2016-06-23T03:04:41Z",
+      "side": 1,
+      "message": "import six and shutil shoud above of from six .moves import queue",
+      "revId": "5ee9e377d9f78a496622de065fa80e299470575d",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3aaa91ec_d1c76910",
         "filename": "freezer/utils/streaming.py",
         "patchSetId": 10
