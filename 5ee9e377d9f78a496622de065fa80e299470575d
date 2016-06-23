@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3aaa91ec_d1c76910",
+        "filename": "freezer/utils/streaming.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 14273
+      },
+      "writtenOn": "2016-06-23T01:51:05Z",
+      "side": 1,
+      "message": "This should be a log.exception call.",
+      "range": {
+        "startLine": 113,
+        "startChar": 12,
+        "endLine": 113,
+        "endChar": 17
+      },
+      "revId": "5ee9e377d9f78a496622de065fa80e299470575d",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
