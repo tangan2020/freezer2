@@ -23,19 +23,19 @@ class TestBackup(unittest.TestCase):
     def test_backup_parse(self):
         self.assertRaises(ValueError, base.Backup._parse, "asdfasdfasdf")
         backup = base.Backup._parse("test_name_host_1234_0")
-        self.assertEqual(backup.level, 0)
-        self.assertEqual(backup.timestamp, 1234)
-        self.assertEqual(backup.hostname_backup_name, "test_name_host")
+        self.assertEqual(0, backup.level)
+        self.assertEqual(1234, backup.timestamp)
+        self.assertEqual("test_name_host", backup.hostname_backup_name)
 
     def test_backup_creation(self):
         backup = base.Backup(None, "name", 1234)
-        self.assertEqual(backup.hostname_backup_name, "name")
-        self.assertEqual(backup.timestamp, 1234)
-        self.assertEqual(backup.level, 0)
-        self.assertEqual(backup.latest_update.level, 0)
-        self.assertEqual(backup.latest_update.timestamp, 1234)
-        self.assertEqual(backup.latest_update.hostname_backup_name, "name")
-        self.assertEqual(len(backup.increments), 1)
+        self.assertEqual("name", backup.hostname_backup_name)
+        self.assertEqual(1234, backup.timestamp)
+        self.assertEqual(0, backup.level)
+        self.assertEqual(0, backup.latest_update.level)
+        self.assertEqual(1234, backup.latest_update.timestamp)
+        self.assertEqual("name", backup.latest_update.hostname_backup_name)
+        self.assertEqual(1, len(backup.increments))
 
     def test_backup_full_backup(self):
         ok = False
@@ -51,7 +51,7 @@ class TestBackup(unittest.TestCase):
         self.assertRaises(ValueError, backup.add_increment, backup)
         increment = base.Backup(None, "name", 4567, 1, backup)
         backup.add_increment(increment)
-        self.assertEqual(len(backup.increments), 2)
+        self.assertEqual(2, len(backup.increments))
 
     def test__find_previous_backup(self):
         backup = base.Backup(None, "name", 1234)
