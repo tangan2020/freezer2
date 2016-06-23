@@ -1,0 +1,208 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3aaa91ec_08ea2ddb",
+        "filename": "freezer/engine/engine.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 12512
+      },
+      "writtenOn": "2016-06-23T21:19:00Z",
+      "side": 1,
+      "message": "At this point, what happens if tmpdir cannot be created? How is this case handled? Probably needs to be inside a try block.",
+      "revId": "bf459310604ac6890867136445d4bf8a10f83ae2",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3aaa91ec_c8f14503",
+        "filename": "freezer/engine/engine.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 12512
+      },
+      "writtenOn": "2016-06-23T21:19:00Z",
+      "side": 1,
+      "message": "Should \u003d have spaces around it?",
+      "revId": "bf459310604ac6890867136445d4bf8a10f83ae2",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3aaa91ec_68e491e0",
+        "filename": "freezer/engine/engine.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 12512
+      },
+      "writtenOn": "2016-06-23T21:19:00Z",
+      "side": 1,
+      "message": "At this point, tmpdir may not have been created successfully and an exception may be thrown. This exception may overshadow the original exception that was the cause of the tmpdir not being created.",
+      "revId": "bf459310604ac6890867136445d4bf8a10f83ae2",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3aaa91ec_680bf18e",
+        "filename": "freezer/engine/engine.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 12512
+      },
+      "writtenOn": "2016-06-23T21:19:00Z",
+      "side": 1,
+      "message": "What does this function return?",
+      "revId": "bf459310604ac6890867136445d4bf8a10f83ae2",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3aaa91ec_08706d0a",
+        "filename": "freezer/engine/engine.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 12512
+      },
+      "writtenOn": "2016-06-23T21:19:00Z",
+      "side": 1,
+      "message": "What happens if restore path cannot be created? Probably need to wrap this entire method in a try-catch block to handle errors.",
+      "revId": "bf459310604ac6890867136445d4bf8a10f83ae2",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3aaa91ec_630cb2ed",
+        "filename": "freezer/engine/tar/tar_engine.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 12512
+      },
+      "writtenOn": "2016-06-23T21:19:00Z",
+      "side": 1,
+      "message": "\"not not\"? Is that really what you meant to have there?",
+      "revId": "bf459310604ac6890867136445d4bf8a10f83ae2",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3aaa91ec_08050d45",
+        "filename": "freezer/engine/tar/tar_engine.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 12512
+      },
+      "writtenOn": "2016-06-23T21:19:00Z",
+      "side": 1,
+      "message": "What does this method return?",
+      "revId": "bf459310604ac6890867136445d4bf8a10f83ae2",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3aaa91ec_23458ab2",
+        "filename": "freezer/storage/base.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 12512
+      },
+      "writtenOn": "2016-06-23T21:19:00Z",
+      "side": 1,
+      "message": "The err_msg creation should be after the if statement, should it?",
+      "revId": "bf459310604ac6890867136445d4bf8a10f83ae2",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3aaa91ec_c38126c5",
+        "filename": "freezer/storage/multiple.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 12512
+      },
+      "writtenOn": "2016-06-23T21:19:00Z",
+      "side": 1,
+      "message": "The preferred convention is to use () instead of \\ for continuation.",
+      "revId": "bf459310604ac6890867136445d4bf8a10f83ae2",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3aaa91ec_83c9de28",
+        "filename": "freezer/storage/physical.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 12512
+      },
+      "writtenOn": "2016-06-23T21:19:00Z",
+      "side": 1,
+      "message": "Needs to be empty lines in the doc.",
+      "revId": "bf459310604ac6890867136445d4bf8a10f83ae2",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3aaa91ec_439256f7",
+        "filename": "freezer/storage/swift.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 12512
+      },
+      "writtenOn": "2016-06-23T21:19:00Z",
+      "side": 1,
+      "message": "Probably needs some exception handling and logging when dealing with swift.",
+      "revId": "bf459310604ac6890867136445d4bf8a10f83ae2",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3aaa91ec_c36be6ef",
+        "filename": "freezer/utils/streaming.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 12512
+      },
+      "writtenOn": "2016-06-23T21:19:00Z",
+      "side": 1,
+      "message": "This print statement is useless. Where is the output expected to go? stdout will never be looked at.",
+      "revId": "bf459310604ac6890867136445d4bf8a10f83ae2",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
