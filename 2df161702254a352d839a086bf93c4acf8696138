@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3aaa91ec_544a1256",
+        "filename": "freezer/snapshot/lvm.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 17001
+      },
+      "writtenOn": "2016-06-23T19:24:23Z",
+      "side": 1,
+      "message": "nit: I think this could just be LOG.debug(lvm_out)",
+      "range": {
+        "startLine": 149,
+        "startChar": 4,
+        "endLine": 149,
+        "endChar": 36
+      },
+      "revId": "2df161702254a352d839a086bf93c4acf8696138",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
