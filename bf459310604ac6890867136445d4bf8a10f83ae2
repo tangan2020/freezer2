@@ -2,6 +2,52 @@
   "comments": [
     {
       "key": {
+        "uuid": "3aaa91ec_945a8cf0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 11
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 17001
+      },
+      "writtenOn": "2016-06-24T15:12:53Z",
+      "side": 1,
+      "message": "Given how enormous this patch is, it would really benefit from a better title and a very detailed commit message :(",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 22
+      },
+      "revId": "bf459310604ac6890867136445d4bf8a10f83ae2",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3aaa91ec_1467bcb7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 11
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 17001
+      },
+      "writtenOn": "2016-06-24T15:12:53Z",
+      "side": 1,
+      "message": "This should be\n\n    Implements: blueprint freezer-metadata\n\naccording to https://wiki.openstack.org/wiki/GitCommitMessages#Summary_of_Git_commit_message_structure",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 38
+      },
+      "revId": "bf459310604ac6890867136445d4bf8a10f83ae2",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3aaa91ec_08ea2ddb",
         "filename": "freezer/engine/engine.py",
         "patchSetId": 11
@@ -30,6 +76,47 @@
       "writtenOn": "2016-06-23T21:19:00Z",
       "side": 1,
       "message": "Should \u003d have spaces around it?",
+      "revId": "bf459310604ac6890867136445d4bf8a10f83ae2",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3aaa91ec_de50b434",
+        "filename": "freezer/engine/engine.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 17001
+      },
+      "writtenOn": "2016-06-24T15:12:53Z",
+      "side": 1,
+      "message": "For kwargs I think no spaces is standard, it would be a pep8 error otherwise.",
+      "parentUuid": "3aaa91ec_c8f14503",
+      "revId": "bf459310604ac6890867136445d4bf8a10f83ae2",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3aaa91ec_1eb99c79",
+        "filename": "freezer/engine/engine.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 17001
+      },
+      "writtenOn": "2016-06-24T15:12:53Z",
+      "side": 1,
+      "message": "This is some pretty odd formatting, maybe it would benefit from some parenthesis (and some indentation) around the conditional value?",
+      "range": {
+        "startLine": 131,
+        "startChar": 16,
+        "endLine": 132,
+        "endChar": 45
+      },
       "revId": "bf459310604ac6890867136445d4bf8a10f83ae2",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
@@ -104,6 +191,24 @@
     },
     {
       "key": {
+        "uuid": "3aaa91ec_d466d4eb",
+        "filename": "freezer/engine/tar/tar_engine.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 17001
+      },
+      "writtenOn": "2016-06-24T15:12:53Z",
+      "side": 1,
+      "message": "If the goal is to convert to a boolean, you might want to consider\n\n    bool(self.encrypt_pass_file)\n\ninstead?",
+      "parentUuid": "3aaa91ec_630cb2ed",
+      "revId": "bf459310604ac6890867136445d4bf8a10f83ae2",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3aaa91ec_08050d45",
         "filename": "freezer/engine/tar/tar_engine.py",
         "patchSetId": 11
@@ -115,6 +220,29 @@
       "writtenOn": "2016-06-23T21:19:00Z",
       "side": 1,
       "message": "What does this method return?",
+      "revId": "bf459310604ac6890867136445d4bf8a10f83ae2",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3aaa91ec_74ec402a",
+        "filename": "freezer/main.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 17001
+      },
+      "writtenOn": "2016-06-24T15:12:53Z",
+      "side": 1,
+      "message": "Given I23de0558409e63978303963d592a4e5ee4dee2b5 we should probably avoid adding new log messages with \u0027[*]\u0027",
+      "range": {
+        "startLine": 124,
+        "startChar": 14,
+        "endLine": 124,
+        "endChar": 17
+      },
       "revId": "bf459310604ac6890867136445d4bf8a10f83ae2",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
@@ -189,6 +317,29 @@
     },
     {
       "key": {
+        "uuid": "3aaa91ec_f4cdd066",
+        "filename": "freezer/storage/swift.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 17001
+      },
+      "writtenOn": "2016-06-24T15:12:53Z",
+      "side": 1,
+      "message": "This would really benefit from being expanded into a plain old for loop, it\u0027s extremely difficult to mentally parse",
+      "range": {
+        "startLine": 209,
+        "startChar": 12,
+        "endLine": 210,
+        "endChar": 29
+      },
+      "revId": "bf459310604ac6890867136445d4bf8a10f83ae2",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3aaa91ec_c36be6ef",
         "filename": "freezer/utils/streaming.py",
         "patchSetId": 11
@@ -200,6 +351,29 @@
       "writtenOn": "2016-06-23T21:19:00Z",
       "side": 1,
       "message": "This print statement is useless. Where is the output expected to go? stdout will never be looked at.",
+      "revId": "bf459310604ac6890867136445d4bf8a10f83ae2",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3aaa91ec_9400cc67",
+        "filename": "freezer/utils/utils.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 17001
+      },
+      "writtenOn": "2016-06-24T15:12:53Z",
+      "side": 1,
+      "message": "Somewhat off-topic, but why does this exist when the standard library has os.path.join() ?",
+      "range": {
+        "startLine": 114,
+        "startChar": 0,
+        "endLine": 118,
+        "endChar": 43
+      },
       "revId": "bf459310604ac6890867136445d4bf8a10f83ae2",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
