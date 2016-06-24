@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3aaa91ec_29053310",
+        "filename": "freezer/engine/tar/tar_engine.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 17001
+      },
+      "writtenOn": "2016-06-24T21:17:44Z",
+      "side": 1,
+      "message": "Probably best not to include these since the logging patch removes them?",
+      "range": {
+        "startLine": 147,
+        "startChar": 31,
+        "endLine": 147,
+        "endChar": 34
+      },
+      "revId": "25911e13652963932fa39fc042fb9bf5d484dfb5",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
