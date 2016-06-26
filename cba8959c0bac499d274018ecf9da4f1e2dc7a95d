@@ -1,0 +1,259 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3aaa91ec_81c22c83",
+        "filename": "freezer/common/config.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 458,
+      "author": {
+        "id": 12512
+      },
+      "writtenOn": "2016-06-26T02:36:00Z",
+      "side": 1,
+      "message": "Why  use os.path.join above and not here?",
+      "revId": "cba8959c0bac499d274018ecf9da4f1e2dc7a95d",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3aaa91ec_e1bdf002",
+        "filename": "freezer/common/config.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 459,
+      "author": {
+        "id": 12512
+      },
+      "writtenOn": "2016-06-26T02:36:00Z",
+      "side": 1,
+      "message": "err_msg seems like a misnomer. An exception it being caught not an error message.",
+      "revId": "cba8959c0bac499d274018ecf9da4f1e2dc7a95d",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3aaa91ec_21d37861",
+        "filename": "freezer/common/config.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 464,
+      "author": {
+        "id": 12512
+      },
+      "writtenOn": "2016-06-26T02:36:00Z",
+      "side": 1,
+      "message": "Why is encodeutils.safe_decode necessary?",
+      "revId": "cba8959c0bac499d274018ecf9da4f1e2dc7a95d",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3aaa91ec_2161b8a9",
+        "filename": "freezer/engine/engine.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 12512
+      },
+      "writtenOn": "2016-06-26T02:36:00Z",
+      "side": 1,
+      "message": "Should this throw a NotImplementedError?",
+      "revId": "cba8959c0bac499d274018ecf9da4f1e2dc7a95d",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3aaa91ec_010bdcd6",
+        "filename": "freezer/engine/engine.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 12512
+      },
+      "writtenOn": "2016-06-26T02:36:00Z",
+      "side": 1,
+      "message": "At this point it would be good to log a message to give info about the error, and then reraise the exception.",
+      "revId": "cba8959c0bac499d274018ecf9da4f1e2dc7a95d",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3aaa91ec_41116403",
+        "filename": "freezer/engine/engine.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 12512
+      },
+      "writtenOn": "2016-06-26T02:36:00Z",
+      "side": 1,
+      "message": "\"if prev_backup\" is equivalent to \"if prev_backup is not None\".",
+      "revId": "cba8959c0bac499d274018ecf9da4f1e2dc7a95d",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3aaa91ec_21a418b8",
+        "filename": "freezer/engine/engine.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 12512
+      },
+      "writtenOn": "2016-06-26T02:36:00Z",
+      "side": 1,
+      "message": "A new queue needs to be created for each level.",
+      "revId": "cba8959c0bac499d274018ecf9da4f1e2dc7a95d",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3aaa91ec_a1980879",
+        "filename": "freezer/engine/engine.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 12512
+      },
+      "writtenOn": "2016-06-26T02:36:00Z",
+      "side": 1,
+      "message": "Should throw NotImplementedError?",
+      "revId": "cba8959c0bac499d274018ecf9da4f1e2dc7a95d",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3aaa91ec_c199d47a",
+        "filename": "freezer/job.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 12512
+      },
+      "writtenOn": "2016-06-26T02:36:00Z",
+      "side": 1,
+      "message": "Exceptions should go in another file/module?",
+      "revId": "cba8959c0bac499d274018ecf9da4f1e2dc7a95d",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3aaa91ec_e175f031",
+        "filename": "freezer/storage/physical.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 12512
+      },
+      "writtenOn": "2016-06-26T02:36:00Z",
+      "side": 1,
+      "message": "NotImplementedError?",
+      "revId": "cba8959c0bac499d274018ecf9da4f1e2dc7a95d",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3aaa91ec_61af407d",
+        "filename": "freezer/storage/physical.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 12512
+      },
+      "writtenOn": "2016-06-26T02:36:00Z",
+      "side": 1,
+      "message": "NotImplementedError?",
+      "revId": "cba8959c0bac499d274018ecf9da4f1e2dc7a95d",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3aaa91ec_81c86c56",
+        "filename": "freezer/storage/physical.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 12512
+      },
+      "writtenOn": "2016-06-26T02:36:00Z",
+      "side": 1,
+      "message": "NotImplementedError?",
+      "revId": "cba8959c0bac499d274018ecf9da4f1e2dc7a95d",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3aaa91ec_61e620e9",
+        "filename": "freezer/storage/swift.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 12512
+      },
+      "writtenOn": "2016-06-26T02:36:00Z",
+      "side": 1,
+      "message": "Should log some error so that the context of the exception is clear?",
+      "revId": "cba8959c0bac499d274018ecf9da4f1e2dc7a95d",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3aaa91ec_a1d488eb",
+        "filename": "freezer/storage/swift.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 12512
+      },
+      "writtenOn": "2016-06-26T02:36:00Z",
+      "side": 1,
+      "message": "Will this work on Windows?",
+      "revId": "cba8959c0bac499d274018ecf9da4f1e2dc7a95d",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3aaa91ec_010abc89",
+        "filename": "freezer/utils/streaming.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 12512
+      },
+      "writtenOn": "2016-06-26T02:36:00Z",
+      "side": 1,
+      "message": "LOG.exception(e) will log the stack trace.",
+      "revId": "cba8959c0bac499d274018ecf9da4f1e2dc7a95d",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
