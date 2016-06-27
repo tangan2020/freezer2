@@ -22,6 +22,30 @@
       "revId": "7e648b5d5395322ab01e2aac81787f74ae3b6860",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3aaa91ec_2c4a3328",
+        "filename": "freezer/engine/tar/tar_engine.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 12512
+      },
+      "writtenOn": "2016-06-27T11:59:52Z",
+      "side": 1,
+      "message": "I think we do want to raise when anything is written to stderr for the following reasons.\n\n1. Several manual tests show that stderr is non-empty when only errors occur.\n2. The spec for stderr/linux/unix states that error messages should go to stderr and possibly diagnostics.\n3. It is probably better to be conservative and then relax if necessary.\n\nThat being said, I\u0027m fine with only raising an exception if return code is non-zero since return code should always be non-zero if stderr is non-empty.\n\nCan we open another bug for the pipestatus issue?",
+      "parentUuid": "3aaa91ec_80e4cdab",
+      "range": {
+        "startLine": 146,
+        "startChar": 0,
+        "endLine": 148,
+        "endChar": 36
+      },
+      "revId": "7e648b5d5395322ab01e2aac81787f74ae3b6860",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
     }
   ]
 }
