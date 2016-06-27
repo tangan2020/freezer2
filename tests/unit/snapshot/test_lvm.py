@@ -329,6 +329,7 @@ class Test_validate_lvm_params(unittest.TestCase):
 class Test_umount(unittest.TestCase):
 
     @patch('freezer.snapshot.lvm.subprocess.Popen')
+    @patch('os.rmdir')
     def test_return_none_on_success(self, mock_popen):
         mock_process = Mock()
         mock_process.communicate.return_value = '', ''
@@ -337,6 +338,7 @@ class Test_umount(unittest.TestCase):
         self.assertIsNone(lvm._umount('path'))
 
     @patch('freezer.snapshot.lvm.subprocess.Popen')
+    @patch('os.rmdir')
     def test_raises_on_popen_returncode_not_0(self, mock_popen):
         mock_process = Mock()
         mock_process.communicate.return_value = '', ''
