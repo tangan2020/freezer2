@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "3aaa91ec_cd15579c",
+        "filename": "freezer/snapshot/lvm.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 14509
+      },
+      "writtenOn": "2016-06-27T17:22:12Z",
+      "side": 1,
+      "message": "This is not needed anymore",
+      "parentUuid": "3aaa91ec_b33af796",
+      "range": {
+        "startLine": 326,
+        "startChar": 65,
+        "endLine": 326,
+        "endChar": 66
+      },
+      "revId": "92d63d92185aaaa99378592aa41fef6ee5dd885d",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3aaa91ec_93c37b38",
         "filename": "freezer/snapshot/lvm.py",
         "patchSetId": 3
@@ -42,6 +66,24 @@
     },
     {
       "key": {
+        "uuid": "3aaa91ec_2d0b3b7f",
+        "filename": "freezer/snapshot/lvm.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 14509
+      },
+      "writtenOn": "2016-06-27T17:22:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3aaa91ec_93c37b38",
+      "revId": "92d63d92185aaaa99378592aa41fef6ee5dd885d",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3aaa91ec_167bf97c",
         "filename": "freezer/snapshot/lvm.py",
         "patchSetId": 3
@@ -53,6 +95,24 @@
       "writtenOn": "2016-06-27T14:23:38Z",
       "side": 1,
       "message": "Something should be logged here so that there is visibility into why this command failed. Developers will want to fix the problem if it exists with the code.",
+      "revId": "92d63d92185aaaa99378592aa41fef6ee5dd885d",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3aaa91ec_6d53836d",
+        "filename": "freezer/snapshot/lvm.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 14509
+      },
+      "writtenOn": "2016-06-27T17:22:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3aaa91ec_167bf97c",
       "revId": "92d63d92185aaaa99378592aa41fef6ee5dd885d",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
