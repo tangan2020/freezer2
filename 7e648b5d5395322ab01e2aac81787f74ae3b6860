@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3aaa91ec_80e4cdab",
+        "filename": "freezer/engine/tar/tar_engine.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 14509
+      },
+      "writtenOn": "2016-06-27T11:25:27Z",
+      "side": 1,
+      "message": "Do we really want to raise when anything is written to stderr? \nAre we sure that tar only write in STDERR in case of an unrecoverable error ?\n\nHow about logging if tar_err contains something and only raising if returncode !\u003d 0 ?\n\n\n\n\nAlso, I just noticed we need to use pipestatus in tar_builder when using encryption. Right now the return code we get is only the one from openssl and we lose the one from tar.",
+      "range": {
+        "startLine": 146,
+        "startChar": 0,
+        "endLine": 148,
+        "endChar": 36
+      },
+      "revId": "7e648b5d5395322ab01e2aac81787f74ae3b6860",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
