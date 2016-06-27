@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3aaa91ec_ddc50c0b",
+        "filename": "freezer/tests/freezer_tempest_plugin/tests/api/test_metadata_checksum.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 12512
+      },
+      "writtenOn": "2016-06-27T15:36:49Z",
+      "side": 1,
+      "message": "Do we need to explicitly call the superclass method here? I.e., could self.get_environ() be used instead?",
+      "revId": "31643bfce33613ded8589bd3d5c18414f1579d9e",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
