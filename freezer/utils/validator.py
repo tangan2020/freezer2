@@ -32,3 +32,6 @@ def validate(conf):
             not (conf.ssh_key and conf.ssh_username and conf.ssh_host):
         raise Exception("Please provide ssh_key, "
                         "ssh_username and ssh_host")
+
+    if conf.action in ('backup', 'restore', 'admin') and not conf.backup_name:
+        raise Exception('A value for --backup-name is required')
