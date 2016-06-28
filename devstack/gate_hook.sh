@@ -15,6 +15,15 @@
 
 set -ex
 
+function trap_exit_cleanup {
+  echo "Copying freezer.log on exit"
+
+  # Copy log file so it will be collected by the CI system
+  sudo cp /home/tempest/.freezer/freezer.log $BASE/logs/
+}
+
+trap trap_exit_cleanup EXIT
+
 echo "Start Gate Hook"
 
 export DEVSTACK_LOCAL_CONFIG="enable_plugin freezer https://git.openstack.org/openstack/freezer"
@@ -23,8 +32,5 @@ export DEVSTACK_LOCAL_CONFIG+=$'\n'"enable_plugin freezer-api https://git.openst
 export DEVSTACK_LOCAL_CONFIG+=$'\n'"enable_service s-proxy s-object s-container s-account"
 
 $BASE/new/devstack-gate/devstack-vm-gate.sh
-
-# Copy log file so it will be collected by the CI system
-sudo cp /home/tempest/.freezer/freezer.log $BASE/logs/
 
 echo "End Gate Hook"
