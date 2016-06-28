@@ -32,7 +32,8 @@ class TestValidator(unittest.TestCase):
         self.assertRaises(Exception, validator.validate, bunch)
 
     def test_restore_with_path(self):
-        bunch = utils.Bunch(action="restore", restore_abs_path="/tmp")
+        bunch = utils.Bunch(action="restore", restore_abs_path="/tmp",
+                            backup_name="backup")
         validator.validate(bunch)
 
     def test_backup_with_restore_path(self):
