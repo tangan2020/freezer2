@@ -54,7 +54,7 @@ DEFAULT_PARAMS = {
     'os_identity_api_version': None,
     'lvm_auto_snap': None, 'lvm_volgroup': False,
     'exclude': False, 'sql_server_conf': False,
-    'backup_name': False, 'quiet': False,
+    'backup_name': None, 'quiet': False,
     'container': 'freezer_backups', 'no_incremental': False,
     'max_segment_size': 33554432, 'lvm_srcvol': False,
     'download_limit': -1, 'hostname': False, 'remove_from_date': False,
@@ -97,7 +97,7 @@ _COMMON = [
                ),
     cfg.StrOpt('backup-name',
                short='N',
-               default=False,
+               default=None,
                help="The backup name you want to use to identify your backup "
                     "on Swift"
                ),

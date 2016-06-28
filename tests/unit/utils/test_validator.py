@@ -32,12 +32,24 @@ class TestValidator(unittest.TestCase):
         self.assertRaises(Exception, validator.validate, bunch)
 
     def test_restore_with_path(self):
-        bunch = utils.Bunch(action="restore", restore_abs_path="/tmp")
+        bunch = utils.Bunch(action="restore", restore_abs_path="/tmp",
+                            backup_name="backup", backup_media="fs")
         validator.validate(bunch)
 
     def test_backup_with_restore_path(self):
-        bunch = utils.Bunch(action="backup", restore_abs_path="/tmp")
+        bunch = utils.Bunch(action="backup", restore_abs_path="/tmp",
+                            backup_name="backup", backup_media="fs")
         self.assertRaises(Exception, validator.validate, bunch)
+
+    def test_restore_with_no_name(self):
+        bunch = utils.Bunch(action="restore", restore_abs_path="/tmp",
+                            backup_media="fs")
+        self.assertRaises(Exception, validator.validate, bunch)
+
+    def test_restore_cinder_with_no_name(self):
+        bunch = utils.Bunch(action="restore", restore_abs_path="/tmp",
+                            backup_media="cinder")
+        validator.validate(bunch)
 
     def test_ssh(self):
         bunch = utils.Bunch(storage="ssh", ssh_key="key", ssh_username="name",
