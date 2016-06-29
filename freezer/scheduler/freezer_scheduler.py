@@ -24,7 +24,7 @@ from distutils import spawn
 from oslo_config import cfg
 from oslo_log import log
 
-from freezer.apiclient import client
+from freezerclient.v1.client import Client as FreezerClient
 from freezer.scheduler import arguments
 from freezer.scheduler import scheduler_job
 from freezer.scheduler import shell
@@ -191,13 +191,13 @@ def main():
         return 65  # os.EX_DATAERR
 
     apiclient = None
-    insecure = False
+    verify = True
     if CONF.insecure:
-        insecure = True
+        verify = True
 
     if CONF.no_api is False:
         try:
-            apiclient = client.Client(opts=CONF, insecure=insecure)
+            apiclient = FreezerClient(opts=CONF, verify=verify)
             if CONF.client_id:
                 apiclient.client_id = CONF.client_id
         except Exception as e:

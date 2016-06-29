@@ -20,7 +20,7 @@ import os
 import socket
 import uuid
 
-import freezer.apiclient.exceptions
+from freezer.common import exceptions
 
 CONFIG_FILE_EXT = '.conf'
 
@@ -33,7 +33,7 @@ def do_register(client, args=None):
         }
         try:
             client.registration.create(client_info)
-        except freezer.apiclient.exceptions.ApiClientException as e:
+        except exceptions.ApiClientException as e:
             if e.status_code == 409:
                 print("Client already registered")
             return 73  # os.EX_CANTCREAT
