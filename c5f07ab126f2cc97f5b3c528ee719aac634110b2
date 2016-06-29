@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "3aaa91ec_281e10bb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 17001
+      },
+      "writtenOn": "2016-06-29T15:58:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3aaa91ec_0f8c227e",
+      "revId": "c5f07ab126f2cc97f5b3c528ee719aac634110b2",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3aaa91ec_0f68a286",
         "filename": "freezer/utils/validator.py",
         "patchSetId": 2
@@ -30,6 +48,24 @@
       "writtenOn": "2016-06-29T01:34:35Z",
       "side": 1,
       "message": "if backup nova and cinder, the backup_name shoudn\u0027t need backuk_name",
+      "revId": "c5f07ab126f2cc97f5b3c528ee719aac634110b2",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3aaa91ec_e86ec82d",
+        "filename": "freezer/utils/validator.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 17001
+      },
+      "writtenOn": "2016-06-29T15:58:47Z",
+      "side": 1,
+      "message": "It\u0027s checking for backup_media \u003d\u003d \u0027fs\u0027 now, I think this should cover all cases?",
+      "parentUuid": "3aaa91ec_0f68a286",
       "revId": "c5f07ab126f2cc97f5b3c528ee719aac634110b2",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
