@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "3aaa91ec_837e0d68",
+        "filename": "freezer/scheduler/daemon.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 12512
+      },
+      "writtenOn": "2016-06-29T14:11:39Z",
+      "side": 1,
+      "message": "I reverted the files in the scheduler module except for the following:\n\n1) removed the \u0027[*]\u0027\n2) renamed logging to LOG\n\nThat is the only change. If you see anymore changes, please let me know. Thanks.",
+      "parentUuid": "3aaa91ec_31504232",
+      "range": {
+        "startLine": 98,
+        "startChar": 9,
+        "endLine": 98,
+        "endChar": 20
+      },
+      "revId": "f1597c5f35a723e75dfa4eb71cf4f38a35128a0e",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3aaa91ec_48858057",
         "filename": "freezer/utils/config.py",
         "patchSetId": 14
