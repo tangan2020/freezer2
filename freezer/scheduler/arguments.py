@@ -19,7 +19,7 @@ import os
 import sys
 
 from freezer import __version__ as FREEZER_VERSION
-from freezer.apiclient import client as api_client
+from freezer.common.client_config import build_os_options
 from freezer.utils import winutils
 from oslo_config import cfg
 from oslo_log import log
@@ -122,7 +122,7 @@ def get_common_opts():
 
 def parse_args(choices):
     default_conf = cfg.find_config_files('freezer', 'scheduler', '.conf')
-    CONF.register_cli_opts(api_client.build_os_options())
+    CONF.register_cli_opts(build_os_options())
     CONF.register_cli_opts(get_common_opts())
     log.register_options(CONF)
 

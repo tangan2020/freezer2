@@ -100,7 +100,7 @@ class Daemon(object):
     @utils.shield
     def stop(self):
         """Stop the windows service by using sc queryex command, if we use
-        win32serviceutil.StoptService(self.service_name) it never gets stopped
+        win32serviceutil.StopService(self.service_name) it never gets stopped
         because freezer_scheduler.start() blocks the windows service and
         prevents any new signal to reach the service.
         """
