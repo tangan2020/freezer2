@@ -1,0 +1,8 @@
+Code-Review+2: Erno Kuvaja <jokke@usr.fi>
+Workflow+1: Erno Kuvaja <jokke@usr.fi>
+Verified+2: Jenkins
+Submitted-by: Jenkins
+Submitted-at: Wed, 29 Jun 2016 13:52:19 +0000
+Reviewed-on: https://review.openstack.org/335088
+Project: openstack/freezer
+Branch: refs/heads/stable/mitaka
