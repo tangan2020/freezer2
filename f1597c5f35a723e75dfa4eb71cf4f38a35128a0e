@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "3aaa91ec_11d9c622",
+        "filename": "freezer/scheduler/daemon.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 12512
+      },
+      "writtenOn": "2016-06-29T14:04:07Z",
+      "side": 1,
+      "message": "The scheduler is doing some log configuration with the python logging. Since the scheduler will be split apart from the agent, and because the scheduler does the logging configuration it would be better at this time to not make any changes to the scheduler module logging.",
+      "parentUuid": "3aaa91ec_25593d5b",
+      "range": {
+        "startLine": 98,
+        "startChar": 9,
+        "endLine": 98,
+        "endChar": 20
+      },
+      "revId": "f1597c5f35a723e75dfa4eb71cf4f38a35128a0e",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3aaa91ec_48858057",
         "filename": "freezer/utils/config.py",
         "patchSetId": 14
@@ -36,6 +60,24 @@
       "writtenOn": "2016-06-29T03:21:56Z",
       "side": 1,
       "message": "why import config here, I didn\u0027t see any use in this file?",
+      "revId": "f1597c5f35a723e75dfa4eb71cf4f38a35128a0e",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3aaa91ec_1118a61d",
+        "filename": "freezer/utils/config.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 12512
+      },
+      "writtenOn": "2016-06-29T14:04:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3aaa91ec_48858057",
       "revId": "f1597c5f35a723e75dfa4eb71cf4f38a35128a0e",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
