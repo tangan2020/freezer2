@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3aaa91ec_25593d5b",
+        "filename": "freezer/scheduler/daemon.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 14084
+      },
+      "writtenOn": "2016-06-29T03:21:56Z",
+      "side": 1,
+      "message": "I think these lines should be modified, either",
+      "range": {
+        "startLine": 98,
+        "startChar": 9,
+        "endLine": 98,
+        "endChar": 20
+      },
+      "revId": "f1597c5f35a723e75dfa4eb71cf4f38a35128a0e",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3aaa91ec_48858057",
+        "filename": "freezer/utils/config.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 14084
+      },
+      "writtenOn": "2016-06-29T03:21:56Z",
+      "side": 1,
+      "message": "why import config here, I didn\u0027t see any use in this file?",
+      "revId": "f1597c5f35a723e75dfa4eb71cf4f38a35128a0e",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
