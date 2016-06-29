@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3aaa91ec_0f8c227e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 14101
+      },
+      "writtenOn": "2016-06-29T01:34:35Z",
+      "side": 1,
+      "message": "Closes-Bug: #1594952",
+      "revId": "c5f07ab126f2cc97f5b3c528ee719aac634110b2",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3aaa91ec_0f68a286",
+        "filename": "freezer/utils/validator.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 14101
+      },
+      "writtenOn": "2016-06-29T01:34:35Z",
+      "side": 1,
+      "message": "if backup nova and cinder, the backup_name shoudn\u0027t need backuk_name",
+      "revId": "c5f07ab126f2cc97f5b3c528ee719aac634110b2",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
