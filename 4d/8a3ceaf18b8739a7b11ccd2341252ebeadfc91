@@ -1,0 +1,8 @@
+Code-Review+2: Saad Zaher <saad.zaher@hpe.com>
+Workflow+1: Memo Garcia <guillermo.ramirez-garcia@hp.com>
+Verified+2: Jenkins
+Submitted-by: Jenkins
+Submitted-at: Wed, 29 Jun 2016 12:19:18 +0000
+Reviewed-on: https://review.openstack.org/335231
+Project: openstack/freezer
+Branch: refs/heads/master
