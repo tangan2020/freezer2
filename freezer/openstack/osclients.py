@@ -126,6 +126,20 @@ class OSClientManager(object):
             os_options['auth_token'] = self.swift_args.pop('token')
         if 'auth_version' in self.swift_args.keys():
             auth_version = self.swift_args.get('auth_version')
+        if 'project_domain_name' in self.swift_args.keys():
+            os_options['project_domain_name'] = \
+                self.swift_args.get('project_domain_name')
+        if 'user_domain_name' in self.swift_args.keys():
+            os_options['user_domain_name'] = \
+                self.swift_args.get('user_domain_name')
+        if 'project_domain_id' in self.swift_args.keys():
+            os_options['project_domain_id'] = \
+                self.swift_args.get('project_domain_id')
+        if 'user_domain_id' in self.swift_args.keys():
+            os_options['user_domain_id'] = \
+                self.swift_args.get('user_domain_id')
+        if 'project_id' in self.swift_args.keys():
+            os_options['project_id'] = self.swift_args.get('project_id')
 
         tenant_name = self.swift_args.get('project_name') or self.swift_args.\
             get('tenant_name')
