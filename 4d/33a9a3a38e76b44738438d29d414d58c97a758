@@ -1,0 +1,9 @@
+Code-Review+1: Deklan Dieterly <deklan.dieterly@hpe.com>
+Code-Review+2: Memo Garcia <guillermo.ramirez-garcia@hp.com>
+Workflow+1: Fabrizio Vanni <fabrizio.vanni@hp.com>
+Verified+2: Jenkins
+Submitted-by: Jenkins
+Submitted-at: Thu, 07 Jul 2016 10:54:43 +0000
+Reviewed-on: https://review.openstack.org/338374
+Project: openstack/freezer
+Branch: refs/heads/stable/mitaka
