@@ -142,7 +142,9 @@ class BackupJob(Job):
                 filepath = '.'
                 chdir_path = os.path.expanduser(
                     os.path.normpath(self.conf.path_to_backup.strip()))
-
+                if not os.path.exists(chdir_path):
+                    raise IOError('Path to backup does not exist {}'.format(
+                                  chdir_path))
                 if not os.path.isdir(chdir_path):
                     filepath = os.path.basename(chdir_path)
                     chdir_path = os.path.dirname(chdir_path)
