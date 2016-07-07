@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1aa78d24_41e05996",
+        "filename": "freezer/scheduler/scheduler_job.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 14084
+      },
+      "writtenOn": "2016-07-07T07:31:50Z",
+      "side": 1,
+      "message": "for cron in self.job_doc[\u0027job_schedule\u0027].keys():\n     if not i.startswith(\u0027schedule_\u0027):\n          continue",
+      "range": {
+        "startLine": 228,
+        "startChar": 0,
+        "endLine": 229,
+        "endChar": 51
+      },
+      "revId": "095531c6914fb2d7c85a55e16a33c1a34588366c",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
