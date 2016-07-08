@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1aa78d24_aa343afb",
+        "filename": "freezer/openstack/osclients.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 20259
+      },
+      "writtenOn": "2016-07-08T02:28:11Z",
+      "side": 1,
+      "message": "you don\u0027t need to check if these keys are present in self.swift_args because you\u0027re using .get(), so None will be returned if they\u0027re not. for parameters that take None as default value, it\u0027ll be okay and keystoneclient will know how do handle them. swiftclient does that anyway [1], so i think it\u0027d be better to remove these if statements - or at least those related to your change.\n\n[1] https://github.com/openstack/python-swiftclient/blob/master/swiftclient/client.py#L550-L567",
+      "range": {
+        "startLine": 129,
+        "startChar": 8,
+        "endLine": 131,
+        "endChar": 58
+      },
+      "revId": "16ab9857b3e37110613b4e3daf9c03d9558a8e6c",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
