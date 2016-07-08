@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "1aa78d24_14081528",
+        "filename": "freezer/openstack/osclients.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 21644
+      },
+      "writtenOn": "2016-07-08T01:22:34Z",
+      "side": 1,
+      "message": "The \"tenant_id\" maybe will be used in Class Connection of swift client. https://github.com/openstack/python-swiftclient/blob/master/swiftclient/client.py#L1444",
+      "parentUuid": "1aa78d24_6b0261b6",
+      "range": {
+        "startLine": 118,
+        "startChar": 11,
+        "endLine": 118,
+        "endChar": 22
+      },
+      "revId": "1b88853e76d230a3d50133f8f10e09c1d13b3f49",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1aa78d24_abd1e931",
         "filename": "freezer/openstack/osclients.py",
         "patchSetId": 2
@@ -36,6 +60,30 @@
       "writtenOn": "2016-07-07T20:55:23Z",
       "side": 1,
       "message": "please add project_domain and user_domain IDs too, as long as swiftclient supports them.",
+      "range": {
+        "startLine": 129,
+        "startChar": 8,
+        "endLine": 134,
+        "endChar": 55
+      },
+      "revId": "1b88853e76d230a3d50133f8f10e09c1d13b3f49",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1aa78d24_b44dc19b",
+        "filename": "freezer/openstack/osclients.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 21644
+      },
+      "writtenOn": "2016-07-08T01:22:34Z",
+      "side": 1,
+      "message": "Yes. Except project_domain and user_domain IDs, the project_id should be added also. http://docs.openstack.org/developer/python-swiftclient/client-api.html#keystone-v3",
+      "parentUuid": "1aa78d24_abd1e931",
       "range": {
         "startLine": 129,
         "startChar": 8,
