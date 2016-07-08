@@ -1,0 +1,9 @@
+Code-Review+2: Pierre Mathieu <pierre-arthur.mathieu@hpe.com>
+Code-Review+1: Peter Hamilton <peter.hamilton@jhuapl.edu>
+Workflow+1: Deklan Dieterly <deklan.dieterly@hpe.com>
+Verified+2: Jenkins
+Submitted-by: Jenkins
+Submitted-at: Fri, 08 Jul 2016 14:33:13 +0000
+Reviewed-on: https://review.openstack.org/338032
+Project: openstack/freezer
+Branch: refs/heads/master
