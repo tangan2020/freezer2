@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "1aa78d24_379f1352",
+        "filename": "freezer/openstack/osclients.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 20259
+      },
+      "writtenOn": "2016-07-08T01:39:19Z",
+      "side": 1,
+      "message": "i didn\u0027t say to remove it, just to add project_id since it is the current parameter. btw, this os_options docstring in swiftclient is out of date :)",
+      "parentUuid": "1aa78d24_14081528",
+      "range": {
+        "startLine": 118,
+        "startChar": 11,
+        "endLine": 118,
+        "endChar": 22
+      },
+      "revId": "1b88853e76d230a3d50133f8f10e09c1d13b3f49",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1aa78d24_abd1e931",
         "filename": "freezer/openstack/osclients.py",
         "patchSetId": 2
