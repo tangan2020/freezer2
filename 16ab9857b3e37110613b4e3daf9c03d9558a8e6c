@@ -22,6 +22,30 @@
       "revId": "16ab9857b3e37110613b4e3daf9c03d9558a8e6c",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1aa78d24_ad929449",
+        "filename": "freezer/openstack/osclients.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 21644
+      },
+      "writtenOn": "2016-07-08T02:48:58Z",
+      "side": 1,
+      "message": "Good idea! I read the Python API document about dict.get(), the default will be returned when the key is not in the dictionary. If the default is not given, it defaults to None. And this method never raises a KeyError. Therefore, these if statements are redundant.",
+      "parentUuid": "1aa78d24_aa343afb",
+      "range": {
+        "startLine": 129,
+        "startChar": 8,
+        "endLine": 131,
+        "endChar": 58
+      },
+      "revId": "16ab9857b3e37110613b4e3daf9c03d9558a8e6c",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
     }
   ]
 }
