@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1aa78d24_3ff1416b",
+        "filename": "README.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 1107,
+      "author": {
+        "id": 15041
+      },
+      "writtenOn": "2016-07-11T14:09:04Z",
+      "side": 1,
+      "message": "This needs to go too.",
+      "range": {
+        "startLine": 1107,
+        "startChar": 52,
+        "endLine": 1107,
+        "endChar": 71
+      },
+      "revId": "1edbec42602aa5823b22832cfa7918b7b86f965a",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1aa78d24_2dd3db60",
+        "filename": "freezer/common/config.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 15041
+      },
+      "writtenOn": "2016-07-11T14:09:04Z",
+      "side": 1,
+      "message": "Needs to go too.",
+      "range": {
+        "startLine": 71,
+        "startChar": 4,
+        "endLine": 71,
+        "endChar": 30
+      },
+      "revId": "1edbec42602aa5823b22832cfa7918b7b86f965a",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1aa78d24_cd20574c",
+        "filename": "freezer/job.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 15041
+      },
+      "writtenOn": "2016-07-11T14:09:04Z",
+      "side": 1,
+      "message": "Should this still be here?",
+      "range": {
+        "startLine": 254,
+        "startChar": 8,
+        "endLine": 255,
+        "endChar": 70
+      },
+      "revId": "1edbec42602aa5823b22832cfa7918b7b86f965a",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
