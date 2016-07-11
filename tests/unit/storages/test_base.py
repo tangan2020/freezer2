@@ -181,7 +181,7 @@ class TestBackup(unittest.TestCase):
             base.Backup(t, "host_backup", 5000),
         ]
         t.remove_backup = mock.Mock()
-        t.remove_older_than(3000, "host_backup")
+        t.remove_from_date(3000, "host_backup")
         t.remove_backup.assert_any_call(r1)
         t.remove_backup.assert_any_call(r2)
         assert t.remove_backup.call_count == 2
