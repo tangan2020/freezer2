@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1aa78d24_879e2352",
+        "filename": "freezer/storage/swift.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 17001
+      },
+      "writtenOn": "2016-07-11T16:43:53Z",
+      "side": 1,
+      "message": "Looks like a leftover debugging printline. Should this be removed?",
+      "range": {
+        "startLine": 170,
+        "startChar": 8,
+        "endLine": 170,
+        "endChar": 46
+      },
+      "revId": "0ca349212d1500356b5e8458ea7626d022736cc0",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1aa78d24_87cc6362",
+        "filename": "freezer/utils/utils.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 519,
+      "author": {
+        "id": 17001
+      },
+      "writtenOn": "2016-07-11T16:43:53Z",
+      "side": 1,
+      "message": "Could datetime.timedelta be used instead? E.g.\n\n    timedelta(days\u003dn).total_seconds()",
+      "range": {
+        "startLine": 519,
+        "startChar": 4,
+        "endLine": 519,
+        "endChar": 20
+      },
+      "revId": "0ca349212d1500356b5e8458ea7626d022736cc0",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
