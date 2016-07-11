@@ -492,9 +492,9 @@ List remote objects in container::
     $ sudo freezer-agent --action info --container freezer_testcontainer -l
 
 
-Remove backups older then 1 day::
+Remove backups older than a date::
 
-    $ freezer-agent --action admin --container freezer_dev-test --remove-older-then 1 --backup-name dev-test-01
+    $ freezer-agent --action admin --container freezer_dev-test --remove-from-date 2016-07-11T00:00:00 --backup-name dev-test-01
 
 
 Cinder restore currently creates a volume with the contents of the saved one, but
@@ -909,7 +909,6 @@ Available options::
                      [--overwrite] [--path-to-backup PATH_TO_BACKUP]
                      [--proxy PROXY] [--quiet]
                      [--remove-from-date REMOVE_FROM_DATE]
-                     [--remove-older-than REMOVE_OLDER_THAN]
                      [--restart-always-level RESTART_ALWAYS_LEVEL]
                      [--restore-abs-path RESTORE_ABS_PATH]
                      [--restore-from-date RESTORE_FROM_DATE]
@@ -1101,12 +1100,6 @@ optional arguments:
                         older than the provided datetime in the form 'YYYY-MM-
                         DDThh:mm:ss' i.e. '1974-03-25T23:23:23'. Make sure the
                         'T' is between date and time
-  --remove-older-than REMOVE_OLDER_THAN, -R REMOVE_OLDER_THAN
-                        Checks in the specified container for object older
-                        than the specified days. If i.e. 30 is specified, it
-                        will remove the remote object older than 30 days.
-                        Default False (Disabled) The option --remove-older-
-                        then is deprecated and will be removed soon
   --restart-always-level RESTART_ALWAYS_LEVEL
                         Restart the backup from level 0 after n days. Valid
                         only if --always-level option if set. If --always-

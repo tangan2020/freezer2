@@ -246,12 +246,10 @@ class ConsistencyCheckException(Exception):
 class AdminJob(Job):
 
     def execute_method(self):
-        if self.conf.remove_from_date:
-            timestamp = utils.date_to_timestamp(self.conf.remove_from_date)
-        else:
-            timestamp = datetime.datetime.now() - \
-                datetime.timedelta(days=self.conf.remove_older_than)
-            timestamp = int(time.mktime(timestamp.timetuple()))
+        if not self.conf.remove_from_date:
+            raise Exception("--remove-from-date expected")
+
+        timestamp = utils.date_to_timestamp(self.conf.remove_from_date)
 
         self.storage.remove_older_than(timestamp,
                                        self.conf.hostname_backup_name)
