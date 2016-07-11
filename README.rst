@@ -348,6 +348,7 @@ Freezer can use:
   --storage ssh --ssh-username ubuntu --ssh-key ~/.ssh/id_rsa
   --ssh-host 8.8.8.8
 
+**Note** ssh keys with passphrase are not supported at the moment.
 Restore
 -------
 
@@ -400,9 +401,9 @@ List remote objects in container::
     $ sudo freezerc --action info --container freezer_testcontainer -l
 
 
-Remove backups older then 1 day::
+Remove backups older than a date::
 
-    $ freezerc --action admin --container freezer_dev-test --remove-older-then 1 --backup-name dev-test-01
+    $ freezer-agent --action admin --container freezer_dev-test --remove-before-date 2016-07-11T00:00:00 --backup-name dev-test-01
 
 
 Cinder restore currently creates a volume with the contents of the saved one, but
@@ -928,6 +929,71 @@ optional arguments:
   -M MAX_SEGMENT_SIZE, --max-segment-size MAX_SEGMENT_SIZE
                         Set the maximum file chunk size in bytes to upload to
                         swift Default 33554432 bytes (32MB)
+  --max-priority MAX_PRIORITY
+                        Set the cpu process to the highest priority (i.e. -20
+                        on Linux) and real-time for I/O. The process priority
+                        will be set only if nice and ionice are installed
+                        Default disabled. Use with caution.
+  --max-segment-size MAX_SEGMENT_SIZE, -M MAX_SEGMENT_SIZE
+                        Set the maximum file chunk size in bytes to upload to
+                        swift Default 33554432 bytes (32MB)
+  --metadata-out METADATA_OUT
+                        Set the filename to which write the metadata regarding
+                        the backup metrics. Use '-' to output to standard
+                        output.
+  --mode MODE, -m MODE  Set the technology to back from. Options are, fs
+                        (filesystem),mongo (MongoDB), mysql (MySQL), sqlserver
+                        (SQL Server) Default set to fs
+  --mysql-conf MYSQL_CONF
+                        Set the MySQL configuration file where freezer
+                        retrieve important information as db_name, user,
+                        password, host, port. Following is an example of
+                        config file: # backup_mysql_confhost = <db-host>user =
+                        <mysqluser>password = <mysqlpass>port = <db-port>
+  --no-incremental NO_INCREMENTAL
+                        Disable incremental feature. By default freezer build
+                        the meta data even for level 0 backup. By setting this
+                        option incremental meta data is not created at all.
+                        Default disabled
+  --nodebug             The inverse of --debug
+  --nodry-run           The inverse of --dry-run
+  --noinsecure          The inverse of --insecure
+  --nooverwrite         The inverse of --overwrite
+  --noquiet             The inverse of --quiet
+  --nouse-syslog        The inverse of --use-syslog
+  --nouse-syslog-rfc-format
+                        The inverse of --use-syslog-rfc-format
+  --nova-inst-id NOVA_INST_ID
+                        Id of nova instance for backup
+  --noverbose           The inverse of --verbose
+  --nowatch-log-file    The inverse of --watch-log-file
+  --os-identity-api-version OS_IDENTITY_API_VERSION, --os_auth_ver OS_IDENTITY_API_VERSION
+                        Openstack identity api version, can be 1, 2, 2.0 or 3
+  --overwrite           With overwrite removes files from restore path before
+                        restore.
+  --path-to-backup PATH_TO_BACKUP, -F PATH_TO_BACKUP
+                        The file or directory you want to back up to Swift
+  --proxy PROXY         Enforce proxy that alters system HTTP_PROXY and
+                        HTTPS_PROXY, use '' to eliminate all system proxies
+  --quiet, -q           Suppress error messages
+  --remove-from-date REMOVE_FROM_DATE
+                        Checks the specified container and removes objects
+                        older than the provided datetime in the form 'YYYY-MM-
+                        DDThh:mm:ss' i.e. '1974-03-25T23:23:23'. Make sure the
+                        'T' is between date and time
+   --remove-older-than REMOVE_OLDER_THAN, -R REMOVE_OLDER_THAN
+                        Checks in the specified container for object older
+                        than the specified days. If i.e. 30 is specified, it
+                        will remove the remote object older than 30 days.
+                        Default False (Disabled) The option --remove-older-
+                        then is deprecated and will be removed soon
+  --restart-always-level RESTART_ALWAYS_LEVEL
+                        Restart the backup from level 0 after n days. Valid
+                        only if --always-level option if set. If
+                        --always-level is used together with
+                        --remove-older-than, there might be
+                        the chance where the initial level 0 will be removed.
+                        Default False (Disabled)
   --restore-abs-path RESTORE_ABS_PATH
                         Set the absolute path where you want your data
                         restored. Default False.
