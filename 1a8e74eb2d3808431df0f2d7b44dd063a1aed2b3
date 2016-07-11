@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1aa78d24_76448b73",
+        "filename": "freezer/common/config.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 15041
+      },
+      "writtenOn": "2016-07-11T15:58:57Z",
+      "side": 1,
+      "message": "I think that you can add a deprecated_name\u003d\u0027remove-older_then\u0027 to this to make the typo still work but be marked as deprecated? http://docs.openstack.org/developer/oslo.config/opts.html",
+      "range": {
+        "startLine": 269,
+        "startChar": 0,
+        "endLine": 276,
+        "endChar": 50
+      },
+      "revId": "1a8e74eb2d3808431df0f2d7b44dd063a1aed2b3",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
