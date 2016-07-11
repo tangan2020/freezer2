@@ -176,20 +176,8 @@ _COMMON = [
     cfg.FloatOpt('restart-always-level',
                  dest='restart_always_level',
                  help="Restart the backup from level 0 after n days. Valid "
-                      "only if --always-level option if set. If "
-                      "--always-level is used together with "
-                      "--remove-older-then, there might be "
-                      "the chance where the initial level 0 will be removed. "
+                      "only if --always-level option if set. "
                       "Default False (Disabled)"),
-    cfg.FloatOpt('remove-older-than',
-                 short='R',
-                 dest='remove_older_than',
-                 help="Checks in the specified container for object older "
-                      "than the specified days. If i.e. 30 is specified, it "
-                      "will remove the remote object older than 30 days. "
-                      "Default False (Disabled) The option "
-                      "--remove-older-then is deprecated and will be removed "
-                      "soon", deprecated_for_removal=True),
     cfg.StrOpt('remove-from-date',
                dest='remove_from_date',
                help="Checks the specified container and removes objects older "
