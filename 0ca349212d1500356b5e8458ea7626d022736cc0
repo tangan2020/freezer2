@@ -2,6 +2,142 @@
   "comments": [
     {
       "key": {
+        "uuid": "1aa78d24_87c9037c",
+        "filename": "freezer/common/config.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 12512
+      },
+      "writtenOn": "2016-07-11T16:54:33Z",
+      "side": 1,
+      "message": "add an \u0027s\u0027 to support. \u0027support\u0027 -\u003e \u0027supports\u0027.",
+      "revId": "0ca349212d1500356b5e8458ea7626d022736cc0",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1aa78d24_c7714b46",
+        "filename": "freezer/common/config.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 12512
+      },
+      "writtenOn": "2016-07-11T16:54:33Z",
+      "side": 1,
+      "message": "Would it make sense to call this \u0027remove-older-than-days\u0027 to make it clear that the unit is days?",
+      "revId": "0ca349212d1500356b5e8458ea7626d022736cc0",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1aa78d24_27b64fdc",
+        "filename": "freezer/job.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 12512
+      },
+      "writtenOn": "2016-07-11T16:54:33Z",
+      "side": 1,
+      "message": "Do we need to log before the exception is raised?",
+      "revId": "0ca349212d1500356b5e8458ea7626d022736cc0",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1aa78d24_c744abb8",
+        "filename": "freezer/job.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 12512
+      },
+      "writtenOn": "2016-07-11T16:54:33Z",
+      "side": 1,
+      "message": "Usually using exceptions to handle cases that aren\u0027t exceptional is not a good practice. Could you explain in a comment what is being done here?",
+      "revId": "0ca349212d1500356b5e8458ea7626d022736cc0",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1aa78d24_072eb3f9",
+        "filename": "freezer/job.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 12512
+      },
+      "writtenOn": "2016-07-11T16:54:33Z",
+      "side": 1,
+      "message": "Do we need to log before the exception is raised?",
+      "revId": "0ca349212d1500356b5e8458ea7626d022736cc0",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1aa78d24_e74e07c0",
+        "filename": "freezer/main.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 12512
+      },
+      "writtenOn": "2016-07-11T16:54:33Z",
+      "side": 1,
+      "message": "Could we consistently start comments with caps?",
+      "revId": "0ca349212d1500356b5e8458ea7626d022736cc0",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1aa78d24_878463b1",
+        "filename": "freezer/main.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 12512
+      },
+      "writtenOn": "2016-07-11T16:54:33Z",
+      "side": 1,
+      "message": "Need to use parens for continuation instead of \\. Parens are preferred.",
+      "revId": "0ca349212d1500356b5e8458ea7626d022736cc0",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1aa78d24_7ba2affd",
+        "filename": "freezer/storage/base.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 12512
+      },
+      "writtenOn": "2016-07-11T16:54:33Z",
+      "side": 1,
+      "message": "Is this supposed to be an abstract method? If so, it needs the @abstractmethod annotation. If not, what is is supposed to do? It would need an implementation.",
+      "revId": "0ca349212d1500356b5e8458ea7626d022736cc0",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1aa78d24_879e2352",
         "filename": "freezer/storage/swift.py",
         "patchSetId": 6
