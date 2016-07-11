@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "1aa78d24_ef453943",
+        "filename": "freezer/common/config.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 14340
+      },
+      "writtenOn": "2016-07-11T18:24:43Z",
+      "side": 1,
+      "message": "thanks",
+      "parentUuid": "1aa78d24_87c9037c",
+      "revId": "0ca349212d1500356b5e8458ea7626d022736cc0",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1aa78d24_c7714b46",
         "filename": "freezer/common/config.py",
         "patchSetId": 6
@@ -30,6 +48,24 @@
       "writtenOn": "2016-07-11T16:54:33Z",
       "side": 1,
       "message": "Would it make sense to call this \u0027remove-older-than-days\u0027 to make it clear that the unit is days?",
+      "revId": "0ca349212d1500356b5e8458ea7626d022736cc0",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1aa78d24_8fa2b5fa",
+        "filename": "freezer/common/config.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 14340
+      },
+      "writtenOn": "2016-07-11T18:24:43Z",
+      "side": 1,
+      "message": "yes but it requires to maintain --remove-older-than but another release in deprecated mode, but is perfectly possible, we should discuss this.",
+      "parentUuid": "1aa78d24_c7714b46",
       "revId": "0ca349212d1500356b5e8458ea7626d022736cc0",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "1aa78d24_8f1d9564",
+        "filename": "freezer/job.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 14340
+      },
+      "writtenOn": "2016-07-11T18:24:43Z",
+      "side": 1,
+      "message": "yes",
+      "parentUuid": "1aa78d24_27b64fdc",
+      "revId": "0ca349212d1500356b5e8458ea7626d022736cc0",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1aa78d24_c744abb8",
         "filename": "freezer/job.py",
         "patchSetId": 6
@@ -64,6 +118,24 @@
       "writtenOn": "2016-07-11T16:54:33Z",
       "side": 1,
       "message": "Usually using exceptions to handle cases that aren\u0027t exceptional is not a good practice. Could you explain in a comment what is being done here?",
+      "revId": "0ca349212d1500356b5e8458ea7626d022736cc0",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1aa78d24_cf42fd3d",
+        "filename": "freezer/job.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 14340
+      },
+      "writtenOn": "2016-07-11T18:24:43Z",
+      "side": 1,
+      "message": "if the input is already a timestamp I want to take the value, but first it will try to parse it, so in a TypeError, we should get the same value as the input, no parse, but should be a better way",
+      "parentUuid": "1aa78d24_c744abb8",
       "revId": "0ca349212d1500356b5e8458ea7626d022736cc0",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "1aa78d24_af3fb1b2",
+        "filename": "freezer/job.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 14340
+      },
+      "writtenOn": "2016-07-11T18:24:43Z",
+      "side": 1,
+      "message": "yes",
+      "parentUuid": "1aa78d24_072eb3f9",
+      "revId": "0ca349212d1500356b5e8458ea7626d022736cc0",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1aa78d24_e74e07c0",
         "filename": "freezer/main.py",
         "patchSetId": 6
@@ -98,6 +188,24 @@
       "writtenOn": "2016-07-11T16:54:33Z",
       "side": 1,
       "message": "Could we consistently start comments with caps?",
+      "revId": "0ca349212d1500356b5e8458ea7626d022736cc0",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1aa78d24_0f1b6574",
+        "filename": "freezer/main.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 14340
+      },
+      "writtenOn": "2016-07-11T18:24:43Z",
+      "side": 1,
+      "message": "my mistake, I\u0027ll do that",
+      "parentUuid": "1aa78d24_e74e07c0",
       "revId": "0ca349212d1500356b5e8458ea7626d022736cc0",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
@@ -121,6 +229,24 @@
     },
     {
       "key": {
+        "uuid": "1aa78d24_2f2c6198",
+        "filename": "freezer/main.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 14340
+      },
+      "writtenOn": "2016-07-11T18:24:43Z",
+      "side": 1,
+      "message": "I\u0027ll do that, thanks",
+      "parentUuid": "1aa78d24_878463b1",
+      "revId": "0ca349212d1500356b5e8458ea7626d022736cc0",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1aa78d24_7ba2affd",
         "filename": "freezer/storage/base.py",
         "patchSetId": 6
@@ -132,6 +258,24 @@
       "writtenOn": "2016-07-11T16:54:33Z",
       "side": 1,
       "message": "Is this supposed to be an abstract method? If so, it needs the @abstractmethod annotation. If not, what is is supposed to do? It would need an implementation.",
+      "revId": "0ca349212d1500356b5e8458ea7626d022736cc0",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1aa78d24_cf14bd45",
+        "filename": "freezer/storage/base.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 14340
+      },
+      "writtenOn": "2016-07-11T18:24:43Z",
+      "side": 1,
+      "message": "the commit is not ready yet, but is not supposed to be abstract, it will be shared by all the classes that inherit from this, the meaning of this function is to check if a backup belongs to an incremental series, if the backups to be removed are within a series that is still on going, it should not delete the older backups, we need all the levels to restore",
+      "parentUuid": "1aa78d24_7ba2affd",
       "revId": "0ca349212d1500356b5e8458ea7626d022736cc0",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
@@ -161,6 +305,30 @@
     },
     {
       "key": {
+        "uuid": "1aa78d24_c40dc43f",
+        "filename": "freezer/storage/swift.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 14340
+      },
+      "writtenOn": "2016-07-11T18:24:43Z",
+      "side": 1,
+      "message": "thanks, it should be removed, my mistake",
+      "parentUuid": "1aa78d24_879e2352",
+      "range": {
+        "startLine": 170,
+        "startChar": 8,
+        "endLine": 170,
+        "endChar": 46
+      },
+      "revId": "0ca349212d1500356b5e8458ea7626d022736cc0",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1aa78d24_87cc6362",
         "filename": "freezer/utils/utils.py",
         "patchSetId": 6
@@ -172,6 +340,30 @@
       "writtenOn": "2016-07-11T16:43:53Z",
       "side": 1,
       "message": "Could datetime.timedelta be used instead? E.g.\n\n    timedelta(days\u003dn).total_seconds()",
+      "range": {
+        "startLine": 519,
+        "startChar": 4,
+        "endLine": 519,
+        "endChar": 20
+      },
+      "revId": "0ca349212d1500356b5e8458ea7626d022736cc0",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1aa78d24_840f3c38",
+        "filename": "freezer/utils/utils.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 519,
+      "author": {
+        "id": 14340
+      },
+      "writtenOn": "2016-07-11T18:24:43Z",
+      "side": 1,
+      "message": "could be, I\u0027m going to check if is possible to add the delta to a timestamp, thanks",
+      "parentUuid": "1aa78d24_87cc6362",
       "range": {
         "startLine": 519,
         "startChar": 4,
