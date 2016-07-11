@@ -508,3 +508,12 @@ def set_max_process_priority():
         ])
     except Exception as priority_error:
         LOG.warning('Priority: {0}'.format(priority_error))
+
+
+def days_to_seconds(n):
+    """
+    86400 seconds in a day
+    :param n: number of days
+    :return: int
+    """
+    return n * 86400
