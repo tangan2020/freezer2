@@ -15,11 +15,9 @@ limitations under the License.
 
 """
 
-import datetime
 import os
 from oslo_utils import importutils
 import sys
-import time
 
 from freezer.openstack import backup
 from freezer.openstack import restore
@@ -201,16 +199,24 @@ class RestoreJob(Job):
 class AdminJob(Job):
     @Job.executemethod
     def execute(self):
-        if self.conf.remove_from_date:
-            timestamp = utils.date_to_timestamp(self.conf.remove_from_date)
-        else:
-            timestamp = datetime.datetime.now() - \
-                datetime.timedelta(days=self.conf.remove_older_than)
-            timestamp = int(time.mktime(timestamp.timetuple()))
+        if self.conf.remove_before_date:
+            try:
+                timestamp = utils.date_to_timestamp(
+                    self.conf.remove_before_date)
+            except TypeError:
+                LOG.info('Using timestamp for --remove-before-date option.')
+                timestamp = self.conf.remove_before_date
+            except ValueError:
+                LOG.error('Expected ISO datetime or Timestamp.')
+                raise Exception('Expected ISO datetime or Timestamp.')
 
-        self.storage.remove_older_than(timestamp,
-                                       self.conf.hostname_backup_name)
-        return {}
+            self.storage.remove_before_date(timestamp,
+                                            self.conf.hostname_backup_name)
+            return {}
+        elif self.conf.remove_older_than:
+            self.storage.remove_older_than(float(self.conf.remove_older_than),
+                                           self.conf.hostname_backup_name)
+            return {}
 
 
 class ExecJob(Job):
