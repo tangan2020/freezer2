@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "1aa78d24_d171d60d",
+        "filename": "freezer/utils/utils.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 519,
+      "author": {
+        "id": 14340
+      },
+      "writtenOn": "2016-07-12T13:14:13Z",
+      "side": 1,
+      "message": "yes, still need it, remove_older_than accepts a number of days, but the actual removal happens with time-stamps, so we need to convert the input to seconds and subtract them to time.now()",
+      "parentUuid": "1aa78d24_cb792cfe",
+      "range": {
+        "startLine": 511,
+        "startChar": 0,
+        "endLine": 519,
+        "endChar": 20
+      },
+      "revId": "fbc44b1fe2366dcb75a3f30d8fe8db564dda538e",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1aa78d24_6bdf58d6",
         "filename": "tests/unit/storages/test_base.py",
         "patchSetId": 7
