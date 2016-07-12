@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1aa78d24_eb27c860",
+        "filename": "README.rst",
+        "patchSetId": 7
+      },
+      "lineNbr": 1109,
+      "author": {
+        "id": 15041
+      },
+      "writtenOn": "2016-07-12T10:57:36Z",
+      "side": 0,
+      "message": "This is back as a usable option in freezer/common/config.py (it was only the version with the typo (--remove-older_then) that was deprecated, right?), might need to add it back in here?",
+      "range": {
+        "startLine": 1104,
+        "startChar": 1,
+        "endLine": 1109,
+        "endChar": 67
+      },
+      "revId": "45b1430663015da5dd89a17cada6b53997fb7004",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}

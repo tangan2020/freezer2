@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1aa78d24_8baa846f",
+        "filename": "freezer/common/config.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 15041
+      },
+      "writtenOn": "2016-07-12T10:57:36Z",
+      "side": 1,
+      "message": "Is this the \"correct\" way to do this or is adding deprecated_name\u003d\u0027remove_from_date\u0027 to the \u0027remove-before-date\u0027 option and removing remove-from-date altogether better/cleaner, since they share identical behaviour and it\u0027s just a name change?",
+      "range": {
+        "startLine": 181,
+        "startChar": 0,
+        "endLine": 194,
+        "endChar": 49
+      },
+      "revId": "fbc44b1fe2366dcb75a3f30d8fe8db564dda538e",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1aa78d24_cb792cfe",
+        "filename": "freezer/utils/utils.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 519,
+      "author": {
+        "id": 15041
+      },
+      "writtenOn": "2016-07-12T10:57:36Z",
+      "side": 1,
+      "message": "Do you need this any more?",
+      "range": {
+        "startLine": 511,
+        "startChar": 0,
+        "endLine": 519,
+        "endChar": 20
+      },
+      "revId": "fbc44b1fe2366dcb75a3f30d8fe8db564dda538e",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1aa78d24_6bdf58d6",
+        "filename": "tests/unit/storages/test_base.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 15041
+      },
+      "writtenOn": "2016-07-12T10:57:36Z",
+      "side": 1,
+      "message": "This is now deprecated as a command-line option, right? Does the method name match the new command-line option\u0027s name (i.e. something like \u0027remove_before_date\u0027) or is this valid? If so, should we consider changing it for consistency?",
+      "range": {
+        "startLine": 184,
+        "startChar": 17,
+        "endLine": 184,
+        "endChar": 26
+      },
+      "revId": "fbc44b1fe2366dcb75a3f30d8fe8db564dda538e",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
