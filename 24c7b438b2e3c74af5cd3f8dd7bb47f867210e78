@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1aa78d24_0e6dab99",
+        "filename": "freezer/job.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 12512
+      },
+      "writtenOn": "2016-07-13T17:46:59Z",
+      "side": 1,
+      "message": "It would be good to log the error here to capture it. OW, we are relying on unknown callers further up the stack to do the right thing and log.",
+      "revId": "24c7b438b2e3c74af5cd3f8dd7bb47f867210e78",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
