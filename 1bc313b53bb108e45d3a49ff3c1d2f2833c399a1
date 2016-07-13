@@ -1,0 +1,418 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1aa78d24_7d27e862",
+        "filename": "freezer/engine/engine.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 15041
+      },
+      "writtenOn": "2016-07-13T08:09:18Z",
+      "side": 1,
+      "message": "I see no exception handler here but I haven\u0027t looked at the queue docs so I don\u0027t know if some magic is going on. Is e an actual exception here?",
+      "range": {
+        "startLine": 115,
+        "startChar": 20,
+        "endLine": 115,
+        "endChar": 64
+      },
+      "revId": "1bc313b53bb108e45d3a49ff3c1d2f2833c399a1",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1aa78d24_3d944035",
+        "filename": "freezer/mode/mongo.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 15041
+      },
+      "writtenOn": "2016-07-13T08:09:18Z",
+      "side": 1,
+      "message": "Breaking up the line in the middle of a quoted string like this leaves a lump of whitespace in the log entry due to the required indentation spacing.\nWould it not be nicer to concatenate two strings here and split the line at the concatenation point (some thing like \u0027a\u0027 + \\ \u003cnew line\u003e \u003cindent\u003e \u0027b\u0027) so that the log message looks cleaner?",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 51
+      },
+      "revId": "1bc313b53bb108e45d3a49ff3c1d2f2833c399a1",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1aa78d24_1dda2417",
+        "filename": "freezer/mode/sqlserver.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 15041
+      },
+      "writtenOn": "2016-07-13T08:09:18Z",
+      "side": 1,
+      "message": "(see below)",
+      "range": {
+        "startLine": 58,
+        "startChar": 16,
+        "endLine": 59,
+        "endChar": 58
+      },
+      "revId": "1bc313b53bb108e45d3a49ff3c1d2f2833c399a1",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1aa78d24_9de574dd",
+        "filename": "freezer/mode/sqlserver.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 15041
+      },
+      "writtenOn": "2016-07-13T08:09:18Z",
+      "side": 1,
+      "message": "Maybe it\u0027s the generalist in me but concatenating strings with no operator between them looks broken to me :(",
+      "range": {
+        "startLine": 69,
+        "startChar": 16,
+        "endLine": 70,
+        "endChar": 58
+      },
+      "revId": "1bc313b53bb108e45d3a49ff3c1d2f2833c399a1",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1aa78d24_dd6ffc28",
+        "filename": "freezer/openstack/restore.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 15041
+      },
+      "writtenOn": "2016-07-13T08:09:18Z",
+      "side": 1,
+      "message": "Should this read \u0027creat_ing_\u0027?",
+      "range": {
+        "startLine": 64,
+        "startChar": 9,
+        "endLine": 64,
+        "endChar": 41
+      },
+      "revId": "1bc313b53bb108e45d3a49ff3c1d2f2833c399a1",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1aa78d24_fd70f809",
+        "filename": "freezer/openstack/restore.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 15041
+      },
+      "writtenOn": "2016-07-13T08:09:18Z",
+      "side": 1,
+      "message": "(see above)",
+      "range": {
+        "startLine": 103,
+        "startChar": 18,
+        "endLine": 103,
+        "endChar": 26
+      },
+      "revId": "1bc313b53bb108e45d3a49ff3c1d2f2833c399a1",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1aa78d24_9d58d48b",
+        "filename": "freezer/openstack/restore.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 15041
+      },
+      "writtenOn": "2016-07-13T08:09:18Z",
+      "side": 1,
+      "message": "(see above)",
+      "range": {
+        "startLine": 119,
+        "startChar": 18,
+        "endLine": 119,
+        "endChar": 26
+      },
+      "revId": "1bc313b53bb108e45d3a49ff3c1d2f2833c399a1",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1aa78d24_fdde38d8",
+        "filename": "freezer/scheduler/freezer_scheduler.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 15041
+      },
+      "writtenOn": "2016-07-13T08:09:18Z",
+      "side": 1,
+      "message": "Does this need LOG.exception()?",
+      "range": {
+        "startLine": 116,
+        "startChar": 16,
+        "endLine": 116,
+        "endChar": 60
+      },
+      "revId": "1bc313b53bb108e45d3a49ff3c1d2f2833c399a1",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1aa78d24_3df3a074",
+        "filename": "freezer/scheduler/freezer_scheduler.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 15041
+      },
+      "writtenOn": "2016-07-13T08:09:18Z",
+      "side": 1,
+      "message": "(see above)",
+      "range": {
+        "startLine": 136,
+        "startChar": 12,
+        "endLine": 136,
+        "endChar": 58
+      },
+      "revId": "1bc313b53bb108e45d3a49ff3c1d2f2833c399a1",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1aa78d24_bdff9032",
+        "filename": "freezer/scheduler/scheduler_job.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 15041
+      },
+      "writtenOn": "2016-07-13T08:09:18Z",
+      "side": 1,
+      "message": "Does this need LOG.exception()?",
+      "range": {
+        "startLine": 282,
+        "startChar": 12,
+        "endLine": 282,
+        "endChar": 60
+      },
+      "revId": "1bc313b53bb108e45d3a49ff3c1d2f2833c399a1",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1aa78d24_bd8670b6",
+        "filename": "freezer/scheduler/scheduler_job.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 413,
+      "author": {
+        "id": 15041
+      },
+      "writtenOn": "2016-07-13T08:09:18Z",
+      "side": 1,
+      "message": "(see above)",
+      "range": {
+        "startLine": 412,
+        "startChar": 16,
+        "endLine": 413,
+        "endChar": 53
+      },
+      "revId": "1bc313b53bb108e45d3a49ff3c1d2f2833c399a1",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1aa78d24_9db45482",
+        "filename": "freezer/scheduler/scheduler_job.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 433,
+      "author": {
+        "id": 15041
+      },
+      "writtenOn": "2016-07-13T08:09:18Z",
+      "side": 1,
+      "message": "(see above)",
+      "range": {
+        "startLine": 432,
+        "startChar": 16,
+        "endLine": 433,
+        "endChar": 53
+      },
+      "revId": "1bc313b53bb108e45d3a49ff3c1d2f2833c399a1",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1aa78d24_bdadd032",
+        "filename": "freezer/scheduler/scheduler_job.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 445,
+      "author": {
+        "id": 15041
+      },
+      "writtenOn": "2016-07-13T08:09:18Z",
+      "side": 1,
+      "message": "(see above)",
+      "range": {
+        "startLine": 444,
+        "startChar": 12,
+        "endLine": 445,
+        "endChar": 41
+      },
+      "revId": "1bc313b53bb108e45d3a49ff3c1d2f2833c399a1",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1aa78d24_7d6ec800",
+        "filename": "freezer/snapshot/lvm.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 15041
+      },
+      "writtenOn": "2016-07-13T08:09:18Z",
+      "side": 1,
+      "message": "Does this need LOG.exception()?",
+      "range": {
+        "startLine": 45,
+        "startChar": 8,
+        "endLine": 45,
+        "endChar": 61
+      },
+      "revId": "1bc313b53bb108e45d3a49ff3c1d2f2833c399a1",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1aa78d24_186192d3",
+        "filename": "freezer/storage/swift.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 15041
+      },
+      "writtenOn": "2016-07-13T08:09:18Z",
+      "side": 1,
+      "message": "Should there be a LOG.exception() here? Maybe not.",
+      "range": {
+        "startLine": 220,
+        "startChar": 12,
+        "endLine": 220,
+        "endChar": 26
+      },
+      "revId": "1bc313b53bb108e45d3a49ff3c1d2f2833c399a1",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1aa78d24_38ee0e22",
+        "filename": "freezer/utils/utils.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 350,
+      "author": {
+        "id": 15041
+      },
+      "writtenOn": "2016-07-13T08:09:18Z",
+      "side": 1,
+      "message": "LOG.exception() needed?",
+      "range": {
+        "startLine": 350,
+        "startChar": 12,
+        "endLine": 350,
+        "endChar": 28
+      },
+      "revId": "1bc313b53bb108e45d3a49ff3c1d2f2833c399a1",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1aa78d24_d8df0a67",
+        "filename": "freezer/utils/utils.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 15041
+      },
+      "writtenOn": "2016-07-13T08:09:18Z",
+      "side": 1,
+      "message": "(see above)",
+      "range": {
+        "startLine": 360,
+        "startChar": 7,
+        "endLine": 360,
+        "endChar": 21
+      },
+      "revId": "1bc313b53bb108e45d3a49ff3c1d2f2833c399a1",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1aa78d24_d8c6ea98",
+        "filename": "freezer/utils/utils.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 452,
+      "author": {
+        "id": 15041
+      },
+      "writtenOn": "2016-07-13T08:09:18Z",
+      "side": 1,
+      "message": "(see above)",
+      "range": {
+        "startLine": 452,
+        "startChar": 8,
+        "endLine": 452,
+        "endChar": 19
+      },
+      "revId": "1bc313b53bb108e45d3a49ff3c1d2f2833c399a1",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
