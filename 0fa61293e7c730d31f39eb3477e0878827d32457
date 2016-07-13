@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1aa78d24_aa2d7690",
+        "filename": "freezer/common/config.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 15041
+      },
+      "writtenOn": "2016-07-13T13:05:24Z",
+      "side": 1,
+      "message": "could probably add deprecated_name\u003d\u0027remove-older-then\u0027,default\u003d\u0027False\u0027 to this?",
+      "range": {
+        "startLine": 271,
+        "startChar": 2,
+        "endLine": 278,
+        "endChar": 50
+      },
+      "revId": "0fa61293e7c730d31f39eb3477e0878827d32457",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}

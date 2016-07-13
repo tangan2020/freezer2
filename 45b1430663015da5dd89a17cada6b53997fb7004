@@ -46,6 +46,75 @@
       "revId": "45b1430663015da5dd89a17cada6b53997fb7004",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1aa78d24_ef995020",
+        "filename": "README.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 497,
+      "author": {
+        "id": 15041
+      },
+      "writtenOn": "2016-07-13T13:05:24Z",
+      "side": 0,
+      "message": "This could probably go back in as a fourth option, with the \u0027then\u0027-\u003e\u0027than\u0027 typo fixed?",
+      "range": {
+        "startLine": 495,
+        "startChar": 1,
+        "endLine": 497,
+        "endChar": 111
+      },
+      "revId": "45b1430663015da5dd89a17cada6b53997fb7004",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1aa78d24_cfe3b4a2",
+        "filename": "README.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 1115,
+      "author": {
+        "id": 15041
+      },
+      "writtenOn": "2016-07-13T13:05:24Z",
+      "side": 0,
+      "message": "Need to fix the \u0027then\u0027-\u003e\u0027than\u0027 typo but this is still applicable, I think?",
+      "range": {
+        "startLine": 1112,
+        "startChar": 62,
+        "endLine": 1115,
+        "endChar": 32
+      },
+      "revId": "45b1430663015da5dd89a17cada6b53997fb7004",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1aa78d24_2f6eb8ff",
+        "filename": "freezer/common/config.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 15041
+      },
+      "writtenOn": "2016-07-13T13:05:24Z",
+      "side": 0,
+      "message": "More stuff that\u0027s relevant again now that we know we\u0027re not ditching remove-older-than (though it does have the \u0027then\u0027 typo)",
+      "range": {
+        "startLine": 179,
+        "startChar": 60,
+        "endLine": 182,
+        "endChar": 78
+      },
+      "revId": "45b1430663015da5dd89a17cada6b53997fb7004",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
     }
   ]
 }
