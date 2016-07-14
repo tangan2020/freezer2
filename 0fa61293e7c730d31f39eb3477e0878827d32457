@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "1aa78d24_e394968d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 14340
+      },
+      "writtenOn": "2016-07-14T09:54:21Z",
+      "side": 1,
+      "message": "sorry this parameter wont be deleted, it was a mistake, I need to fix this commit message.",
+      "parentUuid": "1aa78d24_e315cd4c",
+      "range": {
+        "startLine": 9,
+        "startChar": 22,
+        "endLine": 9,
+        "endChar": 39
+      },
+      "revId": "0fa61293e7c730d31f39eb3477e0878827d32457",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1aa78d24_de7184ad",
         "filename": "/COMMIT_MSG",
         "patchSetId": 8
@@ -36,6 +60,30 @@
       "writtenOn": "2016-07-13T22:40:21Z",
       "side": 1,
       "message": "How are these changes related to the bug report? I\u0027m all in favor of adding more semantic ways to remove backups, but they should really be in a separate patch if they aren\u0027t directly related to solving the bug.",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 68
+      },
+      "revId": "0fa61293e7c730d31f39eb3477e0878827d32457",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1aa78d24_236b3e87",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 14340
+      },
+      "writtenOn": "2016-07-14T09:54:21Z",
+      "side": 1,
+      "message": "in reality there always has been 2 ways to delete backups, --remove-older-than and --remove-from-date, talking with the development team, we agree that make more sense for the parameter to be called --remove-before-date, so we add that parameter and deprecate --remove-from-date which does not make sense when you read it. That\u0027s why we add a new parameter.",
+      "parentUuid": "1aa78d24_de7184ad",
       "range": {
         "startLine": 10,
         "startChar": 0,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "1aa78d24_03ff22ab",
+        "filename": "README.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 441,
+      "author": {
+        "id": 14340
+      },
+      "writtenOn": "2016-07-14T09:54:21Z",
+      "side": 1,
+      "message": "True. We found this issue while testing the removal of ssh backups, so it seemed a good idea to notify the users that this error might happen to them, do you still need that this should be submitted as a new patch?",
+      "parentUuid": "1aa78d24_3e2088b0",
+      "range": {
+        "startLine": 441,
+        "startChar": 0,
+        "endLine": 441,
+        "endChar": 66
+      },
+      "revId": "0fa61293e7c730d31f39eb3477e0878827d32457",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1aa78d24_aa2d7690",
         "filename": "freezer/common/config.py",
         "patchSetId": 8
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "1aa78d24_a3dbae4e",
+        "filename": "freezer/common/config.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 14340
+      },
+      "writtenOn": "2016-07-14T09:54:21Z",
+      "side": 1,
+      "message": "it was a mistake from my part, we are no longer deprecating this functionality.",
+      "parentUuid": "1aa78d24_aa2d7690",
+      "range": {
+        "startLine": 271,
+        "startChar": 2,
+        "endLine": 278,
+        "endChar": 50
+      },
+      "revId": "0fa61293e7c730d31f39eb3477e0878827d32457",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1aa78d24_9e01bcb2",
         "filename": "freezer/storage/swift.py",
         "patchSetId": 8
@@ -105,6 +201,30 @@
       "writtenOn": "2016-07-13T22:40:21Z",
       "side": 1,
       "message": "Why use thing.__repr__() instead of just str(thing) or repr(thing)?",
+      "range": {
+        "startLine": 173,
+        "startChar": 64,
+        "endLine": 173,
+        "endChar": 74
+      },
+      "revId": "0fa61293e7c730d31f39eb3477e0878827d32457",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1aa78d24_03ed62ef",
+        "filename": "freezer/storage/swift.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 14340
+      },
+      "writtenOn": "2016-07-14T09:54:21Z",
+      "side": 1,
+      "message": "thanks, it make more sense to describe this like str(thing), I\u0027ll change this.",
+      "parentUuid": "1aa78d24_9e01bcb2",
       "range": {
         "startLine": 173,
         "startChar": 64,
