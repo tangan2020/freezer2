@@ -368,7 +368,7 @@ _COMMON = [
                 dest='overwrite',
                 help='With overwrite removes files from restore path before '
                      'restore.'),
-    cfg.BoolOpt('consistency_check',
+    cfg.BoolOpt('consistency-check',
                 dest='consistency_check',
                 help="When true will checksum the files before backup. "
                      "The commuted backup checksum is stored as backup "
@@ -377,13 +377,15 @@ _COMMON = [
                      "Please note this option is currently only available "
                      "for file system backups. "
                      "Please also note backup consistency is a resource "
-                     "consuming operation so use it carefully."),
-    cfg.StrOpt('consistency_checksum',
+                     "consuming operation so use it carefully.",
+                deprecated_name='consistency_check'),
+    cfg.StrOpt('consistency-checksum',
                dest='consistency_checksum',
                help="Checksum the restored file(s) and compares to the "
                     "backup consistency_checksum provided. "
                     "Allows verification that the restored file(s) matches "
-                    "the original file(s) before backup. "),
+                    "the original file(s) before backup. ",
+               deprecated_name='consistency_checksum'),
 ]
 
 
