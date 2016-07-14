@@ -214,6 +214,30 @@
     },
     {
       "key": {
+        "uuid": "1aa78d24_03a60253",
+        "filename": "freezer/common/config.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 15041
+      },
+      "writtenOn": "2016-07-14T10:05:42Z",
+      "side": 1,
+      "message": "I meant that the older name with the \"then\" typo be added as a deprecated_name so that for now it would still work? They\u0027re so similar it\u0027s hard to spot the difference sometimes...",
+      "parentUuid": "1aa78d24_a3dbae4e",
+      "range": {
+        "startLine": 271,
+        "startChar": 2,
+        "endLine": 278,
+        "endChar": 50
+      },
+      "revId": "0fa61293e7c730d31f39eb3477e0878827d32457",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1aa78d24_9e01bcb2",
         "filename": "freezer/storage/swift.py",
         "patchSetId": 8
