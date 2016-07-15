@@ -22,6 +22,29 @@
       "revId": "13e4e8b2dc91e03ea64f7a9caf018e04abea7f9f",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1aa78d24_f01ff506",
+        "filename": "freezer/common/config.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 393,
+      "author": {
+        "id": 14509
+      },
+      "writtenOn": "2016-07-15T13:25:54Z",
+      "side": 1,
+      "message": "Could we change the message to this please:\n\"When this option is set, freezer will do a cindernative incremental backup instead of the default full backup.\"",
+      "range": {
+        "startLine": 389,
+        "startChar": 21,
+        "endLine": 393,
+        "endChar": 66
+      },
+      "revId": "13e4e8b2dc91e03ea64f7a9caf018e04abea7f9f",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
     }
   ]
 }
