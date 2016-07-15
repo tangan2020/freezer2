@@ -1,0 +1,11 @@
+Code-Review+1: shangzhong.zhu <zhu.shangzhong@zte.com.cn>
+Code-Review+1: Einst Crazy <yu.changcai@99cloud.net>
+Code-Review+1: Domhnall Walsh <domhnall.eam.walsh@hpe.com>
+Code-Review+2: Pierre Mathieu <pierre-arthur.mathieu@hpe.com>
+Workflow+1: Memo Garcia <guillermo.ramirez-garcia@hp.com>
+Verified+2: Jenkins
+Submitted-by: Jenkins
+Submitted-at: Fri, 15 Jul 2016 17:53:16 +0000
+Reviewed-on: https://review.openstack.org/339825
+Project: openstack/freezer
+Branch: refs/heads/stable/mitaka
