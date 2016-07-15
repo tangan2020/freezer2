@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1aa78d24_3c8b196a",
+        "filename": "freezer/openstack/restore.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 14509
+      },
+      "writtenOn": "2016-07-15T13:07:33Z",
+      "side": 1,
+      "message": "We removed this logging notation.",
+      "range": {
+        "startLine": 123,
+        "startChar": 18,
+        "endLine": 123,
+        "endChar": 22
+      },
+      "revId": "ca762b50119e9ecdc8263c0d1c5dbc6659d12e8b",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
