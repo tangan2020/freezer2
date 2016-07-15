@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1aa78d24_d076393e",
+        "filename": "freezer/common/config.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 14509
+      },
+      "writtenOn": "2016-07-15T13:27:53Z",
+      "side": 1,
+      "message": "Id of the cindernative backup to be restored.",
+      "range": {
+        "startLine": 319,
+        "startChar": 21,
+        "endLine": 319,
+        "endChar": 76
+      },
+      "revId": "9c982faf52bc3f434ffc0306db711646cb285b15",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
