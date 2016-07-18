@@ -120,6 +120,23 @@
     },
     {
       "key": {
+        "uuid": "dada55a8_e09f76b2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 14101
+      },
+      "writtenOn": "2016-07-18T09:52:11Z",
+      "side": 1,
+      "message": "Closes-Bug: #1599592",
+      "revId": "0fa61293e7c730d31f39eb3477e0878827d32457",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1aa78d24_3e2088b0",
         "filename": "README.rst",
         "patchSetId": 8
@@ -232,6 +249,40 @@
         "endLine": 278,
         "endChar": 50
       },
+      "revId": "0fa61293e7c730d31f39eb3477e0878827d32457",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dada55a8_e04e5695",
+        "filename": "freezer/job.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 14101
+      },
+      "writtenOn": "2016-07-18T09:52:11Z",
+      "side": 1,
+      "message": "if not (self.conf.remove_before_date or self.conf.remove_older_than): \n\nif self.conf.remove_old_than, freezer has remove old backup aslo",
+      "revId": "0fa61293e7c730d31f39eb3477e0878827d32457",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dada55a8_20e22e04",
+        "filename": "freezer/storage/base.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 14101
+      },
+      "writtenOn": "2016-07-18T09:52:11Z",
+      "side": 1,
+      "message": "This method is not used？",
       "revId": "0fa61293e7c730d31f39eb3477e0878827d32457",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
