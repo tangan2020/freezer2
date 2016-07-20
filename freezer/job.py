@@ -80,6 +80,7 @@ class BackupJob(Job):
             raise ValueError("Empty mode")
         mod_name = 'freezer.mode.{0}.{1}'.format(
             self.conf.mode, self.conf.mode.capitalize() + 'Mode')
+
         app_mode = importutils.import_object(mod_name, self.conf)
         backup_instance = self.backup(app_mode)
 
