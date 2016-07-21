@@ -186,7 +186,7 @@ class BackupJob(Job):
 
         if backup_media == 'nova':
             LOG.info('Executing nova backup')
-            backup_os.backup_nova(self.conf.nova_inst_id)
+            backup_os.backup_nova(self.conf.nova_inst_id, self.conf.storage)
         elif backup_media == 'cindernative':
             LOG.info('Executing cinder backup')
             backup_os.backup_cinder(self.conf.cindernative_vol_id)

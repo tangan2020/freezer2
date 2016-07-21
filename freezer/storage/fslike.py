@@ -87,6 +87,13 @@ class FsLikeStorage(base.Storage):
             backups.extend(base.Backup.parse_backups(increments, self))
         return backups
 
+    def list_all(self, hostname_backup_name):
+        backups = []
+        backup_dir = utils.path_join(self.storage_directory,
+                                     hostname_backup_name)
+        timestamps = self.listdir(backup_dir)
+
+
     def remove_backup(self, backup):
         """
         :type backup: freezer.storage.base.Backup

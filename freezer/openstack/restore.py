@@ -19,6 +19,7 @@ Freezer restore modes related functions
 from oslo_log import log
 
 from freezer.utils import utils
+from freezer.storage import local
 
 LOG = log.getLogger(__name__)
 
