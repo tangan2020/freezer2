@@ -15,6 +15,7 @@ limitations under the License.
 
 Freezer Backup modes related functions
 """
+import json
 import time
 
 from oslo_log import log
@@ -39,7 +40,7 @@ class BackupOs(object):
         self.container = container
         self.storage = storage
 
-    def backup_nova(self, instance_id):
+    def backup_nova(self, instance_id, backup_storage='swift'):
         """
         Implement nova backup
         :param instance_id: Id of the instance for backup
@@ -65,13 +66,34 @@ class BackupOs(object):
                 image = glance.images.get(image_id)
             except Exception as e:
                 LOG.error(e)
-
-        stream = client_manager.download_image(image)
         package = "{0}/{1}".format(instance_id, utils.DateTime.now().timestamp)
-        LOG.info("Uploading image to swift")
         headers = {"x-object-meta-name": instance._info['name'],
-                   "x-object-meta-flavor-id": instance._info['flavor']['id']}
-        self.storage.add_stream(stream, package, headers)
+                   "x-object-meta-flavor-id": instance._info['flavor']['id']
+                   }
+        if backup_storage == 'swift':
+            stream = client_manager.download_image(image)
+            package = "{0}/{1}".format(instance_id, utils.DateTime.now().timestamp)
+            LOG.info("Uploading image to swift")
+            headers = {"x-object-meta-name": instance._info['name'],
+                       "x-object-meta-flavor-id": instance._info['flavor']['id']}
+            self.storage.add_stream(stream, package, headers)
+        elif backup_storage == 'local':
+            container = self.container.rstrip("/")
+            backup_dir = "{0}/{1}".format(container, package)
+            utils.create_dir(backup_dir)
+            dest_file = "{0}/{1}".format(backup_dir,instance_id)
+            import pdb;pdb.set_trace()
+            upload =  self.storage.upload_meta_file(headers, dest_file)
+            try:
+                with open("tar-metadata-%s" % dest_file, 'wb') as meta_file:
+                    meta_file.write(json.dumps(headers))
+                client_manager.save_image_dest(image, dest_file)
+            except Exception:
+                msg = "Cannot save {0} to {1}".format(image, dest_file)
+                raise Exception(msg)
+        else:
+            #TODO(yangyapeng) backup nova to ssh
+            pass
         LOG.info("Deleting temporary image {0}".format(image))
         glance.images.delete(image.id)
 

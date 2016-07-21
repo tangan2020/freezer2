@@ -282,6 +282,21 @@ class OSClientManager(object):
         LOG.debug("Stream with size {0}".format(image.size))
         return utils.ReSizeStream(stream, image.size, 1000000)
 
+    def save_image_dest(self, image, dest):
+        """
+        :param image:
+        :param dest:
+        :return:
+        """
+        data =  self.get_glance().images.data(image.id)
+        LOG.debug("Saving %s to %s" % (image, dest))
+        with open(dest, 'wb') as f:
+            try:
+                for chunk in data:
+                    f.write(chunk)
+            except OSError as err:
+                LOG.error('OS error: {0}.format(err)')
+
 
 class OpenstackOpts(object):
     """
