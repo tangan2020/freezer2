@@ -9,6 +9,8 @@ Freezer Specific Commandments
 ------------------------------
 
 
+- [F301] LOG.warn is deprecated. Ensure it is not used.
+
 Logging
 -------
 
