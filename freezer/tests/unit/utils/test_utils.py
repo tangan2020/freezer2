@@ -197,4 +197,3 @@ class TestDateTime:
         d2 = datetime.datetime(2015, 3, 7, 18, 18, 38, 508411)
         ts2 = utils.DateTime(d2)
         assert '0:30:53.791612' == '{}'.format(ts2 - self.datetime)
-
