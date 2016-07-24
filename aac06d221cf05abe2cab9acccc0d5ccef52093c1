@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dada55a8_a0c38c56",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 12952
+      },
+      "writtenOn": "2016-07-24T17:34:48Z",
+      "side": 1,
+      "message": "typo? apscheduler?",
+      "range": {
+        "startLine": 10,
+        "startChar": 50,
+        "endLine": 10,
+        "endChar": 60
+      },
+      "revId": "aac06d221cf05abe2cab9acccc0d5ccef52093c1",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
