@@ -1,0 +1,8 @@
+Code-Review+2: Saad Zaher <saad.zaher@hpe.com>
+Workflow+1: Fabrizio Vanni <fabrizio.vanni@hp.com>
+Verified+2: Jenkins
+Submitted-by: Jenkins
+Submitted-at: Wed, 27 Jul 2016 15:20:43 +0000
+Reviewed-on: https://review.openstack.org/347373
+Project: openstack/freezer
+Branch: refs/heads/master
