@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "1aa78d24_87e030ce",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 17001
+      },
+      "writtenOn": "2016-07-28T14:37:44Z",
+      "side": 1,
+      "message": "Sorry, I was a bit unclear. The internal variable name is remove_older_than (which we get either through config files from HOS jobs or from --remove-older-than via the config parser). The dashes vs underscores aren\u0027t a problem :)",
+      "parentUuid": "1aa78d24_58bab572",
+      "range": {
+        "startLine": 9,
+        "startChar": 22,
+        "endLine": 9,
+        "endChar": 39
+      },
+      "revId": "0fa61293e7c730d31f39eb3477e0878827d32457",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1aa78d24_de7184ad",
         "filename": "/COMMIT_MSG",
         "patchSetId": 8
@@ -108,6 +132,30 @@
       "side": 1,
       "message": "in reality there always has been 2 ways to delete backups, --remove-older-than and --remove-from-date, talking with the development team, we agree that make more sense for the parameter to be called --remove-before-date, so we add that parameter and deprecate --remove-from-date which does not make sense when you read it. That\u0027s why we add a new parameter.",
       "parentUuid": "1aa78d24_de7184ad",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 68
+      },
+      "revId": "0fa61293e7c730d31f39eb3477e0878827d32457",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1aa78d24_87667027",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 17001
+      },
+      "writtenOn": "2016-07-28T14:37:44Z",
+      "side": 1,
+      "message": "Sure, I agree that --remove-before-date is a bit more clear. That said, it should still be in a separate patch, since renaming that argument isn\u0027t actually related to this bugfix.",
+      "parentUuid": "1aa78d24_236b3e87",
       "range": {
         "startLine": 10,
         "startChar": 0,
