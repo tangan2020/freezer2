@@ -1,0 +1,504 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bacf61ea_0d838399",
+        "filename": "freezer/common/config.py",
+        "patchSetId": 17
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 15041
+      },
+      "writtenOn": "2016-07-29T12:50:48Z",
+      "side": 1,
+      "message": "should be \"than\"",
+      "range": {
+        "startLine": 179,
+        "startChar": 38,
+        "endLine": 179,
+        "endChar": 42
+      },
+      "revId": "344592024f4a38925fe27b0eefb1de93402664a4",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bacf61ea_8de93383",
+        "filename": "freezer/common/config.py",
+        "patchSetId": 17
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 15041
+      },
+      "writtenOn": "2016-07-29T12:50:48Z",
+      "side": 1,
+      "message": "Should probably be \"objects\" (plural)",
+      "range": {
+        "startLine": 185,
+        "startChar": 61,
+        "endLine": 185,
+        "endChar": 67
+      },
+      "revId": "344592024f4a38925fe27b0eefb1de93402664a4",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bacf61ea_ed542f22",
+        "filename": "freezer/common/config.py",
+        "patchSetId": 17
+      },
+      "lineNbr": 476,
+      "author": {
+        "id": 15041
+      },
+      "writtenOn": "2016-07-29T12:50:48Z",
+      "side": 1,
+      "message": "use os.path.join() here for compatibility.",
+      "range": {
+        "startLine": 476,
+        "startChar": 46,
+        "endLine": 476,
+        "endChar": 72
+      },
+      "revId": "344592024f4a38925fe27b0eefb1de93402664a4",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bacf61ea_b80f132d",
+        "filename": "freezer/engine/engine.py",
+        "patchSetId": 17
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 15041
+      },
+      "writtenOn": "2016-07-29T12:50:48Z",
+      "side": 1,
+      "message": "Should this read \"Creating restore path\"?",
+      "range": {
+        "startLine": 226,
+        "startChar": 18,
+        "endLine": 226,
+        "endChar": 39
+      },
+      "revId": "344592024f4a38925fe27b0eefb1de93402664a4",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bacf61ea_5827f7b5",
+        "filename": "freezer/engine/engine.py",
+        "patchSetId": 17
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 15041
+      },
+      "writtenOn": "2016-07-29T12:50:48Z",
+      "side": 1,
+      "message": "How about \"Restore path creation completed\" or \"Restore path created\"?",
+      "range": {
+        "startLine": 234,
+        "startChar": 18,
+        "endLine": 234,
+        "endChar": 49
+      },
+      "revId": "344592024f4a38925fe27b0eefb1de93402664a4",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bacf61ea_d83be7cf",
+        "filename": "freezer/engine/engine.py",
+        "patchSetId": 17
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 15041
+      },
+      "writtenOn": "2016-07-29T12:50:48Z",
+      "side": 1,
+      "message": "\"Restoring\"?",
+      "range": {
+        "startLine": 247,
+        "startChar": 22,
+        "endLine": 247,
+        "endChar": 29
+      },
+      "revId": "344592024f4a38925fe27b0eefb1de93402664a4",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bacf61ea_78a91bdf",
+        "filename": "freezer/engine/engine.py",
+        "patchSetId": 17
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 15041
+      },
+      "writtenOn": "2016-07-29T12:50:48Z",
+      "side": 1,
+      "message": "\"execution successfully executed\" is redundant. How about just \"Restore completed successfully\" instead?",
+      "range": {
+        "startLine": 293,
+        "startChar": 13,
+        "endLine": 293,
+        "endChar": 52
+      },
+      "revId": "344592024f4a38925fe27b0eefb1de93402664a4",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bacf61ea_18573fcf",
+        "filename": "freezer/engine/tar/tar_engine.py",
+        "patchSetId": 17
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 15041
+      },
+      "writtenOn": "2016-07-29T12:50:48Z",
+      "side": 1,
+      "message": "This is bad English. What is the action actually taking place? Is it \"Tar engine beginning backup\" or \"Opening Tar engine backup stream\" or something?",
+      "range": {
+        "startLine": 64,
+        "startChar": 17,
+        "endLine": 64,
+        "endChar": 48
+      },
+      "revId": "344592024f4a38925fe27b0eefb1de93402664a4",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bacf61ea_585ff7e4",
+        "filename": "freezer/engine/tar/tar_engine.py",
+        "patchSetId": 17
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 15041
+      },
+      "writtenOn": "2016-07-29T12:50:48Z",
+      "side": 1,
+      "message": "Could be worded better.",
+      "range": {
+        "startLine": 88,
+        "startChar": 18,
+        "endLine": 88,
+        "endChar": 42
+      },
+      "revId": "344592024f4a38925fe27b0eefb1de93402664a4",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bacf61ea_181c5f11",
+        "filename": "freezer/storage/base.py",
+        "patchSetId": 17
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 15041
+      },
+      "writtenOn": "2016-07-29T12:50:48Z",
+      "side": 1,
+      "message": "I think the word \"Company\" is gone from this.",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 2,
+        "endChar": 73
+      },
+      "revId": "344592024f4a38925fe27b0eefb1de93402664a4",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bacf61ea_f8ed0bf0",
+        "filename": "freezer/storage/base.py",
+        "patchSetId": 17
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 15041
+      },
+      "writtenOn": "2016-07-29T12:50:48Z",
+      "side": 1,
+      "message": "Should this blank line be here?",
+      "revId": "344592024f4a38925fe27b0eefb1de93402664a4",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bacf61ea_58b7f7d7",
+        "filename": "freezer/storage/fslike.py",
+        "patchSetId": 17
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 15041
+      },
+      "writtenOn": "2016-07-29T12:50:48Z",
+      "side": 1,
+      "message": "Is this a duplicate of info in the docstring?",
+      "range": {
+        "startLine": 47,
+        "startChar": 8,
+        "endLine": 47,
+        "endChar": 48
+      },
+      "revId": "344592024f4a38925fe27b0eefb1de93402664a4",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bacf61ea_d84007a8",
+        "filename": "freezer/storage/physical.py",
+        "patchSetId": 17
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 15041
+      },
+      "writtenOn": "2016-07-29T12:50:48Z",
+      "side": 1,
+      "message": "\"Company\" word gone?",
+      "range": {
+        "startLine": 2,
+        "startChar": 58,
+        "endLine": 2,
+        "endChar": 65
+      },
+      "revId": "344592024f4a38925fe27b0eefb1de93402664a4",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bacf61ea_d8b12791",
+        "filename": "freezer/storage/physical.py",
+        "patchSetId": 17
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 15041
+      },
+      "writtenOn": "2016-07-29T12:50:48Z",
+      "side": 1,
+      "message": "This looks like it\u0027s equivalent to os.path.basename(backup.metadata_path)?",
+      "range": {
+        "startLine": 107,
+        "startChar": 25,
+        "endLine": 107,
+        "endChar": 63
+      },
+      "revId": "344592024f4a38925fe27b0eefb1de93402664a4",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bacf61ea_f3308cea",
+        "filename": "freezer/storage/swift.py",
+        "patchSetId": 17
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 15041
+      },
+      "writtenOn": "2016-07-29T12:50:48Z",
+      "side": 1,
+      "message": "Why use this instead of os.path.split()?",
+      "range": {
+        "startLine": 34,
+        "startChar": 16,
+        "endLine": 34,
+        "endChar": 35
+      },
+      "revId": "344592024f4a38925fe27b0eefb1de93402664a4",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bacf61ea_93f4b0f2",
+        "filename": "freezer/storage/swift.py",
+        "patchSetId": 17
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 15041
+      },
+      "writtenOn": "2016-07-29T12:50:48Z",
+      "side": 1,
+      "message": "See above",
+      "range": {
+        "startLine": 77,
+        "startChar": 8,
+        "endLine": 77,
+        "endChar": 35
+      },
+      "revId": "344592024f4a38925fe27b0eefb1de93402664a4",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bacf61ea_7345bc15",
+        "filename": "freezer/storage/swift.py",
+        "patchSetId": 17
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 15041
+      },
+      "writtenOn": "2016-07-29T12:50:48Z",
+      "side": 1,
+      "message": "container, obj \u003d os.path.split(backup.data_path) ?",
+      "range": {
+        "startLine": 111,
+        "startChar": 7,
+        "endLine": 112,
+        "endChar": 65
+      },
+      "revId": "344592024f4a38925fe27b0eefb1de93402664a4",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bacf61ea_b347341c",
+        "filename": "freezer/storage/swift.py",
+        "patchSetId": 17
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 15041
+      },
+      "writtenOn": "2016-07-29T12:50:48Z",
+      "side": 1,
+      "message": "See above",
+      "range": {
+        "startLine": 143,
+        "startChar": 8,
+        "endLine": 143,
+        "endChar": 38
+      },
+      "revId": "344592024f4a38925fe27b0eefb1de93402664a4",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bacf61ea_130560bb",
+        "filename": "freezer/tests/freezer_tempest_plugin/tests/api/test_backup_compress.py",
+        "patchSetId": 17
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 15041
+      },
+      "writtenOn": "2016-07-29T12:50:48Z",
+      "side": 1,
+      "message": "This needs to be reworded (and explained, maybe? The False looks particularly odd in there...)",
+      "range": {
+        "startLine": 96,
+        "startChar": 8,
+        "endLine": 96,
+        "endChar": 77
+      },
+      "revId": "344592024f4a38925fe27b0eefb1de93402664a4",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bacf61ea_b3ca946c",
+        "filename": "freezer/utils/utils.py",
+        "patchSetId": 17
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 15041
+      },
+      "writtenOn": "2016-07-29T12:50:48Z",
+      "side": 1,
+      "message": "What\u0027s wrong with os.path.join() here?",
+      "range": {
+        "startLine": 116,
+        "startChar": 11,
+        "endLine": 116,
+        "endChar": 43
+      },
+      "revId": "344592024f4a38925fe27b0eefb1de93402664a4",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bacf61ea_f39b6c70",
+        "filename": "tests/unit/storages/test_local.py",
+        "patchSetId": 17
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 15041
+      },
+      "writtenOn": "2016-07-29T12:50:48Z",
+      "side": 1,
+      "message": "This hard-coded number looks a little magical, could we at least add a comment to explain what it is and why it\u0027s set to this value?",
+      "range": {
+        "startLine": 68,
+        "startChar": 37,
+        "endLine": 68,
+        "endChar": 42
+      },
+      "revId": "344592024f4a38925fe27b0eefb1de93402664a4",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bacf61ea_53899825",
+        "filename": "tests/unit/storages/test_local.py",
+        "patchSetId": 17
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 15041
+      },
+      "writtenOn": "2016-07-29T12:50:48Z",
+      "side": 1,
+      "message": "See above",
+      "range": {
+        "startLine": 73,
+        "startChar": 58,
+        "endLine": 73,
+        "endChar": 64
+      },
+      "revId": "344592024f4a38925fe27b0eefb1de93402664a4",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
