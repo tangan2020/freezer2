@@ -71,6 +71,70 @@
     },
     {
       "key": {
+        "uuid": "bacf61ea_dd9e9db7",
+        "filename": "freezer/common/config.py",
+        "patchSetId": 17
+      },
+      "lineNbr": 476,
+      "author": {
+        "id": 12512
+      },
+      "writtenOn": "2016-08-02T18:56:25Z",
+      "side": 1,
+      "message": "os.path.join needs to be used so that this works on other os.",
+      "parentUuid": "bacf61ea_ed542f22",
+      "range": {
+        "startLine": 476,
+        "startChar": 46,
+        "endLine": 476,
+        "endChar": 72
+      },
+      "revId": "344592024f4a38925fe27b0eefb1de93402664a4",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bacf61ea_37870dd9",
+        "filename": "freezer/engine/engine.py",
+        "patchSetId": 17
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 12512
+      },
+      "writtenOn": "2016-08-02T18:56:25Z",
+      "side": 1,
+      "message": "This looks very convoluted. Is there a way that you can make this cleaner and more understandable.",
+      "range": {
+        "startLine": 109,
+        "startChar": 1,
+        "endLine": 115,
+        "endChar": 53
+      },
+      "revId": "344592024f4a38925fe27b0eefb1de93402664a4",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bacf61ea_1d5cb5ec",
+        "filename": "freezer/engine/engine.py",
+        "patchSetId": 17
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 12512
+      },
+      "writtenOn": "2016-08-02T18:56:25Z",
+      "side": 1,
+      "message": "Just need raise without the e. OW, the original stack trace is lost.",
+      "revId": "344592024f4a38925fe27b0eefb1de93402664a4",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bacf61ea_b80f132d",
         "filename": "freezer/engine/engine.py",
         "patchSetId": 17
@@ -202,6 +266,29 @@
         "startChar": 18,
         "endLine": 88,
         "endChar": 42
+      },
+      "revId": "344592024f4a38925fe27b0eefb1de93402664a4",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bacf61ea_1703e977",
+        "filename": "freezer/main.py",
+        "patchSetId": 17
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 12512
+      },
+      "writtenOn": "2016-08-02T18:56:25Z",
+      "side": 1,
+      "message": "Duplicate",
+      "range": {
+        "startLine": 222,
+        "startChar": 7,
+        "endLine": 222,
+        "endChar": 26
       },
       "revId": "344592024f4a38925fe27b0eefb1de93402664a4",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
