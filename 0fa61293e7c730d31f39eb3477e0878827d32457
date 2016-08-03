@@ -320,6 +320,24 @@
     },
     {
       "key": {
+        "uuid": "bacf61ea_b3265166",
+        "filename": "freezer/job.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 14340
+      },
+      "writtenOn": "2016-08-03T13:28:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dada55a8_e04e5695",
+      "revId": "0fa61293e7c730d31f39eb3477e0878827d32457",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dada55a8_20e22e04",
         "filename": "freezer/storage/base.py",
         "patchSetId": 8
@@ -331,6 +349,24 @@
       "writtenOn": "2016-07-18T09:52:11Z",
       "side": 1,
       "message": "This method is not used？",
+      "revId": "0fa61293e7c730d31f39eb3477e0878827d32457",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bacf61ea_4a35a1d8",
+        "filename": "freezer/storage/base.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 14340
+      },
+      "writtenOn": "2016-08-03T13:28:35Z",
+      "side": 1,
+      "message": "it is, you can pass the parameter --remove-older-than 30, which 30 is the number of days.",
+      "parentUuid": "dada55a8_20e22e04",
       "revId": "0fa61293e7c730d31f39eb3477e0878827d32457",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
