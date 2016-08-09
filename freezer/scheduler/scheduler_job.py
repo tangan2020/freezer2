@@ -221,6 +221,10 @@ class Job(object):
         return self.job_doc['job_schedule'].get('schedule_interval', '')
 
     @property
+    def schedule_start_date(self):
+        return self.job_doc['job_schedule'].get('schedule_start_date', '')
+
+    @property
     def schedule_cron_fields(self):
         cron_fields = ['year', 'month', 'day', 'week', 'day_of_week',
                        'hour', 'minute', 'second']
@@ -238,7 +242,20 @@ class Job(object):
                     'run_date': self.schedule_date}
         elif self.schedule_interval:
             kwargs = {'trigger': 'interval'}
-            if not self.schedule_date:
+            if self.schedule_start_date:
+                now = datetime.datetime.now()
+                if (utils.date_to_timestamp(self.schedule_start_date) >
+                utils.date_to_timestamp(now.isoformat().split('.')[0])):
+                    datetime_start = datetime.datetime.strptime(
+                        self.schedule_start_date, "%Y-%m-%dT%H:%M:%S")
+                    kwargs.update({
+                        'start_date': datetime_start
+                    })
+                else:
+                    kwargs.update({
+                        'start_date': datetime.datetime.now() +
+                        datetime.timedelta(0, 2, 0)})
+            else:
                 kwargs.update({
                     'start_date': datetime.datetime.now() +
                     datetime.timedelta(0, 2, 0)})
