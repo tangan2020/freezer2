@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9ad45d7e_290ec08b",
+        "filename": "freezer/common/config.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 21644
+      },
+      "writtenOn": "2016-08-11T23:58:05Z",
+      "side": 1,
+      "message": "Tab character was added in this line.",
+      "revId": "973d579efda43222c5caaf8f2cc5f7d36aa74c3b",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
