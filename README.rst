@@ -574,12 +574,8 @@ The Freezer architecture is composed of the following components:
 |                   |   - Execute file based incremental (like tar), block based incremental (like rsync algorithm) and differential based backup and restore        |
 |                   |   - Multi-platform as it can be run on Linux, Windows, \*BSD and OSX                                                                           |
 |                   |   - Automatic removal of old backups                                                                                                           |
-<<<<<<< HEAD
 |                   |                                                                                                                                                |
 |                   | freezerc binary is deprecated and won't be available in next releases. Use freezer-agent instead.                                              |
-=======
-|                   | "freezerc" binary is deprecated and won't be available in next releases. Use freezer-agent instead .                                             |
->>>>>>> New Better & Well Formatted Docs with Sphinx
 +-------------------+------------------------------------------------------------------------------------------------------------------------------------------------+
 | Freezer API       | The API is used to store and provide metadata to the Freezer Web UI and to the Freezer Scheduler.                                              |
 |                   | Also the API is used to store session information for multi node backup synchronization. No workload data is stored in the API.                |
