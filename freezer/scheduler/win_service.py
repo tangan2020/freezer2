@@ -57,7 +57,7 @@ class PySvc(win32serviceutil.ServiceFramework):
         win32event.SetEvent(self.hWaitStop)
 
     def main(self):
-        import freezer.apiclient.client
+        import freezerclient.v1.client
         from freezer.scheduler.freezer_scheduler import FreezerScheduler
 
         servicemanager.LogMsg(
@@ -95,7 +95,7 @@ class PySvc(win32serviceutil.ServiceFramework):
                 'insecure': self.insecure
             }
 
-        client = freezer.apiclient.client.Client(**credentials)
+        client = freezerclient.v1.client.Client(**credentials)
 
         scheduler = FreezerScheduler(
             apiclient=client, interval=int(os.environ['SERVICE_INTERVAL']),
