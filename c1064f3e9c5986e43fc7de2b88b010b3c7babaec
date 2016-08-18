@@ -16,6 +16,24 @@
       "revId": "c1064f3e9c5986e43fc7de2b88b010b3c7babaec",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3ac371cc_a32938e8",
+        "filename": "freezer/scheduler/arguments.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 21644
+      },
+      "writtenOn": "2016-08-18T10:43:33Z",
+      "side": 1,
+      "message": "Thanks you for the reviewing. I try to wrap long lines in parenthesis, the syntax error occurs.",
+      "parentUuid": "3ac371cc_3fc45b3e",
+      "revId": "c1064f3e9c5986e43fc7de2b88b010b3c7babaec",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
     }
   ]
 }
