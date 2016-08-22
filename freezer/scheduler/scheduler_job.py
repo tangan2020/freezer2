@@ -44,6 +44,8 @@ class StopState(object):
 
     @staticmethod
     def abort(job, doc):
+        pid = int(doc['job_schedule']['current_pid'])
+        utils.terminate_subprocess(pid, 'freezer-agent')
         return StopState.stop(job, doc)
 
     @staticmethod
@@ -300,6 +302,11 @@ class Job(object):
                                                 stdout=subprocess.PIPE,
                                                 stderr=subprocess.PIPE,
                                                 env=os.environ.copy())
+
+                # store the pid for this process in the api
+                self.job_doc['job_schedule']['current_pid'] = self.process.pid
+                self.scheduler.update_job(self.job_doc['job_id'], self.job_doc)
+
                 output, error = self.process.communicate()
                 # ensure the tempfile gets deleted
                 utils.delete_file(config_file_name)
@@ -341,6 +348,7 @@ class Job(object):
         return False
 
     def execute(self):
+        print('this should be executed')
         result = Job.SUCCESS_RESULT
         with self.scheduler.execution_lock:
             with self.scheduler.lock:
@@ -440,7 +448,8 @@ class Job(object):
     def schedule(self):
         try:
             kwargs = self.get_schedule_args()
-            self.scheduler.add_job(self.execute, id=self.id, **kwargs)
+            self.scheduler.add_job(self.execute, id=self.id,
+                                   executor='processpool', **kwargs)
         except Exception as e:
             LOG.error("Unable to schedule job {0}: {1}".
                       format(self.id, e))
