@@ -76,7 +76,7 @@ class BaseFreezerCliTest(base.BaseFreezerTest):
 
         self.fail('Could not find job: {}'.format(job_id)) 
 
-    def wait_for_job_status(self, job_id, status, timeout=360):
+    def wait_for_job_status(self, job_id, status, timeout=720):
         start = time.time()
 
         while True:
