@@ -22,6 +22,7 @@ import six
 import utils
 
 from freezer.utils.utils import DateTime
+from freezer.utils.utils import create_subprocess
 
 from prettytable import PrettyTable
 
@@ -277,3 +278,11 @@ def do_backup_list(client, args):
             table.add_row(row)
         l = list_func(offset=offset)
     print(table)
+
+
+def do_job_abort(client, args):
+    if not args.job_id:
+        raise Exception("Parameter --job required")
+    # job_doc = client.jobs.get(args.job_id)
+    client.jobs.abort_job(args.job_id)
+    return create_subprocess('kill -15 {}'.format(job.pid))
