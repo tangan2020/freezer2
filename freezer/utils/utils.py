@@ -28,6 +28,8 @@ from functools import wraps
 from oslo_log import log
 from six.moves import configparser
 
+import psutil
+
 LOG = log.getLogger(__name__)
 
 
@@ -450,3 +452,15 @@ def set_max_process_priority():
         ])
     except Exception as priority_error:
         LOG.warning('Priority: {0}'.format(priority_error))
+
+
+def terminate_subprocess(pid, name):
+    try:
+        process = psutil.Process(pid)
+        if process.name.startswith(name):
+            process.terminate()
+        else:
+            LOG.warning('The name {} does not match the pid {}'.format(
+                name, pid))
+    except Exception:
+        LOG.debug('Process {} does not exists anymore'.format(pid))
