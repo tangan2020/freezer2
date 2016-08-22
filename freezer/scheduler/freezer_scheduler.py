@@ -30,7 +30,7 @@ from freezer.scheduler import arguments
 from freezer.scheduler import scheduler_job
 from freezer.scheduler import shell
 from freezer.scheduler import utils
-from freezer.utils import utils as freezer_utils
+from freezer.scheduler.utils import terminate_subprocess
 from freezer.utils import winutils
 
 
@@ -164,11 +164,10 @@ class FreezerScheduler(object):
             if job:
 
                 # check for abort status
-                if (job_doc['job_schedule']['event'] == 'abort' and
-                   job_doc['job_schedule']['result'] != 'aborted'):
+                if job_doc['job_schedule']['event'] == 'abort':
 
                     pid = int(job_doc['job_schedule']['current_pid'])
-                    freezer_utils.terminate_subprocess(pid, 'freezer-agent')
+                    terminate_subprocess(pid, 'freezer-agent')
 
                 job.process_event(job_doc)
 

@@ -21,8 +21,6 @@ import os
 import six
 import utils
 
-from freezer.utils.utils import DateTime
-
 from prettytable import PrettyTable
 
 try:
@@ -32,6 +30,7 @@ except Exception:
         print(json.dumps(doc, indent=4))
 
 from freezer.utils import utils as freezer_utils
+from freezer.utils.utils import DateTime
 
 
 def do_session_remove_job(client, args):
@@ -283,4 +282,4 @@ def do_job_abort(client, args):
     if not args.job_id:
         raise Exception("Parameter --job required")
     client.jobs.abort_job(args.job_id)
-    print("Abort request sent for job {0}".format(args.job_id))
+    print("Job {0} aborted".format(args.job_id))
