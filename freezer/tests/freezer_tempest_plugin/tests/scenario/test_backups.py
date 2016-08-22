@@ -251,7 +251,7 @@ class TestFreezerScenario(BaseFreezerCliTest):
                       "path_to_backup": self.source_tree.path,
                       "container": "freezer_test",
                   },
-                  "max_retries": 3,
+                  "max_retries": 1,
                   "max_retries_interval": 60
               }
           ],
@@ -266,7 +266,7 @@ class TestFreezerScenario(BaseFreezerCliTest):
                       "backup_name": "backup1",
                       "container": "freezer_test",
                   },
-                  "max_retries": 3,
+                  "max_retries": 1,
                   "max_retries_interval": 60
               }
           ],
