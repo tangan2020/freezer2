@@ -274,6 +274,7 @@ class TestFreezerScenario(BaseFreezerCliTest):
         }
 
         backup_job_id = self.create_job(backup_job)
+        time.sleep(60)
         self.wait_for_job_status(backup_job_id, 'completed')
         self.assertJobColumnEqual(backup_job_id, JOB_TABLE_RESULT_COLUMN, 'success')
 
