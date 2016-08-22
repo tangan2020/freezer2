@@ -19,7 +19,8 @@ import six
 import sys
 import threading
 
-from apscheduler.schedulers.blocking import BlockingScheduler
+from apscheduler.schedulers.background import BackgroundScheduler
+from apscheduler.executors.pool import ProcessPoolExecutor
 from distutils import spawn
 from oslo_config import cfg
 from oslo_log import log
@@ -62,10 +63,16 @@ class FreezerScheduler(object):
             'coalesce': True,
             'max_instances': 1
         }
-        self.scheduler = BlockingScheduler(job_defaults=job_defaults)
+        executors = {
+            'default': {'type': 'threadpool', 'max_workers': 1},
+            'processpool': ProcessPoolExecutor(max_workers=2)
+        }
+        self.scheduler = BackgroundScheduler(job_defaults=job_defaults,
+                                             executors=executors)
         if self.client:
             self.scheduler.add_job(self.poll, 'interval',
-                                   seconds=interval, id='api_poll')
+                                   seconds=interval, id='api_poll',
+                                   executor='default')
 
         self.add_job = self.scheduler.add_job
         self.remove_job = self.scheduler.remove_job

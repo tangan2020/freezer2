@@ -300,6 +300,11 @@ class Job(object):
                                                 stdout=subprocess.PIPE,
                                                 stderr=subprocess.PIPE,
                                                 env=os.environ.copy())
+
+                # store the pid for this process in the api
+                self.job_doc['job_schedule']['current_pid'] = self.process.pid
+                self.scheduler.update_job(self.job_doc['job_id'], self.job_doc)
+
                 output, error = self.process.communicate()
                 # ensure the tempfile gets deleted
                 utils.delete_file(config_file_name)
