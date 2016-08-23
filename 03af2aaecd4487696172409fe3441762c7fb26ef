@@ -33,6 +33,24 @@
       "revId": "03af2aaecd4487696172409fe3441762c7fb26ef",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1ac06dbe_78d72e4b",
+        "filename": "freezer/openstack/osclients.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 21644
+      },
+      "writtenOn": "2016-08-23T07:03:56Z",
+      "side": 1,
+      "message": "Maybe we can check if OS_INSECURE is \"None\" in create_swift()(in the file osclients.py). If yes, the --insecure cli will be used.",
+      "parentUuid": "1ac06dbe_82c1dd56",
+      "revId": "03af2aaecd4487696172409fe3441762c7fb26ef",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
     }
   ]
 }
