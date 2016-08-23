@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1ac06dbe_4702570c",
+        "filename": "freezer/common/config.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 21644
+      },
+      "writtenOn": "2016-08-23T06:18:13Z",
+      "side": 1,
+      "message": "In the original code, the \"sys.argv[1:]\" is not available. But it seems to be a unrelated change. When keeping the \"args\u003dsys.argv[1:]\", in the function get_client_manager(backup_args), the --inseurce option can be found in \"backup_args\".",
+      "revId": "03af2aaecd4487696172409fe3441762c7fb26ef",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1ac06dbe_82c1dd56",
+        "filename": "freezer/openstack/osclients.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 21644
+      },
+      "writtenOn": "2016-08-23T06:18:13Z",
+      "side": 1,
+      "message": "It\u0027s better to change the default to \"None\" for OS_INSECURE, and in the function get_client_manager(), check if the OS_INSECURE is \"None\", if yes, the --insecure cli will be used in here.\n\nBecause the function create_from_dict() was called by create_from_env() using \"os.environ\" as parameter. So all environment variables will be got from here. We should be not add the cli option in the function.",
+      "revId": "03af2aaecd4487696172409fe3441762c7fb26ef",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
