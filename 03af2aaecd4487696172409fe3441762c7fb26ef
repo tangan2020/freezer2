@@ -87,6 +87,24 @@
       "revId": "03af2aaecd4487696172409fe3441762c7fb26ef",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1ac06dbe_5a954a3e",
+        "filename": "freezer/openstack/osclients.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 14101
+      },
+      "writtenOn": "2016-08-25T14:13:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1ac06dbe_2d9cac5c",
+      "revId": "03af2aaecd4487696172409fe3441762c7fb26ef",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
     }
   ]
 }
