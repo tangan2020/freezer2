@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1ac06dbe_63217efb",
+        "filename": "freezer/engine/tar/tar_engine.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 13940
+      },
+      "writtenOn": "2016-08-25T15:56:50Z",
+      "side": 1,
+      "message": "I think raise is going to add a log entry for this, am I right ?",
+      "range": {
+        "startLine": 125,
+        "startChar": 0,
+        "endLine": 125,
+        "endChar": 28
+      },
+      "revId": "8debbb20b79575645926be62aa67cb27ad3c6f52",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
