@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "1ac06dbe_8d02003d",
+        "filename": "freezer/common/config.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 13940
+      },
+      "writtenOn": "2016-08-25T10:30:01Z",
+      "side": 1,
+      "message": "sys.argv[1:] required only once, when registering the cli opts. It\u0027s better to pass it from main so and modify the function to accept args list so we can at least test it",
+      "parentUuid": "1ac06dbe_4702570c",
+      "revId": "03af2aaecd4487696172409fe3441762c7fb26ef",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1ac06dbe_82c1dd56",
         "filename": "freezer/openstack/osclients.py",
         "patchSetId": 4
@@ -48,6 +66,24 @@
       "side": 1,
       "message": "Maybe we can check if OS_INSECURE is \"None\" in create_swift()(in the file osclients.py). If yes, the --insecure cli will be used.",
       "parentUuid": "1ac06dbe_82c1dd56",
+      "revId": "03af2aaecd4487696172409fe3441762c7fb26ef",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1ac06dbe_2d9cac5c",
+        "filename": "freezer/openstack/osclients.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 13940
+      },
+      "writtenOn": "2016-08-25T10:30:01Z",
+      "side": 1,
+      "message": "I think the place of --insecure option is correct. there is not opts for os credentials so we only get it from one place and it\u0027s better to have it all group. So If I didn\u0027t find the OS_INSECURE I have to look for --insecure opt as it\u0027s the only one from os auth registered in freezer-agent. \n\nWhy do I need to do many checks and I can do it only once and in one place ?\n\nI think here is the best place for insecure options to be loaded otherwise I have to handle it in many places instead of one place. The insecure opt can be False or None there is no differences and False should be more relative as it\u0027s a bool flag.",
+      "parentUuid": "1ac06dbe_78d72e4b",
       "revId": "03af2aaecd4487696172409fe3441762c7fb26ef",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
