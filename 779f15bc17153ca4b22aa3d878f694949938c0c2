@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1ac06dbe_95add58a",
+        "filename": "freezer/scheduler/freezer_scheduler.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 14101
+      },
+      "writtenOn": "2016-08-25T14:25:47Z",
+      "side": 1,
+      "message": "hello m3m0, i have a doubt about freezer-scheduler start.\nif freezer-scheduler stop, all of a sudden. then freezer-scheduler start, so, all job should do a backup, if it is a unreasonable",
+      "revId": "779f15bc17153ca4b22aa3d878f694949938c0c2",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
