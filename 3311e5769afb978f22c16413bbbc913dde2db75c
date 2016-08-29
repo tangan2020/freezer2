@@ -608,6 +608,24 @@
     },
     {
       "key": {
+        "uuid": "fa7ab95a_78156947",
+        "filename": "freezer/storage/base.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 14340
+      },
+      "writtenOn": "2016-08-29T10:49:27Z",
+      "side": 1,
+      "message": "it\u0027s actually the opposite as stated here: http://docs.openstack.org/developer/hacking/#docstrings\n\n[H401] Docstrings should not start with a space.",
+      "parentUuid": "fa7ab95a_98b22d93",
+      "revId": "3311e5769afb978f22c16413bbbc913dde2db75c",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fa7ab95a_1d364f52",
         "filename": "freezer/storage/base.py",
         "patchSetId": 1
