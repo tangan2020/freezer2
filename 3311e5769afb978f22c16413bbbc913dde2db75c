@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "fa7ab95a_152d06fe",
+        "filename": "README.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 812,
+      "author": {
+        "id": 14340
+      },
+      "writtenOn": "2016-08-29T10:47:20Z",
+      "side": 1,
+      "message": "I\u0027m going to remove this wall of text from the README, is redundant to have it here, we can retrieve this information using freezer-agent --help and we don\u0027t even show the scheduler options here.",
+      "parentUuid": "fa7ab95a_78d5ac41",
+      "revId": "3311e5769afb978f22c16413bbbc913dde2db75c",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fa7ab95a_b8a49457",
         "filename": "README.rst",
         "patchSetId": 1
@@ -490,6 +508,24 @@
     },
     {
       "key": {
+        "uuid": "fa7ab95a_580a657a",
+        "filename": "freezer/job.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 14340
+      },
+      "writtenOn": "2016-08-29T10:47:20Z",
+      "side": 1,
+      "message": "at the moment not, we only have this 2 options, but I\u0027m thinking to refactor this to allow more admin jobs",
+      "parentUuid": "fa7ab95a_3a3f99d7",
+      "revId": "3311e5769afb978f22c16413bbbc913dde2db75c",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fa7ab95a_bd19e37b",
         "filename": "freezer/main.py",
         "patchSetId": 1
@@ -501,6 +537,30 @@
       "writtenOn": "2016-08-26T17:43:06Z",
       "side": 1,
       "message": "Can the TODO be finished?",
+      "range": {
+        "startLine": 130,
+        "startChar": 8,
+        "endLine": 130,
+        "endChar": 43
+      },
+      "revId": "3311e5769afb978f22c16413bbbc913dde2db75c",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa7ab95a_78d489bc",
+        "filename": "freezer/main.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 14340
+      },
+      "writtenOn": "2016-08-29T10:47:20Z",
+      "side": 1,
+      "message": "yes",
+      "parentUuid": "fa7ab95a_bd19e37b",
       "range": {
         "startLine": 130,
         "startChar": 8,
@@ -530,6 +590,24 @@
     },
     {
       "key": {
+        "uuid": "fa7ab95a_98b22d93",
+        "filename": "freezer/storage/base.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 14340
+      },
+      "writtenOn": "2016-08-29T10:47:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fa7ab95a_bdb56332",
+      "revId": "3311e5769afb978f22c16413bbbc913dde2db75c",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fa7ab95a_1d364f52",
         "filename": "freezer/storage/base.py",
         "patchSetId": 1
@@ -541,6 +619,30 @@
       "writtenOn": "2016-08-26T17:43:06Z",
       "side": 1,
       "message": "I don\u0027t think this does anything because python will not allow a class to be instantiated that does not implement all abstract methods.",
+      "range": {
+        "startLine": 168,
+        "startChar": 8,
+        "endLine": 168,
+        "endChar": 65
+      },
+      "revId": "3311e5769afb978f22c16413bbbc913dde2db75c",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa7ab95a_38c3e1ee",
+        "filename": "freezer/storage/base.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 14340
+      },
+      "writtenOn": "2016-08-29T10:47:20Z",
+      "side": 1,
+      "message": "you\u0027re right",
+      "parentUuid": "fa7ab95a_1d364f52",
       "range": {
         "startLine": 168,
         "startChar": 8,
