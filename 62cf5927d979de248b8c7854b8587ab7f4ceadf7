@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fa7ab95a_a796d73c",
+        "filename": "freezer/openstack/osclients.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 22255
+      },
+      "writtenOn": "2016-08-29T15:50:31Z",
+      "side": 1,
+      "message": "Should add _LW()http://docs.openstack.org/developer/hacking/#internationalization-i18n-strings",
+      "range": {
+        "startLine": 235,
+        "startChar": 29,
+        "endLine": 235,
+        "endChar": 38
+      },
+      "revId": "62cf5927d979de248b8c7854b8587ab7f4ceadf7",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
