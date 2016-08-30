@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fa7ab95a_afee4c1f",
+        "filename": "README.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 12512
+      },
+      "writtenOn": "2016-08-30T21:20:55Z",
+      "side": 1,
+      "message": "Please view this file at http://rst.ninjs.org/?n\u003d906a4cd5374c050285f20e9f8c25ba30\u0026theme\u003dbasic to see the syntax errors.",
+      "revId": "a0c3645b8a565f4366a11d6b4613cdb5ec99fcda",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
