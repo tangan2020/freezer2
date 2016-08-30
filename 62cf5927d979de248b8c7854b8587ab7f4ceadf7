@@ -22,6 +22,30 @@
       "revId": "62cf5927d979de248b8c7854b8587ab7f4ceadf7",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa7ab95a_771ffd07",
+        "filename": "freezer/openstack/osclients.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 21797
+      },
+      "writtenOn": "2016-08-30T04:36:48Z",
+      "side": 1,
+      "message": "Hi Tuan, thanks for the suggestion.\nHowever, freezer does not support internationalization at present.",
+      "parentUuid": "fa7ab95a_a796d73c",
+      "range": {
+        "startLine": 235,
+        "startChar": 29,
+        "endLine": 235,
+        "endChar": 38
+      },
+      "revId": "62cf5927d979de248b8c7854b8587ab7f4ceadf7",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
     }
   ]
 }
