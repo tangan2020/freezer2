@@ -1,0 +1,8 @@
+Code-Review+2: Memo Garcia <guillermo.ramirez-garcia@hp.com>
+Workflow+1: yapeng Yang <yang.yapeng@99cloud.net>
+Verified+2: Jenkins
+Submitted-by: Jenkins
+Submitted-at: Tue, 30 Aug 2016 09:42:27 +0000
+Reviewed-on: https://review.openstack.org/351485
+Project: openstack/freezer
+Branch: refs/heads/master
