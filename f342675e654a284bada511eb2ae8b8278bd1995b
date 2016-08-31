@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fa7ab95a_5e7b867b",
+        "filename": "README.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 778,
+      "author": {
+        "id": 12512
+      },
+      "writtenOn": "2016-08-31T14:10:21Z",
+      "side": 1,
+      "message": "Where did the options go? I do see them documented anywhere anymore. The options seem really useful to have documented. I don\u0027t think we should just delete it.",
+      "revId": "f342675e654a284bada511eb2ae8b8278bd1995b",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
