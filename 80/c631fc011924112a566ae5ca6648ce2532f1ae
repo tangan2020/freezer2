@@ -1,0 +1,8 @@
+Code-Review+2: yapeng Yang <yang.yapeng@99cloud.net>
+Workflow+1: Pierre Mathieu <pierre-arthur.mathieu@hpe.com>
+Verified+2: Jenkins
+Submitted-by: Jenkins
+Submitted-at: Wed, 31 Aug 2016 15:26:54 +0000
+Reviewed-on: https://review.openstack.org/333144
+Project: openstack/freezer
+Branch: refs/heads/master
