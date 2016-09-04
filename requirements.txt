@@ -24,3 +24,6 @@ six>=1.9.0 # MIT
 apscheduler # MIT License
 
 psutil<2.0.0,>=1.1.1 # BSD
+
+# Switch to python-freezerclient
+python-freezerclient>=1.0.0
