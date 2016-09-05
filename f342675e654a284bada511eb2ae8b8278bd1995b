@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "9a89bdaa_0d970f91",
+        "filename": "freezer/main.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 14340
+      },
+      "writtenOn": "2016-09-05T11:09:28Z",
+      "side": 1,
+      "message": "yes, they can and will be done, but just need to figure it out if belongs to the same patch",
+      "parentUuid": "fa7ab95a_724b16b1",
+      "revId": "f342675e654a284bada511eb2ae8b8278bd1995b",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fa7ab95a_72f9564d",
         "filename": "freezer/storage/base.py",
         "patchSetId": 4
