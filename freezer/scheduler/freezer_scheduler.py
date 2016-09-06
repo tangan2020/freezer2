@@ -20,7 +20,7 @@ import sys
 import threading
 import time
 
-from apscheduler.schedulers.background import BackgroundScheduler
+from apscheduler.schedulers import background
 from distutils import spawn
 from oslo_config import cfg
 from oslo_log import log
@@ -67,8 +67,10 @@ class FreezerScheduler(object):
             'default': {'type': 'threadpool', 'max_workers': 1},
             'threadpool': {'type': 'threadpool', 'max_workers': 10}
         }
-        self.scheduler = BackgroundScheduler(job_defaults=job_defaults,
-                                             executors=executors)
+        self.scheduler = background.BackgroundScheduler(
+            job_defaults=job_defaults,
+            executors=executors)
+
         if self.client:
             self.scheduler.add_job(self.poll, 'interval',
                                    seconds=interval, id='api_poll',
