@@ -19,7 +19,7 @@ import six
 import sys
 import threading
 
-from apscheduler.schedulers.blocking import BlockingScheduler
+from apscheduler.schedulers import blocking
 from distutils import spawn
 from oslo_config import cfg
 from oslo_log import log
@@ -62,7 +62,7 @@ class FreezerScheduler(object):
             'coalesce': True,
             'max_instances': 1
         }
-        self.scheduler = BlockingScheduler(job_defaults=job_defaults)
+        self.scheduler = blocking.BlockingScheduler(job_defaults=job_defaults)
         if self.client:
             self.scheduler.add_job(self.poll, 'interval',
                                    seconds=interval, id='api_poll')
