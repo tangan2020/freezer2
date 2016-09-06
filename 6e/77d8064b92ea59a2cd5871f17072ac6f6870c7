@@ -1,0 +1,9 @@
+Code-Review+2: yapeng Yang <yang.yapeng@99cloud.net>
+Code-Review+1: shangzhong.zhu <zhu.shangzhong@zte.com.cn>
+Workflow+1: Deklan Dieterly <deklan.dieterly@hpe.com>
+Verified+2: Jenkins
+Submitted-by: Jenkins
+Submitted-at: Tue, 06 Sep 2016 22:06:30 +0000
+Reviewed-on: https://review.openstack.org/365850
+Project: openstack/freezer
+Branch: refs/heads/master
