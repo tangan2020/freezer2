@@ -68,8 +68,10 @@ class FreezerScheduler(object):
             'default': {'type': 'threadpool', 'max_workers': 1},
             'threadpool': {'type': 'threadpool', 'max_workers': 10}
         }
-        self.scheduler = BackgroundScheduler(job_defaults=job_defaults,
-                                             executors=executors)
+        self.scheduler = background.BackgroundScheduler(
+            job_defaults=job_defaults,
+            executors=executors)
+
         if self.client:
             self.scheduler.add_job(self.poll, 'interval',
                                    seconds=interval, id='api_poll',
