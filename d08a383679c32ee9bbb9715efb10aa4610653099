@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9a89bdaa_173eb68b",
+        "filename": "freezer/utils/utils.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 464,
+      "author": {
+        "id": 12512
+      },
+      "writtenOn": "2016-09-07T16:40:47Z",
+      "side": 1,
+      "message": "If you just want to log the stack trace, you can use LOG.exception.\n\nIn this case, it is unnecessary to create and then catch this exception. You can just create the exception, then log it with LOG.exception, then raise it.\n\nImporting traceback is then not necessary.",
+      "range": {
+        "startLine": 464,
+        "startChar": 37,
+        "endLine": 464,
+        "endChar": 40
+      },
+      "revId": "d08a383679c32ee9bbb9715efb10aa4610653099",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
