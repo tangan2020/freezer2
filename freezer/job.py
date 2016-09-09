@@ -41,6 +41,23 @@ class Job:
         self.storage = storage
         self.engine = conf_dict.engine
 
+        #TODO remove this when we switch to --config-file instead of --config
+        if self.conf.max_level:
+            try:
+                self.conf.max_level = int(self.conf.max_level)
+            except:
+                raise TypeError("Option max-level should be and int.")
+        if self.conf.always_level:
+            try:
+                self.conf.always_level = int(self.conf.always_level)
+            except:
+                raise TypeError("Option always-level should be and int.")
+        if self.conf.max_segment_size:
+            try:
+                self.conf.max_segment_size = int(self.conf.max_segment_size)
+            except:
+                raise TypeError("Option max-segment-size should be and int.")
+
     def execute(self):
         LOG.info('Action not implemented')
 
