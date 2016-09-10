@@ -92,13 +92,14 @@ class InfoJob(Job):
 class BackupJob(Job):
 
     def _validate(self):
-        if not self.conf.path_to_backup:
-            raise ValueError('path-to-backup argument must be provided')
-        if self.conf.no_incremental and (self.conf.max_level or
-                                         self.conf.always_level):
-            raise Exception(
-                'no-incremental option is not compatible '
-                'with backup level options')
+        if self.conf.backup_media == 'fs':
+            if not self.conf.path_to_backup:
+                raise ValueError('path-to-backup argument must be provided')
+            if self.conf.no_incremental and (self.conf.max_level or
+                                             self.conf.always_level):
+                raise Exception(
+                    'no-incremental option is not compatible '
+                    'with backup level options')
 
     def execute(self):
         LOG.info('Backup job started. '
