@@ -22,6 +22,30 @@
       "revId": "e0106df618a5dc4d617efc00180182d7d9487dc2",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7a8ec9b2_5cfa9dbe",
+        "filename": "freezer/job.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 14101
+      },
+      "writtenOn": "2016-09-14T16:17:06Z",
+      "side": 1,
+      "message": "Hi saher, self.conf.backup_media is better, because the mode include fs,  mysql mongo,sqlserver. if we backup nova or cinder, the mode is fs, but we  should not to do a validate.\nbut we have a self.conf.backup_media it is ok, when we backup nova, cinder, self.conf.backup_media is nova and cinder, it have a better distinguish between",
+      "parentUuid": "7a8ec9b2_3a94fce0",
+      "range": {
+        "startLine": 95,
+        "startChar": 21,
+        "endLine": 95,
+        "endChar": 33
+      },
+      "revId": "e0106df618a5dc4d617efc00180182d7d9487dc2",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
     }
   ]
 }
