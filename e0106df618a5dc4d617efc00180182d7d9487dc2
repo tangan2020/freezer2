@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7a8ec9b2_3a94fce0",
+        "filename": "freezer/job.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 13940
+      },
+      "writtenOn": "2016-09-14T14:41:53Z",
+      "side": 1,
+      "message": "I think self.conf.mode is more convenient ? What do you think ?",
+      "range": {
+        "startLine": 95,
+        "startChar": 21,
+        "endLine": 95,
+        "endChar": 33
+      },
+      "revId": "e0106df618a5dc4d617efc00180182d7d9487dc2",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
