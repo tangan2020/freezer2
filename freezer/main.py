@@ -18,7 +18,6 @@ Freezer main execution function
 """
 import json
 import os
-import signal
 import subprocess
 import sys
 
@@ -208,14 +207,26 @@ def main():
             CONF.print_help()
             sys.exit(1)
 
-        signal.signal(signal.SIGUSR1, utils.abort_subprocess)
-
         freezer_main(backup_args)
     except Exception as err:
         quiet = backup_args.quiet if backup_args else False
         LOG.exception(err)
         LOG.critical("End freezer agent process unsuccessfully")
         return fail(1, err, quiet)
+    finally:
+        # Find out if we have been killed by the scheduler (abort)
+        try:
+            killfile = os.path.expanduser("~/.freezer/kill")
+            with open(killfile) as f:
+                pid = int(f.readline())
+            if os.getpid() == pid:
+                os.remove(killfile)
+                LOG.critical("Process has been aborted by the scheduler")
+                # TODO: Here add cleanup
+                sys.exit(33)
+        except Exception:
+            pass
+
 
 if __name__ == '__main__':
 
