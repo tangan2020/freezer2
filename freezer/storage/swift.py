@@ -52,6 +52,7 @@ class SwiftStorage(physical.PhysicalStorage):
         :type container: str
         """
         self.client_manager = client_manager
+        self.segments = u'{0}_segments'.format(container)
         super(SwiftStorage, self).__init__(
             storage_path=container,
             max_segment_size=max_segment_size,
@@ -74,13 +75,12 @@ class SwiftStorage(physical.PhysicalStorage):
 
         count = 0
         success = False
-        split = path.rsplit('/', 1)
         while not success:
             try:
                 LOG.info(
                     'Uploading file chunk index: {0}'.format(path))
                 self.swift().put_object(
-                    split[0], split[1], content,
+                    self.segment, path, content,
                     content_type='application/octet-stream',
                     content_length=len(content))
                 LOG.info('Data successfully uploaded!')
@@ -159,7 +159,7 @@ class SwiftStorage(physical.PhysicalStorage):
             self.segments, package_name)
         headers['x-object-meta-length'] = len(stream)
 
-        self.swift().put_object(self.container, package_name, "",
+        self.swift().put_object(self.storage_path, package_name, "",
                                 headers=headers)
 
     def backup_blocks(self, backup):
