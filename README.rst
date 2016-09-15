@@ -1279,3 +1279,4 @@ EX::
  $ freezer-agent --config /home/user/job2.ini --upload-limit 1k
 
 The Freezer logo is released under the licence Attribution 3.0 Unported (CC BY3.0).
+
