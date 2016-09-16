@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7a8ec9b2_f4278eb3",
+        "filename": "freezer/common/config.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 412,
+      "author": {
+        "id": 5202
+      },
+      "writtenOn": "2016-09-16T13:32:33Z",
+      "side": 1,
+      "message": "I think it would be better to use deprecated_reason [0] rather than change the help text.\n\n[0] http://docs.openstack.org/developer/oslo.config/opts.html#option-definitions",
+      "range": {
+        "startLine": 412,
+        "startChar": 21,
+        "endLine": 412,
+        "endChar": 58
+      },
+      "revId": "5faee23ce48b6252bde66d3080bf8372fb41fecb",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
