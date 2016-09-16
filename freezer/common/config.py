@@ -407,8 +407,10 @@ _COMMON = [
                ),
     cfg.StrOpt('config',
                dest='config',
+               deprecated_for_removal=True,
                default=DEFAULT_PARAMS['config'],
-               help="Config file abs path. Option arguments are provided from "
+               help="(Deprecated, use config-file instead) Config file abs "
+                    "path. Option arguments are provided from "
                     "config file. When config file is used any option from "
                     "command line provided take precedence."),
     cfg.BoolOpt('overwrite',
