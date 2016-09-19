@@ -12,6 +12,7 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+from six.moves import cStringIO
 import unittest
 
 from freezer.utils import config
@@ -34,24 +35,6 @@ class TestConfig(unittest.TestCase):
         res = config.osrc_parse(string)
         self.assertEqual("http://abracadabra/v3", res["OS_AUTH_URL"])
 
-    def test_ini_like(self):
-        string = """# This is a comment line
-        #
-        host = 127.0.0.1
-        port = 3306
-        user = openstack
-        password = 'aNiceQuotedPassword'
-        password2 = "aNiceQuotedPassword"
-        spaced =   value"""
-
-        res = config.ini_parse(string)
-        self.assertEqual('127.0.0.1', res['host'])
-        self.assertEqual('openstack', res['user'])
-        self.assertEqual('3306', res['port'])
-        self.assertEqual('aNiceQuotedPassword', res['password'])
-        self.assertEqual('aNiceQuotedPassword', res['password2'])
-        self.assertEqual('value', res['spaced'])
-
     def test_ini(self):
         string = """[default]
         # This is a comment line
@@ -63,7 +46,8 @@ class TestConfig(unittest.TestCase):
         password2 = "aNiceQuotedPassword"
         spaced =   value"""
 
-        res = config.ini_parse(string)
+        fd = cStringIO(string)
+        res = config.ini_parse(fd)
         self.assertEqual('127.0.0.1', res['host'])
         self.assertEqual('openstack', res['user'])
         self.assertEqual('3306', res['port'])
