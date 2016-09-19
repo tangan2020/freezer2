@@ -60,7 +60,7 @@ class BaseFreezerCliTest(base.BaseFreezerTest):
             job_file.flush()
 
             output = self.cli.freezer_scheduler(action='job-create', flags='-c test_node --file {}'.format(job_file.name))
-            self.assertTrue(output.startswith('Created job'))
+            self.assertTrue('Created job' in output)
             job_id = output[len('Created job '):]
 
             self.addCleanup(self.delete_job, job_id)
