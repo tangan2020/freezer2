@@ -87,22 +87,10 @@ def ini_parse(lines):
     :type lines: str
     :return:
     """
-    try:
-        fd = cStringIO(lines)
-        parser = configparser.ConfigParser()
-        parser.readfp(fd)
-        return dict(parser.items('default'))
-    except Exception as e:
-        try:
-            # TODO(ANONYMOUS): Remove the parsing of ini-like file via regex
-            conf = find_all(INI, lines)
-            LOG.warning("Using non-INI files for database configuration "
-                        "file is deprecated. Falling back to Regex.")
-            LOG.warning("INI parser error was: {}".format(str(e)))
-            return conf
-        except Exception:
-            LOG.warning("Couldn't parse non-INI config file using Regex")
-            raise
+    fd = cStringIO(lines)
+    parser = configparser.ConfigParser()
+    parser.readfp(fd)
+    return dict(parser.items('default'))
 
 
 def find_all(regex, lines):
