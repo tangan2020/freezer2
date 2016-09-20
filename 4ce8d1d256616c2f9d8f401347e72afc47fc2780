@@ -22,6 +22,30 @@
       "revId": "4ce8d1d256616c2f9d8f401347e72afc47fc2780",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7a8ec9b2_91c40393",
+        "filename": "INSTALL.rst",
+        "patchSetId": 7
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 14509
+      },
+      "writtenOn": "2016-09-20T14:04:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7a8ec9b2_44581057",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 72
+      },
+      "revId": "4ce8d1d256616c2f9d8f401347e72afc47fc2780",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
     }
   ]
 }
