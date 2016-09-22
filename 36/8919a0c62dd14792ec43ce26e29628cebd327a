@@ -1,0 +1,9 @@
+Code-Review+2: Memo Garcia <guillermo.ramirez-garcia@hp.com>
+Code-Review+1: yapeng Yang <yang.yapeng@99cloud.net>
+Workflow+1: Pierre Mathieu <pierre-arthur.mathieu@hpe.com>
+Verified+2: Jenkins
+Submitted-by: Jenkins
+Submitted-at: Thu, 22 Sep 2016 09:07:43 +0000
+Reviewed-on: https://review.openstack.org/374287
+Project: openstack/freezer
+Branch: refs/heads/stable/mitaka
