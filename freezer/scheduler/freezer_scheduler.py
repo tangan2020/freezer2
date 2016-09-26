@@ -15,6 +15,7 @@ See the License for the specific language governing permissions and
 limitations under the License.
 
 """
+import os
 import six
 import sys
 import threading
@@ -56,6 +57,14 @@ class FreezerScheduler(object):
                 'freezer-agent', path=':'.join(sys.path))
         LOG.debug('Freezer-agent found at {0}'
                   .format(self.freezerc_executable))
+        if not os.path.exists(job_path):
+            try:
+                os.makedirs(job_path)
+            except OSError as err:
+                LOG.error('OS error: {0}'.format(err))
+            except IOError:
+                LOG.error('Cannot create the directory {0}'
+                          .format(job_path))
         self.job_path = job_path
         self._client = None
         self.lock = threading.Lock()
