@@ -15,6 +15,7 @@ See the License for the specific language governing permissions and
 limitations under the License.
 
 """
+import os
 import six
 import sys
 import threading
@@ -241,6 +242,15 @@ def main():
             LOG.error(e)
             print('ERROR {0}'.format(e))
             return 70  # os.EX_SOFTWARE
+
+    if not os.path.exists(CONF.jobs_dir):
+        try:
+            os.makedirs(CONF.jobs_dir)
+        except OSError as err:
+            LOG.error('OS error: {0}'.format(err))
+        except IOError:
+            LOG.error('Cannot create the directory {0}'
+                      .format(CONF.jobs_dir))
 
     freezer_scheduler = FreezerScheduler(apiclient=apiclient,
                                          interval=int(CONF.interval),
