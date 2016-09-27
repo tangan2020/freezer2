@@ -121,10 +121,12 @@ class FreezerScheduler(object):
                 # Due to the new Background scheduler nature, we need to keep
                 # the main thread alive.
                 time.sleep(1)
-        except (KeyboardInterrupt, SystemExit):
+        except KeyboardInterrupt:
             # Not strictly necessary if daemonic mode is enabled but
             # should be done if possible
             self.scheduler.shutdown(wait=False)
+        except SystemExit:
+            pass
 
     def update_job(self, job_id, job_doc):
         if self.client:
@@ -186,6 +188,7 @@ class FreezerScheduler(object):
     def stop(self):
         try:
             self.scheduler.shutdown(wait=False)
+            sys.exit()
         except Exception:
             pass
 
