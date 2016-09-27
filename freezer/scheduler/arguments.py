@@ -62,22 +62,18 @@ def get_common_opts():
 
     _COMMON = [
         cfg.StrOpt('job',
-                   default=None,
                    dest='job_id',
                    short='j',
                    help='Name or ID of the job'),
         cfg.StrOpt('session',
-                   default=None,
                    dest='session_id',
                    short='s',
                    help='Name or ID of the session'),
         cfg.StrOpt('file',
-                   default=None,
                    dest='fname',
                    help='Local file that contains the resource to be '
                         'uploaded/downloaded'),
         cfg.StrOpt('client-id',
-                   default=None,
                    dest='client_id',
                    short='c',
                    help='Specifies the client_id used when contacting the '
@@ -144,7 +140,6 @@ def parse_args(choices):
     positional = [
         cfg.StrOpt('action',
                    choices=choices,
-                   default=None,
                    help='{0}'.format(choices), positional=True),
 
     ]
