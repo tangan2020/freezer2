@@ -1,0 +1,9 @@
+Code-Review+2: Memo Garcia <guillermo.ramirez-garcia@hp.com>
+Code-Review+2: Saad Zaher <saad.zaher@hpe.com>
+Workflow+1: Saad Zaher <saad.zaher@hpe.com>
+Verified+2: Jenkins
+Submitted-by: Jenkins
+Submitted-at: Tue, 27 Sep 2016 14:59:04 +0000
+Reviewed-on: https://review.openstack.org/377717
+Project: openstack/freezer
+Branch: refs/heads/stable/newton
