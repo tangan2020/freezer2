@@ -95,7 +95,7 @@ class BackupJob(Job):
     def _validate(self):
         if self.conf.mode == 'fs':
             if not self.conf.path_to_backup:
-                raise ValueError('path-to-backup argument must be provided')
+                raise ValueError('--mode argument must be provided')
             if self.conf.no_incremental and (self.conf.max_level or
                                              self.conf.always_level):
                 raise Exception(
@@ -289,7 +289,8 @@ class RestoreJob(Job):
                     "Backup Consistency Check failed: could not checksum file"
                     " {0} ({1})".format(e.filename, e.strerror))
             return {}
-        res = restore.RestoreOs(conf.client_manager, conf.container)
+        res = restore.RestoreOs(conf.client_manager, conf.container,
+                                conf.storage)
         if conf.backup_media == 'nova':
             LOG.info("Restoring nova backup. Instance ID: {0}, timestamp: {1}"
                      .format(conf.nova_inst_id, restore_timestamp))
