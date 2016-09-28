@@ -165,7 +165,6 @@ class SwiftStorage(physical.PhysicalStorage):
 
         full_path = "{0}/{1}".format(backup_basepath, package_name)
         headers['x-object-manifest'] = full_path
-        headers['x-object-meta-length'] = str(len(stream))
 
         objname = package_name.rsplit('/', 1)[1]
         # This call sets the metadata on a file which will be used to download
