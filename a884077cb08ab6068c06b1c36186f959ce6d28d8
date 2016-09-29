@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3a98d1f4_292663ce",
+        "filename": "freezer/scheduler/freezer_scheduler.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 14509
+      },
+      "writtenOn": "2016-09-29T15:42:50Z",
+      "side": 0,
+      "message": "How about adding a\nfinally:\n    sys.exit()\n\nThat would allow to still shutdown the apscheduler gracefuly",
+      "range": {
+        "startLine": 190,
+        "startChar": 12,
+        "endLine": 190,
+        "endChar": 16
+      },
+      "revId": "a884077cb08ab6068c06b1c36186f959ce6d28d8",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
