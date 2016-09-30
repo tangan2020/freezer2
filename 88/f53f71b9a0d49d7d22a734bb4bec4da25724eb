@@ -1,0 +1,9 @@
+Code-Review+2: Saad Zaher <saad.zaher@hpe.com>
+Code-Review+1: Shangzhong Zhu <zhu.shangzhong@zte.com.cn>
+Workflow+1: Pierre Mathieu <pierre-arthur.mathieu@hpe.com>
+Verified+2: Jenkins
+Submitted-by: Jenkins
+Submitted-at: Fri, 30 Sep 2016 09:20:11 +0000
+Reviewed-on: https://review.openstack.org/379622
+Project: openstack/freezer
+Branch: refs/heads/stable/newton
