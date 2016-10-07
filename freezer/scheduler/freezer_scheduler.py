@@ -132,6 +132,24 @@ class FreezerScheduler(object):
             except Exception as e:
                 LOG.error("Job update error: {0}".format(e))
 
+    def update_job_schedule(self, job_id, job_schedule):
+        """
+        Updates the job_schedule information of the job_doc
+        Intended to be used to update the following information
+        during job execution:
+            "job_schedule": {
+                "status": <string>,
+                "result": <string>,
+                "time_started": <int>,
+                "time_ended: <int>
+            }
+        :param job_id: id of the job to modify
+        :param job_schedule: dict containing the job_scheduler information
+        :return: None
+        """
+        doc = {'job_schedule': job_schedule}
+        self.update_job(job_id, doc)
+
     def update_job_status(self, job_id, status):
         doc = {'job_schedule': {'status': status}}
         self.update_job(job_id, doc)
