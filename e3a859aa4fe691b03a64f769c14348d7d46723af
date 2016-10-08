@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1a95cdbc_6631085a",
+        "filename": "freezer/engine/manager.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 21644
+      },
+      "writtenOn": "2016-10-08T08:07:06Z",
+      "side": 1,
+      "message": "The import should be moved to first line according to http://docs.openstack.org/developer/hacking/#imports H306",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 9
+      },
+      "revId": "e3a859aa4fe691b03a64f769c14348d7d46723af",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
