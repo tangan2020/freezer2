@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1a95cdbc_c923cd54",
+        "filename": "freezer/snapshot/lvm.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 21644
+      },
+      "writtenOn": "2016-10-08T08:53:38Z",
+      "side": 1,
+      "message": "How to use freezer.utils.create_dir()?",
+      "range": {
+        "startLine": 112,
+        "startChar": 8,
+        "endLine": 112,
+        "endChar": 61
+      },
+      "revId": "fd6d3d13af648e0201c09aca441988ce7d689f1c",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
