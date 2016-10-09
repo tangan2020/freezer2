@@ -1,0 +1,11 @@
+Code-Review+2: Saad Zaher <saad.zaher@hpe.com>
+Code-Review+1: howard lee <lihongweibj@inspur.com>
+Code-Review+1: yuhui <yuhui@inspur.com>
+Code-Review+2: yapeng Yang <yang.yapeng@99cloud.net>
+Workflow+1: yapeng Yang <yang.yapeng@99cloud.net>
+Verified+2: Jenkins
+Submitted-by: Jenkins
+Submitted-at: Sun, 09 Oct 2016 01:54:49 +0000
+Reviewed-on: https://review.openstack.org/365923
+Project: openstack/freezer
+Branch: refs/heads/master
