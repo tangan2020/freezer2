@@ -102,7 +102,8 @@ class SwiftStorage(base.Storage):
                    u'{0}/{1}'.format(self.segments, backup)}
         logging.info('[*] Uploading Swift Manifest: {0}'.format(backup))
         self.swift().put_object(container=self.container, obj=str(backup),
-                                contents=u'', headers=headers)
+                                contents=u'', headers=headers,
+                                content_length=len(u''))
         logging.info('[*] Manifest successfully uploaded!')
 
     def upload_meta_file(self, backup, meta_file):
@@ -115,8 +116,9 @@ class SwiftStorage(base.Storage):
         logging.info('[*] Uploading tar meta data file: {0}'.format(
             backup.tar()))
         with open(meta_file, 'r') as meta_fd:
+            obj = backup.tar()
             self.swift().put_object(
-                self.container, backup.tar(), meta_fd)
+                self.container, obj, meta_fd, content_length=len(obj))
 
     def prepare(self):
         """
