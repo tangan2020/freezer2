@@ -22,6 +22,30 @@
       "revId": "fd6d3d13af648e0201c09aca441988ce7d689f1c",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa6399be_bb97e846",
+        "filename": "freezer/snapshot/lvm.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 14509
+      },
+      "writtenOn": "2016-10-13T13:23:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1a95cdbc_c923cd54",
+      "range": {
+        "startLine": 112,
+        "startChar": 8,
+        "endLine": 112,
+        "endChar": 61
+      },
+      "revId": "fd6d3d13af648e0201c09aca441988ce7d689f1c",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
     }
   ]
 }
