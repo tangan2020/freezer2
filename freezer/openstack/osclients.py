@@ -25,6 +25,7 @@ from oslo_config import cfg
 from oslo_log import log
 import swiftclient
 
+from freezer.utils import config
 from freezer.utils import utils
 
 CONF = cfg.CONF
@@ -455,7 +456,7 @@ class OpenstackOpts(object):
             endpoint_type=src_dict.get('OS_ENDPOINT_TYPE', 'publicURL'),
             cacert=src_dict.get('OS_CACERT', None),
             identity_api_version=src_dict.get('OS_IDENTITY_API_VERSION', None),
-            insecure=src_dict.get('OS_INSECURE', CONF.get('insecure', False)),
+            insecure=src_dict.get('OS_INSECURE', False),
             token=src_dict.get('OS_TOKEN', None),
             interface=src_dict.get('OS_INTERFACE', None),
             user_domain_name=src_dict.get('OS_USER_DOMAIN_NAME', None),
@@ -483,3 +484,24 @@ class DryRunSwiftclientConnectionWrapper(object):
 
     def dummy(self, *args, **kwargs):
         pass
+
+
+def parse_osrc(file_name):
+    with open(file_name, 'r') as osrc_file:
+        return config.osrc_parse(osrc_file.read())
+
+
+def get_client_manager(backup_args):
+    if "osrc" in backup_args:
+        options = OpenstackOpts.create_from_dict(
+            parse_osrc(backup_args['osrc']))
+    else:
+        options = OpenstackOpts.create_from_env().get_opts_dicts()
+
+    client_manager = OSClientManager(
+        auth_url=options.pop('auth_url', None),
+        auth_method=options.pop('auth_method', 'password'),
+        dry_run=backup_args.get('dry_run', None),
+        **options
+    )
+    return client_manager
