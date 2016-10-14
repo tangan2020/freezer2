@@ -33,7 +33,6 @@ from freezer.storage import local
 from freezer.storage import multiple
 from freezer.storage import ssh
 from freezer.storage import swift
-from freezer.utils import config
 from freezer.utils import utils
 
 CONF = cfg.CONF
@@ -59,7 +58,8 @@ def freezer_main(backup_args):
             'swift' or
             backup_args.backup_media in ['nova', 'cinder', 'cindernative']):
 
-        backup_args.client_manager = get_client_manager(backup_args.__dict__)
+        backup_args.client_manager = osclients.get_client_manager(
+            backup_args.__dict__)
 
     if backup_args.storages:
         storage = multiple.MultipleStorage(
@@ -158,27 +158,6 @@ def fail(exit_code, e, quiet, do_log=True):
     return exit_code
 
 
-def parse_osrc(file_name):
-    with open(file_name, 'r') as osrc_file:
-        return config.osrc_parse(osrc_file.read())
-
-
-def get_client_manager(backup_args):
-    if "osrc" in backup_args:
-        options = osclients.OpenstackOpts.create_from_dict(
-            parse_osrc(backup_args['osrc']))
-    else:
-        options = osclients.OpenstackOpts.create_from_env().get_opts_dicts()
-
-    client_manager = osclients.OSClientManager(
-        auth_url=options.pop('auth_url', None),
-        auth_method=options.pop('auth_method', 'password'),
-        dry_run=backup_args.get('dry_run', None),
-        **options
-    )
-    return client_manager
-
-
 def storage_from_dict(backup_args, max_segment_size):
     storage_name = backup_args['storage']
     container = backup_args['container']
@@ -207,29 +186,22 @@ def storage_from_dict(backup_args, max_segment_size):
 def main():
     """freezer-agent binary main execution"""
     backup_args = None
-    try:
 
-        freezer_config.config(args=sys.argv[1:])
+    freezer_config.config(args=sys.argv[1:])
+    freezer_config.setup_logging()
+    backup_args = freezer_config.get_backup_args()
+    if backup_args.config:
+        # reload logging configuration to force oslo use the new log path
+        if backup_args.log_config_append:
+            CONF.set_override('log_config_append',
+                              backup_args.log_config_append)
+
         freezer_config.setup_logging()
-        backup_args = freezer_config.get_backup_args()
-        if backup_args.config:
-            # reload logging configuration to force oslo use the new log path
-            if backup_args.log_config_append:
-                CONF.set_override('log_config_append',
-                                  backup_args.log_config_append)
 
-            freezer_config.setup_logging()
-
-        if len(sys.argv) < 2:
-            CONF.print_help()
-            sys.exit(1)
-        freezer_main(backup_args)
-
-    except Exception as err:
-        quiet = backup_args.quiet if backup_args else False
-        LOG.exception(err)
-        LOG.critical("End freezer agent process unsuccessfully")
-        return fail(1, err, quiet)
+    if len(sys.argv) < 2:
+        CONF.print_help()
+        sys.exit(1)
+    freezer_main(backup_args)
 
 if __name__ == '__main__':
     sys.exit(main())
