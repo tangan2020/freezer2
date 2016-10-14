@@ -88,7 +88,7 @@ class BackupEngine(object):
         """
         pass
 
-    def backup_stream(self, backup_path, rich_queue, manifest_path):
+    def backup_stream(self, backup_resource, rich_queue, manifest_path):
         """
         :param rich_queue:
         :type rich_queue: freezer.streaming.RichQueue
@@ -96,9 +96,11 @@ class BackupEngine(object):
         :param manifest_path:
         :return:
         """
-        rich_queue.put_messages(self.backup_data(backup_path, manifest_path))
+        rich_queue.put_messages(
+            self.backup_data(backup_resource, manifest_path)
+        )
 
-    def backup(self, backup_path, hostname_backup_name, no_incremental,
+    def backup(self, backup_resource, hostname_backup_name, no_incremental,
                max_level, always_level, restart_always_level, queue_size=2):
         """
         Here we now location of all interesting artifacts like metadata
@@ -145,7 +147,7 @@ class BackupEngine(object):
                 self.backup_stream,
                 input_queue,
                 read_except_queue,
-                kwargs={"backup_path": backup_path,
+                kwargs={"backup_resource": backup_resource,
                         "manifest_path": engine_meta})
 
             write_stream = streaming.QueuedThread(
@@ -181,7 +183,6 @@ class BackupEngine(object):
                 raise engine_exceptions.EngineException(
                     "Engine error. Failed to backup."
                 )
-
             with open(freezer_meta, mode='wb') as b_file:
                 b_file.write(json.dumps(self.metadata()))
             self.storage.put_metadata(engine_meta, freezer_meta, backup)
