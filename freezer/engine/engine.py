@@ -88,17 +88,20 @@ class BackupEngine(object):
         """
         pass
 
-    def backup_stream(self, backup_path, rich_queue, manifest_path):
+    def backup_stream(self, backup_resource, rich_queue, manifest_path):
         """
         :param rich_queue:
         :type rich_queue: freezer.streaming.RichQueue
         :type manifest_path: list[str]
         :param manifest_path:
+        :param backup_resource:
         :return:
         """
-        rich_queue.put_messages(self.backup_data(backup_path, manifest_path))
+        rich_queue.put_messages(
+            self.backup_data(backup_resource, manifest_path)
+        )
 
-    def backup(self, backup_path, hostname_backup_name, no_incremental,
+    def backup(self, backup_resource, hostname_backup_name, no_incremental,
                max_level, always_level, restart_always_level, queue_size=2):
         """
         Here we now location of all interesting artifacts like metadata
@@ -145,7 +148,7 @@ class BackupEngine(object):
                 self.backup_stream,
                 input_queue,
                 read_except_queue,
-                kwargs={"backup_path": backup_path,
+                kwargs={"backup_resource": backup_resource,
                         "manifest_path": engine_meta})
 
             write_stream = streaming.QueuedThread(
@@ -180,7 +183,6 @@ class BackupEngine(object):
             if got_exception:
                 raise engine_exceptions.EngineException(
                     "Engine error. Failed to backup.")
-
             with open(freezer_meta, mode='wb') as b_file:
                 b_file.write(json.dumps(self.metadata()))
             self.storage.put_metadata(engine_meta, freezer_meta, backup)
@@ -214,23 +216,16 @@ class BackupEngine(object):
             except_queue.put(e)
             raise
 
-    def restore(self, hostname_backup_name, restore_path,
+    def restore(self, hostname_backup_name, restore_resource,
                 overwrite,
                 recent_to_date):
         """
 
         :param hostname_backup_name:
-        :param restore_path:
+        :param restore_resource:
         :param overwrite:
         :param recent_to_date:
         """
-        LOG.info("Creating restore path: {0}".format(restore_path))
-        # if restore path can't be created this function will raise exception
-        utils.create_dir_tree(restore_path)
-        if not overwrite and not utils.is_empty_dir(restore_path):
-            raise Exception(
-                "Restore dir is not empty. "
-                "Please use --overwrite or provide different path.")
 
         LOG.info("Restore path creation completed")
         backups = self.storage.get_latest_level_zero_increments(
@@ -262,7 +257,12 @@ class BackupEngine(object):
 
             tar_stream = multiprocessing.Process(
                 target=self.restore_level,
-                args=(restore_path, read_pipe, backup, write_except_queue))
+                args=(restore_resource,
+                      read_pipe,
+                      backup,
+                      overwrite,
+                      write_except_queue)
+            )
 
             tar_stream.daemon = True
             tar_stream.start()
@@ -296,13 +296,14 @@ class BackupEngine(object):
             '{0}'.format(backups[max_level]))
 
     @abc.abstractmethod
-    def restore_level(self, restore_path, read_pipe, backup, except_queue):
+    def restore_level(self, restore_resource, read_pipe, backup, overwrite,
+                      except_queue):
         pass
 
     @abc.abstractmethod
-    def backup_data(self, backup_path, manifest_path):
+    def backup_data(self, backup_resource, manifest_path):
         """
-        :param backup_path:
+        :param backup_resource:
         :param manifest_path:
         :return:
         """
