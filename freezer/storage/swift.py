@@ -43,7 +43,7 @@ class SwiftStorage(physical.PhysicalStorage):
                 raise
 
     def put_file(self, from_path, to_path):
-        self.client_manager.create_swift()
+        self.client_manager.get_swift()
         split = to_path.rsplit('/', 1)
         file_size = os.path.getsize(from_path)
         with open(from_path, 'r') as meta_fd:
@@ -112,7 +112,7 @@ class SwiftStorage(physical.PhysicalStorage):
         :type backup: freezer.storage.base.Backup
         """
         backup = backup.copy(storage=self)
-        self.client_manager.create_swift()
+        self.client_manager.get_swift()
         headers = {'x-object-manifest': backup.segments_path}
         LOG.info('[*] Uploading Swift Manifest: {0}'.format(backup))
         split = backup.data_path.rsplit('/', 1)
