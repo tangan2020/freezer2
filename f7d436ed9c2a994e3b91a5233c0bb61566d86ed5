@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fa6399be_11aec980",
+        "filename": "freezer/storage/swift.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 21644
+      },
+      "writtenOn": "2016-10-14T10:20:04Z",
+      "side": 1,
+      "message": "It\u0027s better to add some log output for the exception.",
+      "range": {
+        "startLine": 40,
+        "startChar": 16,
+        "endLine": 40,
+        "endChar": 21
+      },
+      "revId": "f7d436ed9c2a994e3b91a5233c0bb61566d86ed5",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
