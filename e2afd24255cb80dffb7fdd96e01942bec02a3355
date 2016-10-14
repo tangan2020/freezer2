@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fa6399be_d20e018b",
+        "filename": "freezer/openstack/restore.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 16768
+      },
+      "writtenOn": "2016-10-14T17:00:19Z",
+      "side": 1,
+      "message": "IO exceptions are not tracked, file object is not closed. It\u0027s better to use with open(...) as f: construction",
+      "revId": "e2afd24255cb80dffb7fdd96e01942bec02a3355",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa6399be_8f6462b9",
+        "filename": "freezer/openstack/restore.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 16768
+      },
+      "writtenOn": "2016-10-14T17:00:19Z",
+      "side": 1,
+      "message": "AFAIK, it could be not only nova restore image but cinder also",
+      "range": {
+        "startLine": 90,
+        "startChar": 51,
+        "endLine": 90,
+        "endChar": 55
+      },
+      "revId": "e2afd24255cb80dffb7fdd96e01942bec02a3355",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa6399be_2fc8b673",
+        "filename": "freezer/openstack/restore.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 16768
+      },
+      "writtenOn": "2016-10-14T17:00:19Z",
+      "side": 1,
+      "message": "There is no exception tracking if creating image failed",
+      "revId": "e2afd24255cb80dffb7fdd96e01942bec02a3355",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa6399be_0c8863c4",
+        "filename": "freezer/storage/fslike.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 16768
+      },
+      "writtenOn": "2016-10-14T17:00:19Z",
+      "side": 1,
+      "message": "write",
+      "revId": "e2afd24255cb80dffb7fdd96e01942bec02a3355",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
