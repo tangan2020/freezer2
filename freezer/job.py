@@ -203,7 +203,7 @@ class BackupJob(Job):
                     self.conf.consistency_checksum = consistency_checksum
 
                 return self.engine.backup(
-                    backup_path=filepath,
+                    backup_resource=filepath,
                     hostname_backup_name=self.conf.hostname_backup_name,
                     no_incremental=self.conf.no_incremental,
                     max_level=self.conf.max_level,
@@ -225,7 +225,14 @@ class BackupJob(Job):
         if backup_media == 'nova':
             LOG.info('Executing nova backup. Instance ID: {0}'.format(
                 self.conf.nova_inst_id))
-            backup_os.backup_nova(self.conf.nova_inst_id)
+            return self.engine.backup(
+                backup_resource=self.conf.nova_inst_id,
+                hostname_backup_name=self.conf.hostname_backup_name,
+                no_incremental=self.conf.no_incremental,
+                max_level=self.conf.max_level,
+                always_level=self.conf.always_level,
+                restart_always_level=self.conf.restart_always_level)
+            # backup_os.backup_nova(self.conf.nova_inst_id)
         elif backup_media == 'cindernative':
             LOG.info('Executing cinder native backup. Volume ID: {0}, '
                      'incremental: {1}'.format(self.conf.cindernative_vol_id,
