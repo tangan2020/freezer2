@@ -71,7 +71,7 @@ FAQ
     Yes. The freezer agent and scheduler can be executed on Windows
 
 18) **What is being used on Windows to execute file system snapshots?**
-    Curretnly VSS are used to support point in time snapshots
+    Currently VSS are used to support point in time snapshots
 
 19) **What applications are supported in Windows for  consisten backups?**
     SQL Server (--mode sqlserver)
