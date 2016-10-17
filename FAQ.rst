@@ -71,7 +71,7 @@ FAQ
     Yes. The freezer agent and scheduler can be executed on Windows
 
 18) **What is being used on Windows to execute file system snapshots?**
-    Curretnly VSS are used to support point in time snapshots
+    Currently VSS are used to support point in time snapshots
 
 19) **What applications are supported in Windows for  consisten backups?**
     SQL Server (--mode sqlserver)
@@ -80,8 +80,10 @@ FAQ
     Not currently
 
 21) **My service has it's own task scheduler. What is the recommended way to schedule Freezer runs?**
-    If you want to use the freezer-api and freezer-web-ui in horizon, you need to use the freezer-scheduler.
-    If you do not need the api and web ui, you can just execute the freezer-agent from crontab or any other scheduler.
+    If you want to use the freezer-api and freezer-web-ui in horizon, you need to use the
+    freezer-scheduler.
+    If you do not need the api and web ui, you can just execute the freezer-agent from crontab or
+    any other scheduler.
 
 22) **What are the benefits of using the API and Web UI?**
     - You can start backup and restore jobs on any node from the Web UI
@@ -95,7 +97,8 @@ FAQ
     dependencies.
 
 24) **What are the options for backing up MySQL/Percona?**
-    a. Make use of filesystem snapshots (LVM) using the "--mode mysql" option.  It's supported natively by Freezer and suitable for large databases.
+    a. Make use of filesystem snapshots (LVM) using the "--mode mysql" option.  It's supported
+    natively by Freezer and suitable for large databases.
         This instructs freezer to execute the following steps:
         - flush tables and lock the DB
         - take an LVM snapshot
