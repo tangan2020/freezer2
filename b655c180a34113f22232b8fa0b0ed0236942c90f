@@ -1,0 +1,95 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fa6399be_da76a8d7",
+        "filename": "freezer/engine/manager.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 16768
+      },
+      "writtenOn": "2016-10-18T18:38:58Z",
+      "side": 1,
+      "message": "Blank line is missed",
+      "revId": "b655c180a34113f22232b8fa0b0ed0236942c90f",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa6399be_5a30d807",
+        "filename": "freezer/engine/manager.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 16768
+      },
+      "writtenOn": "2016-10-18T18:38:58Z",
+      "side": 1,
+      "message": "Wrong import order.\nimport os should be placed on the top",
+      "revId": "b655c180a34113f22232b8fa0b0ed0236942c90f",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa6399be_3569758c",
+        "filename": "freezer/exceptions/engine.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 16768
+      },
+      "writtenOn": "2016-10-18T18:38:58Z",
+      "side": 1,
+      "message": "Why __init__ is not implemented?",
+      "revId": "b655c180a34113f22232b8fa0b0ed0236942c90f",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa6399be_d56759e8",
+        "filename": "freezer/main.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 16768
+      },
+      "writtenOn": "2016-10-18T18:38:58Z",
+      "side": 1,
+      "message": "Wrong import placement",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 23
+      },
+      "revId": "b655c180a34113f22232b8fa0b0ed0236942c90f",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa6399be_3548955b",
+        "filename": "freezer/tests/commons.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 16768
+      },
+      "writtenOn": "2016-10-18T18:38:58Z",
+      "side": 1,
+      "message": "Wrong import order",
+      "revId": "b655c180a34113f22232b8fa0b0ed0236942c90f",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
