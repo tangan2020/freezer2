@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fa6399be_1a1ae017",
+        "filename": "freezer/scheduler/shell.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 18602
+      },
+      "writtenOn": "2016-10-18T18:20:47Z",
+      "side": 1,
+      "message": "instead of f_utils, freezer_utils would be more readable",
+      "range": {
+        "startLine": 24,
+        "startChar": 29,
+        "endLine": 24,
+        "endChar": 36
+      },
+      "revId": "3c01bc10ff860b213d950c282f09dcaa913885ba",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa6399be_9a98b06c",
+        "filename": "freezer/utils/checksum.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 18602
+      },
+      "writtenOn": "2016-10-18T18:20:47Z",
+      "side": 1,
+      "message": "PY2 is boolean, So I think you should import only six, if you want to remove the object imports totally. So it should be:\n\n    import six\n\nAnd replace where it was used, e.g:\n\n    if six.PY2 and isinstance(buf, str):",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 19
+      },
+      "revId": "3c01bc10ff860b213d950c282f09dcaa913885ba",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
