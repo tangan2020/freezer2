@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fa6399be_df769ad7",
+        "filename": "freezer/utils/config.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 16768
+      },
+      "writtenOn": "2016-10-18T18:01:09Z",
+      "side": 1,
+      "message": "It seems that it\u0027s not necessary to import whole six, it could be done like that:\nfrom six import PY3 as six_py3",
+      "revId": "7a3a2cc47894fbf7d85569d68496a5ddc21bff91",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
