@@ -4,6 +4,14 @@ Freezer
 
 .. image:: freezer_logo.jpg
 
+.. image:: https://img.shields.io/pypi/v/freezer.svg
+    :target: https://pypi.python.org/pypi/freezer/
+    :alt: Latest Version
+
+.. image:: https://img.shields.io/pypi/dm/freezer.svg
+    :target: https://pypi.python.org/pypi/freezer/
+    :alt: Downloads
+
 NOTE
 ----
 
@@ -1104,7 +1112,7 @@ optional arguments:
                         Checks in the specified container for object older
                         than the specified days. If i.e. 30 is specified, it
                         will remove the remote object older than 30 days.
-                        Default False (Disabled) 
+                        Default False (Disabled)
   --restart-always-level RESTART_ALWAYS_LEVEL
                         Restart the backup from level 0 after n days. Valid
                         only if --always-level option if set. If --always-
