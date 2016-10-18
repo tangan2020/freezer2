@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fa6399be_7a303c9f",
+        "filename": "freezer/openstack/restore.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 16768
+      },
+      "writtenOn": "2016-10-18T18:17:20Z",
+      "side": 1,
+      "message": "time imported twice",
+      "revId": "357afe080c8ddcd71d0297b80056a65162909314",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
