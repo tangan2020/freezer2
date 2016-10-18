@@ -22,6 +22,30 @@
       "revId": "f7d436ed9c2a994e3b91a5233c0bb61566d86ed5",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa6399be_e71f61b5",
+        "filename": "freezer/storage/swift.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 16768
+      },
+      "writtenOn": "2016-10-18T18:02:58Z",
+      "side": 1,
+      "message": "Agree",
+      "parentUuid": "fa6399be_11aec980",
+      "range": {
+        "startLine": 40,
+        "startChar": 16,
+        "endLine": 40,
+        "endChar": 21
+      },
+      "revId": "f7d436ed9c2a994e3b91a5233c0bb61566d86ed5",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
     }
   ]
 }
