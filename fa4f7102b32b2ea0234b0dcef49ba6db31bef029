@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fa6399be_29caf61a",
+        "filename": "freezer/common/config.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 530,
+      "author": {
+        "id": 18462
+      },
+      "writtenOn": "2016-10-19T02:00:36Z",
+      "side": 1,
+      "message": "correct the indentation here",
+      "range": {
+        "startLine": 530,
+        "startChar": 22,
+        "endLine": 530,
+        "endChar": 29
+      },
+      "revId": "fa4f7102b32b2ea0234b0dcef49ba6db31bef029",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
