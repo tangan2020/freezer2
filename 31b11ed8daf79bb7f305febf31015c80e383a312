@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fa6399be_ad3de3de",
+        "filename": "freezer/engine/engine.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 18602
+      },
+      "writtenOn": "2016-10-20T16:16:53Z",
+      "side": 1,
+      "message": "wrapping the got_exception variable is unnecessary.",
+      "range": {
+        "startLine": 180,
+        "startChar": 15,
+        "endLine": 180,
+        "endChar": 31
+      },
+      "revId": "31b11ed8daf79bb7f305febf31015c80e383a312",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
