@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "da6895a0_fa56d3d0",
+        "filename": "freezer/scheduler/shell.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 14101
+      },
+      "writtenOn": "2016-10-26T02:23:36Z",
+      "side": 1,
+      "message": "the order of import module",
+      "revId": "d9d6db4e3ac9df9a3c310961fb4715627b3a2503",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "da6895a0_1abb870f",
+        "filename": "freezer/utils/checksum.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 14101
+      },
+      "writtenOn": "2016-10-26T02:23:36Z",
+      "side": 1,
+      "message": "import hashlib\nimport os\nimport six\n\nfrom six import moves\n\nit is better to change it",
+      "revId": "d9d6db4e3ac9df9a3c310961fb4715627b3a2503",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
