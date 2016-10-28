@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ba5da102_5a5b6d2e",
+        "filename": "FAQ.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 23205
+      },
+      "writtenOn": "2016-10-28T16:35:23Z",
+      "side": 1,
+      "message": "Wrap text before 78 char.",
+      "range": {
+        "startLine": 82,
+        "startChar": 0,
+        "endLine": 84,
+        "endChar": 118
+      },
+      "revId": "5381174b8592030414a33e41ed436a30d803d901",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba5da102_5a728dae",
+        "filename": "FAQ.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 23205
+      },
+      "writtenOn": "2016-10-28T16:35:23Z",
+      "side": 1,
+      "message": "Wrap text here, too.",
+      "range": {
+        "startLine": 98,
+        "startChar": 95,
+        "endLine": 98,
+        "endChar": 148
+      },
+      "revId": "5381174b8592030414a33e41ed436a30d803d901",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba5da102_9a3d05be",
+        "filename": "FAQ.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 23205
+      },
+      "writtenOn": "2016-10-28T16:35:23Z",
+      "side": 1,
+      "message": "and here.",
+      "range": {
+        "startLine": 107,
+        "startChar": 71,
+        "endLine": 107,
+        "endChar": 113
+      },
+      "revId": "5381174b8592030414a33e41ed436a30d803d901",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
