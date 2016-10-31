@@ -1,0 +1,211 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ba5da102_27fa12be",
+        "filename": "FAQ.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 17130
+      },
+      "writtenOn": "2016-10-31T02:07:01Z",
+      "side": 1,
+      "message": "nit: **?",
+      "range": {
+        "startLine": 5,
+        "startChar": 21,
+        "endLine": 5,
+        "endChar": 24
+      },
+      "revId": "84e6c737a72d2ac42ad4e850b6d4b20280c335b7",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba5da102_471c6613",
+        "filename": "FAQ.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 17130
+      },
+      "writtenOn": "2016-10-31T02:07:01Z",
+      "side": 1,
+      "message": "nit:  storage.  (There need a DOT.)",
+      "range": {
+        "startLine": 7,
+        "startChar": 53,
+        "endLine": 7,
+        "endChar": 60
+      },
+      "revId": "84e6c737a72d2ac42ad4e850b6d4b20280c335b7",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba5da102_e7dd7a43",
+        "filename": "FAQ.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 17130
+      },
+      "writtenOn": "2016-10-31T02:07:01Z",
+      "side": 1,
+      "message": "nit: features.",
+      "range": {
+        "startLine": 10,
+        "startChar": 63,
+        "endLine": 10,
+        "endChar": 71
+      },
+      "revId": "84e6c737a72d2ac42ad4e850b6d4b20280c335b7",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba5da102_c7d6b626",
+        "filename": "FAQ.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 17130
+      },
+      "writtenOn": "2016-10-31T02:07:01Z",
+      "side": 1,
+      "message": "s/are/is/",
+      "range": {
+        "startLine": 10,
+        "startChar": 28,
+        "endLine": 10,
+        "endChar": 31
+      },
+      "revId": "84e6c737a72d2ac42ad4e850b6d4b20280c335b7",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba5da102_4791c651",
+        "filename": "FAQ.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 17130
+      },
+      "writtenOn": "2016-10-31T02:07:01Z",
+      "side": 1,
+      "message": "nit: Horizon.",
+      "range": {
+        "startLine": 62,
+        "startChar": 59,
+        "endLine": 62,
+        "endChar": 66
+      },
+      "revId": "84e6c737a72d2ac42ad4e850b6d4b20280c335b7",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba5da102_879bde71",
+        "filename": "FAQ.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 17130
+      },
+      "writtenOn": "2016-10-31T02:07:01Z",
+      "side": 1,
+      "message": "nit: windows.",
+      "range": {
+        "startLine": 71,
+        "startChar": 60,
+        "endLine": 71,
+        "endChar": 67
+      },
+      "revId": "84e6c737a72d2ac42ad4e850b6d4b20280c335b7",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba5da102_a788e223",
+        "filename": "FAQ.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 17130
+      },
+      "writtenOn": "2016-10-31T02:07:01Z",
+      "side": 1,
+      "message": "nit: snapshots.",
+      "range": {
+        "startLine": 74,
+        "startChar": 52,
+        "endLine": 74,
+        "endChar": 61
+      },
+      "revId": "84e6c737a72d2ac42ad4e850b6d4b20280c335b7",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba5da102_0786ee12",
+        "filename": "FAQ.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 17130
+      },
+      "writtenOn": "2016-10-31T02:07:01Z",
+      "side": 1,
+      "message": "nit: ).  There need a DOT.",
+      "range": {
+        "startLine": 77,
+        "startChar": 32,
+        "endLine": 77,
+        "endChar": 33
+      },
+      "revId": "84e6c737a72d2ac42ad4e850b6d4b20280c335b7",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba5da102_277db21c",
+        "filename": "FAQ.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 17130
+      },
+      "writtenOn": "2016-10-31T02:07:01Z",
+      "side": 1,
+      "message": "nit: Not currently.",
+      "range": {
+        "startLine": 80,
+        "startChar": 4,
+        "endLine": 80,
+        "endChar": 17
+      },
+      "revId": "84e6c737a72d2ac42ad4e850b6d4b20280c335b7",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
