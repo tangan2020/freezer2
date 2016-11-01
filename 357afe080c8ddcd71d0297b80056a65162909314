@@ -16,6 +16,75 @@
       "revId": "357afe080c8ddcd71d0297b80056a65162909314",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba5da102_5796b8f0",
+        "filename": "freezer/openstack/restore.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 21644
+      },
+      "writtenOn": "2016-11-01T02:54:56Z",
+      "side": 1,
+      "message": "It\u0027s better to use \"Creating\" in here.",
+      "range": {
+        "startLine": 130,
+        "startChar": 18,
+        "endLine": 130,
+        "endChar": 26
+      },
+      "revId": "357afe080c8ddcd71d0297b80056a65162909314",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba5da102_fd1b2d19",
+        "filename": "freezer/openstack/restore.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 21644
+      },
+      "writtenOn": "2016-11-01T02:54:56Z",
+      "side": 1,
+      "message": "The function \"cinder.volumes.get\" get cinder volume instance NOT cinder id.\nuse \"cinder_volume \u003d cinder.volumes.get(cinder_volume.id)\"",
+      "range": {
+        "startLine": 133,
+        "startChar": 8,
+        "endLine": 133,
+        "endChar": 56
+      },
+      "revId": "357afe080c8ddcd71d0297b80056a65162909314",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba5da102_7de8fdb4",
+        "filename": "freezer/openstack/restore.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 21644
+      },
+      "writtenOn": "2016-11-01T02:54:56Z",
+      "side": 1,
+      "message": "Replace \"cinder_id\" with \"cinder_volume.id\", because the \"cinder_id\" is a Class.",
+      "range": {
+        "startLine": 139,
+        "startChar": 52,
+        "endLine": 139,
+        "endChar": 61
+      },
+      "revId": "357afe080c8ddcd71d0297b80056a65162909314",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
     }
   ]
 }
