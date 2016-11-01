@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ba5da102_3505b979",
+        "filename": "freezer/openstack/restore.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 21644
+      },
+      "writtenOn": "2016-11-01T07:19:43Z",
+      "side": 1,
+      "message": "freezer-agent --action restore --cinder-vol-id 1fce9ea1-4316-4df9-a118-38d76641506f --storage local --container /home/zhusz/image1031\n\nWhen volume.status is \"error\", print \"Volume copy status: error\" forever.",
+      "range": {
+        "startLine": 158,
+        "startChar": 16,
+        "endLine": 158,
+        "endChar": 64
+      },
+      "revId": "4ac1fe085c3c846ecd3774b80a671a0f9a7b5d1a",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
