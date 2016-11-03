@@ -1,0 +1,11 @@
+Code-Review+1: Shangzhong Zhu <zhu.shangzhong@zte.com.cn>
+Code-Review+2: yapeng Yang <yang.yapeng@99cloud.net>
+Code-Review+1: howard lee <lihongweibj@inspur.com>
+Workflow+1: Pierre Mathieu <pierre-arthur.mathieu@hpe.com>
+Code-Review+1: Vitaliy Nogin <vnogin@mirantis.com>
+Verified+2: Jenkins
+Submitted-by: Jenkins
+Submitted-at: Thu, 03 Nov 2016 12:37:44 +0000
+Reviewed-on: https://review.openstack.org/365854
+Project: openstack/freezer
+Branch: refs/heads/master
