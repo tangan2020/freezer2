@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9a629dbe_37b73df6",
+        "filename": "freezer/tests/freezer_tempest_plugin/tests/scenario/test_backups.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 16768
+      },
+      "writtenOn": "2016-11-10T16:30:42Z",
+      "side": 1,
+      "message": "It\u0027s a wrong approach. If you don\u0027t specify cli directory, the value \u0027/usr/bin\u0027[1] will be used as default. It will not work as a cross-platform solution.\n\n[1] https://github.com/openstack/tempest/blob/master/tempest/lib/cli/base.py#L97",
+      "revId": "b34d2120a5f22a181e56a08000f2ff6c91f6606e",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a629dbe_17f15901",
+        "filename": "freezer/tests/freezer_tempest_plugin/tests/scenario/test_backups.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 16768
+      },
+      "writtenOn": "2016-11-10T16:30:42Z",
+      "side": 1,
+      "message": "You assign the value of cli_dir twice",
+      "revId": "b34d2120a5f22a181e56a08000f2ff6c91f6606e",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
