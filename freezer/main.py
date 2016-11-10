@@ -132,6 +132,7 @@ def run_job(conf, storage):
     if conf.metadata_out and response:
         if conf.metadata_out == '-':
             sys.stdout.write(json.dumps(response))
+            sys.stdout.write('\n')
             sys.stdout.flush()
         else:
             with open(conf.metadata_out, 'w') as outfile:
@@ -142,6 +143,7 @@ def run_job(conf, storage):
             k = k.replace("_", " ")
             pp.add_row([k, v])
         sys.stdout.writelines(pp.get_string())
+        sys.stdout.write('\n')
         sys.stdout.flush()
     else:
         return
