@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9a629dbe_57244dae",
+        "filename": "freezer/main.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 14509
+      },
+      "writtenOn": "2016-11-14T13:58:49Z",
+      "side": 1,
+      "message": "This line is not necessary. \"--metadata-out -\" is only meant for application calling freezer-agent, not users.",
+      "range": {
+        "startLine": 135,
+        "startChar": 32,
+        "endLine": 135,
+        "endChar": 34
+      },
+      "revId": "5878e3338ef7658c3d8c89f457840eb77e590ce3",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
