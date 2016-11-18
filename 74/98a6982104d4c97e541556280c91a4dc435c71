@@ -1,0 +1,10 @@
+Code-Review+2: Saad Zaher <eng.szaher@gmail.com>
+Code-Review+1: Ruslan Aliev <raliev@mirantis.com>
+Code-Review+1: Shangzhong Zhu <zhu.shangzhong@zte.com.cn>
+Workflow+1: Memo Garcia <guillermo.ramirez-garcia@hp.com>
+Verified+2: Jenkins
+Submitted-by: Jenkins
+Submitted-at: Fri, 18 Nov 2016 11:18:15 +0000
+Reviewed-on: https://review.openstack.org/397157
+Project: openstack/freezer
+Branch: refs/heads/master
