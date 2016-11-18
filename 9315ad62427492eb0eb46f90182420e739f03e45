@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7a77a97e_cb22d2a2",
+        "filename": "freezer/common/config.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 536,
+      "author": {
+        "id": 21644
+      },
+      "writtenOn": "2016-11-18T10:27:35Z",
+      "side": 1,
+      "message": "Could you add a space before \"default\"?",
+      "range": {
+        "startLine": 536,
+        "startChar": 25,
+        "endLine": 536,
+        "endChar": 50
+      },
+      "revId": "9315ad62427492eb0eb46f90182420e739f03e45",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
