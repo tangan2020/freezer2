@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5a74a57a_42872761",
+        "filename": "freezer/openstack/restore.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 6508
+      },
+      "writtenOn": "2016-11-23T16:23:13Z",
+      "side": 1,
+      "message": "What if we check checksum after uploading data into image for the case upload operation failed?",
+      "revId": "c683752d18de771034cdcc6b832b1044a7a55a90",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5a74a57a_2274eb9a",
+        "filename": "freezer/openstack/restore.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 6508
+      },
+      "writtenOn": "2016-11-23T16:23:13Z",
+      "side": 1,
+      "message": "In case volume.status \u003d\u003d \"error\" you raise Exception and catch it saying there\u0027s an issue with getting volume status, but the issue root cause is different. So you should have if statement here for handling such case",
+      "revId": "c683752d18de771034cdcc6b832b1044a7a55a90",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
