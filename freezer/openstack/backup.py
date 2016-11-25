@@ -51,9 +51,11 @@ class BackupOs(object):
         instance = nova.servers.get(instance_id)
         glance = client_manager.get_glance()
 
-        if instance.__dict__['OS-EXT-STS:task_state']:
-            time.sleep(5)
-            instance = nova.servers.get(instance)
+        def condition():
+            return not instance.__dict__['OS-EXT-STS:task_state']
+        
+        utils.wait_for(condition, 1, 10)
+        instance = nova.servers.get(instance)
 
         image_id = nova.servers.create_image(instance,
                                              "snapshot_of_%s" % instance_id)
