@@ -29,6 +29,7 @@ from functools import wraps
 from oslo_log import log
 from six.moves import configparser
 
+from freezer.exceptions.utils import TimeoutException
 
 LOG = log.getLogger(__name__)
 
@@ -510,3 +511,14 @@ def set_max_process_priority():
         ])
     except Exception as priority_error:
         LOG.warning('Priority: {0}'.format(priority_error))
+
+
+def wait_for(condition_func, wait_interval, timeout):
+    while timeout > 0:
+        if condition_func():
+            return
+
+        time.sleep(wait_interval)
+        timeout -= wait_interval
+
+    raise TimeoutException("Timeout has been elapsed")
