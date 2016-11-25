@@ -110,7 +110,8 @@ _COMMON = [
                default=DEFAULT_PARAMS['mode'],
                help="Set the technology to back from. Options are, fs "
                     "(filesystem),mongo (MongoDB), mysql (MySQL), sqlserver "
-                    "(SQL Server) Default set to fs"),
+                    "(SQL Server), cinder(cinder), nova(nova). "
+                    "Default set to fs"),
     cfg.StrOpt('engine',
                short='e',
                dest='engine_name',
