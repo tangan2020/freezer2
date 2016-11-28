@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5a74a57a_6ba55c45",
+        "filename": "freezer/openstack/backup.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 16768
+      },
+      "writtenOn": "2016-11-28T08:19:28Z",
+      "side": 1,
+      "message": "Are you sure that instance object will be updated in runtime without calling nova.servers.get() again?",
+      "revId": "d1529d0026356fe68e33c0e10495e1ab6add0440",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5a74a57a_eb840c0c",
+        "filename": "freezer/tests/unit/utils/test_utils.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 16768
+      },
+      "writtenOn": "2016-11-28T08:19:28Z",
+      "side": 1,
+      "message": "mock is a third-party lib, please move it to next import section",
+      "revId": "d1529d0026356fe68e33c0e10495e1ab6add0440",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5a74a57a_6b71dc43",
+        "filename": "freezer/tests/unit/utils/test_utils.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 16768
+      },
+      "writtenOn": "2016-11-28T08:19:28Z",
+      "side": 1,
+      "message": "don\u0027t import objects, only modules",
+      "revId": "d1529d0026356fe68e33c0e10495e1ab6add0440",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5a74a57a_ab95b433",
+        "filename": "freezer/utils/utils.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 16768
+      },
+      "writtenOn": "2016-11-28T08:19:28Z",
+      "side": 1,
+      "message": "don\u0027t import objects, only modules",
+      "revId": "d1529d0026356fe68e33c0e10495e1ab6add0440",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5a74a57a_6b2abc91",
+        "filename": "freezer/utils/utils.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 518,
+      "author": {
+        "id": 16768
+      },
+      "writtenOn": "2016-11-28T08:19:28Z",
+      "side": 1,
+      "message": "What if condition_func returns not only True/False?",
+      "revId": "d1529d0026356fe68e33c0e10495e1ab6add0440",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
