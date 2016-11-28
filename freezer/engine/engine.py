@@ -245,7 +245,8 @@ class BackupEngine(object):
 
         for level in range(0, max_level + 1):
             backup = backups[level]
-            LOG.info("Restoring backup {0}".format(backup))
+            LOG.info("Restoring backup {0}".format(
+                backup.hostname_backup_name))
             read_pipe, write_pipe = multiprocessing.Pipe()
             process_stream = multiprocessing.Process(
                 target=self.read_blocks,
@@ -293,7 +294,7 @@ class BackupEngine(object):
 
         LOG.info(
             'Restore completed successfully for backup name '
-            '{0}'.format(backups[max_level]))
+            '{0}'.format(backups[max_level].hostname_backup_name))
 
     @abc.abstractmethod
     def restore_level(self, restore_path, read_pipe, backup, except_queue):
