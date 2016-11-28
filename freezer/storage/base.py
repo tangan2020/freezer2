@@ -114,6 +114,11 @@ class Storage(object):
         """
         backups = self.get_level_zero(engine, hostname_backup_name,
                                       remove_older_timestamp)
+        if not backups:
+            err_msg = 'No matching backup name "{0}" found'.format(
+                hostname_backup_name)
+            raise IndexError(err_msg)
+
         for backup in backups:
             backup.remove()
 

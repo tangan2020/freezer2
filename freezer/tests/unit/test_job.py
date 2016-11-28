@@ -73,9 +73,10 @@ class TestAdminJob(TestJob):
     def setUp(self):
         super(TestAdminJob, self).setUp()
 
-    def test_execute(self):
+    def test_execute_raise(self):
         backup_opt = commons.BackupOpt1()
-        jobs.AdminJob(backup_opt, backup_opt.storage).execute()
+        job = jobs.AdminJob(backup_opt, backup_opt.storage)
+        self.assertRaises(IndexError, job.execute)
 
 
 class TestExecJob(TestJob):
