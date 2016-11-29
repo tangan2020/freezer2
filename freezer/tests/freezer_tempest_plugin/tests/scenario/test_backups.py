@@ -48,8 +48,7 @@ class BaseFreezerCliTest(base.BaseFreezerTest):
         cls.cli.cli_dir = ''
 
     def delete_job(self, job_id):
-        self.cli.freezer_scheduler(action='job-delete',
-                                   flags='-c test_node -j {}'.format(job_id))
+        self.cli.freezer_client(action='job-delete', params=job_id)
 
     def create_job(self, job_json):
 
@@ -57,9 +56,9 @@ class BaseFreezerCliTest(base.BaseFreezerTest):
             job_file.write(json.dumps(job_json))
             job_file.flush()
 
-            output = self.cli.freezer_scheduler(
+            output = self.cli.freezer_client(
                 action='job-create',
-                flags='-c test_node --file {}'.format(job_file.name)
+                params='--file {}'.format(job_file.name)
             )
             self.assertTrue(output.startswith('Created job'))
             job_id = output[len('Created job '):]
@@ -70,8 +69,7 @@ class BaseFreezerCliTest(base.BaseFreezerTest):
 
     def find_job_in_job_list(self, job_id):
         job_list = output_parser.table(
-            self.cli.freezer_scheduler(action='job-list',
-                                       flags='-c test_node'))
+            self.cli.freezer_client(action='job-list', params='-C test_node'))
 
         for row in job_list['values']:
             if row[0].strip() == job_id.strip():
@@ -124,6 +122,12 @@ class CLIClientWithFreezer(cli_base.CLIClient):
         flags += ' --os-endpoint-type %s' % endpoint_type
         return self.cmd_with_auth(
             'freezer-scheduler', action, flags, params, fail_ok, merge_stderr)
+
+    def freezer_client(self, action, flags='', params='', fail_ok=False,
+                       endpoint_type='publicURL', merge_stderr=False):
+        flags += ' --os-endpoint-type %s' % endpoint_type
+        return self.cmd_with_auth(
+            'freezer', action, flags, params, fail_ok, merge_stderr)
 
 
 # This class is just copied from the freezer repo. Depending on where the
@@ -245,6 +249,7 @@ class TestFreezerScenario(BaseFreezerCliTest):
 
     def test_simple_backup(self):
         backup_job = {
+            "client_id": "test_node",
             "job_actions": [
                 {
                     "freezer_action": {
@@ -262,6 +267,7 @@ class TestFreezerScenario(BaseFreezerCliTest):
             "description": "a test backup"
         }
         restore_job = {
+            "client_id": "test_node",
             "job_actions": [
                 {
                     "freezer_action": {
@@ -279,9 +285,7 @@ class TestFreezerScenario(BaseFreezerCliTest):
         }
 
         backup_job_id = self.create_job(backup_job)
-        self.cli.freezer_scheduler(action='job-start',
-                                   flags='-c test_node -j {}'.format(
-                                       backup_job_id))
+        self.cli.freezer_client(action='job-start', params=backup_job_id)
         self.wait_for_job_status(backup_job_id, 'completed')
         self.assertJobColumnEqual(backup_job_id, JOB_TABLE_RESULT_COLUMN,
                                   'success')
