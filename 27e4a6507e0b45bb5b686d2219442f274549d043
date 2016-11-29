@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5a74a57a_4985b1ab",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 12712
+      },
+      "writtenOn": "2016-11-29T17:05:23Z",
+      "side": 1,
+      "message": "doesn\u0027t",
+      "revId": "27e4a6507e0b45bb5b686d2219442f274549d043",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
