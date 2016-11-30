@@ -65,6 +65,23 @@
     },
     {
       "key": {
+        "uuid": "5a74a57a_9a1fd25a",
+        "filename": "freezer/openstack/restore.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 6508
+      },
+      "writtenOn": "2016-11-30T16:26:39Z",
+      "side": 1,
+      "message": "Each time we run restore_cinder_by_glance we create new image. In case something went wrong and we were not able to create volume image remains. Shouldn\u0027t we remove image even though we were not able to create cinder volume? I believe in such case we can fix something and rerun restore procedure without doing manual image cleanup. What do you think, guys?",
+      "revId": "357afe080c8ddcd71d0297b80056a65162909314",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ba5da102_7de8fdb4",
         "filename": "freezer/openstack/restore.py",
         "patchSetId": 7
