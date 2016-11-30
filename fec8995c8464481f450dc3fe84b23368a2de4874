@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5a74a57a_85d5c9ba",
+        "filename": "freezer/tests/freezer_tempest_plugin/tests/scenario/test_backups.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 16768
+      },
+      "writtenOn": "2016-11-30T10:50:49Z",
+      "side": 0,
+      "message": "I think that we should NOT simply remove this tests, they are very important for freezer. You should replace old workaround to run this tests and use freezer instead of freezer-scheduler, for example:\nself.cli.freezer(action\u003d\u0027job-delete\u0027, flags\u003d...)",
+      "revId": "fec8995c8464481f450dc3fe84b23368a2de4874",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
