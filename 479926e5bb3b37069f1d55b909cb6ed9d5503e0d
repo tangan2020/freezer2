@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3a71b18c_83c5e85c",
+        "filename": "freezer/openstack/backup.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 22405
+      },
+      "writtenOn": "2016-12-01T09:23:55Z",
+      "side": 1,
+      "message": "Please use more transparent names",
+      "range": {
+        "startLine": 53,
+        "startChar": 8,
+        "endLine": 53,
+        "endChar": 24
+      },
+      "revId": "479926e5bb3b37069f1d55b909cb6ed9d5503e0d",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3a71b18c_2395f43f",
+        "filename": "freezer/openstack/backup.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 22405
+      },
+      "writtenOn": "2016-12-01T09:23:55Z",
+      "side": 1,
+      "message": "Please use more transparent names",
+      "range": {
+        "startLine": 65,
+        "startChar": 8,
+        "endLine": 65,
+        "endChar": 25
+      },
+      "revId": "479926e5bb3b37069f1d55b909cb6ed9d5503e0d",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
