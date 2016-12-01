@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3a71b18c_a981db91",
+        "filename": "freezer/engine/engine.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 16768
+      },
+      "writtenOn": "2016-12-01T13:17:23Z",
+      "side": 1,
+      "message": "If we have a lot of backup levels, this output may be too intrusive. For example, 12 backup levels will produce 12 messages with the same content:\n\u0027Restoring backup blabla\u0027. I recommend two options:\n1. Move this log to line 245, then this message will be printed only once.\nOR\n2. Add to this output info about current backup level, it will be more verbose.\n\nAnd you can use \u0027hostname_backup_name\u0027 function parameter to print it, not to get it from backup object:\nLOG.info(\u0027Restoring backup {0}\u0027.format(hostname_backup_name))\ninstead of\nLOG.info(\u0027Restoring backup {0}\u0027.format(backups[max_level].hostname_backup_name))",
+      "revId": "f322eb7995c24392df5b9d88c2576716d3a1a1d4",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
