@@ -16,6 +16,24 @@
       "revId": "f322eb7995c24392df5b9d88c2576716d3a1a1d4",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3a71b18c_0cbf3dd1",
+        "filename": "freezer/engine/engine.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 6508
+      },
+      "writtenOn": "2016-12-01T13:34:01Z",
+      "side": 1,
+      "message": "+1 to Ruslan\u0027s comment. I would prefer option #1, but 2nd is also not so bad.\nAlso you can move this message from info to debug level of logs. I mean using LOG.debug(...)",
+      "parentUuid": "3a71b18c_a981db91",
+      "revId": "f322eb7995c24392df5b9d88c2576716d3a1a1d4",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
     }
   ]
 }
