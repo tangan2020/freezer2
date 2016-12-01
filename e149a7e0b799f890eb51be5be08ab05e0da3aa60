@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3a71b18c_89797f32",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 12712
+      },
+      "writtenOn": "2016-12-01T13:22:09Z",
+      "side": 1,
+      "message": "agent",
+      "revId": "e149a7e0b799f890eb51be5be08ab05e0da3aa60",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3a71b18c_2ca5d903",
+        "filename": "freezer/common/config.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 12712
+      },
+      "writtenOn": "2016-12-01T13:22:09Z",
+      "side": 1,
+      "message": "Seems to be redundant nova(nova).",
+      "revId": "e149a7e0b799f890eb51be5be08ab05e0da3aa60",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
