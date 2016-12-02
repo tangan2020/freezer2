@@ -34,6 +34,42 @@
       "revId": "f322eb7995c24392df5b9d88c2576716d3a1a1d4",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3a71b18c_4f1127ac",
+        "filename": "freezer/engine/engine.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 21644
+      },
+      "writtenOn": "2016-12-02T00:56:56Z",
+      "side": 1,
+      "message": "Thanks a lot. I think it\u0027s better to use LOG.info.\nIn fact, the action of restore data will be not frequently.",
+      "parentUuid": "3a71b18c_0cbf3dd1",
+      "revId": "f322eb7995c24392df5b9d88c2576716d3a1a1d4",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3a71b18c_afc47b40",
+        "filename": "freezer/engine/engine.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 21644
+      },
+      "writtenOn": "2016-12-02T00:56:56Z",
+      "side": 1,
+      "message": "Thanks a lot. Done.",
+      "parentUuid": "3a71b18c_a981db91",
+      "revId": "f322eb7995c24392df5b9d88c2576716d3a1a1d4",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
     }
   ]
 }
