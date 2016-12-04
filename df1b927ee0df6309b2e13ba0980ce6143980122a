@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3a71b18c_232d7b46",
+        "filename": "freezer/scheduler/freezer_scheduler.py",
+        "patchSetId": 13
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 16768
+      },
+      "writtenOn": "2016-12-04T15:44:42Z",
+      "side": 1,
+      "message": "What about \u0027register\u0027 action? It was available before.",
+      "revId": "df1b927ee0df6309b2e13ba0980ce6143980122a",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
