@@ -20,6 +20,7 @@ import json
 import os
 import time
 
+from freezer.storage import swift
 from oslo_log import log
 
 from freezer.utils import utils
@@ -228,3 +229,18 @@ class RestoreOs(object):
                 glance = self.client_manager.create_glance()
                 glance.images.delete(image.id)
                 return
+
+    def restore_nova_tenant(self, project_id, restore_timestamp, nova_network,
+                            max_chunk_size):
+        # Load info about tenant instances in swift
+        swift_connection = self.storage.client_manager.create_swift()
+        headers, body = swift_connection.get_object(project_id,
+                                                    project_id,
+                                                    max_chunk_size)
+        instance_ids = json.loads(body.read())
+
+        # TODO(gstepanov): Consider using Thread pool for parallel restore
+        for instance_id in instance_ids:
+            self.container = "{0}_{1}".format(project_id, instance_id)
+            self.restore_nova(instance_id, restore_timestamp,
+                              nova_network=nova_network)
