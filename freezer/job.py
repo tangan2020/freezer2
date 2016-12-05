@@ -235,7 +235,12 @@ class BackupJob(Job):
                                     self.conf.container,
                                     self.storage)
 
-        if backup_media == 'nova':
+        if backup_media == 'nova' and self.conf.project_id:
+            LOG.info("Executing nova backup per tenant-id {0}".format(
+                     self.conf.project_id))
+            backup_os.backup_nova_tenant(self.conf.project_id,
+                                         self.conf.max_segment_size)
+        elif backup_media == 'nova':
             LOG.info('Executing nova backup. Instance ID: {0}'.format(
                 self.conf.nova_inst_id))
             backup_os.backup_nova(self.conf.nova_inst_id)
@@ -258,9 +263,10 @@ class BackupJob(Job):
 class RestoreJob(Job):
 
     def _validate(self):
+        # TODO(gstepanov): Separate checks for different modes
         if not self.conf.restore_abs_path and not self.conf.nova_inst_id \
                 and not self.conf.cinder_vol_id and not \
-                self.conf.cindernative_vol_id:
+                self.conf.cindernative_vol_id and not self.conf.project_id:
             raise ValueError("--restore-abs-path is required")
         if not self.conf.container:
             raise ValueError("--container is required")
@@ -305,12 +311,25 @@ class RestoreJob(Job):
         res = restore.RestoreOs(conf.client_manager, conf.container,
                                 self.storage)
         if conf.backup_media == 'nova':
-            LOG.info("Restoring nova backup. Instance ID: {0}, timestamp: {1} "
-                     "network-id {2}".format(conf.nova_inst_id,
-                                             restore_timestamp,
-                                             conf.nova_restore_network))
-            res.restore_nova(conf.nova_inst_id, restore_timestamp,
-                             conf.nova_restore_network)
+            if conf.project_id:
+                LOG.info("Restoring project instances backup. Project ID: "
+                         "{0}, timestamp: {1} network-id {2}".
+                         format(conf.project_id,
+                                restore_timestamp,
+                                conf.nova_restore_network))
+                project_id = conf.project_id
+                network_id = conf.nova_restore_network
+                res.restore_nova_tenant(project_id, restore_timestamp,
+                                        network_id, self.conf.max_segment_size)
+            elif conf.nova_inst_id:
+                LOG.info("Restoring nova backup. Instance ID: {0}, "
+                         "timestamp: {1}".
+                         format(conf.nova_inst_id, restore_timestamp))
+                nova_network = None
+                if conf.nova_restore_network:
+                    nova_network = conf.nova_restore_network
+                res.restore_nova(conf.nova_inst_id, restore_timestamp,
+                                 nova_network)
         elif conf.backup_media == 'cinder':
             LOG.info("Restoring cinder backup from glance. Volume ID: {0}, "
                      "timestamp: {1}".format(conf.cinder_vol_id,
