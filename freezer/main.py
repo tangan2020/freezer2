@@ -151,7 +151,7 @@ def run_job(conf, storage):
         pp.field_names = response[0]
         for i in response[1]:
             pp.add_row(i)
-        print (pp)
+        print(pp)
     else:
         return
 
@@ -178,7 +178,8 @@ def get_client_manager(backup_args):
             parse_osrc(backup_args['osrc']))
     else:
         options = osclients.OpenstackOpts.create_from_env().get_opts_dicts()
-
+    if backup_args['project_id']:
+        options['project_id'] = backup_args['project_id']
     client_manager = osclients.OSClientManager(
         auth_url=options.pop('auth_url', None),
         auth_method=options.pop('auth_method', 'password'),
