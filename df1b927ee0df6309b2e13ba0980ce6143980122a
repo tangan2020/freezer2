@@ -16,6 +16,24 @@
       "revId": "df1b927ee0df6309b2e13ba0980ce6143980122a",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3a71b18c_07332815",
+        "filename": "freezer/scheduler/freezer_scheduler.py",
+        "patchSetId": 13
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 21644
+      },
+      "writtenOn": "2016-12-05T01:12:07Z",
+      "side": 1,
+      "message": "Ruslan Aliev, The \"register\" action will be finished when executing freezer-scheduler start. [1][1]https://github.com/openstack/freezer/blob/master/freezer/scheduler/freezer_scheduler.py#L116",
+      "parentUuid": "3a71b18c_232d7b46",
+      "revId": "df1b927ee0df6309b2e13ba0980ce6143980122a",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
     }
   ]
 }
