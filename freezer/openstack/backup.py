@@ -15,6 +15,9 @@ limitations under the License.
 
 Freezer Backup modes related functions
 """
+from concurrent import futures
+import json
+import os
 
 from oslo_log import log
 
@@ -90,6 +93,32 @@ class BackupOs(object):
         self.storage.add_stream(stream, package, headers)
         LOG.info("Deleting temporary image {0}".format(image))
         glance.images.delete(image.id)
+
+    def backup_nova_tenant(self, project_id, chunk_size):
+        client_manager = self.client_manager
+        nova = client_manager.get_nova()
+        instance_ids = [server.id for server in
+                        nova.servers.list(detailed=False)]
+        data = json.dumps(instance_ids)
+        LOG.info("Saving information about instances {0}".format(data))
+
+        if self.storage._type == 'swift':
+            swift_connection = self.storage.client_manager.create_swift()
+            swift_connection.put_object(self.container,
+                                        "instance_{0}".format(project_id),
+                                        data)
+        elif self.storage._type in ['local', 'ssh']:
+            backup_basepath = os.path.join(self.container,
+                                           "instance_" + project_id)
+            with self.storage.open(backup_basepath, 'wb') as backup_file:
+                backup_file.write(data)
+
+        executor = futures.ThreadPoolExecutor(
+            max_workers=len(instance_ids))
+        for instance_id in instance_ids:
+            LOG.info("Backup nova instance ID: {0} to container {1}".
+                     format(instance_id, self.container))
+            executor.submit(self.backup_nova, instance_id)
 
     def backup_cinder_by_glance(self, volume_id):
         """
