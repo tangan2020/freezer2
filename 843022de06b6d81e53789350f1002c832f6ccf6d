@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3a71b18c_b0fb7dc0",
+        "filename": "freezer/storage/base.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 16768
+      },
+      "writtenOn": "2016-12-05T10:00:10Z",
+      "side": 1,
+      "message": "From my point of view, it\u0027s not an error. We should just inform that no matching backup found and nothing was deleted. AFAIK, raising this exception will interrupt performing admin job and this is not right. You took this approach from line 96, in that case raising IndexError is excepted on line 162. But in your case it\u0027s not excepted when remove_older_than() called.",
+      "revId": "843022de06b6d81e53789350f1002c832f6ccf6d",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
