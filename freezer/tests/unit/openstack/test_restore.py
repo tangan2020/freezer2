@@ -15,6 +15,8 @@ See the License for the specific language governing permissions and
 limitations under the License.
 
 """
+import json
+import mock
 
 from freezer.openstack import restore
 from freezer.tests import commons
@@ -43,3 +45,35 @@ class TestRestore(commons.FreezerBaseTestCase):
     def test_restore_nova(self):
         backup_opt = commons.BackupOpt1()
         restore.RestoreOs(backup_opt.client_manager, backup_opt.container)
+
+    @mock.patch("freezer.openstack.restore.swift.SwiftStorage")
+    @mock.patch("freezer.openstack.restore.RestoreOs.restore_nova")
+    def test_restore_project_nova(self, mock_restore,
+                                  mock_swift_storage):
+        backup_opt = commons.BackupOpt1()
+        project_id = "test-project-id"
+        nova_network_id = "test-nova-network-id"
+        instance_ids = ["instance-id-1", "instance-id-2", "instance-id-3"]
+        mock_swift_storage.client_manager = mock.MagicMock()
+        mock_str = json.dumps(instance_ids)
+        mock_swift_connection = mock.MagicMock()
+
+        mock_swift_storage.client_manager.create_swift = mock.MagicMock
+        mock_swift_storage.client_manager.create_swift.return_value =\
+            mock_swift_connection
+        mock_body = mock.MagicMock()
+
+        def read():
+            return mock_str
+        mock_body.read = read
+        mock_swift_connection.get_object.return_value = (None, mock_body)
+
+        restore_os = restore.RestoreOs(backup_opt.client_manager,
+                                       backup_opt.container)
+        restore_os.restore_nova_tenant(project_id, None, nova_network_id,
+                                       1024)
+        kwargs = {"nova_network": nova_network_id}
+
+        self.assertTrue(mock_restore.called)
+        mock_restore.assert_called_with(instance_ids[-1], None,
+                                        **kwargs)
