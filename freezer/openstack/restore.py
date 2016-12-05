@@ -16,14 +16,17 @@ limitations under the License.
 Freezer restore modes related functions
 """
 
+from concurrent import futures
 import json
 import os
+import threading
 import time
 
 from oslo_config import cfg
 from oslo_log import log
 
 from freezer.utils import utils
+
 
 CONF = cfg.CONF
 LOG = log.getLogger(__name__)
@@ -34,6 +37,14 @@ class RestoreOs(object):
         self.client_manager = client_manager
         self.container = container
         self.storage = storage
+
+        # In case of Nova tenant restore it's convenient to restore instances
+        # in parallel. But the problem is that we'll face
+        # 'VirtualInterfaceCreateException' when booting multiple
+        # instances at the same time. So we'll use this lock to boot instances
+        # sequentially, while other actions, such as glance image creation,
+        # can be performed concurrently.
+        self.instance_boot_lock = threading.Lock()
 
     def _get_backups(self, path, restore_from_timestamp):
         """
@@ -233,15 +244,22 @@ class RestoreOs(object):
             nics_id = [nic.id for nic in nova.networks.findall()]
             if nova_network not in nics_id:
                 raise Exception("The network %s is invalid" % nova_network)
-            instance = nova.servers.create(info['x-object-meta-name'],
-                                           image, flavor,
-                                           nics=[{'net-id': nova_network}])
+            self.instance_boot_lock.acquire()
+            try:
+                instance = nova.servers.create(info['x-object-meta-name'],
+                                               image, flavor,
+                                               nics=[{'net-id': nova_network}])
+            except Exception:
+                self.instance_boot_lock.release()
+
         else:
+            self.instance_boot_lock.acquire()
             try:
                 instance = nova.servers.create(info['x-object-meta-name'],
                                                image, flavor)
             except Exception as e:
                 LOG.warn(e)
+                self.instance_boot_lock.release()
                 raise Exception("The parameter --nova-restore-network "
                                 "is required")
         # loop and wait till the server is up then remove the image
@@ -251,6 +269,31 @@ class RestoreOs(object):
             time.sleep(10)
             instance = nova.servers.get(instance)
             if not instance.__dict__['OS-EXT-STS:task_state']:
+                self.instance_boot_lock.release()
                 glance = self.client_manager.create_glance()
                 glance.images.delete(image.id)
                 return
+
+    def restore_nova_tenant(self, project_id, restore_timestamp, nova_network,
+                            max_chunk_size):
+        # Load info about tenant instances in swift
+        if self.storage._type == 'swift':
+            swift_connection = self.storage.client_manager.create_swift()
+            headers, body = swift_connection.get_object(
+                self.container,
+                "instance_" + project_id,
+                max_chunk_size)
+            data = body.read()
+        elif self.storage._type in ['local', 'ssh']:
+            backup_basepath = os.path.join(self.container,
+                                           'instance_' + project_id)
+            with self.storage.open(backup_basepath, 'rb') as backup_file:
+                data = backup_file.readline()
+
+        instance_ids = json.loads(data)
+        executor = futures.ThreadPoolExecutor(len(instance_ids))
+        for instance_id in instance_ids:
+            LOG.info("Restore nova instance ID: {0} from container {1}".
+                     format(instance_id, self.container))
+            executor.submit(self.restore_nova, instance_id, restore_timestamp,
+                            nova_network=nova_network)
