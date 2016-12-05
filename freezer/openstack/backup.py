@@ -75,6 +75,15 @@ class BackupOs(object):
         LOG.info("Deleting temporary image {0}".format(image))
         glance.images.delete(image.id)
 
+    def backup_nova_tenant(self, tenant_id):
+        client_manager = self.client_manager
+        nova = client_manager.get_nova()
+        server_ids = [server.id for server in nova.servers.list()
+                      if server.tenant_id == tenant_id]
+
+        for server_id in server_ids:
+            self.backup_nova(server_id)
+
     def backup_cinder_by_glance(self, volume_id):
         """
         Implements cinder backup:

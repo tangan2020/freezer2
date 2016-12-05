@@ -223,7 +223,11 @@ class BackupJob(Job):
                                     self.conf.container,
                                     self.storage)
 
-        if backup_media == 'nova':
+        if backup_media == 'nova' and self.conf.tenant_id:
+            LOG.info("Executing nova backup per tenant-id {0}",
+                     self.conf.tenant_id)
+            backup_os.backup_nova_tenant(self.conf.tenant_id)
+        elif backup_media == 'nova':
             LOG.info('Executing nova backup. Instance ID: {0}'.format(
                 self.conf.nova_inst_id))
             backup_os.backup_nova(self.conf.nova_inst_id)
@@ -290,7 +294,16 @@ class RestoreJob(Job):
                     " {0} ({1})".format(e.filename, e.strerror))
             return {}
         res = restore.RestoreOs(conf.client_manager, conf.container)
-        if conf.backup_media == 'nova':
+        if conf.backup_media == 'nova' and not conf.tenant_id:
+            LOG.info("Restoring tenant instances backup. Tenant ID: "
+                     "{0}, timestamp: {1} network-id {2}".
+                     format(conf.tenant_id,
+                            restore_timestamp,
+                            conf.nova_network_id))
+            tenant_id = conf.tenant_id
+            network_id = conf.nova_network_id
+            res.restore_nova_tenant(tenant_id, restore_timestamp, network_id)
+        elif conf.backup_media == 'nova':
             LOG.info("Restoring nova backup. Instance ID: {0}, timestamp: {1}"
                      .format(conf.nova_inst_id, restore_timestamp))
             nova_network = None
