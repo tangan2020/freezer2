@@ -16,6 +16,7 @@ limitations under the License.
 Freezer restore modes related functions
 """
 
+from concurrent import futures
 import json
 import os
 import time
@@ -254,3 +255,30 @@ class RestoreOs(object):
                 glance = self.client_manager.create_glance()
                 glance.images.delete(image.id)
                 return
+
+    def restore_nova_tenant(self, project_id, restore_timestamp, nova_network,
+                            max_chunk_size):
+        # Load info about tenant instances in swift
+        if self.storage._type == 'swift':
+            swift_connection = self.storage.client_manager.create_swift()
+            headers, body = swift_connection.get_object(
+                self.container,
+                "instance_" + project_id,
+                max_chunk_size)
+            data = body.read()
+        elif self.storage._type in ['local', 'ssh']:
+            backup_basepath = os.path.join(self.container,
+                                           'instance_' + project_id)
+            with self.storage.open(backup_basepath, 'rb') as backup_file:
+                data = backup_file.readline()
+
+        instance_ids = json.loads(data)
+        executor = futures.ThreadPoolExecutor(
+            max_workers=len(instance_ids))
+        for instance_id in instance_ids:
+            LOG.info("Restore nova instance ID: {0} from container {1}".
+                     format(instance_id, self.container))
+            executor.submit(self.restore_nova,
+                            instance_id,
+                            restore_timestamp,
+                            nova_network=nova_network)
