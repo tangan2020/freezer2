@@ -68,7 +68,7 @@ DEFAULT_PARAMS = {
     'encrypt_pass_file': None, 'volume': None, 'proxy': None,
     'cinder_vol_id': '', 'cindernative_vol_id': '',
     'nova_inst_id': '', '__version__': FREEZER_VERSION,
-    'remove_older_than': None, 'restore_from_date': None,
+    'tenant_id': None, 'remove_older_than': None, 'restore_from_date': None,
     'upload_limit': -1, 'always_level': False, 'version': None,
     'dry_run': False, 'lvm_snapsize': DEFAULT_LVM_SNAPSIZE,
     'restore_abs_path': None, 'log_file': None, 'log_level': "info",
@@ -361,6 +361,11 @@ _COMMON = [
                dest='cindernative_backup_id',
                help="Id of the cindernative backup to be restored"
                ),
+    cfg.StrOpt('tenant-id',
+               dest='tenant_id',
+               default=DEFAULT_PARAMS['tenant_id'],
+               help="Id of tenant for backup"
+               ),
     cfg.StrOpt('nova-inst-id',
                dest='nova_inst_id',
                default=DEFAULT_PARAMS['nova_inst_id'],
@@ -586,7 +591,9 @@ def get_backup_args():
         backup_media = 'cinder'
     elif backup_args.cindernative_vol_id or backup_args.cindernative_backup_id:
         backup_media = 'cindernative'
-    elif backup_args.nova_inst_id:
+    elif backup_args.nova_inst_id or backup_args.tenant_id:
+        # TODO(gstepanov): Add ability to backup cinder by tenant when
+        # backup_media cli argument added.
         backup_media = 'nova'
 
     backup_args.__dict__['backup_media'] = backup_media
