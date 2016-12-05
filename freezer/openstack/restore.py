@@ -169,3 +169,12 @@ class RestoreOs(object):
                 glance = self.client_manager.create_glance()
                 glance.images.delete(image.id)
                 return
+
+    def restore_nova_tenant(self, tenant_id, restore_timestamp, nova_network):
+        nova = self.client_manager.get_nova()
+        server_ids = [server.id for server in nova.servers.list()
+                      if server.tenant_id == tenant_id]
+
+        for server_id in server_ids:
+            self.restore_nova(server_id, restore_timestamp,
+                              nova_network=nova_network)
