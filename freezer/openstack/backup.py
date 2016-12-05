@@ -15,8 +15,10 @@ limitations under the License.
 
 Freezer Backup modes related functions
 """
+import json
 import time
 
+from freezer.storage import swift
 from oslo_log import log
 
 from freezer.utils import utils
@@ -75,6 +77,28 @@ class BackupOs(object):
         self.storage.add_stream(stream, package, headers)
         LOG.info("Deleting temporary image {0}".format(image))
         glance.images.delete(image.id)
+
+    def backup_nova_tenant(self, project_id, chunk_size):
+        client_manager = self.client_manager
+        nova = client_manager.get_nova()
+        instance_ids = [server.id for server in nova.servers.list()]
+
+        # Save info about tenant instances in swift
+        swift_connection = self.storage.client_manager.create_swift()
+        data = json.dumps(instance_ids)
+        LOG.info("Saving information about instances {0}".format(data))
+        swift_connection.put_object(project_id, project_id, data)
+
+        for instance_id in instance_ids:
+            container_id = "{0}_{1}".format(project_id, instance_id)
+            # Create new storage per instance
+            self.storage = swift.SwiftStorage(client_manager,
+                                              container_id,
+                                              chunk_size)
+            LOG.info("Backup nova instance Id: {0} to container {1}".
+                     format(instance_id, container_id))
+            # TODO(gstepanov): Consider using Thread pool for parallel backup
+            self.backup_nova(instance_id)
 
     def backup_cinder_by_glance(self, volume_id):
         """
