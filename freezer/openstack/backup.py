@@ -15,8 +15,10 @@ limitations under the License.
 
 Freezer Backup modes related functions
 """
+import json
 import time
 
+from freezer.storage import swift
 from oslo_log import log
 
 from freezer.utils import utils
@@ -74,6 +76,36 @@ class BackupOs(object):
         self.storage.add_stream(stream, package, headers)
         LOG.info("Deleting temporary image {0}".format(image))
         glance.images.delete(image.id)
+
+    def backup_nova_tenant(self, tenant_id, chunk_size):
+        client_manager = self.client_manager
+        nova = client_manager.get_nova()
+        instance_ids = [server.id for server in nova.servers.list()
+                        if server.tenant_id == tenant_id]
+
+        # Save info about tenant instances in swift
+        storage = swift.SwiftStorage(client_manager,
+                                     tenant_id,
+                                     chunk_size)
+        swift_connection = storage.client_manager.create_swift()
+        data = json.dumps(instance_ids)
+        LOG.info("Save information about instances {0}".format(data))
+        swift_connection.put_object(tenant_id, tenant_id, data)
+        headers, body = swift_connection.get_object(tenant_id,
+                                                    tenant_id,
+                                                    chunk_size)
+        instance_ids = json.loads(body.read())
+
+        for instance_id in instance_ids:
+            container_id = "{0}_{1}".format(tenant_id, instance_id)
+            # Create new storage per instance
+            self.storage = swift.SwiftStorage(client_manager,
+                                              container_id,
+                                              chunk_size)
+            LOG.info("Backup nova instance Id: {0} to container {1}".
+                     format(instance_id, container_id))
+            # TODO(gstepanov): Consider using Thread pool for parallel backup
+            self.backup_nova(instance_id)
 
     def backup_cinder_by_glance(self, volume_id):
         """
