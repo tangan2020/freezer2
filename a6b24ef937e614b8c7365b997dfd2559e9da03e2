@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3a71b18c_ebbe8e63",
+        "filename": "freezer/openstack/backup.py",
+        "patchSetId": 17
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 21224
+      },
+      "writtenOn": "2016-12-07T02:12:58Z",
+      "side": 1,
+      "message": "I would use self.storage instead of swift.SwiftStorage here, or add a function such as \u0027clone\u0027 in self.storage to create new storage per instance. \nAt the same time, these swift requests are sequential  and synchronous, so per instance with a new storage will be ineffective except using parallel backup.",
+      "range": {
+        "startLine": 102,
+        "startChar": 27,
+        "endLine": 102,
+        "endChar": 46
+      },
+      "revId": "a6b24ef937e614b8c7365b997dfd2559e9da03e2",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
