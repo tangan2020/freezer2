@@ -72,6 +72,46 @@
     },
     {
       "key": {
+        "uuid": "3a71b18c_df07be15",
+        "filename": "freezer/openstack/backup.py",
+        "patchSetId": 17
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 6849
+      },
+      "writtenOn": "2016-12-07T09:58:34Z",
+      "side": 1,
+      "message": "I\u0027m not sure how the client instance is created and what credentials (admin or the tenant we are trying to backup) are used, but at the very least we need to make sure that filtering by tenant_id is performed on the server side (with a regular tenant credentials you can only see \"your\" instances, so filtering is performed automatically )",
+      "range": {
+        "startLine": 82,
+        "startChar": 15,
+        "endLine": 82,
+        "endChar": 40
+      },
+      "revId": "a6b24ef937e614b8c7365b997dfd2559e9da03e2",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3a71b18c_9f84665e",
+        "filename": "freezer/openstack/backup.py",
+        "patchSetId": 17
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 6849
+      },
+      "writtenOn": "2016-12-07T09:58:34Z",
+      "side": 1,
+      "message": "As you already have these IDs why load the from Swift? Is that a sanity check?",
+      "revId": "a6b24ef937e614b8c7365b997dfd2559e9da03e2",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3a71b18c_ebbe8e63",
         "filename": "freezer/openstack/backup.py",
         "patchSetId": 17
@@ -89,6 +129,23 @@
         "endLine": 102,
         "endChar": 46
       },
+      "revId": "a6b24ef937e614b8c7365b997dfd2559e9da03e2",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3a71b18c_5f61eed1",
+        "filename": "freezer/openstack/backup.py",
+        "patchSetId": 17
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 6849
+      },
+      "writtenOn": "2016-12-07T09:58:34Z",
+      "side": 1,
+      "message": "Agreed, this may be done in a separate commit. I suggest you look at something like https://github.com/openstack/futurist/blob/master/futurist/_futures.py#L321",
       "revId": "a6b24ef937e614b8c7365b997dfd2559e9da03e2",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
