@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "3a71b18c_c456d805",
+        "filename": "freezer/common/config.py",
+        "patchSetId": 17
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 12712
+      },
+      "writtenOn": "2016-12-08T11:43:18Z",
+      "side": 1,
+      "message": "Yes, sure",
+      "parentUuid": "3a71b18c_f7a3c4fd",
+      "range": {
+        "startLine": 71,
+        "startChar": 5,
+        "endLine": 71,
+        "endChar": 14
+      },
+      "revId": "a6b24ef937e614b8c7365b997dfd2559e9da03e2",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3a71b18c_175a00f2",
         "filename": "freezer/job.py",
         "patchSetId": 17
@@ -95,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "3a71b18c_6446e4c0",
+        "filename": "freezer/openstack/backup.py",
+        "patchSetId": 17
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 12712
+      },
+      "writtenOn": "2016-12-08T11:43:18Z",
+      "side": 1,
+      "message": "Yes, but I thought admin user is able to see other tenants instances and backup them too.",
+      "parentUuid": "3a71b18c_df07be15",
+      "range": {
+        "startLine": 82,
+        "startChar": 15,
+        "endLine": 82,
+        "endChar": 40
+      },
+      "revId": "a6b24ef937e614b8c7365b997dfd2559e9da03e2",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3a71b18c_9f84665e",
         "filename": "freezer/openstack/backup.py",
         "patchSetId": 17
@@ -123,6 +171,30 @@
       "writtenOn": "2016-12-07T02:12:58Z",
       "side": 1,
       "message": "I would use self.storage instead of swift.SwiftStorage here, or add a function such as \u0027clone\u0027 in self.storage to create new storage per instance. \nAt the same time, these swift requests are sequential  and synchronous, so per instance with a new storage will be ineffective except using parallel backup.",
+      "range": {
+        "startLine": 102,
+        "startChar": 27,
+        "endLine": 102,
+        "endChar": 46
+      },
+      "revId": "a6b24ef937e614b8c7365b997dfd2559e9da03e2",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3a71b18c_442f28a1",
+        "filename": "freezer/openstack/backup.py",
+        "patchSetId": 17
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 12712
+      },
+      "writtenOn": "2016-12-08T11:43:18Z",
+      "side": 1,
+      "message": "swift storage is tightly coupled to specific container, so if I use self.storage - I will write all of the backups to the same container and overwrite older. Yeah, it looks clumsy. But when we call self.backup_nova - that self.storage is used, so we need to override it too. So namely self.storage of BackupJob shold be changed.\n    I\u0027ve write to do note below to wrap each backup operation in thread/greenthread for the sake of parallelism.",
+      "parentUuid": "3a71b18c_ebbe8e63",
       "range": {
         "startLine": 102,
         "startChar": 27,
