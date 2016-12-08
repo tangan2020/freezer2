@@ -160,6 +160,24 @@
     },
     {
       "key": {
+        "uuid": "3a71b18c_5f8d317a",
+        "filename": "freezer/openstack/backup.py",
+        "patchSetId": 17
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 12712
+      },
+      "writtenOn": "2016-12-08T11:49:22Z",
+      "side": 1,
+      "message": "Oh, thanks. This is not sanity check. I\u0027ve experimented with that and I\u0027ve forgot to remove it.",
+      "parentUuid": "3a71b18c_9f84665e",
+      "revId": "a6b24ef937e614b8c7365b997dfd2559e9da03e2",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3a71b18c_ebbe8e63",
         "filename": "freezer/openstack/backup.py",
         "patchSetId": 17
