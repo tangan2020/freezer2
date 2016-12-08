@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3a71b18c_36b410f1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 12712
+      },
+      "writtenOn": "2016-12-08T16:49:59Z",
+      "side": 1,
+      "message": "I think you should keep commit message header in one line.",
+      "revId": "f2e32f49a4887c086afb36df2a51efdc5be05122",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
