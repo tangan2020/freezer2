@@ -225,6 +225,30 @@
     },
     {
       "key": {
+        "uuid": "3a71b18c_b5d28ffe",
+        "filename": "freezer/openstack/backup.py",
+        "patchSetId": 17
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 21224
+      },
+      "writtenOn": "2016-12-10T07:10:52Z",
+      "side": 1,
+      "message": "This will make the two parts(backup and the backend storage) tightly coupled. I think you can add a function in self.storage with using  container name as a argument.",
+      "parentUuid": "3a71b18c_442f28a1",
+      "range": {
+        "startLine": 102,
+        "startChar": 27,
+        "endLine": 102,
+        "endChar": 46
+      },
+      "revId": "a6b24ef937e614b8c7365b997dfd2559e9da03e2",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3a71b18c_5f61eed1",
         "filename": "freezer/openstack/backup.py",
         "patchSetId": 17
