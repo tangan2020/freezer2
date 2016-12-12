@@ -16,6 +16,9 @@ limitations under the License.
 
 Freezer main execution function
 """
+
+from __future__ import print_function
+
 import json
 import os
 import prettytable
@@ -64,9 +67,15 @@ def freezer_main(backup_args):
     if backup_args.storages:
         storage = multiple.MultipleStorage(
             [storage_from_dict(x, max_segment_size)
-             for x in backup_args.storages])
+             for x in backup_args.storages], backup_args.incremental_engine)
     else:
         storage = storage_from_dict(backup_args.__dict__, max_segment_size)
+
+    # Add time_stamp to storage
+    storage.current_backupname_timestamp = '{}_{}'.format(
+        backup_args.hostname_backup_name,
+        backup_args.time_stamp)
+    storage.time_stamp = backup_args.time_stamp
 
     engine_loader = engine_manager.EngineManager()
     backup_args.engine = engine_loader.load_engine(
@@ -78,6 +87,7 @@ def freezer_main(backup_args):
         encrypt_key=backup_args.encrypt_pass_file,
         dry_run=backup_args.dry_run
     )
+
     if hasattr(backup_args, 'trickle_command'):
         if "tricklecount" in os.environ:
             if int(os.environ.get("tricklecount")) > 1:
@@ -183,31 +193,38 @@ def get_client_manager(backup_args):
 def storage_from_dict(backup_args, max_segment_size):
     storage_name = backup_args['storage']
     container = backup_args['container']
+    incremental_engine = backup_args['incremental_engine']
+
     if storage_name == "swift":
         client_manager = backup_args['client_manager']
 
         storage = swift.SwiftStorage(
-            client_manager, container, max_segment_size)
+            client_manager, container, max_segment_size,
+            incremental_engine=incremental_engine)
     elif storage_name == "local":
         storage = local.LocalStorage(
             storage_path=container,
-            max_segment_size=max_segment_size)
+            max_segment_size=max_segment_size,
+            incremental_engine=incremental_engine)
     elif storage_name == "ssh":
         storage = ssh.SshStorage(
             container,
             backup_args['ssh_key'], backup_args['ssh_username'],
             backup_args['ssh_host'],
             int(backup_args.get('ssh_port', freezer_config.DEFAULT_SSH_PORT)),
-            max_segment_size=max_segment_size)
+            max_segment_size=max_segment_size,
+            incremental_engine=incremental_engine)
     else:
         raise Exception("Not storage found for name {0}".format(
             backup_args['storage']))
+
     return storage
 
 
 def main():
     """freezer-agent binary main execution"""
     backup_args = None
+    # TODO (raliev): try block moved to line 241
     try:
 
         freezer_config.config(args=sys.argv[1:])

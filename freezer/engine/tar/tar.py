@@ -32,7 +32,8 @@ class TarEngine(engine.BackupEngine):
     def __init__(
             self, compression, symlinks, exclude, storage,
             max_segment_size, encrypt_key=None,
-            dry_run=False):
+            dry_run=False, hostname_backupname_timestamp=None,
+            incremental_engine='tar'):
         """
             :type storage: freezer.storage.base.Storage
         :return:
@@ -45,6 +46,9 @@ class TarEngine(engine.BackupEngine):
         self.is_windows = winutils.is_windows()
         self.dry_run = dry_run
         self.max_segment_size = max_segment_size
+        # TODO (raliev): Clarify this parameters
+        self.incremental_engine = incremental_engine
+        self.hostname_backupname_timestamp = hostname_backupname_timestamp
         super(TarEngine, self).__init__(storage=storage)
 
     @property

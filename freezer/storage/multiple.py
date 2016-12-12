@@ -93,7 +93,7 @@ class MultipleStorage(base.Storage):
         for storage in self.storages:
             storage.put_engine_metadata(from_path, backup)
 
-    def __init__(self, storages):
+    def __init__(self, storages, incremental_engine):
         """
         :param storages:
         :type storages: list[freezer.storage.base.Storage]
@@ -101,6 +101,7 @@ class MultipleStorage(base.Storage):
         """
         super(MultipleStorage, self).__init__()
         self.storages = storages
+        self.incremental_engine = incremental_engine
 
     def download_freezer_meta_data(self, backup):
         # TODO(DEKLAN): Need to implement.

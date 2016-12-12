@@ -22,7 +22,6 @@ import stat
 import paramiko
 
 from freezer.storage import fslike
-
 from freezer.utils import utils
 
 
@@ -32,7 +31,8 @@ class SshStorage(fslike.FsLikeStorage):
     """
 
     def __init__(self, storage_path, ssh_key_path,
-                 remote_username, remote_ip, port, max_segment_size):
+                 remote_username, remote_ip, port, max_segment_size,
+                 incremental_engine='tar'):
         """
             :param storage_path: directory of storage
             :type storage_path: str
@@ -44,6 +44,7 @@ class SshStorage(fslike.FsLikeStorage):
         self.port = port
         self.ssh = None
         self.ftp = None
+        self.incremental_engine = incremental_engine
         self.init()
         super(SshStorage, self).__init__(
             storage_path=storage_path,
