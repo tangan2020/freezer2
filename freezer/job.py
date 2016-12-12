@@ -170,8 +170,9 @@ class BackupJob(Job):
         """
         backup_media = self.conf.backup_media
 
-        time_stamp = utils.DateTime.now().timestamp
-        self.conf.time_stamp = time_stamp
+        # TODO(raliev) This code was removed
+        # time_stamp = utils.DateTime.now().timestamp
+        # self.conf.time_stamp = time_stamp
 
         if backup_media == 'fs':
             LOG.info('Path to backup: {0}'.format(self.conf.path_to_backup))
@@ -209,7 +210,10 @@ class BackupJob(Job):
                     no_incremental=self.conf.no_incremental,
                     max_level=self.conf.max_level,
                     always_level=self.conf.always_level,
-                    restart_always_level=self.conf.restart_always_level)
+                    restart_always_level=self.conf.restart_always_level,
+                    # TODO(raliev): check timestamp parameter
+                    # time_stamp=self.conf.time_stamp)
+                )
 
             finally:
                 # whether an error occurred or not, remove the snapshot anyway
