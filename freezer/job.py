@@ -209,7 +209,10 @@ class BackupJob(Job):
                     no_incremental=self.conf.no_incremental,
                     max_level=self.conf.max_level,
                     always_level=self.conf.always_level,
-                    restart_always_level=self.conf.restart_always_level)
+                    restart_always_level=self.conf.restart_always_level,
+                    # TODO(raliev): check timestamp parameter
+                    # time_stamp=self.conf.time_stamp)
+                )
 
             finally:
                 # whether an error occurred or not, remove the snapshot anyway
