@@ -13,6 +13,7 @@
 # limitations under the License.
 
 import abc
+
 import six
 
 from freezer.storage import physical
@@ -22,7 +23,9 @@ import json
 @six.add_metaclass(abc.ABCMeta)
 class FsLikeStorage(physical.PhysicalStorage):
     def __init__(self, storage_path,
-                 max_segment_size, skip_prepare=False):
+                 max_segment_size, skip_prepare=False,
+                 incremental_engine='tar'):
+        self.incremental_engine = incremental_engine
         super(FsLikeStorage, self).__init__(
             storage_path=storage_path,
             max_segment_size=max_segment_size,

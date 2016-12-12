@@ -17,11 +17,10 @@ limitations under the License.
 
 import json
 import os
-import requests
 import time
 
 from oslo_log import log
-
+import requests
 
 from freezer.storage import physical
 
@@ -51,7 +50,7 @@ class SwiftStorage(physical.PhysicalStorage):
                                     content_length=file_size)
 
     def __init__(self, client_manager, container, max_segment_size,
-                 skip_prepare=False):
+                 skip_prepare=False, incremental_engine='tar'):
         """
         :type client_manager: freezer.osclients.OSClientManager
         :type container: str
@@ -60,7 +59,7 @@ class SwiftStorage(physical.PhysicalStorage):
         super(SwiftStorage, self).__init__(
             storage_path=container,
             max_segment_size=max_segment_size,
-            skip_prepare=skip_prepare)
+            skip_prepare=skip_prepare, incremental_engine=incremental_engine)
         self.container = container
         self.segments = "{0}_segments".format(container)
 
@@ -96,7 +95,9 @@ class SwiftStorage(physical.PhysicalStorage):
                 LOG.info(
                     'Retrying to upload file chunk index: {0}'.format(
                         path))
-                time.sleep(60)
+                # TODO (raliev): Check
+                # time.sleep(60)
+                time.sleep(1)
                 self.client_manager.create_swift()
                 count += 1
                 if count == 10:

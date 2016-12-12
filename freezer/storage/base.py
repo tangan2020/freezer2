@@ -23,6 +23,7 @@ from oslo_log import log
 
 from freezer.utils import utils
 
+
 LOG = log.getLogger(__name__)
 
 
@@ -32,8 +33,9 @@ class Storage(object):
     Any freezer storage implementation should be inherited from this abstract
     class.
     """
-
-    def __init__(self, skip_prepare=False):
+    # TODO (raliev): Check params
+    def __init__(self, skip_prepare=False, incremental_engine='tar'):
+        self.incremental_engine = incremental_engine
         if not skip_prepare:
             self.prepare()
 
@@ -197,10 +199,16 @@ class Backup(object):
             Levels 1, 2, ... means that our backup is incremental and contains
             only smart portion of information (that was actually changed
             since the last backup)
+        incremental_meta - boolean value, that is true when we have available meta
+        information.
+        Please check for additional information about tar_meta
+            http://www.gnu.org/software/tar/manual/html_node/Incremental-Dumps.html
     """
 
+    # TODO (raliev): Check params
     def __init__(self, engine, hostname_backup_name,
-                 level_zero_timestamp, timestamp, level, storage=None):
+                 level_zero_timestamp, timestamp, level, storage=None,
+                 incremental_meta=False, incremental_engine='tar'):
         """
         :type storage: freezer.storage.physical.PhysicalStorage
         :param hostname_backup_name: name (hostname_backup_name) of backup
@@ -209,9 +217,9 @@ class Backup(object):
         :type timestamp: int
         :param level: current incremental level of backup
         :type level: int
-        :param tar_meta: Is backup has or has not an attached meta
+        :param incremental_meta: Is backup has or has not an attached meta
         tar file in storage. Default = False
-        :type tar_meta: bool
+        :type incremental_meta: bool
         :return:
         """
         self.hostname_backup_name = hostname_backup_name
@@ -220,6 +228,8 @@ class Backup(object):
         self.engine = engine
         self.storage = storage
         self.level_zero_timestamp = level_zero_timestamp
+        self.incremental_meta = incremental_meta
+        self.incremental_engine = incremental_engine
         if storage:
             self.increments_data_path = utils.path_join(
                 self.storage.storage_path, "data", self.engine.name,
