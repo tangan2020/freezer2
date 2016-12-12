@@ -17,11 +17,10 @@ limitations under the License.
 
 import json
 import os
-import requests
 import time
 
 from oslo_log import log
-
+import requests
 
 from freezer.storage import physical
 
@@ -96,7 +95,9 @@ class SwiftStorage(physical.PhysicalStorage):
                 LOG.info(
                     'Retrying to upload file chunk index: {0}'.format(
                         path))
-                time.sleep(60)
+                # TODO(raliev): Check
+                # time.sleep(60)
+                time.sleep(1)
                 self.client_manager.create_swift()
                 count += 1
                 if count == 10:
