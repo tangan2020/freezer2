@@ -65,7 +65,7 @@ class Daemon(object):
                  insecure=False):
         self.service_name = 'FreezerService'
         self.home = r'C:\.freezer'
-        # this is only need it in order to have the same interface as in linux
+        # Needed to have the same interface as linux
         self.daemonizable = daemonizable
         self.interval = interval or 60
         self.job_path = job_path or r'C:\.freezer\scheduler\conf.d'
@@ -135,7 +135,7 @@ class NoDaemon(object):
     foreground
     """
     def __init__(self, daemonizable=None):
-        # this is only need it in order to have the same interface as in linux
+        # Needed to have the same interface as linux
         self.daemonizable = daemonizable
 
     @utils.shield
