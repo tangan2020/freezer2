@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1a6eadb0_331f5f09",
+        "filename": "freezer/job.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 13940
+      },
+      "writtenOn": "2016-12-15T13:41:18Z",
+      "side": 1,
+      "message": "This is incorrect. We checked in the if statement if the mode is fs, now we are checking if the user provided the required arguments to take fs backup, so Please remove this and put it back to path-to-backup",
+      "revId": "a783c4f5fa31ac9a8cb4de9fafbd79f5151bd42b",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a6eadb0_d3ce2b2c",
+        "filename": "freezer/openstack/restore.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 13940
+      },
+      "writtenOn": "2016-12-15T13:41:18Z",
+      "side": 1,
+      "message": "What about ssh ? do we need to handle the other cases, we could say \"This storage is not supported at the moment. Try (local or  swift)\"",
+      "range": {
+        "startLine": 44,
+        "startChar": 8,
+        "endLine": 44,
+        "endChar": 10
+      },
+      "revId": "a783c4f5fa31ac9a8cb4de9fafbd79f5151bd42b",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
