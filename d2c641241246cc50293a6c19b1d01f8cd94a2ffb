@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1a6eadb0_062783ca",
+        "filename": "freezer/utils/utils.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 523,
+      "author": {
+        "id": 13940
+      },
+      "writtenOn": "2016-12-15T13:53:43Z",
+      "side": 1,
+      "message": "Do we need to provide more details from the function being called ? \nIf this code raised the exception it will be confusing to understand what happened... At least you can say Timeout: Waiting for Image to be active. Something to let the user know where this error is coming from.",
+      "revId": "d2c641241246cc50293a6c19b1d01f8cd94a2ffb",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
