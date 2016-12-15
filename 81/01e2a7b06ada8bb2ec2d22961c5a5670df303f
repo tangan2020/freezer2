@@ -1,0 +1,9 @@
+Code-Review+1: Gleb Stepanov <gstepanov@mirantis.com>
+Code-Review+2: Saad Zaher <eng.szaher@gmail.com>
+Workflow+1: Pierre Mathieu <pierre-arthur.mathieu@hpe.com>
+Verified+2: Jenkins
+Submitted-by: Jenkins
+Submitted-at: Thu, 15 Dec 2016 11:50:41 +0000
+Reviewed-on: https://review.openstack.org/404169
+Project: openstack/freezer
+Branch: refs/heads/master
