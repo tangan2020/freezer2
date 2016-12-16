@@ -178,7 +178,7 @@ class RestoreOs(object):
             except Exception as e:
                 LOG.exception(e)
                 if volume.status != "error":
-                    LOG.warn("Exception getting volume status")
+                    LOG.warning("Exception getting volume status")
 
         LOG.info("Deleting temporary image {}".format(image.id))
         self.client_manager.get_glance().images.delete(image.id)
@@ -215,7 +215,7 @@ class RestoreOs(object):
                 instance = nova.servers.create(info['x-object-meta-name'],
                                                image, flavor)
             except Exception as e:
-                LOG.warn(e)
+                LOG.warning(e)
                 raise Exception("The parameter --nova-restore-network "
                                 "is required")
         # loop and wait till the server is up then remove the image
