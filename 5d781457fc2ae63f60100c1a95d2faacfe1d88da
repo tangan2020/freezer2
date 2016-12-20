@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "1a6eadb0_0ea43fa4",
+        "filename": "freezer/storage/local.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 6508
+      },
+      "writtenOn": "2016-12-20T14:55:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1a6eadb0_fbb5087e",
+      "revId": "5d781457fc2ae63f60100c1a95d2faacfe1d88da",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1a6eadb0_8a904497",
         "filename": "freezer/storage/ssh.py",
         "patchSetId": 1
@@ -30,6 +48,30 @@
       "writtenOn": "2016-12-20T11:57:50Z",
       "side": 1,
       "message": "here I\u0027d do:\nchunk \u003d reader.read(CHUNK_SIZE)\nwhile chunk:\n    received_size +\u003d len(chunk)\n    data +\u003d chunk\n    chunk \u003d reader.read(CHUNK_SIZE)",
+      "range": {
+        "startLine": 127,
+        "startChar": 0,
+        "endLine": 127,
+        "endChar": 23
+      },
+      "revId": "5d781457fc2ae63f60100c1a95d2faacfe1d88da",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a6eadb0_ee9c635f",
+        "filename": "freezer/storage/ssh.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 6508
+      },
+      "writtenOn": "2016-12-20T14:55:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1a6eadb0_8a904497",
       "range": {
         "startLine": 127,
         "startChar": 0,
