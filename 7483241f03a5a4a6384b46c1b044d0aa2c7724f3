@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "1a6eadb0_81646f22",
+        "filename": "freezer/common/config.py",
+        "patchSetId": 24
+      },
+      "lineNbr": 456,
+      "author": {
+        "id": 12712
+      },
+      "writtenOn": "2016-12-21T13:51:59Z",
+      "side": 1,
+      "message": "But in that case we will have inconsistency between freezer-agent and freezer-web-ui https://review.openstack.org/#/c/406136/5/disaster_recovery/actions/workflows/action.py , so I\u0027ve decided not to separate this two changes.",
+      "parentUuid": "1a6eadb0_f69091ef",
+      "revId": "7483241f03a5a4a6384b46c1b044d0aa2c7724f3",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1a6eadb0_95b11204",
         "filename": "freezer/openstack/backup.py",
         "patchSetId": 24
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "1a6eadb0_e13d23de",
+        "filename": "freezer/openstack/backup.py",
+        "patchSetId": 24
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 12712
+      },
+      "writtenOn": "2016-12-21T13:51:59Z",
+      "side": 1,
+      "message": "I\u0027ll look on that",
+      "parentUuid": "1a6eadb0_95b11204",
+      "revId": "7483241f03a5a4a6384b46c1b044d0aa2c7724f3",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1a6eadb0_76b3a19a",
         "filename": "freezer/openstack/backup.py",
         "patchSetId": 24
@@ -47,6 +83,24 @@
       "writtenOn": "2016-12-21T11:10:48Z",
       "side": 1,
       "message": "Save -\u003e Saving",
+      "revId": "7483241f03a5a4a6384b46c1b044d0aa2c7724f3",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a6eadb0_617cb3b5",
+        "filename": "freezer/openstack/backup.py",
+        "patchSetId": 24
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 12712
+      },
+      "writtenOn": "2016-12-21T13:51:59Z",
+      "side": 1,
+      "message": "Ok",
+      "parentUuid": "1a6eadb0_76b3a19a",
       "revId": "7483241f03a5a4a6384b46c1b044d0aa2c7724f3",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
@@ -81,6 +135,24 @@
       "writtenOn": "2016-12-21T11:10:48Z",
       "side": 1,
       "message": "what do you think about renaming read into mock_read here?",
+      "revId": "7483241f03a5a4a6384b46c1b044d0aa2c7724f3",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a6eadb0_744e2f70",
+        "filename": "freezer/tests/unit/openstack/test_restore.py",
+        "patchSetId": 24
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 12712
+      },
+      "writtenOn": "2016-12-21T13:51:59Z",
+      "side": 1,
+      "message": "Good point",
+      "parentUuid": "1a6eadb0_b55c4e7e",
       "revId": "7483241f03a5a4a6384b46c1b044d0aa2c7724f3",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
