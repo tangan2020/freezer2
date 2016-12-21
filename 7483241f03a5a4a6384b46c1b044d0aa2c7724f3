@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1a6eadb0_f69091ef",
+        "filename": "freezer/common/config.py",
+        "patchSetId": 24
+      },
+      "lineNbr": 456,
+      "author": {
+        "id": 6508
+      },
+      "writtenOn": "2016-12-21T11:10:48Z",
+      "side": 1,
+      "message": "The idea of renaming nova-restore-network to nova-network-id is  good, but it\u0027s better to do it in separate patch",
+      "revId": "7483241f03a5a4a6384b46c1b044d0aa2c7724f3",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a6eadb0_95b11204",
+        "filename": "freezer/openstack/backup.py",
+        "patchSetId": 24
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 6508
+      },
+      "writtenOn": "2016-12-21T11:10:48Z",
+      "side": 1,
+      "message": "You can use self.storage here instead of instantiating a class SwiftStorage. If you pass all parameters in a proper way, it should contain instance of SwiftStorage class.",
+      "revId": "7483241f03a5a4a6384b46c1b044d0aa2c7724f3",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a6eadb0_76b3a19a",
+        "filename": "freezer/openstack/backup.py",
+        "patchSetId": 24
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 6508
+      },
+      "writtenOn": "2016-12-21T11:10:48Z",
+      "side": 1,
+      "message": "Save -\u003e Saving",
+      "revId": "7483241f03a5a4a6384b46c1b044d0aa2c7724f3",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a6eadb0_55905a43",
+        "filename": "freezer/openstack/restore.py",
+        "patchSetId": 24
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 6508
+      },
+      "writtenOn": "2016-12-21T11:10:48Z",
+      "side": 1,
+      "message": "same here. After merge of \"backup to local\" patch, self.storage contains instance of appropriate storage, so use it instead os instantiating SwiftStorage",
+      "revId": "7483241f03a5a4a6384b46c1b044d0aa2c7724f3",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a6eadb0_b55c4e7e",
+        "filename": "freezer/tests/unit/openstack/test_restore.py",
+        "patchSetId": 24
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 6508
+      },
+      "writtenOn": "2016-12-21T11:10:48Z",
+      "side": 1,
+      "message": "what do you think about renaming read into mock_read here?",
+      "revId": "7483241f03a5a4a6384b46c1b044d0aa2c7724f3",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
