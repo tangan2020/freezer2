@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fa48f94a_3bcb6b74",
+        "filename": "FAQ.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 23205
+      },
+      "writtenOn": "2016-12-21T18:26:25Z",
+      "side": 1,
+      "message": "**Does freezer support encrypted backup?**\nTo build as bold rather than in italics.",
+      "range": {
+        "startLine": 24,
+        "startChar": 4,
+        "endLine": 24,
+        "endChar": 44
+      },
+      "revId": "42605c03a72c5823ac696320493b8cf89043699a",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
