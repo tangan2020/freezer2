@@ -297,6 +297,54 @@
     },
     {
       "key": {
+        "uuid": "1a6eadb0_fb007aad",
+        "filename": "freezer/openstack/backup.py",
+        "patchSetId": 17
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 21224
+      },
+      "writtenOn": "2016-12-21T09:57:04Z",
+      "side": 1,
+      "message": "I had mean to add a method in SwiftStorage such as \u0027load(container)\u0027 or any other method name to change the target to a different container, if so  we should not assign value to self.storage in the loop with using class \u0027SwiftStorage\u0027 here. I don\u0027t know if it will be better and this is for your reference only.",
+      "parentUuid": "1a6eadb0_00aa8b70",
+      "range": {
+        "startLine": 102,
+        "startChar": 27,
+        "endLine": 102,
+        "endChar": 46
+      },
+      "revId": "a6b24ef937e614b8c7365b997dfd2559e9da03e2",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a6eadb0_8080f7c0",
+        "filename": "freezer/openstack/backup.py",
+        "patchSetId": 17
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 21224
+      },
+      "writtenOn": "2016-12-21T09:57:04Z",
+      "side": 1,
+      "message": "That sounds right.",
+      "parentUuid": "1a6eadb0_ba5d894a",
+      "range": {
+        "startLine": 102,
+        "startChar": 27,
+        "endLine": 102,
+        "endChar": 46
+      },
+      "revId": "a6b24ef937e614b8c7365b997dfd2559e9da03e2",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3a71b18c_5f61eed1",
         "filename": "freezer/openstack/backup.py",
         "patchSetId": 17
