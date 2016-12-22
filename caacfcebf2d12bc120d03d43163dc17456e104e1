@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "da4df55a_d203070e",
+        "filename": "freezer/storage/ssh.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 13940
+      },
+      "writtenOn": "2016-12-22T11:36:01Z",
+      "side": 1,
+      "message": "you are trying to load the whole file into memory. I am not sure what will it look like when we try to backup a 50 G file or 100 GB file on server with 16GB of memory. \n\nSaving such a big file in memory will cause lots of problems and probably the backup will fail.",
+      "revId": "caacfcebf2d12bc120d03d43163dc17456e104e1",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
