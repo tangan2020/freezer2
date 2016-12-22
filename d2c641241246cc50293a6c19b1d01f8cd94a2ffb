@@ -16,6 +16,24 @@
       "revId": "d2c641241246cc50293a6c19b1d01f8cd94a2ffb",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "da4df55a_b9657ee2",
+        "filename": "freezer/utils/utils.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 523,
+      "author": {
+        "id": 12712
+      },
+      "writtenOn": "2016-12-22T14:48:35Z",
+      "side": 1,
+      "message": "Thanks, good point",
+      "parentUuid": "1a6eadb0_062783ca",
+      "revId": "d2c641241246cc50293a6c19b1d01f8cd94a2ffb",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
     }
   ]
 }
