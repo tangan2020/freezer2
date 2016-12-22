@@ -16,6 +16,24 @@
       "revId": "caacfcebf2d12bc120d03d43163dc17456e104e1",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "da4df55a_c7db3eec",
+        "filename": "freezer/storage/ssh.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 6508
+      },
+      "writtenOn": "2016-12-22T14:08:02Z",
+      "side": 1,
+      "message": "This method is used for loading metadata file only. I don\u0027t know use cases where it can be too large. I renamed it into read_metadata_file for clarification purpose",
+      "parentUuid": "da4df55a_d203070e",
+      "revId": "caacfcebf2d12bc120d03d43163dc17456e104e1",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
     }
   ]
 }
