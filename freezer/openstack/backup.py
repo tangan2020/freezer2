@@ -15,8 +15,10 @@ limitations under the License.
 
 Freezer Backup modes related functions
 """
+import json
 import time
 
+from freezer.storage import swift
 from oslo_log import log
 
 from freezer.utils import utils
@@ -139,3 +141,24 @@ class BackupOs(object):
         else:
             cinder.backups.create(volume_id, container, name, description,
                                   incremental=incremental, force=True)
+
+    def backup_cinder_tenant(self, project_id, chunk_size):
+        client_manager = self.client_manager
+        cinder = client_manager.get_cinder()
+        volume_ids = [volume.id for volume in cinder.volumes.list()]
+
+        # Save info about tenant instances to swift
+        swift_connection = self.storage.client_manager.create_swift()
+        data = json.dumps(volume_ids)
+        LOG.info("Saving information about instances {0}".format(data))
+        swift_connection.put_object("cinder" + project_id, project_id, data)
+
+        for volume_id in volume_ids:
+            container_id = "{0}_{1}".format(project_id, volume_id)
+            # Create new storage per instance
+            self.storage = swift.SwiftStorage(client_manager,
+                                              container_id,
+                                              chunk_size)
+            LOG.info("Backup cinder volume Id: {0} to container {1}".
+                     format(volume_id, container_id))
+            self.backup_cinder_by_glance(volume_id)

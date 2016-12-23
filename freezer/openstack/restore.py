@@ -246,3 +246,17 @@ class RestoreOs(object):
                 glance = self.client_manager.create_glance()
                 glance.images.delete(image.id)
                 return
+
+    def restore_cinder_tenant(self, project_id, restore_timestamp,
+                              max_chunk_size):
+        # Load info about tenant volumes from swift
+        swift_connection = self.storage.client_manager.create_swift()
+        headers, body = swift_connection.get_object("cinder" + project_id,
+                                                    project_id,
+                                                    max_chunk_size)
+        volume_ids = json.loads(body.read())
+
+        # TODO(gstepanov): Consider using Thread pool for parallel restore
+        for volume_id in volume_ids:
+            self.container = "{0}_{1}".format(project_id, volume_id)
+            self.restore_cinder_by_glance(volume_id, restore_timestamp)
