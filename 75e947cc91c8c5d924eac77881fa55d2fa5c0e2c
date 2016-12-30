@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "ba5201f7_e2aafd6f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 28
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 12712
+      },
+      "writtenOn": "2016-12-30T11:11:13Z",
+      "side": 1,
+      "message": "Why partially?",
+      "parentUuid": "da4df55a_96ebca77",
+      "revId": "75e947cc91c8c5d924eac77881fa55d2fa5c0e2c",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "da4df55a_d63e3227",
         "filename": "freezer/common/config.py",
         "patchSetId": 28
@@ -59,6 +77,30 @@
     },
     {
       "key": {
+        "uuid": "ba5201f7_62b52dcc",
+        "filename": "freezer/openstack/backup.py",
+        "patchSetId": 28
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 12712
+      },
+      "writtenOn": "2016-12-30T11:11:13Z",
+      "side": 1,
+      "message": "Thanks, good tip",
+      "parentUuid": "da4df55a_768106c3",
+      "range": {
+        "startLine": 84,
+        "startChar": 48,
+        "endLine": 84,
+        "endChar": 67
+      },
+      "revId": "75e947cc91c8c5d924eac77881fa55d2fa5c0e2c",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "da4df55a_56c322ed",
         "filename": "freezer/openstack/backup.py",
         "patchSetId": 28
@@ -70,6 +112,24 @@
       "writtenOn": "2016-12-26T14:51:18Z",
       "side": 1,
       "message": "Perhaps we should a different object name? (as project_id might as well be used for backing up e.g. cinder volumes in the future) Make it clear it\u0027s nova-specific?",
+      "revId": "75e947cc91c8c5d924eac77881fa55d2fa5c0e2c",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba5201f7_a2c71544",
+        "filename": "freezer/openstack/backup.py",
+        "patchSetId": 28
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 12712
+      },
+      "writtenOn": "2016-12-30T11:11:13Z",
+      "side": 1,
+      "message": "So, call it nova_project_id? I cant\u0027t get exactly what do you need.",
+      "parentUuid": "da4df55a_56c322ed",
       "revId": "75e947cc91c8c5d924eac77881fa55d2fa5c0e2c",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
@@ -104,6 +164,24 @@
       "writtenOn": "2016-12-26T14:51:18Z",
       "side": 1,
       "message": "nit: this does nothing and can be safely removed",
+      "revId": "75e947cc91c8c5d924eac77881fa55d2fa5c0e2c",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba5201f7_62036d74",
+        "filename": "freezer/tests/unit/openstack/test_backup.py",
+        "patchSetId": 28
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 12712
+      },
+      "writtenOn": "2016-12-30T11:11:13Z",
+      "side": 1,
+      "message": "Yeah, I\u0027ve copied this test and I\u0027ve decided to leave this thing.",
+      "parentUuid": "da4df55a_ca3cc2ca",
       "revId": "75e947cc91c8c5d924eac77881fa55d2fa5c0e2c",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
