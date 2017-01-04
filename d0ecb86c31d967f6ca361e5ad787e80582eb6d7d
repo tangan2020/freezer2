@@ -39,6 +39,30 @@
       "revId": "d0ecb86c31d967f6ca361e5ad787e80582eb6d7d",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba5201f7_acd7aabd",
+        "filename": "freezer/openstack/backup.py",
+        "patchSetId": 31
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 6849
+      },
+      "writtenOn": "2017-01-04T17:07:03Z",
+      "side": 1,
+      "message": "ah, sorry, you still use backup_nova() for each VM, so it must be fine",
+      "parentUuid": "ba5201f7_0c90b642",
+      "range": {
+        "startLine": 91,
+        "startChar": 25,
+        "endLine": 91,
+        "endChar": 35
+      },
+      "revId": "d0ecb86c31d967f6ca361e5ad787e80582eb6d7d",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
     }
   ]
 }
