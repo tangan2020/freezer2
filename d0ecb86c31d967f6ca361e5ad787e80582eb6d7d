@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ba5201f7_1361b539",
+        "filename": "freezer/common/config.py",
+        "patchSetId": 31
+      },
+      "lineNbr": 456,
+      "author": {
+        "id": 6849
+      },
+      "writtenOn": "2017-01-04T17:04:17Z",
+      "side": 1,
+      "message": "nit: I suggest you keep the name as is for the sake of backwards compatibility, unless there is a specific reason to change it here",
+      "revId": "d0ecb86c31d967f6ca361e5ad787e80582eb6d7d",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba5201f7_0c90b642",
+        "filename": "freezer/openstack/backup.py",
+        "patchSetId": 31
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 6849
+      },
+      "writtenOn": "2017-01-04T17:04:17Z",
+      "side": 1,
+      "message": "Hmm, I just noticed that add_stream() (https://github.com/openstack/freezer/blob/01b8f8922083835c2c09054c627f17f66cbea9a3/freezer/storage/swift.py#L161-L181) tries to hide some details about how exactly an object is uploaded, e.g. it uses a specific container name, that can be specified as a command line option and also handles the segmentation (which is apparently important for files larger than 5 GBs, according  to http://docs.openstack.org/developer/swift/overview_large_objects.html )\n\nI suggest you try backup/restore procedure on large VMs, but overall add_stream() seems a preferable API to use .",
+      "range": {
+        "startLine": 91,
+        "startChar": 25,
+        "endLine": 91,
+        "endChar": 35
+      },
+      "revId": "d0ecb86c31d967f6ca361e5ad787e80582eb6d7d",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
