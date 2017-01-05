@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "ba5201f7_10334063",
+        "filename": "freezer/common/config.py",
+        "patchSetId": 31
+      },
+      "lineNbr": 456,
+      "author": {
+        "id": 12712
+      },
+      "writtenOn": "2017-01-05T14:34:12Z",
+      "side": 1,
+      "message": "Ok, I will move it to separate patch. Anyway there should be some unification of parameter names because freezer web ui uses this naming.",
+      "parentUuid": "ba5201f7_1361b539",
+      "revId": "d0ecb86c31d967f6ca361e5ad787e80582eb6d7d",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ba5201f7_0c90b642",
         "filename": "freezer/openstack/backup.py",
         "patchSetId": 31
