@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ba5201f7_91e57239",
+        "filename": "freezer/openstack/backup.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 13940
+      },
+      "writtenOn": "2017-01-05T15:25:51Z",
+      "side": 1,
+      "message": "I would say \n\n\"Waiting for instance {0} to finish {1} to start the snapshot process\".format(instance_id, instance.__dict__[\u0027OS-EXT-STS:task_state\u0027]) \n\nto get better understanding on what\u0027s going on.",
+      "revId": "6cd044df02327c7a37270945fe66ca43cd083752",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba5201f7_51c6aa9a",
+        "filename": "freezer/openstack/backup.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 13940
+      },
+      "writtenOn": "2017-01-05T15:25:51Z",
+      "side": 1,
+      "message": "\"Waiting for instnace {0} snapshot to become active\".format(instance_id)",
+      "revId": "6cd044df02327c7a37270945fe66ca43cd083752",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
