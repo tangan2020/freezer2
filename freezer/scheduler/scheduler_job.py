@@ -293,7 +293,7 @@ class Job(object):
             kwargs = {'trigger': 'cron'}
             cron_fields = self.schedule_cron_fields
             if cron_fields:
-                kwargs = {'trigger': 'cron'}.update(kwargs_date)
+                kwargs.update(kwargs_date)
                 return kwargs.update(cron_fields)
         # no scheduling information, schedule to start within a few seconds
         return {'trigger': 'date',
