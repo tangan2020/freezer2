@@ -1,0 +1,8 @@
+Code-Review+2: Pierre Mathieu <pierre-arthur.mathieu@hpe.com>
+Workflow+1: Pierre Mathieu <pierre-arthur.mathieu@hpe.com>
+Verified+2: Jenkins
+Submitted-by: Jenkins
+Submitted-at: Tue, 07 Feb 2017 10:27:20 +0000
+Reviewed-on: https://review.openstack.org/428447
+Project: openstack/freezer
+Branch: refs/heads/stable/ocata
