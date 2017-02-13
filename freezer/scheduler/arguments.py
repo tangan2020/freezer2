@@ -125,11 +125,21 @@ def build_os_options():
                    help='Domain name containing project. Defaults to '
                         'env[OS_PROJECT_DOMAIN_NAME].',
                    dest='os_project_domain_name'),
+        cfg.StrOpt('os-project-domain-id',
+                   default=env('OS_PROJECT_DOMAIN_ID'),
+                   help='Domain name containing project. Defaults to '
+                        'env[OS_PROJECT_DOMAIN_ID].',
+                   dest='os_project_domain_id'),
         cfg.StrOpt('os-user-domain-name',
                    default=env('OS_USER_DOMAIN_NAME'),
                    help='User\'s domain name. Defaults to '
                         'env[OS_USER_DOMAIN_NAME].',
                    dest='os_user_domain_name'),
+        cfg.StrOpt('os-user-domain-id',
+                   default=env('OS_USER_DOMAIN_ID'),
+                   help='User\'s domain name. Defaults to '
+                        'env[OS_USER_DOMAIN_ID].',
+                   dest='os_user_domain_id'),
         cfg.StrOpt('os-tenant-name',
                    default=env('OS_TENANT_NAME'),
                    help='Tenant to request authorization on. Defaults to '
