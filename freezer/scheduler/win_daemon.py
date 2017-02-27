@@ -62,7 +62,7 @@ class Daemon(object):
     instance
     """
     def __init__(self, daemonizable=None, interval=None, job_path=None,
-                 insecure=False):
+                 insecure=False, concurrent_jobs=1):
         self.service_name = 'FreezerService'
         self.home = r'C:\.freezer'
         # this is only need it in order to have the same interface as in linux
