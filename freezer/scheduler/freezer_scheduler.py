@@ -56,10 +56,9 @@ class FreezerScheduler(object):
         self.job_path = job_path
         self._client = None
         self.lock = threading.Lock()
-        self.execution_lock = threading.Lock()
         job_defaults = {
             'coalesce': True,
-            'max_instances': 2
+            'max_instances': 20
         }
         executors = {
             'default': {'type': 'threadpool', 'max_workers': 1},
