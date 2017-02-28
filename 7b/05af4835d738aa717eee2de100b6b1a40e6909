@@ -1,0 +1,8 @@
+Code-Review+2: Pierre Mathieu <pierre-arthur.mathieu@hpe.com>
+Workflow+1: Memo Garcia <guillermo.ramirez-garcia@hp.com>
+Verified+2: Jenkins
+Submitted-by: Jenkins
+Submitted-at: Tue, 28 Feb 2017 17:16:16 +0000
+Reviewed-on: https://review.openstack.org/438987
+Project: openstack/freezer
+Branch: refs/heads/master
