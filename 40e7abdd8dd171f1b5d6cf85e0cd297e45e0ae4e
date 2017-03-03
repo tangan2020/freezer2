@@ -1,0 +1,123 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ba2be162_3a0adb79",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 6508
+      },
+      "writtenOn": "2017-03-03T16:10:28Z",
+      "side": 1,
+      "message": "availeble -\u003e available",
+      "revId": "40e7abdd8dd171f1b5d6cf85e0cd297e45e0ae4e",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba2be162_3ae57bdb",
+        "filename": "freezer/common/config.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 6508
+      },
+      "writtenOn": "2017-03-03T16:10:28Z",
+      "side": 1,
+      "message": "Probably it\u0027s better to add some words about nova engine into this description",
+      "revId": "40e7abdd8dd171f1b5d6cf85e0cd297e45e0ae4e",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba2be162_b57fbca9",
+        "filename": "freezer/engine/nova/nova.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 6508
+      },
+      "writtenOn": "2017-03-03T16:10:28Z",
+      "side": 1,
+      "message": "You\u0027re using this function several times, so let\u0027s define it aas an outer function with image_id parameter.",
+      "revId": "40e7abdd8dd171f1b5d6cf85e0cd297e45e0ae4e",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba2be162_5544c019",
+        "filename": "freezer/engine/nova/nova.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 6508
+      },
+      "writtenOn": "2017-03-03T16:10:28Z",
+      "side": 1,
+      "message": "Probably it\u0027s not a very good idea to set a hardcoded timeout for image creation. Here it was set to 100 seconds. This value should depend on the image size, so sometimes this process might take much more time.\n\nIn my patch I used code which waited untill status becomes either active or killed. During this process my code sent logs to make this process more transparent. I decided that in case process stucked it would be better to let user terminate process by his own. Probably this was also not a very good approach. Here are the link https://review.openstack.org/#/c/379281/14/freezer/openstack/osclients.py",
+      "revId": "40e7abdd8dd171f1b5d6cf85e0cd297e45e0ae4e",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba2be162_75faa476",
+        "filename": "freezer/engine/nova/nova.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 6508
+      },
+      "writtenOn": "2017-03-03T16:10:28Z",
+      "side": 1,
+      "message": "same question here related to hardcoding time limit",
+      "revId": "40e7abdd8dd171f1b5d6cf85e0cd297e45e0ae4e",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba2be162_3542ec68",
+        "filename": "freezer/engine/nova/nova.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 6508
+      },
+      "writtenOn": "2017-03-03T16:10:28Z",
+      "side": 1,
+      "message": "Same thing related to image_active here",
+      "revId": "40e7abdd8dd171f1b5d6cf85e0cd297e45e0ae4e",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba2be162_f513f4b5",
+        "filename": "freezer/engine/nova/nova.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 6508
+      },
+      "writtenOn": "2017-03-03T16:10:28Z",
+      "side": 1,
+      "message": "Same thing related to time limit",
+      "revId": "40e7abdd8dd171f1b5d6cf85e0cd297e45e0ae4e",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
