@@ -114,7 +114,7 @@ _COMMON = [
                     "(OpenStack Instance). Default set to fs"),
     cfg.StrOpt('engine',
                short='e',
-               choices=['tar', 'rsync'],
+               choices=['tar', 'rsync', 'nova'],
                dest='engine_name',
                default=DEFAULT_PARAMS['engine_name'],
                help="Engine to be used for backup/restore. "
