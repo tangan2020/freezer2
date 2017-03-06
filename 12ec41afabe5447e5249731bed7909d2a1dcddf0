@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ba2be162_f71d7c73",
+        "filename": "freezer/engine/nova/nova.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 6508
+      },
+      "writtenOn": "2017-03-06T12:01:47Z",
+      "side": 1,
+      "message": "Let\u0027s at least create a constant for this time limit. What do you think? It\u0027s not a good idea to have this value hardcoded in several place of the code.",
+      "revId": "12ec41afabe5447e5249731bed7909d2a1dcddf0",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
