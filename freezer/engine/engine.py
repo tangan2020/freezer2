@@ -22,6 +22,7 @@ from multiprocessing import queues
 import shutil
 import tempfile
 import time
+import cProfile
 
 from oslo_log import log
 import six
@@ -96,8 +97,10 @@ class BackupEngine(object):
         :param manifest_path:
         :return:
         """
-        rich_queue.put_messages(self.backup_data(backup_resource,
-                                                 manifest_path))
+        prof = cProfile.Profile()
+        prof.runcall(rich_queue.put_messages, self.backup_data(backup_resource,
+                                                               manifest_path))
+        prof.print_stats(2)
 
     def backup(self, backup_resource, hostname_backup_name, no_incremental,
                max_level, always_level, restart_always_level, queue_size=2):
