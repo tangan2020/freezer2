@@ -29,4 +29,8 @@ export DEVSTACK_LOCAL_CONFIG+=$'\n'"enable_service s-proxy s-object s-container 
 
 $BASE/new/devstack-gate/devstack-vm-gate.sh
 
+TEMPEST_CONFIG=$BASE/new/tempest/etc/tempest.conf
+iniset $TEMPEST_CONFIG identity auth_version v2
+iniset $TEMPEST_CONFIG identity-feature-enabled api_v3 True
+
 echo "End Gate Hook"
