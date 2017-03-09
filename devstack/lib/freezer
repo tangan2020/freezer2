@@ -59,6 +59,8 @@ function install_freezer {
 
     git_clone $FREEZER_REPO $FREEZER_DIR $FREEZER_BRANCH
     setup_develop $FREEZER_DIR
+    iniset $TEMPEST_CONFIG identity auth_version v2
+    iniset $TEMPEST_CONFIG identity-feature-enabled api_v3 True
 }
 
 # executed during: stack post-config
@@ -98,6 +100,12 @@ function stop_freezer_scheduler {
 # utility function
 function get_id {
     echo `"$@" | awk '/ id / { print $4 }'`
+}
+
+
+function set_tempest_opts{
+    iniset $TEMPEST_CONFIG identity auth_version v3
+    iniset $TEMPEST_CONFIG identity-feature-enabled api_v3 True
 }
 
 # Restore xtrace
