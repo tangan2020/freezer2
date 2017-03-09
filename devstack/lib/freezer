@@ -100,5 +100,6 @@ function get_id {
     echo `"$@" | awk '/ id / { print $4 }'`
 }
 
+
 # Restore xtrace
 $XTRACE
