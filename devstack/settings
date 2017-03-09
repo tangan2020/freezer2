@@ -30,3 +30,5 @@ enable_service freezer
 
 # Tell Tempest this project is present
 TEMPEST_SERVICES+=,freezer
+
+TEMPEST_CONFIG=$DEST/tempest/etc/tempest.conf
