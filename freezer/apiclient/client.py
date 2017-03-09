@@ -75,6 +75,11 @@ def build_os_options():
                    help='Project name to scope to. Defaults to '
                         'env[OS_PROJECT_NAME].',
                    dest='os_project_name'),
+        cfg.StrOpt('os-project-id',
+                   default=env('OS_PROJECT_ID'),
+                   help='Project id to scope to. Defaults to '
+                        'env[OS_PROJECT_ID].',
+                   dest='os_project_id'),
         cfg.StrOpt('os-project-domain-name',
                    default=env('OS_PROJECT_DOMAIN_NAME'),
                    help='Domain name containing project. Defaults to '
@@ -166,6 +171,7 @@ def get_auth_plugin(opts):
                                username=opts.os_username,
                                password=opts.os_password,
                                project_name=opts.os_project_name,
+                               project_id=opts.os_project_id,
                                user_domain_name=opts.os_user_domain_name,
                                project_domain_name=opts.os_project_domain_name)
         elif auth_version == '2.0':
@@ -178,6 +184,7 @@ def get_auth_plugin(opts):
             return v3.Token(auth_url=opts.os_auth_url,
                             token=opts.os_token,
                             project_name=opts.os_project_name,
+                            project_id=opts.os_project_id,
                             project_domain_name=opts.os_project_domain_name)
         elif auth_version == '2.0':
             return v2.Token(auth_url=opts.os_auth_url,
@@ -199,6 +206,7 @@ class Client(object):
                  endpoint=None,
                  opts=None,
                  project_name=None,
+                 project_id=None,
                  user_domain_name=None,
                  project_domain_name=None,
                  cert=False,
@@ -224,6 +232,8 @@ class Client(object):
             self.opts.os_backup_url = endpoint
         if project_name:
             self.opts.os_project_name = project_name
+        if project_id:
+            self.opts.os_project_id = project_id
         if user_domain_name:
             self.opts.os_user_domain_name = user_domain_name
         if project_domain_name:
@@ -247,7 +257,6 @@ class Client(object):
         self.jobs = jobs.JobManager(self, verify=self.verify)
         self.actions = actions.ActionManager(self, verify=self.verify)
         self.sessions = sessions.SessionManager(self, verify=self.verify)
-
 
     @cached_property
     def session(self):
