@@ -57,7 +57,7 @@ class BaseFreezerCliTest(base.BaseFreezerTest):
 
             output = self.cli.freezer_client(
                 action='job-create',
-                params='--file {}'.format(job_file.name)
+                params='--file {0} -C {1}'.format(job_file.name, "test_node")
             )
             job_id = output.split()[1]
             expected = 'Job {} created'.format(job_id)
