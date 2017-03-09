@@ -29,4 +29,7 @@ export DEVSTACK_LOCAL_CONFIG+=$'\n'"enable_service s-proxy s-object s-container 
 
 $BASE/new/devstack-gate/devstack-vm-gate.sh
 
+TEMPEST_CONFIG=$BASE/new/tempest/etc/tempest.conf
+iniset $TEMPEST_CONFIG dns_feature_enabled api_v2_quotas True
+
 echo "End Gate Hook"
