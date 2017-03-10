@@ -90,7 +90,10 @@ def ini_parse(fd):
     :return:
     """
     parser = configparser.ConfigParser()
-    parser.readfp(fd)
+    if sys.version_info >= (3, 2):
+        parser.read_file(fd)
+    else:
+        parser.readfp(fd)
     return dict(parser.items('default'))
 
 
