@@ -1,0 +1,9 @@
+Code-Review+2: Saad Zaher <eng.szaher@gmail.com>
+Code-Review+1: Jeremy Liu <liujiong@gohighsec.com>
+Workflow+1: Pierre Mathieu <pierre-arthur.mathieu@hpe.com>
+Verified+2: Jenkins
+Submitted-by: Jenkins
+Submitted-at: Fri, 10 Mar 2017 07:34:00 +0000
+Reviewed-on: https://review.openstack.org/442257
+Project: openstack/freezer
+Branch: refs/heads/master
