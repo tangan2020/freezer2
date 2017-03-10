@@ -256,6 +256,16 @@ class BackupJob(Job):
             LOG.info('Executing cinder snapshot. Volume ID: {0}'.format(
                 self.conf.cinder_vol_id))
             backup_os.backup_cinder_by_glance(self.conf.cinder_vol_id)
+        elif backup_media == 'cinderbrick':
+            LOG.info('Executing cinder volume backup using os-brick. '
+                     'Volume ID: {0}'.format(self.conf.cinderbrick_vol_id))
+            return self.engine.backup(
+                backup_resource=self.conf.cinderbrick_vol_id,
+                hostname_backup_name=self.conf.hostname_backup_name,
+                no_incremental=self.conf.no_incremental,
+                max_level=self.conf.max_level,
+                always_level=self.conf.always_level,
+                restart_always_level=self.conf.restart_always_level)
         else:
             raise Exception('unknown parameter backup_media %s' % backup_media)
         return None
