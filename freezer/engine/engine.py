@@ -181,9 +181,8 @@ class BackupEngine(object):
             if got_exception:
                 raise engine_exceptions.EngineException(
                     "Engine error. Failed to backup.")
-
             with open(freezer_meta, mode='wb') as b_file:
-                b_file.write(json.dumps(self.metadata()))
+                b_file.write(json.dumps(self.metadata(backup_resource)))
             self.storage.put_metadata(engine_meta, freezer_meta, backup)
         finally:
             shutil.rmtree(tmpdir)
@@ -268,7 +267,6 @@ class BackupEngine(object):
 
             engine_stream.daemon = True
             engine_stream.start()
-
             read_pipe.close()
             write_pipe.close()
             process_stream.join()
@@ -312,5 +310,5 @@ class BackupEngine(object):
         pass
 
     @abc.abstractmethod
-    def metadata(self):
+    def metadata(self, backup_resource):
         pass
