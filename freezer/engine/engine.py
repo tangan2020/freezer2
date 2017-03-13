@@ -130,12 +130,16 @@ class BackupEngine(object):
             timestamp = utils.DateTime.now().timestamp
             level_zero_timestamp = (prev_backup.level_zero_timestamp
                                     if prev_backup else timestamp)
+            if no_incremental or not prev_backup:
+                level = 0
+            else:
+                level = prev_backup.level + 1
             backup = base.Backup(
                 engine=self,
                 hostname_backup_name=hostname_backup_name,
                 level_zero_timestamp=level_zero_timestamp,
                 timestamp=timestamp,
-                level=(prev_backup.level + 1 if prev_backup else 0)
+                level=level,
             )
 
             input_queue = streaming.RichQueue(queue_size)
