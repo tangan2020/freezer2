@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1a1ced50_35f4fc84",
+        "filename": "freezer/common/config.py",
+        "patchSetId": 47
+      },
+      "lineNbr": 483,
+      "author": {
+        "id": 13940
+      },
+      "writtenOn": "2017-03-20T15:31:06Z",
+      "side": 1,
+      "message": "what is the difference between this and mode ?",
+      "revId": "cda45b5c1d81c858669d78042f6d831052310563",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
