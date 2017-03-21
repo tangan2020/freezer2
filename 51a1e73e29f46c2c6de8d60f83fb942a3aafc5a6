@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1a1ced50_80045018",
+        "filename": "freezer/engine/nova/nova.py",
+        "patchSetId": 50
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 13940
+      },
+      "writtenOn": "2017-03-21T19:38:52Z",
+      "side": 1,
+      "message": "what about holding/waiting till the thread finishes it\u0027s task then return.\n\n           future \u003d executor.submit(\n                self.restore,\n                hostname_backup_name\u003dbackup_name,\n                restore_resource\u003dinstance_id,\n                overwrite\u003doverwrite,\n                recent_to_date\u003drecent_to_date)\n            while future.running():\n                time.sleep(CONF.get(\u0027timeout\u0027, 10))\n\n\nthere is a generic variable called timeout we can use it",
+      "revId": "51a1e73e29f46c2c6de8d60f83fb942a3aafc5a6",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a1ced50_8b1b9172",
+        "filename": "freezer/engine/nova/nova.py",
+        "patchSetId": 50
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 13940
+      },
+      "writtenOn": "2017-03-21T19:38:52Z",
+      "side": 1,
+      "message": "same like above ?",
+      "revId": "51a1e73e29f46c2c6de8d60f83fb942a3aafc5a6",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
