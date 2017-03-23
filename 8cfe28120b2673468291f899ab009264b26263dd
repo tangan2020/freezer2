@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1a1ced50_b28f9573",
+        "filename": "doc/source/user/freezer-agent.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 376,
+      "author": {
+        "id": 14101
+      },
+      "writtenOn": "2017-03-23T09:00:06Z",
+      "side": 1,
+      "message": "indentation， space",
+      "revId": "8cfe28120b2673468291f899ab009264b26263dd",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a1ced50_f2ebcd10",
+        "filename": "doc/source/user/freezer-agent.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 378,
+      "author": {
+        "id": 14101
+      },
+      "writtenOn": "2017-03-23T09:00:06Z",
+      "side": 1,
+      "message": "indentation， space",
+      "revId": "8cfe28120b2673468291f899ab009264b26263dd",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
