@@ -372,7 +372,7 @@ content run next command:
 
 .. code:: bash
 
-    freezer-agent --action restore --cinder-inst-id [cinder-instance-id]
+    freezer-agent --action restore --cinder-vol-id [cinder-volume-id]
     
     freezer-agent --action restore --cindernative-vol-id [cinder-volume-id]
     
