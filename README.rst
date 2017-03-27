@@ -88,17 +88,17 @@ Freezer Components
 |                   | In order to provide flexibility in terms of data integrity, speed, performance, resources usage, etc the freezer agent offers a                |
 |                   | wide range of options to execute optimized backup according to the available resources as:                                                     |
 |                   |                                                                                                                                                |
-|                   |   - Segments size (the amount of memory used)                                                                                                  |
-|                   |   - Queues size (optimize backups where I/O, bandwidth, memory or CPU is a constraint)                                                         |
-|                   |   - I/O Affinity and process priority (it can be used with real time I/O and maximum user level process priority)                              |
-|                   |   - Bandwidth limitation                                                                                                                       |
-|                   |   - Client side Encryption (AES-256-CFB)                                                                                                       |
-|                   |   - Compression (multiple algorithms supported as zlib, bzip2, xz/lzma)                                                                        |
-|                   |   - Parallel upload to pluggable storage media (i.e., upload backup to swift and to a remote node by ssh,                                      |
-|                   |     or upload to two or more independent swift instances with different credentials, etc)                                                      |
-|                   |   - Execute file based incremental (like tar), block based incremental (like rsync algorithm) and differential based backup and restore        |
-|                   |   - Multi-platform as it can be run on Linux, Windows, \*BSD and OSX                                                                           |
-|                   |   - Automatic removal of old backups                                                                                                           |
+|                   |  - Segments size (the amount of memory used)                                                                                                  |
+|                   |  - Queues size (optimize backups where I/O, bandwidth, memory or CPU is a constraint)                                                         |
+|                   |  - I/O Affinity and process priority (it can be used with real time I/O and maximum user level process priority)                              |
+|                   |  - Bandwidth limitation                                                                                                                       |
+|                   |  - Client side Encryption (AES-256-CFB)                                                                                                       |
+|                   |  - Compression (multiple algorithms supported as zlib, bzip2, xz/lzma)                                                                        |
+|                   |  - Parallel upload to pluggable storage media (i.e., upload backup to swift and to a remote node by ssh,                                      |
+|                   |    or upload to two or more independent swift instances with different credentials, etc)                                                      |
+|                   |  - Execute file based incremental (like tar), block based incremental (like rsync algorithm) and differential based backup and restore        |
+|                   |  - Multi-platform as it can be run on Linux, Windows, \*BSD and OSX                                                                           |
+|                   |  - Automatic removal of old backups                                                                                                           |
 +-------------------+------------------------------------------------------------------------------------------------------------------------------------------------+
 | Freezer API       | The API is used to store and provide metadata to the Freezer Web UI and to the Freezer Scheduler.                                              |
 |                   | Also the API is used to store session information for multi node backup synchronization. No workload data is stored in the API.                |
@@ -585,17 +585,17 @@ The Freezer architecture is composed of the following components:
 |                   | In order to provide flexibility in terms of data integrity, speed, performance, resources usage, etc the freezer agent offers a                |
 |                   | wide range of options to execute optimized backup according to the available resources as:                                                     |
 |                   |                                                                                                                                                |
-|                   |   - Segments size (the amount of memory used)                                                                                                  |
-|                   |   - Queues size (optimize backups where I/O, bandwidth, memory or CPU is a constraint)                                                         |
-|                   |   - I/O Affinity and process priority (it can be used with real time I/O and maximum user level process priority)                              |
-|                   |   - Bandwidth limitation                                                                                                                       |
-|                   |   - Client side Encryption (AES-256-CFB)                                                                                                       |
-|                   |   - Compression (multiple algorithms supported as zlib, bzip2, xz/lzma)                                                                        |
-|                   |   - Parallel upload to pluggable storage media (i.e.,upload backup to swift and to a remote node by SSH,                                       |
-|                   |     or upload to two or more independent swift instances with different credentials, etc)                                                      |
-|                   |   - Execute file based incremental (like tar), block based incremental (like rsync algorithm) and differential based backup and restore        |
-|                   |   - Multi-platform as it can be run on Linux, Windows, \*BSD and OSX                                                                           |
-|                   |   - Automatic removal of old backups                                                                                                           |
+|                   |  - Segments size (the amount of memory used)                                                                                                  |
+|                   |  - Queues size (optimize backups where I/O, bandwidth, memory or CPU is a constraint)                                                         |
+|                   |  - I/O Affinity and process priority (it can be used with real time I/O and maximum user level process priority)                              |
+|                   |  - Bandwidth limitation                                                                                                                       |
+|                   |  - Client side Encryption (AES-256-CFB)                                                                                                       |
+|                   |  - Compression (multiple algorithms supported as zlib, bzip2, xz/lzma)                                                                        |
+|                   |  - Parallel upload to pluggable storage media (i.e.,upload backup to swift and to a remote node by SSH,                                       |
+|                   |    or upload to two or more independent swift instances with different credentials, etc)                                                      |
+|                   |  - Execute file based incremental (like tar), block based incremental (like rsync algorithm) and differential based backup and restore        |
+|                   |  - Multi-platform as it can be run on Linux, Windows, \*BSD and OSX                                                                           |
+|                   |  - Automatic removal of old backups                                                                                                           |
 |                   |                                                                                                                                                |
 +-------------------+------------------------------------------------------------------------------------------------------------------------------------------------+
 | Freezer API       | The API is used to store and provide metadata to the Freezer Web UI and to the Freezer Scheduler.                                              |
