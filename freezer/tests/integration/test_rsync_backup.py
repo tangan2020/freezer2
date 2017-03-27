@@ -15,8 +15,7 @@
 
 from copy import copy
 import os
-import uuid
-
+from oslo_utils import uuidutils
 from freezer.tests.integration import common
 
 
@@ -46,7 +45,7 @@ class TestBackupFSLocalRsync(common.TestFS):
                 'storage': 'local',
                 'engine': 'rsync',
                 'max_segment_size': '67108864',
-                'backup_name': uuid.uuid4().hex
+                'backup_name': uuidutils.generate_uuid().hex
             }
 
             restore_args = {
@@ -82,7 +81,7 @@ class TestBackupFSLocalRsync(common.TestFS):
         """
         self.source_tree.add_random_data()
         self.assertTreesMatchNot()
-        backup_name = uuid.uuid4().hex
+        backup_name = uuidutils.generate_uuid().hex
 
         with common.Temp_Tree() as storage_dir:
             backup_args = {
@@ -142,7 +141,7 @@ class TestBackupFSLocalRsync(common.TestFS):
                 'storage': 'local',
                 'engine': 'rsync',
                 'max_segment_size': '67108864',
-                'backup_name': uuid.uuid4().hex
+                'backup_name': uuidutils.generate_uuid().hex
             }
 
             restore_args = {

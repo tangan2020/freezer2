@@ -14,8 +14,7 @@
 
 import os
 import shutil
-import uuid
-
+from oslo_utils import uuidutils
 from tempest import test
 
 from freezer.tests.freezer_tempest_plugin.tests.api import base
@@ -28,7 +27,7 @@ class TestFreezerFSBackup(base.BaseFreezerTest):
     def setUp(self):
         super(TestFreezerFSBackup, self).setUp()
 
-        test_id = uuid.uuid4().hex
+        test_id = uuidutils.generate_uuid().hex
 
         self.backup_source_dir = (
             "/tmp/freezer-test-backup-source/" + test_id
