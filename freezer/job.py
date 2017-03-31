@@ -196,6 +196,9 @@ class BackupJob(Job):
                 app_mode.release()
             try:
                 filepath = '.'
+                if not self.conf.path_to_backup:
+                    raise ValueError(
+                        'path-to-backup argument must be provided')
                 chdir_path = os.path.expanduser(
                     os.path.normpath(self.conf.path_to_backup.strip()))
                 if not os.path.exists(chdir_path):
