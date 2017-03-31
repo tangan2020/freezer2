@@ -117,6 +117,10 @@ class BackupJob(Job):
             if not self.conf.no_incremental:
                 raise ValueError("Incremental nova backup is not supported.")
 
+        if self.conf.mode == 'cinder':
+            if not self.conf.path_to_backup:
+                raise ValueError('path-to-backup argument must be provided')
+
     def execute(self):
         LOG.info('Backup job started. '
                  'backup_name: {0}, container: {1}, hostname: {2}, mode: {3},'
