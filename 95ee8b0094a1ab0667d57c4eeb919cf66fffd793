@@ -22,6 +22,30 @@
       "revId": "95ee8b0094a1ab0667d57c4eeb919cf66fffd793",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dfeb2761_b070ea09",
+        "filename": "freezer/scheduler/daemon.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 21224
+      },
+      "writtenOn": "2017-04-05T06:47:36Z",
+      "side": 1,
+      "message": "return empty, means that the start process will exit here,  such as the stop or status function.",
+      "parentUuid": "dfeb2761_10d2f600",
+      "range": {
+        "startLine": 171,
+        "startChar": 12,
+        "endLine": 171,
+        "endChar": 18
+      },
+      "revId": "95ee8b0094a1ab0667d57c4eeb919cf66fffd793",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
     }
   ]
 }
