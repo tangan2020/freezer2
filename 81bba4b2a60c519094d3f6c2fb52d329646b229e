@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dfeb2761_a5eaddd4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 22405
+      },
+      "writtenOn": "2017-04-05T11:17:17Z",
+      "side": 1,
+      "message": "Warning",
+      "revId": "81bba4b2a60c519094d3f6c2fb52d329646b229e",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
