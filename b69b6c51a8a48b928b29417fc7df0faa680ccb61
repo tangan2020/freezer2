@@ -16,6 +16,24 @@
       "revId": "b69b6c51a8a48b928b29417fc7df0faa680ccb61",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dfeb2761_27cdba65",
+        "filename": "requirements.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 22405
+      },
+      "writtenOn": "2017-04-05T08:58:38Z",
+      "side": 1,
+      "message": "Thank you Pasha for pointing this out",
+      "parentUuid": "dfeb2761_67daa24b",
+      "revId": "b69b6c51a8a48b928b29417fc7df0faa680ccb61",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
     }
   ]
 }
