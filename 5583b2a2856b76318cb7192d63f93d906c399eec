@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bff0334d_16cde15c",
+        "filename": "freezer/job.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 13940
+      },
+      "writtenOn": "2017-04-05T17:11:28Z",
+      "side": 1,
+      "message": "This looks weird to me as we can\u0027t have mode\u003dcinder and backup_media\u003dfs as far as I know!",
+      "revId": "5583b2a2856b76318cb7192d63f93d906c399eec",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
