@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dfeb2761_b9456eb6",
+        "filename": "README.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 13940
+      },
+      "writtenOn": "2017-04-05T09:56:21Z",
+      "side": 1,
+      "message": "won\u0027t this break the alignment ?",
+      "range": {
+        "startLine": 91,
+        "startChar": 164,
+        "endLine": 91,
+        "endChar": 165
+      },
+      "revId": "3815b93095faa93096792635b1af04047fd9d8a0",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dfeb2761_390b9e7d",
+        "filename": "README.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 589,
+      "author": {
+        "id": 13940
+      },
+      "writtenOn": "2017-04-05T09:56:21Z",
+      "side": 1,
+      "message": "same like above",
+      "revId": "3815b93095faa93096792635b1af04047fd9d8a0",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
