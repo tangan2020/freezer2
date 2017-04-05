@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dfeb2761_67daa24b",
+        "filename": "requirements.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 9542
+      },
+      "writtenOn": "2017-04-05T08:53:43Z",
+      "side": 1,
+      "message": "BTW, this is no longer true, both apscheduler and psutil are in g-r,\n\nso probably worth removing this misleading comment as well",
+      "revId": "b69b6c51a8a48b928b29417fc7df0faa680ccb61",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
