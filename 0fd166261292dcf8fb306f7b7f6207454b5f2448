@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bff0334d_4e8f2623",
+        "filename": "freezer/common/config.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 22405
+      },
+      "writtenOn": "2017-04-06T15:58:41Z",
+      "side": 1,
+      "message": "We need nova :))",
+      "range": {
+        "startLine": 120,
+        "startChar": 41,
+        "endLine": 120,
+        "endChar": 48
+      },
+      "revId": "0fd166261292dcf8fb306f7b7f6207454b5f2448",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
