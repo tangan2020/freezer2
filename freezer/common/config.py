@@ -237,14 +237,15 @@ _COMMON = [
                     " meta data even for level 0 backup. By setting this "
                     "option incremental meta data is not created at all. "
                     "Default disabled"),
-    cfg.StrOpt('hostname',
-               dest='hostname',
-               default=DEFAULT_PARAMS['hostname'],
-               help="Set hostname to execute actions. If you are executing "
-                    "freezer from one host but you want to delete objects "
-                    "belonging to another host then you can set this option "
-                    "that hostname and execute appropriate actions. Default "
-                    "current node hostname."),
+    cfg.HostAddressOpt('hostname',
+                       dest='hostname',
+                       default=DEFAULT_PARAMS['hostname'],
+                       help="Set hostname to execute actions. If you are "
+                            "executing freezer from one host but you want "
+                            "to delete objects belonging to another host "
+                            "then you can set this option that hostname and "
+                            "execute appropriate actions. Default current "
+                            "node hostname."),
     cfg.StrOpt('mysql-conf',
                dest='mysql_conf',
                default=DEFAULT_PARAMS['mysql_conf'],
