@@ -1,0 +1,9 @@
+Code-Review+1: Pengju Jiao <jiaopengju@cmss.chinamobile.com>
+Code-Review+2: yapeng Yang <yang.yapeng@99cloud.net>
+Workflow+1: Saad Zaher <eng.szaher@gmail.com>
+Verified+2: Jenkins
+Submitted-by: Jenkins
+Submitted-at: Fri, 07 Apr 2017 16:30:30 +0000
+Reviewed-on: https://review.openstack.org/443430
+Project: openstack/freezer
+Branch: refs/heads/master
