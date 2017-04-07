@@ -16,6 +16,24 @@
       "revId": "4d4b9710364dc57f4db198bf9d4b0a54132bc552",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bff0334d_bd6fdf90",
+        "filename": "freezer/job.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 21224
+      },
+      "writtenOn": "2017-04-07T12:23:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bff0334d_a079fdfc",
+      "revId": "4d4b9710364dc57f4db198bf9d4b0a54132bc552",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
     }
   ]
 }
