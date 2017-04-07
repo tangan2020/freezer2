@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bff0334d_a079fdfc",
+        "filename": "freezer/job.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 13940
+      },
+      "writtenOn": "2017-04-07T10:07:44Z",
+      "side": 1,
+      "message": "nova mode works with either nova_inst_id or project_id for tenant backups. You need either to handle both or drop this check!",
+      "revId": "4d4b9710364dc57f4db198bf9d4b0a54132bc552",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
