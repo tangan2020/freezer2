@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bff0334d_de980476",
+        "filename": "freezer/job.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 418,
+      "author": {
+        "id": 13940
+      },
+      "writtenOn": "2017-04-11T10:09:05Z",
+      "side": 1,
+      "message": "remove_older_than is defined as float in the config opts, I don\u0027t know how this generates a string that you need to cast to int ?",
+      "revId": "de7eeabe84706f5393b60960a2a6474c71cb26ac",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
