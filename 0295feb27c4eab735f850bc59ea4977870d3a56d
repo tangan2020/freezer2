@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bff0334d_08b184e1",
+        "filename": "freezer/engine/rsyncv2/pyrsync.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 22405
+      },
+      "writtenOn": "2017-04-11T17:46:05Z",
+      "side": 1,
+      "message": "Is it possible to use another variable name? More understandable, I mean. The same for n, s1, s2, etc",
+      "range": {
+        "startLine": 58,
+        "startChar": 4,
+        "endLine": 58,
+        "endChar": 5
+      },
+      "revId": "0295feb27c4eab735f850bc59ea4977870d3a56d",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bff0334d_a8e4d80d",
+        "filename": "freezer/engine/rsyncv2/pyrsync.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 22405
+      },
+      "writtenOn": "2017-04-11T17:46:05Z",
+      "side": 1,
+      "message": "s/remotesignatures/remote signatures",
+      "range": {
+        "startLine": 111,
+        "startChar": 21,
+        "endLine": 111,
+        "endChar": 37
+      },
+      "revId": "0295feb27c4eab735f850bc59ea4977870d3a56d",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bff0334d_e8b780f4",
+        "filename": "freezer/engine/rsyncv2/pyrsync.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 22405
+      },
+      "writtenOn": "2017-04-11T17:46:05Z",
+      "side": 1,
+      "message": "s/weakchecksum/weak checksum",
+      "range": {
+        "startLine": 122,
+        "startChar": 46,
+        "endLine": 122,
+        "endChar": 58
+      },
+      "revId": "0295feb27c4eab735f850bc59ea4977870d3a56d",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bff0334d_2890c849",
+        "filename": "freezer/engine/rsyncv2/pyrsync.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 22405
+      },
+      "writtenOn": "2017-04-11T17:46:05Z",
+      "side": 1,
+      "message": "I\u0027m trying to figure our do you need space here or not :)",
+      "range": {
+        "startLine": 128,
+        "startChar": 41,
+        "endLine": 128,
+        "endChar": 55
+      },
+      "revId": "0295feb27c4eab735f850bc59ea4977870d3a56d",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
