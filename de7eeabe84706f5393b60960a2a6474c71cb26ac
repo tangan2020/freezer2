@@ -16,6 +16,24 @@
       "revId": "de7eeabe84706f5393b60960a2a6474c71cb26ac",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bff0334d_9e9b9c16",
+        "filename": "freezer/job.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 418,
+      "author": {
+        "id": 21224
+      },
+      "writtenOn": "2017-04-11T10:20:17Z",
+      "side": 1,
+      "message": "I made a mistake of the type here.\nYou can reproduce the error through the steps in launchpad. https://bugs.launchpad.net/freezer/+bug/1681617",
+      "parentUuid": "bff0334d_de980476",
+      "revId": "de7eeabe84706f5393b60960a2a6474c71cb26ac",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
     }
   ]
 }
