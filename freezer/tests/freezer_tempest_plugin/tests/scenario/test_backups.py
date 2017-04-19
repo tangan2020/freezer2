@@ -61,7 +61,11 @@ class BaseFreezerCliTest(base.BaseFreezerTest):
                                                       job_json['client_id']))
             job_id = output.split()[1]
             expected = 'Job {} created'.format(job_id)
-            self.assertEqual(expected, output.strip())
+            self.assertEqual(
+                expected,
+                output.strip(),
+                "Error creating job {0}. json: {1} Output is: "
+                "{2}".format(job_file.name, job_json, str(output)))
 
             self.addCleanup(self.delete_job, job_id)
 
