@@ -418,9 +418,12 @@ class AdminJob(Job):
                 datetime.timedelta(days=self.conf.remove_older_than)
             timestamp = int(time.mktime(timestamp.timetuple()))
 
+        hostname_backup_name = os.path.join(
+            self.conf.hostname_backup_name,
+            self.conf.nova_inst_id)
         self.storage.remove_older_than(self.engine,
                                        timestamp,
-                                       self.conf.hostname_backup_name)
+                                       hostname_backup_name)
         return {}
 
 
