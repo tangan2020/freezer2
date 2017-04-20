@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7ffa3b31_12332364",
+        "filename": "freezer/common/config.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 493,
+      "author": {
+        "id": 21224
+      },
+      "writtenOn": "2017-04-20T11:39:21Z",
+      "side": 1,
+      "message": "It\u0027s better to use uppercase of the first letter. Same as below.",
+      "range": {
+        "startLine": 493,
+        "startChar": 21,
+        "endLine": 493,
+        "endChar": 22
+      },
+      "revId": "8577cedd419c4761add5913f84f1c99718d19856",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7ffa3b31_d5a9227c",
+        "filename": "freezer/common/config.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 497,
+      "author": {
+        "id": 21224
+      },
+      "writtenOn": "2017-04-20T11:39:21Z",
+      "side": 1,
+      "message": "default value should be added, otherwise if you do not specify the --fullbackup-rotation option, error of \"Critical Error: \u0027FreezerConfig\u0027 object has no attribute \u0027fullbackup_rotation\u0027\" will occurr",
+      "range": {
+        "startLine": 490,
+        "startChar": 4,
+        "endLine": 497,
+        "endChar": 54
+      },
+      "revId": "8577cedd419c4761add5913f84f1c99718d19856",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7ffa3b31_b26b4f1c",
+        "filename": "freezer/job.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 422,
+      "author": {
+        "id": 21224
+      },
+      "writtenOn": "2017-04-20T11:39:21Z",
+      "side": 1,
+      "message": "it\u0027s better to move it to _validate()",
+      "range": {
+        "startLine": 420,
+        "startChar": 12,
+        "endLine": 422,
+        "endChar": 46
+      },
+      "revId": "8577cedd419c4761add5913f84f1c99718d19856",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
