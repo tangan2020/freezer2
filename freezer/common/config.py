@@ -487,6 +487,14 @@ _COMMON = [
                     "this time it will raise a TimeOut Exception. Default is"
                     " {0}".format(DEFAULT_PARAMS['timeout'])
                ),
+    cfg.IntOpt('fullbackup-rotation',
+               dest='fullbackup_rotation',
+               min=1,
+               help="Keep the last N fullbackups of cinder-volume, "
+                    "the parameter should be greater than 0. "
+                    "if set action to admin and set the paramater, "
+                    "it should keep the last  N fullbackups, "
+                    "other backups should be delete"),
 ]
 
 
