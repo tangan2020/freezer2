@@ -215,6 +215,8 @@ class OSClientManager(object):
                 time.sleep(5)
             except Exception as e:
                 if str(e) == "snapshot has error state":
+                    LOG.info("Delete snapshot in error state" + snapshot.id)
+                    self.get_cinder().volume_snapshots.delete(snapshot)
                     raise
                 LOG.exception(e)
         return snapshot
@@ -233,8 +235,14 @@ class OSClientManager(object):
             try:
                 LOG.info("Volume copy status: " + volume.status)
                 volume = self.get_cinder().volumes.get(volume.id)
+                if volume.status == "error":
+                    raise Exception("Volume copy has error state")
                 time.sleep(5)
             except Exception as e:
+                if str(e) == "Volume copy has error state":
+                    LOG.info("Delete volume in error state" + volume.id)
+                    self.get_cinder().volumes.delete(volume.id)
+                    raise
                 LOG.exception(e)
                 LOG.warning("Exception getting volume status")
         return volume
