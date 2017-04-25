@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5ff73747_fefd78b1",
+        "filename": "freezer/openstack/osclients.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 16768
+      },
+      "writtenOn": "2017-04-25T14:34:52Z",
+      "side": 1,
+      "message": "Please add whitespace after \u0027state\u0027 word to prevent this pattern \u0027... in error state8badasd-66daaa...\u0027",
+      "revId": "44fdc2afc476eb6f38af2d05533d2e5e4d673a76",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5ff73747_5e958c3f",
+        "filename": "freezer/openstack/osclients.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 16768
+      },
+      "writtenOn": "2017-04-25T14:34:52Z",
+      "side": 1,
+      "message": "Do we have another option to compare exception type besides this one?",
+      "revId": "44fdc2afc476eb6f38af2d05533d2e5e4d673a76",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5ff73747_3ee2c002",
+        "filename": "freezer/openstack/osclients.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 16768
+      },
+      "writtenOn": "2017-04-25T14:34:52Z",
+      "side": 1,
+      "message": "Same thing as line 218",
+      "revId": "44fdc2afc476eb6f38af2d05533d2e5e4d673a76",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
