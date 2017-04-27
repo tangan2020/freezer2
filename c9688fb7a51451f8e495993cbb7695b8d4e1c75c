@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5ff73747_f5c9caab",
+        "filename": "freezer/common/config.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 492,
+      "author": {
+        "id": 21224
+      },
+      "writtenOn": "2017-04-27T12:28:14Z",
+      "side": 1,
+      "message": "\u003c\u003cdefault value should be added, otherwise if you do not specify the --fullbackup-rotation option, error of \"Critical Error: \u0027FreezerConfig\u0027 object has no attribute \u0027fullbackup_rotation\u0027\" will occurr\u003e\u003e\n\nI think it would be better to do something to avoid error like \u0027object has no attribute\u0027 in the above case.",
+      "revId": "c9688fb7a51451f8e495993cbb7695b8d4e1c75c",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
