@@ -109,7 +109,8 @@ def lvm_snap(backup_opt_dict):
         backup_opt_dict.lvm_srcvol = lvm_info['srcvol']
 
     if not backup_opt_dict.lvm_dirmount:
-        utils.create_dir(freezer_config.DEFAULT_LVM_MOUNT_BASEDIR)
+        utils.create_dir(freezer_config.DEFAULT_LVM_MOUNT_BASEDIR,
+                         run_as_root=True)
         backup_opt_dict.lvm_dirmount = \
             "{0}/mount_{1}".format(freezer_config.DEFAULT_LVM_MOUNT_BASEDIR,
                                    lvm_uuid)
@@ -121,7 +122,7 @@ def lvm_snap(backup_opt_dict):
         LOG.info('No LVM requested/configured')
         return False
 
-    utils.create_dir(backup_opt_dict.lvm_dirmount)
+    utils.create_dir(backup_opt_dict.lvm_dirmount, run_as_root=True)
 
     if '%' in backup_opt_dict.lvm_snapsize:
         lvm_size_option = "--extents"
@@ -129,7 +130,7 @@ def lvm_snap(backup_opt_dict):
         lvm_size_option = "--size"
 
     lvm_create_command = (
-        '{0} {1} {2} --snapshot --permission {3} '
+        'sudo {0} {1} {2} --snapshot --permission {3} '
         '--name {4} {5}'.format(
             utils.find_executable('lvcreate'),
             lvm_size_option,
@@ -233,6 +234,7 @@ def lvm_guess(mount_point_path, mount_points, source='/proc/mounts'):
     Extract the vol group and vol name from given list
     of mount_points and mount_point_path
 
+    :param source: mount info source
     :param mount_point_path: mount path
     :param mount_points: list of currently mounted devices
     :return: a list containing volume group, volume name and full device path
