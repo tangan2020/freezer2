@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3f044301_9aaa2883",
+        "filename": "freezer/job.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 409,
+      "author": {
+        "id": 21224
+      },
+      "writtenOn": "2017-05-04T15:43:12Z",
+      "side": 1,
+      "message": "With command \u0027freezer-agent --action admin --cindernative-vol-id 111 --fullbackup-rotation 3\u0027, --remove-from-date or --remove-older-than is not really needed, so we should remove the judgement in cindernative situation.",
+      "range": {
+        "startLine": 409,
+        "startChar": 15,
+        "endLine": 409,
+        "endChar": 78
+      },
+      "revId": "28917c6201112f04171d547e3d5ad854fa647b34",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3f044301_9a27c865",
+        "filename": "freezer/job.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 427,
+      "author": {
+        "id": 21224
+      },
+      "writtenOn": "2017-05-04T15:43:12Z",
+      "side": 1,
+      "message": "After this, I think the cindernative backups\u0027 remove process should be finished.\nSo should return here.",
+      "range": {
+        "startLine": 423,
+        "startChar": 8,
+        "endLine": 427,
+        "endChar": 46
+      },
+      "revId": "28917c6201112f04171d547e3d5ad854fa647b34",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3f044301_ffa7de4e",
+        "filename": "freezer/openstack/admin.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 21224
+      },
+      "writtenOn": "2017-05-04T15:43:12Z",
+      "side": 1,
+      "message": "is it better to move this to __init__ ?",
+      "range": {
+        "startLine": 42,
+        "startChar": 8,
+        "endLine": 42,
+        "endChar": 56
+      },
+      "revId": "28917c6201112f04171d547e3d5ad854fa647b34",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3f044301_9fb7ba87",
+        "filename": "freezer/openstack/admin.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 21224
+      },
+      "writtenOn": "2017-05-04T15:43:12Z",
+      "side": 1,
+      "message": "same.",
+      "range": {
+        "startLine": 79,
+        "startChar": 8,
+        "endLine": 79,
+        "endChar": 56
+      },
+      "revId": "28917c6201112f04171d547e3d5ad854fa647b34",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
