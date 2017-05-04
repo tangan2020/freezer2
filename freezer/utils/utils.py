@@ -47,18 +47,23 @@ def is_empty_dir(path):
     return not os.listdir(path)
 
 
-def create_dir(directory, do_log=True):
+def create_dir(directory, do_log=True, run_as_root=False):
     """
     Creates a directory if it doesn't exists and write the execution
     in the logs
     """
+    import pydevd
+    pydevd.settrace('127.0.0.1', port=8899, stdoutToServer=True, stderrToServer=True)
     expanded_dir_name = os.path.expanduser(directory)
     try:
         if not os.path.isdir(expanded_dir_name):
             if do_log:
                 LOG.debug('Directory {0} does not exist, creating...'.format(
                     expanded_dir_name))
-            os.makedirs(expanded_dir_name)
+            if run_as_root:
+                create_subprocess(['sudo', 'mkdir', '-p', expanded_dir_name])
+            else:
+                create_subprocess(['mkdir', '-p', expanded_dir_name])
         else:
             if do_log:
                 LOG.debug('Directory {0} found!'.format(
