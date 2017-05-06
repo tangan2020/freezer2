@@ -104,8 +104,9 @@ class TestNovaEngineSwiftStorage(TestNovaEngine):
         self.mock_nova.servers.list.assert_called_once_with(detailed=False)
         self.engine.client.create_swift.assert_called_once()
         self.mock_swift_connection.put_object.assert_called_with(
-            self.mock_swift_storage.storage_path,
-            "project_test-project-id",
+            self.mock_swift_storage.storage_path.split('/')[0],
+            "{0}/project_test-project-id"
+                .format(self.mock_swift_storage.storage_path.split('/')[1]),
             self.instance_ids_str)
         self.engine.backup.assert_has_calls(self.expected_backup_calls)
 

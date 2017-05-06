@@ -135,8 +135,12 @@ class NovaEngine(engine.BackupEngine):
 
         if self.storage._type == 'swift':
             swift_connection = self.client.create_swift()
-            swift_connection.put_object(self.storage.storage_path,
-                                        "project_{0}".format(project_id),
+            storage_path_info = self.storage.storage_path.split('/')
+            container_name = storage_path_info[0]
+            object_name = "{0}/project_{1}".format(
+                storage_path_info[1], project_id)
+            swift_connection.put_object(container_name,
+                                        object_name,
                                         data)
         elif self.storage._type in ['local', 'ssh']:
             backup_basepath = os.path.join(self.storage.storage_path,

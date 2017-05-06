@@ -37,7 +37,7 @@ class SwiftStorage(physical.PhysicalStorage):
     _type = 'swift'
 
     def rmtree(self, path):
-        split = path.rsplit('/', 1)
+        split = path.split('/', 1)
         for file in self.swift().get_container(split[0],
                                                prefix=split[1])[1]:
             try:
@@ -46,7 +46,7 @@ class SwiftStorage(physical.PhysicalStorage):
                 raise
 
     def put_file(self, from_path, to_path):
-        split = to_path.rsplit('/', 1)
+        split = to_path.split('/', 1)
         file_size = os.path.getsize(from_path)
         with open(from_path, 'r') as meta_fd:
             self.swift().put_object(split[0], split[1], meta_fd,
@@ -83,7 +83,7 @@ class SwiftStorage(physical.PhysicalStorage):
 
         count = 0
         success = False
-        split = path.rsplit('/', 1)
+        split = path.split('/', 1)
         while not success:
             try:
                 LOG.debug(
@@ -115,7 +115,7 @@ class SwiftStorage(physical.PhysicalStorage):
         backup = backup.copy(storage=self)
         headers = {'x-object-manifest': backup.segments_path}
         LOG.info('[*] Uploading Swift Manifest: {0}'.format(backup))
-        split = backup.data_path.rsplit('/', 1)
+        split = backup.data_path.split('/', 1)
         self.swift().put_object(container=split[0], obj=split[1],
                                 contents=u'', headers=headers,
                                 content_length=len(u''))
@@ -173,10 +173,11 @@ class SwiftStorage(physical.PhysicalStorage):
         full_path = "{0}/{1}".format(backup_basepath, package_name)
         headers['x-object-manifest'] = full_path
 
-        objname = package_name.rsplit('/', 1)[1]
+        container_name = self.container.split('/')[0]
+        object_name = full_path.split('/', 1)[1]
         # This call sets the metadata on a file which will be used to download
         # the whole backup later. Do not remove it ! (szaher)
-        self.swift().put_object(container=full_path, obj=objname, contents=u'',
+        self.swift().put_object(container=container_name, obj=object_name, contents=u'',
                                 content_length=len(u''), headers=headers)
 
     def backup_blocks(self, backup):
