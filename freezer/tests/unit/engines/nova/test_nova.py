@@ -84,6 +84,7 @@ class TestNovaEngineSwiftStorage(TestNovaEngine):
 
         self.mock_swift_storage = mock.MagicMock()
         self.mock_swift_storage._type = 'swift'
+        self.mock_swift_storage.storage_path = 'test/storage/path'
 
         self.engine = nova.NovaEngine(self.mock_swift_storage)
         self.engine.client = self.backup_opt.client_manager
@@ -104,8 +105,9 @@ class TestNovaEngineSwiftStorage(TestNovaEngine):
         self.mock_nova.servers.list.assert_called_once_with(detailed=False)
         self.engine.client.create_swift.assert_called_once()
         self.mock_swift_connection.put_object.assert_called_with(
-            self.mock_swift_storage.storage_path,
-            "project_test-project-id",
+            self.mock_swift_storage.get_container_name(),
+            "{0}/project_test-project-id".format(
+                self.mock_swift_storage.get_object_prefix()),
             self.instance_ids_str)
         self.engine.backup.assert_has_calls(self.expected_backup_calls)
 
@@ -117,8 +119,9 @@ class TestNovaEngineSwiftStorage(TestNovaEngine):
 
         self.engine.client.create_swift.assert_called_once()
         self.mock_swift_connection.get_object.assert_called_with(
-            self.mock_swift_storage.storage_path,
-            "project_test-project-id")
+            self.mock_swift_storage.get_container_name(),
+            "{0}/project_test-project-id".format(
+                self.mock_swift_storage.get_object_prefix()))
         self.engine.restore.assert_has_calls(self.expected_restore_calls)
 
 

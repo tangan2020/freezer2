@@ -46,7 +46,7 @@ class SwiftStorage(physical.PhysicalStorage):
                 raise
 
     def put_file(self, from_path, to_path):
-        split = to_path.rsplit('/', 1)
+        split = to_path.split('/', 1)
         file_size = os.path.getsize(from_path)
         with open(from_path, 'r') as meta_fd:
             self.swift().put_object(split[0], split[1], meta_fd,
@@ -64,7 +64,16 @@ class SwiftStorage(physical.PhysicalStorage):
             max_segment_size=max_segment_size,
             skip_prepare=skip_prepare)
         self.container = container
+        storage_info = self.get_storage_info()
+        self._container_name = storage_info[0]
+        self._object_prefix = storage_info[1]
         self.segments = "{0}_segments".format(container)
+
+    def get_storage_info(self):
+        storage_info = self.storage_path.split('/', 1)
+        container_name = storage_info[0]
+        object_prefix = storage_info[1] if '/' in self.storage_path else ''
+        return container_name, object_prefix
 
     def swift(self):
         """
@@ -83,7 +92,7 @@ class SwiftStorage(physical.PhysicalStorage):
 
         count = 0
         success = False
-        split = path.rsplit('/', 1)
+        split = path.split('/', 1)
         while not success:
             try:
                 LOG.debug(
@@ -115,7 +124,7 @@ class SwiftStorage(physical.PhysicalStorage):
         backup = backup.copy(storage=self)
         headers = {'x-object-manifest': backup.segments_path}
         LOG.info('[*] Uploading Swift Manifest: {0}'.format(backup))
-        split = backup.data_path.rsplit('/', 1)
+        split = backup.data_path.split('/', 1)
         self.swift().put_object(container=split[0], obj=split[1],
                                 contents=u'', headers=headers,
                                 content_length=len(u''))
@@ -130,7 +139,7 @@ class SwiftStorage(physical.PhysicalStorage):
         """
         containers_list = [c['name'] for c in self.swift().get_account()[1]]
         if self.storage_path not in containers_list:
-            self.swift().put_container(self.storage_path)
+            self.swift().put_container(self.storage_path.split('/', 1)[0])
 
     def info(self):
         containers = self.swift().get_account()[1]
@@ -173,11 +182,18 @@ class SwiftStorage(physical.PhysicalStorage):
         full_path = "{0}/{1}".format(backup_basepath, package_name)
         headers['x-object-manifest'] = full_path
 
-        objname = package_name.rsplit('/', 1)[1]
+        storage_info = full_path.split('/', 1)
+        container_name = storage_info[0]
+        object_prefix = storage_info[1]
+        object_name = "{0}/{1}".format(object_prefix,
+                                       package_name.rsplit('/', 1)[1])
         # This call sets the metadata on a file which will be used to download
         # the whole backup later. Do not remove it ! (szaher)
-        self.swift().put_object(container=full_path, obj=objname, contents=u'',
-                                content_length=len(u''), headers=headers)
+        self.swift().put_object(container=container_name,
+                                obj=object_name,
+                                contents=u'',
+                                content_length=len(u''),
+                                headers=headers)
 
     def backup_blocks(self, backup):
         """
@@ -239,3 +255,9 @@ class SwiftStorage(physical.PhysicalStorage):
 
     def create_dirs(self, folder_list):
         pass
+
+    def get_container_name(self):
+        return self._container_name
+
+    def get_object_prefix(self):
+        return self._object_prefix
