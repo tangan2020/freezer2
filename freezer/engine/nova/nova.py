@@ -57,9 +57,9 @@ class NovaEngine(engine.BackupEngine):
         # Load info about tenant instances
         if self.storage._type == 'swift':
             swift_connection = self.client.create_swift()
+            container_name, object_name = self.get_storage_info(project_id)
             headers, data = swift_connection.get_object(
-                self.storage.storage_path,
-                "project_" + project_id)
+                container_name, object_name)
         elif self.storage._type in ['local', 'ssh']:
             backup_basepath = os.path.join(self.storage.storage_path,
                                            'project_' + project_id)
@@ -67,6 +67,13 @@ class NovaEngine(engine.BackupEngine):
                 data = backup_file.readline()
 
         return json.loads(data)
+
+    def get_storage_info(self, project_id):
+        storage_path_info = self.storage.storage_path.split('/')
+        container_name = storage_path_info[0]
+        object_name = "{0}/project_{1}".format(
+            storage_path_info[1], project_id)
+        return container_name, object_name
 
     def restore_nova_tenant(self, project_id, hostname_backup_name,
                             overwrite, recent_to_date):
@@ -139,8 +146,9 @@ class NovaEngine(engine.BackupEngine):
 
         if self.storage._type == 'swift':
             swift_connection = self.client.create_swift()
-            swift_connection.put_object(self.storage.storage_path,
-                                        "project_{0}".format(project_id),
+            container_name, object_name = self.get_storage_info(project_id)
+            swift_connection.put_object(container_name,
+                                        object_name,
                                         data)
         elif self.storage._type in ['local', 'ssh']:
             backup_basepath = os.path.join(self.storage.storage_path,
