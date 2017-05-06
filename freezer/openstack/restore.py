@@ -46,7 +46,8 @@ class RestoreOs(object):
         if self.storage.type == "swift":
             swift = self.client_manager.get_swift()
             path = "{0}_segments/{1}/".format(self.container, path)
-            info, backups = swift.get_container(self.container, prefix=path)
+            container_name, path = self.get_storage_info(path)
+            info, backups = swift.get_container(container_name, prefix=path)
             backups = sorted(
                 map(lambda x: int(x["name"].rsplit("/", 1)[-1]), backups))
         elif self.storage.type == "local":
@@ -78,7 +79,8 @@ class RestoreOs(object):
         backup = self._get_backups(path, restore_from_timestamp)
         if self.storage.type == 'swift':
             path = "{0}_segments/{1}/{2}".format(self.container, path, backup)
-            stream = swift.get_object(self.container,
+            container_name, path = self.get_storage_info(path)
+            stream = swift.get_object(container_name,
                                       "{}/{}".format(path, backup),
                                       resp_chunk_size=10000000)
             length = int(stream[0]["x-object-meta-length"])
@@ -129,6 +131,14 @@ class RestoreOs(object):
         else:
             return {}
 
+    def get_storage_info(self, path):
+        storage_info = self.container.split('/', 1)
+        container_name = storage_info[0]
+        object_prefix = storage_info[1] if '/' in self.container else ''
+        if object_prefix != '':
+            path = "{0}/{1}".format(object_prefix, path)
+        return container_name, path
+
     def restore_cinder(self, volume_id=None,
                        backup_id=None,
                        restore_from_timestamp=None):
@@ -139,7 +149,6 @@ class RestoreOs(object):
         :param restore_from_timestamp:
         :return:
         """
-        backup = None
         cinder = self.client_manager.get_cinder()
         search_opts = {
             'volume_id': volume_id,
