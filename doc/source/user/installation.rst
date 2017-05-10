@@ -17,7 +17,7 @@ Requirements
 Freezer Agent require following packages to be installed:
 
 - python
-- pthon-dev
+- python-dev
 - GNU Tar >= 1.26
 - gzip, bzip2, xz
 - OpenSSL
@@ -195,7 +195,7 @@ Windows Installation
 - freezer-scheduler
 
 **For windows following software must be installed
-pirior to Freezer Agent installation**
+prior to Freezer Agent installation**
 
 - Python 2.7
 - GNU Tar binaries (we recommend to follow [this guide]

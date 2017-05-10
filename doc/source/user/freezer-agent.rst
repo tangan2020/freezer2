@@ -263,7 +263,7 @@ Restore example:
 SSH Storage Backup/Restore
 --------------------------
 
-Freezer can user ssh to backup the data in fould on remote server. This option
+Freezer can use ssh to backup the data in fould on remote server. This option
 will turn any Linux server to backup storage.
 
 To use ssh storage specify "--storage ssh" And use "--container %path-to-folder-with-backups-on-remote-machine%"
@@ -271,7 +271,7 @@ Also you should specify ssh-username, ssh-key and ssh-host parameters. ssh-port 
 
 In order to use SSH to backup, "--storage ssh" and
 "--container %path-to-folder-with-backups-on-remote-machine%" options must be
-spesified. Also ssh-username, ssh-host parameters must be supplied.
+specified. Also ssh-username, ssh-host parameters must be supplied.
 ssh-port parameter is optional and Freezer use default 
 ssh port 22 if not specified.
 
@@ -335,7 +335,7 @@ Execute restore:
 
     sudo freezer-agent --action restore \
     --container freezer_foobar-container-2 \
-    --backup-name mysq-prod --hostname [server-host-name]
+    --backup-name mysql-prod --hostname [server-host-name]
     --restore-abs-path /var/lib/mysql \
     --restore-from-date "2014-05-23T23:23:23"
 
