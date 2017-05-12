@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1f013ff3_64211ba0",
+        "filename": "doc/source/user/freezer-agent.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 22405
+      },
+      "writtenOn": "2017-05-12T23:20:06Z",
+      "side": 1,
+      "message": "please remove white spaces",
+      "range": {
+        "startLine": 275,
+        "startChar": 54,
+        "endLine": 275,
+        "endChar": 55
+      },
+      "revId": "fafc33eee3dabf3d490c18e8d8c30c4f8187b742",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1f013ff3_a42723b7",
+        "filename": "doc/source/user/installation.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 22405
+      },
+      "writtenOn": "2017-05-12T23:20:06Z",
+      "side": 1,
+      "message": "please remove white spaces here",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 2
+      },
+      "revId": "fafc33eee3dabf3d490c18e8d8c30c4f8187b742",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1f013ff3_842c279a",
+        "filename": "doc/source/user/installation.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 22405
+      },
+      "writtenOn": "2017-05-12T23:20:06Z",
+      "side": 1,
+      "message": "please remove white spaces here",
+      "range": {
+        "startLine": 208,
+        "startChar": 26,
+        "endLine": 208,
+        "endChar": 27
+      },
+      "revId": "fafc33eee3dabf3d490c18e8d8c30c4f8187b742",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
