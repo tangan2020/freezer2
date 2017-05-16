@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1f013ff3_c63aef96",
+        "filename": "install-guide/source/index.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 13940
+      },
+      "writtenOn": "2017-05-16T19:51:18Z",
+      "side": 1,
+      "message": "It\u0027s not out yet",
+      "revId": "e676745b4f6aebdea14a85df93b4b54d96addf7a",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
