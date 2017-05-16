@@ -1,6 +1,6 @@
-=============================
-Backup/Restore and DR service
-=============================
+==============================
+Backup, Restore and DR service
+==============================
 
 .. toctree::
    :maxdepth: 2
