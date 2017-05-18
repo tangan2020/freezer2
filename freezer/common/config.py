@@ -612,6 +612,10 @@ def get_backup_args():
             backup_args.__dict__['windows_volume'] = \
                 backup_args.path_to_backup[:3]
 
+    if backup_args.mode == 'nova':
+        backup_args.engine_name = 'nova'
+        CONF.engine_name = 'nova'
+
     backup_media = 'fs'
     if backup_args.cinder_vol_id:
         backup_media = 'cinder'
