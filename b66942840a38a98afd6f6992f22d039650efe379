@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ff0f0b1f_6443bdb0",
+        "filename": "freezer/tests/freezer_tempest_plugin/tests/scenario/test_nova.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 21224
+      },
+      "writtenOn": "2017-05-23T05:56:22Z",
+      "side": 1,
+      "message": "backup",
+      "range": {
+        "startLine": 72,
+        "startChar": 13,
+        "endLine": 72,
+        "endChar": 19
+      },
+      "revId": "b66942840a38a98afd6f6992f22d039650efe379",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
