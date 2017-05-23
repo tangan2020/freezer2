@@ -1,0 +1,9 @@
+Code-Review+2: Pierre Mathieu <pierre-arthur.mathieu@hpe.com>
+Workflow+1: Memo Garcia <guillermo.ramirez-garcia@hp.com>
+Code-Review+1: Vitaliy Nogin <vnogin@mirantis.com>
+Verified+2: Jenkins
+Submitted-by: Jenkins
+Submitted-at: Tue, 23 May 2017 16:10:55 +0000
+Reviewed-on: https://review.openstack.org/467270
+Project: openstack/freezer
+Branch: refs/heads/stable/newton
