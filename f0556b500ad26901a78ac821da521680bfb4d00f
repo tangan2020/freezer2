@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ff0f0b1f_e519b621",
+        "filename": "freezer/openstack/osclients.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 22405
+      },
+      "writtenOn": "2017-05-25T08:15:50Z",
+      "side": 1,
+      "message": "in alphabetical order pls",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 55
+      },
+      "revId": "f0556b500ad26901a78ac821da521680bfb4d00f",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
