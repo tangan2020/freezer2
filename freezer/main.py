@@ -32,6 +32,7 @@ from freezer.engine import manager as engine_manager
 from freezer import job
 from freezer.storage import local
 from freezer.storage import multiple
+from freezer.storage import s3
 from freezer.storage import ssh
 from freezer.storage import swift
 from freezer.utils import utils
@@ -178,6 +179,14 @@ def storage_from_dict(backup_args, max_segment_size):
 
         storage = swift.SwiftStorage(
             client_manager, container, max_segment_size)
+    elif storage_name == "s3":
+        storage = s3.S3Storage(
+            backup_args['access_key'],
+            backup_args['secret_key'],
+            backup_args['endpoint'],
+            container,
+            max_segment_size
+        )
     elif storage_name == "local":
         storage = local.LocalStorage(
             storage_path=container,
