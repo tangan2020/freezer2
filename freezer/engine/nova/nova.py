@@ -61,12 +61,20 @@ class NovaEngine(engine.BackupEngine):
             headers, data = swift_connection.get_object(
                 self.storage.storage_path,
                 "project_" + project_id)
+        elif self.storage._type == 's3':
+            s3_connection = self.storage.get_s3_connection()
+            bucket_name, object_name = self.get_storage_info(project_id)
+            data = s3_connection.Object(
+                bucket_name=bucket_name,
+                key=object_name
+            ).get()['Body'].read()
         elif self.storage._type in ['local', 'ssh']:
             backup_basepath = os.path.join(self.storage.storage_path,
                                            'project_' + project_id)
             with self.storage.open(backup_basepath, 'rb') as backup_file:
                 data = backup_file.readline()
 
+        print data
         return json.loads(data)
 
     def restore_nova_tenant(self, project_id, hostname_backup_name,
@@ -143,6 +151,11 @@ class NovaEngine(engine.BackupEngine):
             swift_connection.put_object(self.storage.storage_path,
                                         "project_{0}".format(project_id),
                                         data)
+        elif self.storage._type == 's3':
+            s3_connection = self.storage.get_s3_connection()
+            bucket_name, object_name = self.get_storage_info(project_id)
+            s3_connection.Object(bucket_name=bucket_name,
+                                 key=object_name).put(Body=data)
         elif self.storage._type in ['local', 'ssh']:
             backup_basepath = os.path.join(self.storage.storage_path,
                                            "project_" + project_id)
@@ -168,6 +181,16 @@ class NovaEngine(engine.BackupEngine):
                 restart_always_level=restart_always_level))
 
         futures.wait(futures_list, CONF.timeout)
+
+    def get_storage_info(self, project_id):
+        if self.storage.get_object_prefix() != '':
+            object_name = "{0}/project_{1}".format(
+                self.storage.get_object_prefix(),
+                project_id
+            )
+        else:
+            object_name = "project_{0}".format(project_id)
+        return self.storage.get_bucket_name(), object_name
 
     def backup_data(self, backup_resource, manifest_path):
         server = self.nova.servers.get(backup_resource)
@@ -214,7 +237,7 @@ class NovaEngine(engine.BackupEngine):
             image_block_mapping[0]['snapshot_id'] \
             if image_block_mapping else None
         stream = self.client.download_image(image)
-        LOG.info("Uploading image to swift")
+        LOG.info("Uploading image to storage media")
         headers = {"server_name": server.name,
                    "flavour_id": str(server.flavor.get('id')),
                    'length': str(len(stream))}
