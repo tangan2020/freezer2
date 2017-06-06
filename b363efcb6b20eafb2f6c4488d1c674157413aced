@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "df140735_9a525234",
+        "filename": "freezer/utils/utils.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 22405
+      },
+      "writtenOn": "2017-06-06T14:51:52Z",
+      "side": 1,
+      "message": "Fix alignment here",
+      "range": {
+        "startLine": 217,
+        "startChar": 4,
+        "endLine": 217,
+        "endChar": 7
+      },
+      "revId": "b363efcb6b20eafb2f6c4488d1c674157413aced",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
