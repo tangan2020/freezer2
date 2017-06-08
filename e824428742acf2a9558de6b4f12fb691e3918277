@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bf091321_fbd12459",
+        "filename": "freezer/job.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 13940
+      },
+      "writtenOn": "2017-06-08T17:36:37Z",
+      "side": 1,
+      "message": "backup_media will be deprecated. Please use mode instead",
+      "range": {
+        "startLine": 335,
+        "startChar": 34,
+        "endLine": 335,
+        "endChar": 46
+      },
+      "revId": "e824428742acf2a9558de6b4f12fb691e3918277",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
