@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7f231b9d_3e279b15",
+        "filename": "freezer/common/config.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 421,
+      "author": {
+        "id": 22405
+      },
+      "writtenOn": "2017-06-11T12:34:45Z",
+      "side": 1,
+      "message": "Please add dot here",
+      "range": {
+        "startLine": 421,
+        "startChar": 39,
+        "endLine": 421,
+        "endChar": 40
+      },
+      "revId": "925aa2b4ec10bf4ae391ab23616cb77aa905767f",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
