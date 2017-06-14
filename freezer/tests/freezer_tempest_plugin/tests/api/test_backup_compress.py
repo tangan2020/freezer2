@@ -137,7 +137,7 @@ class TestFreezerCompressGzip(base.BaseFreezerTest):
 
         # file utility should detect the correct mimetype
         mimetype = self._file_get_mimetype(metadata)
-        self.assertEqual('application/gzip', mimetype)
+        self.assertIn('application/gzip', mimetype)
 
         # actual contents should be the same
         diff_args = ['diff', '-r', '-q',
