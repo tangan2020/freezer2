@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "5f201791_0cf039c9",
+        "filename": "releasenotes/notes/volume-boot-nova-instance-backup-support-3c8d090370518f43.yaml",
+        "patchSetId": 6
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 21224
+      },
+      "writtenOn": "2017-06-21T00:40:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5f201791_c317b5ed",
+      "range": {
+        "startLine": 12,
+        "startChar": 65,
+        "endLine": 12,
+        "endChar": 72
+      },
+      "revId": "7e1a8ff41031c13c080fd3251c103933cf9af959",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5f201791_e31ab115",
         "filename": "releasenotes/notes/volume-boot-nova-instance-backup-support-3c8d090370518f43.yaml",
         "patchSetId": 6
@@ -36,6 +60,30 @@
       "writtenOn": "2017-06-20T21:09:26Z",
       "side": 1,
       "message": "restore",
+      "range": {
+        "startLine": 16,
+        "startChar": 8,
+        "endLine": 16,
+        "endChar": 15
+      },
+      "revId": "7e1a8ff41031c13c080fd3251c103933cf9af959",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5f201791_ececddf4",
+        "filename": "releasenotes/notes/volume-boot-nova-instance-backup-support-3c8d090370518f43.yaml",
+        "patchSetId": 6
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 21224
+      },
+      "writtenOn": "2017-06-21T00:40:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5f201791_e31ab115",
       "range": {
         "startLine": 16,
         "startChar": 8,
