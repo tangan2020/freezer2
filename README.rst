@@ -344,7 +344,7 @@ Execute a MySQL backup using lvm snapshot::
     $ sudo freezer-agent --lvm-srcvol /dev/mysqlvg/mysqlvol
     --lvm-dirmount /var/snapshot-backup
     --lvm-volgroup mysqlvg --path-to-backup /var/snapshot-backup
-    --mysql-conf /root/.freezer/freezer-mysql.conf--container
+    --mysql-conf /root/.freezer/freezer-mysql.conf --container
     freezer_mysql-backup-prod --mode mysql --backup-name mysql-ops002
 
 Cinder backups
