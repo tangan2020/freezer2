@@ -129,8 +129,7 @@ _COMMON = [
                     "more space and bandwidth. Rsync is slower, but uses "
                     "less space and bandwidth. Nova engine can be used to"
                     " backup/restore running instances. Backing up instances"
-                    " and it's metadata.",
-               required=True
+                    " and it's metadata."
                ),
     cfg.StrOpt('container',
                short='C',
@@ -612,6 +611,9 @@ def get_backup_args():
         if backup_args.path_to_backup:
             backup_args.__dict__['windows_volume'] = \
                 backup_args.path_to_backup[:3]
+
+    if backup_args.mode == 'nova':
+        backup_args.engine_name = 'nova'
 
     backup_media = 'fs'
     if backup_args.cinder_vol_id:
