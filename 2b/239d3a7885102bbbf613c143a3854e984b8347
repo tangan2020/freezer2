@@ -1,0 +1,10 @@
+Code-Review+2: Vitaliy Nogin <vnogin@mirantis.com>
+Code-Review+1: Pengju Jiao <jiaopengju@cmss.chinamobile.com>
+Code-Review+1: Shubhendu Poothia <shubhendu.poothia@nectechnologies.in>
+Workflow+1: Saad Zaher <eng.szaher@gmail.com>
+Verified+2: Jenkins
+Submitted-by: Jenkins
+Submitted-at: Tue, 27 Jun 2017 12:33:50 +0000
+Reviewed-on: https://review.openstack.org/476772
+Project: openstack/freezer
+Branch: refs/heads/master
