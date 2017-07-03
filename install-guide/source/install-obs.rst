@@ -16,7 +16,7 @@ Install and configure components
 
    .. code-block:: console
 
-      # zypper --quiet --non-interactive install
+      zypper --quiet --non-interactive install python-dev python-pip
 
 .. include:: common_configure.rst
 
@@ -29,6 +29,6 @@ the system boots:
 
 .. code-block:: console
 
-   # systemctl enable openstack-freezer-api.service
+   systemctl enable openstack-freezer-api.service
 
-   # systemctl start openstack-freezer-api.service
+   systemctl start openstack-freezer-api.service
