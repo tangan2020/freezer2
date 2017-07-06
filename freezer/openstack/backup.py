@@ -50,8 +50,12 @@ class BackupOs(object):
         """
         client_manager = self.client_manager
         cinder = client_manager.get_cinder()
+        try:
+            volume = cinder.volumes.get(volume_id)
+        except Exception:
+            msg = ("Volume %s could not be found." % volume_id)
+            LOG.error(msg)
 
-        volume = cinder.volumes.get(volume_id)
         LOG.debug("Creation temporary snapshot")
         snapshot = client_manager.provide_snapshot(
             volume, "backup_snapshot_for_volume_%s" % volume_id)
