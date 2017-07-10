@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3f1d235d_53a590b4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 18602
+      },
+      "writtenOn": "2017-07-10T13:59:42Z",
+      "side": 1,
+      "message": "I think this is not needed here.",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 45
+      },
+      "revId": "9736c9a333ea4a6fd70ac9eb281882ef00d4d96e",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3f1d235d_732d2c45",
+        "filename": "freezer/openstack/backup.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 18602
+      },
+      "writtenOn": "2017-07-10T13:59:42Z",
+      "side": 1,
+      "message": "I think here we should catch more specific exceptions (which can be actually raised by get() method.",
+      "range": {
+        "startLine": 55,
+        "startChar": 15,
+        "endLine": 55,
+        "endChar": 30
+      },
+      "revId": "9736c9a333ea4a6fd70ac9eb281882ef00d4d96e",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3f1d235d_9317a8ee",
+        "filename": "freezer/openstack/backup.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 18602
+      },
+      "writtenOn": "2017-07-10T13:59:42Z",
+      "side": 1,
+      "message": "I think we should add some text description along with the error message.",
+      "range": {
+        "startLine": 56,
+        "startChar": 21,
+        "endLine": 56,
+        "endChar": 24
+      },
+      "revId": "9736c9a333ea4a6fd70ac9eb281882ef00d4d96e",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
