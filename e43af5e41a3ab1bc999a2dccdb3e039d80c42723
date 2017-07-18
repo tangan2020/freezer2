@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "1f1a1f67_8ef6d3d6",
+        "filename": "install-guide/source/install-ubuntu.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 13940
+      },
+      "writtenOn": "2017-07-18T15:06:27Z",
+      "side": 1,
+      "message": "I think according to the template/theme OS is using it will be considered as comment! not sudo privileges",
+      "parentUuid": "3f1d235d_f979da92",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 43
+      },
+      "revId": "e43af5e41a3ab1bc999a2dccdb3e039d80c42723",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3f1d235d_e757f601",
         "filename": "install-guide/source/install_agent.rst",
         "patchSetId": 1
