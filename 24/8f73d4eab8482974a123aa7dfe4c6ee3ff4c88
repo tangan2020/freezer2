@@ -1,0 +1,10 @@
+Code-Review+2: yapeng Yang <yang.yapeng@99cloud.net>
+Code-Review+1: Pengju Jiao <jiaopengju@cmss.chinamobile.com>
+Code-Review+2: Vitaliy Nogin <vnogin@mirantis.com>
+Workflow+1: Vitaliy Nogin <vnogin@mirantis.com>
+Verified+2: Jenkins
+Submitted-by: Jenkins
+Submitted-at: Thu, 03 Aug 2017 15:39:32 +0000
+Reviewed-on: https://review.openstack.org/489928
+Project: openstack/freezer
+Branch: refs/heads/master
