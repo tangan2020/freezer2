@@ -21,9 +21,6 @@
 # serve to show the default.
 
 import os
-# import sys
-
-
 import openstackdocstheme
 
 # If extensions (or modules to document with autodoc) are in another directory,
