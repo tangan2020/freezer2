@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "df3967d1_3793a95d",
+        "filename": "freezer/job.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 416,
+      "author": {
+        "id": 23630
+      },
+      "writtenOn": "2017-08-04T06:38:04Z",
+      "side": 1,
+      "message": "PEP8",
+      "range": {
+        "startLine": 416,
+        "startChar": 75,
+        "endLine": 416,
+        "endChar": 80
+      },
+      "revId": "903db711c9275afa231cd0e12db42b1e102d9d8e",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "df3967d1_1719c520",
         "filename": "freezer/openstack/admin.py",
         "patchSetId": 7
