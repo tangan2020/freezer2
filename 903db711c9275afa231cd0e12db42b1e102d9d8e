@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "df3967d1_1719c520",
+        "filename": "freezer/openstack/admin.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 23630
+      },
+      "writtenOn": "2017-08-04T06:36:22Z",
+      "side": 1,
+      "message": "nit, T",
+      "range": {
+        "startLine": 92,
+        "startChar": 22,
+        "endLine": 92,
+        "endChar": 23
+      },
+      "revId": "903db711c9275afa231cd0e12db42b1e102d9d8e",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
