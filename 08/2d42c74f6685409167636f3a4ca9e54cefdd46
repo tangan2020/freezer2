@@ -1,0 +1,10 @@
+Code-Review+1: yapeng Yang <yang.yapeng@99cloud.net>
+Code-Review+2: Pierre Mathieu <pierre-arthur.mathieu@hpe.com>
+Code-Review+2: Vitaliy Nogin <vnogin@mirantis.com>
+Workflow+1: Vitaliy Nogin <vnogin@mirantis.com>
+Verified+2: Jenkins
+Submitted-by: Jenkins
+Submitted-at: Tue, 08 Aug 2017 09:29:13 +0000
+Reviewed-on: https://review.openstack.org/488195
+Project: openstack/freezer
+Branch: refs/heads/stable/ocata
