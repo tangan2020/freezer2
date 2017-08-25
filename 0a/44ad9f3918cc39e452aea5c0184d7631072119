@@ -1,0 +1,10 @@
+Code-Review+2: Ruslan Aliev <raliev@mirantis.com>
+Code-Review+2: yapeng Yang <yang.yapeng@99cloud.net>
+Workflow+1: yapeng Yang <yang.yapeng@99cloud.net>
+Code-Review+2: Vitaliy Nogin <vnogin@mirantis.com>
+Verified+2: Jenkins
+Submitted-by: Jenkins
+Submitted-at: Fri, 25 Aug 2017 16:25:19 +0000
+Reviewed-on: https://review.openstack.org/494804
+Project: openstack/freezer
+Branch: refs/heads/master
