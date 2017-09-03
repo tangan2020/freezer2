@@ -1,0 +1,9 @@
+Code-Review+2: Ruslan Aliev <raliev@mirantis.com>
+Code-Review+2: Vitaliy Nogin <vnogin@mirantis.com>
+Workflow+1: Vitaliy Nogin <vnogin@mirantis.com>
+Verified+2: Jenkins
+Submitted-by: Jenkins
+Submitted-at: Sun, 03 Sep 2017 18:06:07 +0000
+Reviewed-on: https://review.openstack.org/499989
+Project: openstack/freezer
+Branch: refs/heads/master
