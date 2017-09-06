@@ -62,7 +62,7 @@ DEFAULT_PARAMS = {
     'download_limit': -1, 'hostname': None, 'remove_from_date': None,
     'restart_always_level': False, 'lvm_dirmount': None,
     'dereference_symlink': None,
-    'config': None, 'mysql_conf': False,
+    'config': None, 'mysql_conf': False, 'postgresql_conf': False,
     'insecure': False, 'lvm_snapname': None,
     'lvm_snapperm': 'ro', 'snapshot': None,
     'max_priority': None, 'max_level': False, 'path_to_backup': None,
@@ -259,6 +259,17 @@ _COMMON = [
                     "host     = <db-host>"
                     "user     = <mysqluser>"
                     "password = <mysqlpass>"
+                    "port     = <db-port>"),
+    cfg.StrOpt('postgresql-conf',
+               dest='postgresql_conf',
+               default=DEFAULT_PARAMS['postgresql_conf'],
+               help="Set the PostgreSQL configuration file where freezer "
+                    "retrieve important information as db_name, user, "
+                    "password, host, port. Following is an example of config "
+                    "file: # backup_postgresql_conf"
+                    "host     = <db-host>"
+                    "user     = <postgresqluser>"
+                    "password = <postgresqlpass>"
                     "port     = <db-port>"),
     cfg.StrOpt('metadata-out',
                dest='metadata_out',
