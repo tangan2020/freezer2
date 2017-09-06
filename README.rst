@@ -327,8 +327,8 @@ Execute a file system backup using lvm snapshot::
     --path-to-backup /var/snapshot-backup --container freezer_jenkins-backup-prod
     --exclude "\*.lock" --mode fs --backup-name jenkins-ops2
 
-MySQL backup requires a basic configuration file. The following is an
-example of the config::
+MySQL and PostgreSQL backup requires a basic configuration file. The following
+is an example of the config::
 
     $ sudo cat /root/.freezer/db.conf
     [default]
@@ -336,8 +336,8 @@ example of the config::
     user = backup
     password = userpassword
 
-Every listed option is mandatory. There's no need to stop the mysql
-service before the backup execution.
+Every listed option is mandatory. There's no need to stop the mysql or
+postgresql service before the backup execution.
 
 Execute a MySQL backup using lvm snapshot::
 
@@ -346,6 +346,15 @@ Execute a MySQL backup using lvm snapshot::
     --lvm-volgroup mysqlvg --path-to-backup /var/snapshot-backup
     --mysql-conf /root/.freezer/freezer-mysql.conf--container
     freezer_mysql-backup-prod --mode mysql --backup-name mysql-ops002
+
+Execute a PostgreSQL backup using lvm snapshot::
+
+    $ sudo freezer-agent --lvm-srcvol /dev/postgresqlvg/postgresqlvol
+    --lvm-dirmount /var/snapshot-backup
+    --lvm-volgroup mysqlvg --path-to-backup /var/snapshot-backup
+    --postgresql-conf /root/.freezer/freezer-postgresql.conf
+    --container freezer_postgresql-backup-prod --mode postgresql
+    --backup-name postgresql-ops002
 
 Cinder backups
 ==============
