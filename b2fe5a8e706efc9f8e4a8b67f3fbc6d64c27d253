@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7f287b81_34ff7102",
+        "filename": "freezer/common/config.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 21224
+      },
+      "writtenOn": "2017-09-06T14:33:44Z",
+      "side": 1,
+      "message": "4KiB may be better",
+      "range": {
+        "startLine": 299,
+        "startChar": 61,
+        "endLine": 299,
+        "endChar": 63
+      },
+      "revId": "b2fe5a8e706efc9f8e4a8b67f3fbc6d64c27d253",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7f287b81_f4cb29a2",
+        "filename": "freezer/engine/rsyncv2/rsyncv2.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 21224
+      },
+      "writtenOn": "2017-09-06T14:33:44Z",
+      "side": 1,
+      "message": "than",
+      "range": {
+        "startLine": 128,
+        "startChar": 34,
+        "endLine": 128,
+        "endChar": 39
+      },
+      "revId": "b2fe5a8e706efc9f8e4a8b67f3fbc6d64c27d253",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7f287b81_14659545",
+        "filename": "freezer/engine/rsyncv2/rsyncv2.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 378,
+      "author": {
+        "id": 21224
+      },
+      "writtenOn": "2017-09-06T14:33:44Z",
+      "side": 1,
+      "message": "if the data was not compressed, we do not need decompress?\nline 364:\nif do_compress:\n            data \u003d compressor.compress(data)",
+      "range": {
+        "startLine": 378,
+        "startChar": 8,
+        "endLine": 378,
+        "endChar": 44
+      },
+      "revId": "b2fe5a8e706efc9f8e4a8b67f3fbc6d64c27d253",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
