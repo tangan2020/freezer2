@@ -16,6 +16,24 @@
       "revId": "faec2512ee69c9c9d3fa285667ea937c993ebe92",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5f2577a7_749bec71",
+        "filename": "README.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 447,
+      "author": {
+        "id": 21224
+      },
+      "writtenOn": "2017-09-12T06:25:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5f2577a7_343c4492",
+      "revId": "faec2512ee69c9c9d3fa285667ea937c993ebe92",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
     }
   ]
 }
