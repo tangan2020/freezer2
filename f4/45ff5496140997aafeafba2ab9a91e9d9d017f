@@ -1,0 +1,10 @@
+Code-Review+2: Vitaliy Nogin <vnogin@mirantis.com>
+Code-Review+1: Han Chao <hanchao@iscas.ac.cn>
+Code-Review+1: wanghongtaozz <wanghongtaozz@inspur.com>
+Workflow+1: Pierre Mathieu <pierre-arthur.mathieu@hpe.com>
+Verified+2: Jenkins
+Submitted-by: Jenkins
+Submitted-at: Wed, 13 Sep 2017 16:57:25 +0000
+Reviewed-on: https://review.openstack.org/502874
+Project: openstack/freezer
+Branch: refs/heads/master
