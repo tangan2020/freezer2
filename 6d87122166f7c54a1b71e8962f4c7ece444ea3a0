@@ -1,0 +1,181 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5f2577a7_207722a3",
+        "filename": "doc/source/admin/conf.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 15334
+      },
+      "writtenOn": "2017-09-13T22:21:34Z",
+      "side": 1,
+      "message": "Remove this",
+      "revId": "6d87122166f7c54a1b71e8962f4c7ece444ea3a0",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5f2577a7_4046ae51",
+        "filename": "doc/source/contributor/index.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 15334
+      },
+      "writtenOn": "2017-09-13T22:21:34Z",
+      "side": 1,
+      "message": "Maybe add a todo here in a future patch?",
+      "revId": "6d87122166f7c54a1b71e8962f4c7ece444ea3a0",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5f2577a7_5dc0d97b",
+        "filename": "doc/source/install/conf.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 15334
+      },
+      "writtenOn": "2017-09-13T22:21:34Z",
+      "side": 1,
+      "message": "You can remove this now",
+      "revId": "6d87122166f7c54a1b71e8962f4c7ece444ea3a0",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5f2577a7_a041d23b",
+        "filename": "doc/source/install/get_started.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 15334
+      },
+      "writtenOn": "2017-09-13T22:21:34Z",
+      "side": 1,
+      "message": "supernit: It annoys me that you\u0027re switching between underline-only and overline+underline :P",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 38
+      },
+      "revId": "6d87122166f7c54a1b71e8962f4c7ece444ea3a0",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5f2577a7_40310eec",
+        "filename": "doc/source/install/sessions.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 15334
+      },
+      "writtenOn": "2017-09-13T22:21:34Z",
+      "side": 1,
+      "message": "nit: You can remove these from the top of each file. Instead of referencing this doc like so:\n\n  :ref:`sessions`.\n\nYou can do:\n\n  :ref:`/install/source`",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 13
+      },
+      "revId": "6d87122166f7c54a1b71e8962f4c7ece444ea3a0",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5f2577a7_20296289",
+        "filename": "doc/source/user/conf.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 15334
+      },
+      "writtenOn": "2017-09-13T22:21:34Z",
+      "side": 1,
+      "message": "Remove this",
+      "revId": "6d87122166f7c54a1b71e8962f4c7ece444ea3a0",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5f2577a7_601d2a65",
+        "filename": "etc/scheduler.conf.sample",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 15334
+      },
+      "writtenOn": "2017-09-13T22:21:34Z",
+      "side": 1,
+      "message": "This file can be auto-generated for docs using the oslo_config.sphinxconfiggen [1] extension, and using the oslo-config-generator tool [2]. Consider dropping it from the tree\n\n[1] https://docs.openstack.org/oslo.config/latest/reference/sphinxconfiggen.html\n[2] https://docs.openstack.org/oslo.config/latest/cli/generator.html",
+      "revId": "6d87122166f7c54a1b71e8962f4c7ece444ea3a0",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5f2577a7_3d550d1e",
+        "filename": "tox.ini",
+        "patchSetId": 1
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 15334
+      },
+      "writtenOn": "2017-09-13T22:21:34Z",
+      "side": 1,
+      "message": "Remove these",
+      "range": {
+        "startLine": 66,
+        "startChar": 0,
+        "endLine": 68,
+        "endChar": 98
+      },
+      "revId": "6d87122166f7c54a1b71e8962f4c7ece444ea3a0",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5f2577a7_5d81f98e",
+        "filename": "tox.ini",
+        "patchSetId": 1
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 15334
+      },
+      "writtenOn": "2017-09-13T22:21:34Z",
+      "side": 1,
+      "message": "You should remove this now",
+      "range": {
+        "startLine": 83,
+        "startChar": 0,
+        "endLine": 88,
+        "endChar": 104
+      },
+      "revId": "6d87122166f7c54a1b71e8962f4c7ece444ea3a0",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
