@@ -1,0 +1,234 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5f2577a7_809376a3",
+        "filename": "doc/source/conf.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 15334
+      },
+      "writtenOn": "2017-09-13T22:26:09Z",
+      "side": 1,
+      "message": "Why are these needed? You don\u0027t seem to be using any custom extensions",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 41
+      },
+      "revId": "051ffc5492cbe33304bd897e927b8fe0391d40aa",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5f2577a7_20ea820e",
+        "filename": "doc/source/conf.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 15334
+      },
+      "writtenOn": "2017-09-13T22:26:09Z",
+      "side": 1,
+      "message": "I don\u0027t think you\u0027re using any of these - you can remove them",
+      "range": {
+        "startLine": 42,
+        "startChar": 14,
+        "endLine": 45,
+        "endChar": 36
+      },
+      "revId": "051ffc5492cbe33304bd897e927b8fe0391d40aa",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5f2577a7_00ed4624",
+        "filename": "doc/source/conf.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 15334
+      },
+      "writtenOn": "2017-09-13T22:26:09Z",
+      "side": 1,
+      "message": "Remove, I think",
+      "range": {
+        "startLine": 47,
+        "startChar": 14,
+        "endLine": 47,
+        "endChar": 36
+      },
+      "revId": "051ffc5492cbe33304bd897e927b8fe0391d40aa",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5f2577a7_c0f61efa",
+        "filename": "doc/source/conf.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 15334
+      },
+      "writtenOn": "2017-09-13T22:26:09Z",
+      "side": 1,
+      "message": "Just remove this (it\u0027s the default)",
+      "range": {
+        "startLine": 63,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 19
+      },
+      "revId": "051ffc5492cbe33304bd897e927b8fe0391d40aa",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5f2577a7_e0cc7abd",
+        "filename": "doc/source/conf.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 15334
+      },
+      "writtenOn": "2017-09-13T22:26:09Z",
+      "side": 1,
+      "message": "Just remove this",
+      "range": {
+        "startLine": 69,
+        "startChar": 0,
+        "endLine": 70,
+        "endChar": 27
+      },
+      "revId": "051ffc5492cbe33304bd897e927b8fe0391d40aa",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5f2577a7_c0cf3eae",
+        "filename": "doc/source/conf.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 15334
+      },
+      "writtenOn": "2017-09-13T22:26:09Z",
+      "side": 1,
+      "message": "I don\u0027t think this stuff is used in the theme. Consider dropping",
+      "range": {
+        "startLine": 79,
+        "startChar": 0,
+        "endLine": 80,
+        "endChar": 49
+      },
+      "revId": "051ffc5492cbe33304bd897e927b8fe0391d40aa",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5f2577a7_a0c67299",
+        "filename": "doc/source/conf.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 15334
+      },
+      "writtenOn": "2017-09-13T22:26:09Z",
+      "side": 1,
+      "message": "Ditto",
+      "range": {
+        "startLine": 82,
+        "startChar": 0,
+        "endLine": 90,
+        "endChar": 39
+      },
+      "revId": "051ffc5492cbe33304bd897e927b8fe0391d40aa",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5f2577a7_003b069c",
+        "filename": "doc/source/conf.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 15334
+      },
+      "writtenOn": "2017-09-13T22:26:09Z",
+      "side": 1,
+      "message": "Remove it. Remove it all!",
+      "range": {
+        "startLine": 92,
+        "startChar": 0,
+        "endLine": 124,
+        "endChar": 25
+      },
+      "revId": "051ffc5492cbe33304bd897e927b8fe0391d40aa",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5f2577a7_c044de1d",
+        "filename": "doc/source/conf.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 15334
+      },
+      "writtenOn": "2017-09-13T22:26:09Z",
+      "side": 1,
+      "message": "Die die die",
+      "range": {
+        "startLine": 147,
+        "startChar": 0,
+        "endLine": 173,
+        "endChar": 30
+      },
+      "revId": "051ffc5492cbe33304bd897e927b8fe0391d40aa",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5f2577a7_60552ac6",
+        "filename": "doc/source/conf.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 15334
+      },
+      "writtenOn": "2017-09-13T22:26:09Z",
+      "side": 1,
+      "message": "You don\u0027t build LaTeX or htmlhelp docs, and the rest of this stuff is commented out. Just remove it as cruft",
+      "range": {
+        "startLine": 179,
+        "startChar": 0,
+        "endLine": 245,
+        "endChar": 27
+      },
+      "revId": "051ffc5492cbe33304bd897e927b8fe0391d40aa",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
