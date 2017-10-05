@@ -43,7 +43,6 @@ Install devstack with swift support. See https://docs.openstack.org/devstack/lat
 
   LOGDAYS=1
   LOGFILE=$DEST/logs/stack.sh.log
-  SCREEN_LOGDIR=$DEST/logs/screen
   ADMIN_PASSWORD=quiet
   DATABASE_PASSWORD=$ADMIN_PASSWORD
   RABBIT_PASSWORD=$ADMIN_PASSWORD
