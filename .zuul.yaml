@@ -1,0 +1,66 @@
+- project:
+    name: openstack/freezer
+    check:
+      jobs:
+        - osbackup-freezer-dsvm
+        - osbackup-freezer-dsvm-centos-7:
+            voting: false
+        - freezer-pylint
+    gate:
+      jobs:
+        - osbackup-freezer-dsvm
+        - legacy-freezer-pylint
+    experimental:
+      jobs:
+        - osbackup-freezer-dsvm-opensuse-423:
+            voting: false
+
+- job:
+    name: freezer-pylint
+    parent: legacy-base
+    run: playbooks/legacy/freezer-pylint/run
+    post-run: playbooks/legacy/freezer-pylint/post
+    timeout: 1800
+    required-projects:
+      - openstack/requirements
+
+- job:
+    name: osbackup-freezer-dsvm
+    parent: legacy-dsvm-base
+    run: playbooks/legacy/osbackup-freezer-dsvm/run
+    post-run: playbooks/legacy/osbackup-freezer-dsvm/post
+    timeout: 4200
+    required-projects:
+      - openstack-infra/devstack-gate
+      - openstack/freezer
+      - openstack/freezer-api
+      - openstack/freezer-web-ui
+      - openstack/python-freezerclient
+
+- job:
+    name: osbackup-freezer-dsvm-centos-7
+    parent: legacy-dsvm-base
+    run: playbooks/legacy/osbackup-freezer-dsvm-centos-7/run
+    post-run: playbooks/legacy/osbackup-freezer-dsvm-centos-7/post
+    timeout: 4200
+    nodeset: legacy-centos-7
+    required-projects:
+      - openstack-infra/devstack-gate
+      - openstack/freezer
+      - openstack/freezer-api
+      - openstack/freezer-web-ui
+      - openstack/python-freezerclient
+
+- job:
+    name: osbackup-freezer-dsvm-opensuse-423
+    parent: legacy-dsvm-base
+    run: playbooks/legacy/osbackup-freezer-dsvm-opensuse-423/run
+    post-run: playbooks/legacy/osbackup-freezer-dsvm-opensuse-423/post
+    timeout: 4200
+    nodeset: legacy-opensuse-423
+    required-projects:
+      - openstack-infra/devstack-gate
+      - openstack/freezer
+      - openstack/freezer-api
+      - openstack/freezer-web-ui
+      - openstack/python-freezerclient
