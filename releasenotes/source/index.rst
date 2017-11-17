@@ -25,6 +25,7 @@ Contents
    pike
    ocata
    newton
+   mitaka
 
 Indices and tables
 ==================
