@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "ff82abbf_bd17e3a3",
+        "filename": ".zuul.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 22582
+      },
+      "writtenOn": "2017-11-22T03:01:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ff82abbf_ba9e09b6",
+      "range": {
+        "startLine": 7,
+        "startChar": 12,
+        "endLine": 7,
+        "endChar": 25
+      },
+      "revId": "83456f80b3699651c1c27188a994157c5197b67e",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ff82abbf_6ceb24b0",
         "filename": ".zuul.yaml",
         "patchSetId": 2
@@ -72,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "ff82abbf_7d115bac",
+        "filename": ".zuul.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 22582
+      },
+      "writtenOn": "2017-11-22T03:01:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ff82abbf_3aaaf9d1",
+      "range": {
+        "startLine": 12,
+        "startChar": 9,
+        "endLine": 12,
+        "endChar": 31
+      },
+      "revId": "83456f80b3699651c1c27188a994157c5197b67e",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ff82abbf_7aa881da",
         "filename": ".zuul.yaml",
         "patchSetId": 2
@@ -95,6 +143,30 @@
     },
     {
       "key": {
+        "uuid": "ff82abbf_1d284fe0",
+        "filename": ".zuul.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 22582
+      },
+      "writtenOn": "2017-11-22T03:01:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ff82abbf_7aa881da",
+      "range": {
+        "startLine": 16,
+        "startChar": 12,
+        "endLine": 16,
+        "endChar": 25
+      },
+      "revId": "83456f80b3699651c1c27188a994157c5197b67e",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ff82abbf_fa8c9180",
         "filename": ".zuul.yaml",
         "patchSetId": 2
@@ -106,6 +178,30 @@
       "writtenOn": "2017-11-22T02:11:37Z",
       "side": 1,
       "message": "let\u0027s use inheritance here, like: \n- job:\n    name: osbackup-freezer-dsvm-base\n    parent: legacy-dsvm-base\n    timeout: 4200\n    required-projects:\n      - openstack-infra/devstack-gate\n      - openstack/freezer\n      - openstack/freezer-api\n      - openstack/freezer-web-ui\n      - openstack/python-freezerclient\n- job:\n    name: osbackup-freezer-dsvm\n    parent: osbackup-freezer-dsvm-base\n    run: playbooks/legacy/osbackup-freezer-dsvm/run\n    post-run: playbooks/legacy/osbackup-freezer-dsvm/post\n\n- job:\n    name: osbackup-freezer-dsvm-centos-7\n    parent: osbackup-freezer-dsvm-base\n    run: playbooks/legacy/osbackup-freezer-dsvm-centos-7/run\n    post-run: playbooks/legacy/osbackup-freezer-dsvm-centos-7/post\n    voting: false\n    nodeset: legacy-centos-7\n\n- job:\n    name: osbackup-freezer-dsvm-opensuse-423\n    parent: osbackup-freezer-dsvm-base\n    run: playbooks/legacy/osbackup-freezer-dsvm-opensuse-423/run\n    post-run: playbooks/legacy/osbackup-freezer-dsvm-opensuse-423/post\n    voting: false\n    nodeset: legacy-opensuse-423",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 66,
+        "endChar": 38
+      },
+      "revId": "83456f80b3699651c1c27188a994157c5197b67e",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ff82abbf_3d23d307",
+        "filename": ".zuul.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 22582
+      },
+      "writtenOn": "2017-11-22T03:01:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ff82abbf_fa8c9180",
       "range": {
         "startLine": 27,
         "startChar": 0,
