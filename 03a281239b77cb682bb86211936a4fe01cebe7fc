@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ff82abbf_c6f724d3",
+        "filename": ".zuul.yaml",
+        "patchSetId": 6
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 8556
+      },
+      "writtenOn": "2017-11-25T00:43:28Z",
+      "side": 1,
+      "message": "please add extensions also here as per recent change,",
+      "range": {
+        "startLine": 27,
+        "startChar": 47,
+        "endLine": 28,
+        "endChar": 57
+      },
+      "revId": "03a281239b77cb682bb86211936a4fe01cebe7fc",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ff82abbf_660098ac",
+        "filename": ".zuul.yaml",
+        "patchSetId": 6
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 8556
+      },
+      "writtenOn": "2017-11-25T00:43:28Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 33,
+        "startChar": 54,
+        "endLine": 34,
+        "endChar": 66
+      },
+      "revId": "03a281239b77cb682bb86211936a4fe01cebe7fc",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ff82abbf_86fd9cb2",
+        "filename": ".zuul.yaml",
+        "patchSetId": 6
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 8556
+      },
+      "writtenOn": "2017-11-25T00:43:28Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 41,
+        "startChar": 61,
+        "endLine": 42,
+        "endChar": 70
+      },
+      "revId": "03a281239b77cb682bb86211936a4fe01cebe7fc",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
