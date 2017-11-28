@@ -25,6 +25,29 @@
     },
     {
       "key": {
+        "uuid": "ff82abbf_b5ba5a6b",
+        "filename": ".zuul.yaml",
+        "patchSetId": 6
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 11278
+      },
+      "writtenOn": "2017-11-28T04:09:16Z",
+      "side": 1,
+      "message": ".yaml extension needed here with this change I50aad0174b72a2c65f6c92b7abf222f0a363b509",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 57
+      },
+      "revId": "03a281239b77cb682bb86211936a4fe01cebe7fc",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ff82abbf_660098ac",
         "filename": ".zuul.yaml",
         "patchSetId": 6
