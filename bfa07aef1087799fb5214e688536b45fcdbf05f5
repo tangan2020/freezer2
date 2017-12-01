@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ff82abbf_27cbdc1e",
+        "filename": ".zuul.yaml",
+        "patchSetId": 7
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 6547
+      },
+      "writtenOn": "2017-12-01T10:12:55Z",
+      "side": 1,
+      "message": "This adds a single job - but you add playbooks for others. Let\u0027s add the jobs as well...",
+      "range": {
+        "startLine": 3,
+        "startChar": 0,
+        "endLine": 6,
+        "endChar": 25
+      },
+      "revId": "bfa07aef1087799fb5214e688536b45fcdbf05f5",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
