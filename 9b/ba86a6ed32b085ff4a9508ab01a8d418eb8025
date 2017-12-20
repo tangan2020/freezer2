@@ -1,0 +1,9 @@
+Code-Review+2: yapeng Yang <a394954369@gmail.com>
+Code-Review+2: Vitaliy Nogin <vnogin@mirantis.com>
+Workflow+1: Vitaliy Nogin <vnogin@mirantis.com>
+Verified+2: Zuul
+Submitted-by: Zuul
+Submitted-at: Wed, 20 Dec 2017 13:56:38 +0000
+Reviewed-on: https://review.openstack.org/528400
+Project: openstack/freezer
+Branch: refs/heads/master
