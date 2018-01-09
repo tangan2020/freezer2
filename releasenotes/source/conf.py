@@ -44,6 +44,7 @@ extensions = [
 repository_name = 'openstack/freezer'
 bug_project = 'freezer'
 bug_tag = ''
+giturl = u'https://git.openstack.org/cgit/openstack/freezer/tree/releasenotes/source'  # noqa
 
 # Must set this variable to include year, month, day, hours, and minutes.
 html_last_updated_fmt = '%Y-%m-%d %H:%M'
