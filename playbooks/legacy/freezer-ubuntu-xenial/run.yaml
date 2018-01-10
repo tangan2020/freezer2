@@ -46,6 +46,7 @@
         cmd: |
           set -e
           set -x
+          export PYTHONUNBUFFERED=true
           # checkout freezer components
           export PROJECTS="openstack/freezer-api $PROJECTS"
           export PROJECTS="openstack/freezer-web-ui $PROJECTS"
@@ -55,11 +56,10 @@
           # tempest config
           export DEVSTACK_GATE_TEMPEST=1
           export DEVSTACK_GATE_TEMPEST_ALL_PLUGINS=1
-          TEMPEST_REGEX="freezer_tempest_plugin"
-          export DEVSTACK_GATE_TEMPEST_REGEX=freezer
+          export DEVSTACK_GATE_TEMPEST_REGEX=freezer_tempest_plugin.tests.freezer
 
           # which repo is being tested
-          export DEVSTACK_PROJECT_FROM_GIT=freezer
+          export DEVSTACK_PROJECT_FROM_GIT=freezer,python-freezerclient
 
           export "OVERRIDE_FREEZER_PROJECT_BRANCH"=$ZUUL_BRANCH
 
