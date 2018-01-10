@@ -56,7 +56,7 @@
           export DEVSTACK_GATE_TEMPEST=1
           export DEVSTACK_GATE_TEMPEST_ALL_PLUGINS=1
           TEMPEST_REGEX="freezer_tempest_plugin"
-          export DEVSTACK_GATE_TEMPEST_REGEX=freezer
+          export DEVSTACK_GATE_TEMPEST_REGEX=freezer_tempest_plugin
 
           # which repo is being tested
           export DEVSTACK_PROJECT_FROM_GIT=freezer
