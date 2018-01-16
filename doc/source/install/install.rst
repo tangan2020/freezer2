@@ -2,7 +2,7 @@ Install and configure
 ~~~~~~~~~~~~~~~~~~~~~
 
 This section describes how to install and configure the
-Backup service, code-named freezer-api, on the controller node.
+Backup service, code-named freezer, on the controller node.
 
 This section assumes that you already have a working OpenStack
 environment with at least the following components installed:
