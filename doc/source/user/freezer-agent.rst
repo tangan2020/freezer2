@@ -41,7 +41,8 @@ file of the directory "/data/dir/to/backup". The generated file will be segmente
 in stream and uploaded in the swift container called freezer_new-data-backup,
 with backup name my-backup-name.
 
-Now you can check /var/log/freezer.log file or in Windows
+Now you can check /var/log/freezer-agent/freezer-agent.log file ( if the log file not exist, 
+you need check ~/.freezer/freezer.log) or in Windows
 C:\path\to\log\freezer.log if your backup job finished successfully.
 
 MongoDB Backup With LVM Snapshot
