@@ -227,9 +227,12 @@ def storage_from_dict(backup_args, max_segment_size):
 
 def main():
     """freezer-agent binary main execution"""
+    if len(sys.argv) < 2:
+        CONF.print_help()
+        sys.exit(1)
+
     backup_args = None
     try:
-
         freezer_config.config(args=sys.argv[1:])
         freezer_config.setup_logging()
         backup_args = freezer_config.get_backup_args()
@@ -241,9 +244,6 @@ def main():
 
             freezer_config.setup_logging()
 
-        if len(sys.argv) < 2:
-            CONF.print_help()
-            sys.exit(1)
         freezer_main(backup_args)
 
     except Exception as err:
