@@ -230,7 +230,7 @@ Restore example:
 .. code:: bash
 
     sudo freezer-agent --action restore --restore-abs-path [/data/dir/to/backup] \
-    --container freezer-[container] [--backup-name my-backup-name] \
+    --container freezer-[container] --backup-name [my-backup-name] \
     --storage swift
 
 Local Storage Backup/Restore
