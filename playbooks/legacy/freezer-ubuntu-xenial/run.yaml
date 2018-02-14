@@ -58,6 +58,12 @@
           # which repo is being tested
           export DEVSTACK_PROJECT_FROM_GIT=freezer,python-freezerclient
           export "OVERRIDE_FREEZER_PROJECT_BRANCH"=$ZUUL_BRANCH
+
+          function post_test_hook {
+              bash -xe $BASE/new/freezer/devstack/gate_hook.sh
+          }
+          export -f post_test_hook
+
           cp devstack-gate/devstack-vm-gate-wrap.sh ./safe-devstack-vm-gate-wrap.sh
           ./safe-devstack-vm-gate-wrap.sh
         executable: /bin/bash
