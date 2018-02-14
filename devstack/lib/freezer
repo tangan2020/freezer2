@@ -70,11 +70,12 @@ function configure_freezer_scheduler {
 
     # enable debug
     iniset $FREEZER_CONF_FILE 'DEFAULT' debug True
+    iniset $FREEZER_TEMPEST_USER 'DEFAULT' log_file $FREEZER_LOG_DIR/freezer-scheduler.log
 
     [ ! -d $FREEZER_JOBS_DIR ] && sudo mkdir -m 755 -p $FREEZER_JOBS_DIR
     sudo chown $STACK_USER $FREEZER_JOBS_DIR
     [ ! -d $FREEZER_LOG_DIR ] &&  sudo mkdir -m 755 -p $FREEZER_LOG_DIR
-    sudo chown $STACK_USER $FREEZER_LOG_DIR
+    sudo chown -R $USER $FREEZER_LOG_DIR
 
 
 }
