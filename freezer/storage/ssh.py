@@ -64,6 +64,9 @@ class SshStorage(fslike.FsLikeStorage):
         elif not self.ssh_key_path:
             raise ValueError('Please provide path to ssh key using '
                              '--ssh-key argument.')
+        elif not os.path.exist(self.ssh_key_path):
+            raise ValueError('The {0} not exist, please ensure it '
+                             'exist'.format(self.ssh_key_path))
         return True
 
     def init(self):
