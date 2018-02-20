@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3fa0c359_656983bc",
+        "filename": "freezer/storage/ssh.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 22165
+      },
+      "writtenOn": "2018-02-20T14:15:30Z",
+      "side": 1,
+      "message": "SyntaxError, miss \",\"",
+      "range": {
+        "startLine": 71,
+        "startChar": 60,
+        "endLine": 71,
+        "endChar": 70
+      },
+      "revId": "c7951e24b30e068f2720c818859e692235ce344d",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
