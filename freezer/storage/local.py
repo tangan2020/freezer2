@@ -29,8 +29,8 @@ class LocalStorage(fslike.FsLikeStorage):
     def get_file(self, from_path, to_path):
         shutil.copyfile(from_path, to_path)
 
-    def put_file(self, from_path, to_path):
-        shutil.copyfile(from_path, to_path)
+    def put_file(self, to_path, from_path):
+        shutil.copyfile(to_path, from_path)
 
     def listdir(self, directory):
         try:
