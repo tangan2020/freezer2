@@ -68,9 +68,6 @@ class Job(object):
         :return: True or raise an error
         """
         LOG.info("Validating args for the {0} job.".format(self.conf.action))
-        if not self.conf.action:
-            raise ValueError("Please provide a valid action with --action")
-
         if self.conf.action in ('backup', 'restore', 'admin') \
                 and self.conf.backup_media == 'fs' \
                 and not self.conf.backup_name:
