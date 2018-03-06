@@ -16,6 +16,24 @@
       "revId": "262b727e950fbc74e1f90be905750a14c57b98c5",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ff6b8bd7_a2e85016",
+        "filename": "freezer/common/config.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 22165
+      },
+      "writtenOn": "2018-03-06T07:59:27Z",
+      "side": 1,
+      "message": "NoSuchOptError will be used, in line 516, remove it directly is not a good idea",
+      "parentUuid": "ff6b8bd7_420ff42d",
+      "revId": "262b727e950fbc74e1f90be905750a14c57b98c5",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
     }
   ]
 }
