@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ff6b8bd7_11739017",
+        "filename": "freezer/tests/integration/test_rsync_backup.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 19853
+      },
+      "writtenOn": "2018-03-06T04:16:44Z",
+      "side": 1,
+      "message": "please move down to fix pep 8 issue.",
+      "revId": "b6cf39e52634c5a9a0d37e9a6461b41390cc80b4",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
