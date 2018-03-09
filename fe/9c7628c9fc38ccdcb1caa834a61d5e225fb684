@@ -1,0 +1,8 @@
+Code-Review+2: Saad Zaher <eng.szaher@gmail.com>
+Workflow+1: yapeng Yang <a394954369@gmail.com>
+Verified+2: Zuul
+Submitted-by: Zuul
+Submitted-at: Fri, 09 Mar 2018 08:29:22 +0000
+Reviewed-on: https://review.openstack.org/548610
+Project: openstack/freezer
+Branch: refs/heads/master
