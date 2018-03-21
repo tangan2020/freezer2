@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "df7087c5_3b1f4c71",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 22165
+      },
+      "writtenOn": "2018-03-21T08:52:39Z",
+      "side": 1,
+      "message": "Please follow proper formatting for commit messages\nTitle of commit \u003c less then 50 characters \u003cCR\u003e \nDescription of commit (wrapped at 71 characters) may be mulltiline\nCloses-Bug: #X or TrivialFix or Implements:",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 29
+      },
+      "revId": "14196facd5564b4a7873629e873a052bd787306c",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "df7087c5_fb531438",
+        "filename": "doc/source/user/freezer-agent.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 22165
+      },
+      "writtenOn": "2018-03-21T08:52:39Z",
+      "side": 1,
+      "message": "unnecessary space",
+      "range": {
+        "startLine": 189,
+        "startChar": 50,
+        "endLine": 189,
+        "endChar": 51
+      },
+      "revId": "14196facd5564b4a7873629e873a052bd787306c",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
