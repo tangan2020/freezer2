@@ -25,7 +25,6 @@ freezer-scheduler is being used to schedule backup and restore of different clou
 
 OPTIONS
 =======
-.. oslo.config:group:: DEFAULT
 
 .. oslo.config:option:: debug
 

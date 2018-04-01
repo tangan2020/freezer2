@@ -25,7 +25,6 @@ freezer-agent is being used to backup and restore cloud resources, It can also b
 
 OPTIONS
 =======
-.. oslo.config:group:: DEFAULT
 
 .. oslo.config:option:: debug
 
