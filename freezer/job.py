@@ -94,12 +94,23 @@ class InfoJob(Job):
         fields = ["Container", "Size", "Object Count"]
         data = []
         for container in info:
-            values = [
-                container.get('container_name'),
-                container.get('size'),
-                container.get('objects_count')
-            ]
-            data.append(values)
+            if self.conf.container:
+                container_name = container.get('container_name')
+                if container_name == self.conf.container:
+                    values = [
+                        container.get('container_name'),
+                        container.get('size'),
+                        container.get('objects_count')
+                    ]
+                    data.append(values)
+                    break
+            else:
+                values = [
+                    container.get('container_name'),
+                    container.get('size'),
+                    container.get('objects_count')
+                ]
+                data.append(values)
         return [fields, data]
 
 
