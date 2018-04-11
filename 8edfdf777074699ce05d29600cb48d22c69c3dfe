@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bf659307_3932c0f3",
+        "filename": "freezer/job.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 27766
+      },
+      "writtenOn": "2018-04-11T09:20:09Z",
+      "side": 1,
+      "message": "This is duplicated code.\n\nWhat about the following approach for the for loop?\n\nfor container in info:\n    if self.conf.container:\n        container_name \u003d container.get(\u0027container_name\u0027)\n        if container_name !\u003d self.conf.container:\n            continue\n\n    values \u003d [\n        container.get(\u0027container_name\u0027),\n        container.get(\u0027size\u0027),\n        container.get(\u0027objects_count\u0027)\n    ]\n    data.append(values)\n\n    if self.conf.container:\n        break  # values for given container were found",
+      "range": {
+        "startLine": 100,
+        "startChar": 20,
+        "endLine": 105,
+        "endChar": 39
+      },
+      "revId": "8edfdf777074699ce05d29600cb48d22c69c3dfe",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
