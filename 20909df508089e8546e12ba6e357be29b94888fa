@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "bf659307_8ea37d9e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 22405
+      },
+      "writtenOn": "2018-04-11T13:33:52Z",
+      "side": 1,
+      "message": "Please do it in one line",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 19
+      },
+      "revId": "20909df508089e8546e12ba6e357be29b94888fa",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bf659307_527af1b9",
         "filename": "doc/README.rst",
         "patchSetId": 1
