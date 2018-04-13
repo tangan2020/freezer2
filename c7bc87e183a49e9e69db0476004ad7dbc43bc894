@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bf659307_45367005",
+        "filename": "freezer/job.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 8556
+      },
+      "writtenOn": "2018-04-13T00:49:14Z",
+      "side": 1,
+      "message": "as name is not unique for nova server and cinder volume so there might be multiple name can exist. Why you are picking up the first one. \n\nI think you should start the backup of all resources you found matching with that name. \n\nIMO, this is nice feature where user want to take the backup of all resources(server and volume) together matching the name.\n\nUsually server have same name of server or volume to group them together to perform the multiple operation together. I see the same use case here. If i have feature of taking the backup of all servers with same name together, it same my time. \n\nBut other side effect of this can be, if different users have same name servers under same tenant then it might end up taking up the backup of other user server also which should be ok if tenant is taking the backup and he/she knows what they are doing. Well doc can be good for this side effect.",
+      "range": {
+        "startLine": 303,
+        "startChar": 24,
+        "endLine": 303,
+        "endChar": 43
+      },
+      "revId": "c7bc87e183a49e9e69db0476004ad7dbc43bc894",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
