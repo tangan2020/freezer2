@@ -1,0 +1,8 @@
+Code-Review+2: Vitaliy Nogin <vnogin@mirantis.com>
+Workflow+1: Saad Zaher <eng.szaher@gmail.com>
+Verified+2: Zuul
+Submitted-by: Zuul
+Submitted-at: Mon, 16 Apr 2018 10:21:48 +0000
+Reviewed-on: https://review.openstack.org/560241
+Project: openstack/freezer
+Branch: refs/heads/master
