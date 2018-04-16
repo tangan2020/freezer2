@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "9f6a8fd7_b41e596e",
+        "filename": "freezer/common/config.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 13940
+      },
+      "writtenOn": "2018-04-16T09:01:58Z",
+      "side": 1,
+      "message": "Why are you duplicating the __version__ ??",
+      "revId": "c7bc87e183a49e9e69db0476004ad7dbc43bc894",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bf659307_45367005",
         "filename": "freezer/job.py",
         "patchSetId": 2
