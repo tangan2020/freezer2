@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9f6a8fd7_e3465d50",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 22165
+      },
+      "writtenOn": "2018-04-16T05:49:29Z",
+      "side": 1,
+      "message": "the title can\u0027t be understand, it seem wirte twice, please update it",
+      "range": {
+        "startLine": 7,
+        "startChar": 3,
+        "endLine": 7,
+        "endChar": 56
+      },
+      "revId": "77d6d3c3b44664c8095c591c02d1c6e3433b04ef",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
