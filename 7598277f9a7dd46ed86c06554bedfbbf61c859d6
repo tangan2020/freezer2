@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9f6a8fd7_3c1e94ba",
+        "filename": "freezer/job.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 23630
+      },
+      "writtenOn": "2018-04-17T07:14:19Z",
+      "side": 1,
+      "message": "actually, this multi-lines list comprehension makes it harder to understand",
+      "range": {
+        "startLine": 68,
+        "startChar": 12,
+        "endLine": 71,
+        "endChar": 66
+      },
+      "revId": "7598277f9a7dd46ed86c06554bedfbbf61c859d6",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
