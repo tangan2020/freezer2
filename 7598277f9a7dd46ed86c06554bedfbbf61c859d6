@@ -2,6 +2,121 @@
   "comments": [
     {
       "key": {
+        "uuid": "9f6a8fd7_952f38a0",
+        "filename": "doc/README.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 959,
+      "author": {
+        "id": 27766
+      },
+      "writtenOn": "2018-04-19T08:51:41Z",
+      "side": 1,
+      "message": "duplicated",
+      "range": {
+        "startLine": 959,
+        "startChar": 54,
+        "endLine": 959,
+        "endChar": 68
+      },
+      "revId": "7598277f9a7dd46ed86c06554bedfbbf61c859d6",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9f6a8fd7_a43c8fc8",
+        "filename": "freezer/job.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 27766
+      },
+      "writtenOn": "2018-04-19T08:51:41Z",
+      "side": 1,
+      "message": "You don\u0027t use this attribute at all. Instead you create self.cinder_client in line 67 in case you need it. You could do the same for the nova client. Please be consistent.",
+      "range": {
+        "startLine": 57,
+        "startChar": 8,
+        "endLine": 57,
+        "endChar": 49
+      },
+      "revId": "7598277f9a7dd46ed86c06554bedfbbf61c859d6",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9f6a8fd7_b05fea0c",
+        "filename": "freezer/job.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 27766
+      },
+      "writtenOn": "2018-04-19T08:51:41Z",
+      "side": 1,
+      "message": "just by looking at the attribute\u0027s name I\u0027d not expect a list. maybe just call it instance_ids? You might even want to prefix it with \"nova\" as you did with \"cinder\" for volume IDs.",
+      "range": {
+        "startLine": 61,
+        "startChar": 17,
+        "endLine": 61,
+        "endChar": 28
+      },
+      "revId": "7598277f9a7dd46ed86c06554bedfbbf61c859d6",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9f6a8fd7_90818692",
+        "filename": "freezer/job.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 27766
+      },
+      "writtenOn": "2018-04-19T08:51:41Z",
+      "side": 1,
+      "message": "Why do you create another instance of it in line 55?",
+      "range": {
+        "startLine": 67,
+        "startChar": 33,
+        "endLine": 67,
+        "endChar": 57
+      },
+      "revId": "7598277f9a7dd46ed86c06554bedfbbf61c859d6",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9f6a8fd7_0413fb0e",
+        "filename": "freezer/job.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 27766
+      },
+      "writtenOn": "2018-04-19T08:51:41Z",
+      "side": 1,
+      "message": "I think \"instance\" usually is associated with nova, not cinder. maybe rather cinder_volume_ids?",
+      "range": {
+        "startLine": 68,
+        "startChar": 24,
+        "endLine": 68,
+        "endChar": 32
+      },
+      "revId": "7598277f9a7dd46ed86c06554bedfbbf61c859d6",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9f6a8fd7_3c1e94ba",
         "filename": "freezer/job.py",
         "patchSetId": 3
@@ -18,6 +133,52 @@
         "startChar": 12,
         "endLine": 71,
         "endChar": 66
+      },
+      "revId": "7598277f9a7dd46ed86c06554bedfbbf61c859d6",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9f6a8fd7_249cffbe",
+        "filename": "freezer/job.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 27766
+      },
+      "writtenOn": "2018-04-19T08:51:41Z",
+      "side": 1,
+      "message": "is there a case when instance_id is not a str? so is casting required?",
+      "range": {
+        "startLine": 309,
+        "startChar": 44,
+        "endLine": 309,
+        "endChar": 47
+      },
+      "revId": "7598277f9a7dd46ed86c06554bedfbbf61c859d6",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9f6a8fd7_64b9972c",
+        "filename": "freezer/job.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 27766
+      },
+      "writtenOn": "2018-04-19T08:51:41Z",
+      "side": 1,
+      "message": "same here: is there a case when instance_id is not a str? so is casting required? also applies to line 340.",
+      "range": {
+        "startLine": 337,
+        "startChar": 43,
+        "endLine": 337,
+        "endChar": 46
       },
       "revId": "7598277f9a7dd46ed86c06554bedfbbf61c859d6",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
