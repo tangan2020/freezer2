@@ -163,6 +163,30 @@
     },
     {
       "key": {
+        "uuid": "9f6a8fd7_70429140",
+        "filename": "freezer/job.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 27621
+      },
+      "writtenOn": "2018-04-20T10:43:56Z",
+      "side": 1,
+      "message": "Thanks for the review. And yes casting is required as it returns a unicode for example text\u003d [u\u0027abcd\u0027]:)",
+      "parentUuid": "9f6a8fd7_249cffbe",
+      "range": {
+        "startLine": 309,
+        "startChar": 44,
+        "endLine": 309,
+        "endChar": 47
+      },
+      "revId": "7598277f9a7dd46ed86c06554bedfbbf61c859d6",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9f6a8fd7_64b9972c",
         "filename": "freezer/job.py",
         "patchSetId": 3
@@ -174,6 +198,30 @@
       "writtenOn": "2018-04-19T08:51:41Z",
       "side": 1,
       "message": "same here: is there a case when instance_id is not a str? so is casting required? also applies to line 340.",
+      "range": {
+        "startLine": 337,
+        "startChar": 43,
+        "endLine": 337,
+        "endChar": 46
+      },
+      "revId": "7598277f9a7dd46ed86c06554bedfbbf61c859d6",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9f6a8fd7_f077819f",
+        "filename": "freezer/job.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 27621
+      },
+      "writtenOn": "2018-04-20T10:43:56Z",
+      "side": 1,
+      "message": "same as above. Thanks",
+      "parentUuid": "9f6a8fd7_64b9972c",
       "range": {
         "startLine": 337,
         "startChar": 43,
