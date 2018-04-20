@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9f6a8fd7_464317b0",
+        "filename": "freezer/job.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 27766
+      },
+      "writtenOn": "2018-04-20T11:19:10Z",
+      "side": 1,
+      "message": "In PS3 you used self.conf.client_manager. So why do you create another client manager here instead of using the already existing self.conf.client_manager?",
+      "range": {
+        "startLine": 55,
+        "startChar": 8,
+        "endLine": 55,
+        "endChar": 61
+      },
+      "revId": "e4a1df82e60ba5370b8b069f3b179d0758e4cf4d",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9f6a8fd7_66297be4",
+        "filename": "freezer/job.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 27766
+      },
+      "writtenOn": "2018-04-20T11:19:10Z",
+      "side": 1,
+      "message": "better use get_nova()",
+      "range": {
+        "startLine": 56,
+        "startChar": 32,
+        "endLine": 56,
+        "endChar": 45
+      },
+      "revId": "e4a1df82e60ba5370b8b069f3b179d0758e4cf4d",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
