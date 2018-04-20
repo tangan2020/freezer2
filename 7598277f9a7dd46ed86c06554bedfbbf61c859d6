@@ -187,6 +187,30 @@
     },
     {
       "key": {
+        "uuid": "9f6a8fd7_0653df40",
+        "filename": "freezer/job.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 27766
+      },
+      "writtenOn": "2018-04-20T11:19:10Z",
+      "side": 1,
+      "message": "Correct me if I am wrong but I\u0027d argue it should make no difference if you pass a str or a unicode. For this specific place I tracked the usage of the passed instance_id down to building the tar command using \u0027{0} {1}\u0027.format(...). It doesn\u0027t matter if the args to format are str or unicode.\n\nIf it turns out that the casting really is required, it should not be done over and over again but only once initially when building self.nova_instance_ids and self.cinder_vol_ids.",
+      "parentUuid": "9f6a8fd7_70429140",
+      "range": {
+        "startLine": 309,
+        "startChar": 44,
+        "endLine": 309,
+        "endChar": 47
+      },
+      "revId": "7598277f9a7dd46ed86c06554bedfbbf61c859d6",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9f6a8fd7_64b9972c",
         "filename": "freezer/job.py",
         "patchSetId": 3
