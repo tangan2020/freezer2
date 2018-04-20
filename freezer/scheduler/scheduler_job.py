@@ -25,6 +25,7 @@ import time
 from freezer.utils import utils
 from oslo_config import cfg
 from oslo_log import log
+from oslo_utils import timeutils
 from six.moves import configparser
 
 
@@ -252,7 +253,7 @@ class Job(object):
     def get_schedule_args(self):
         def get_start_date(date):
             # start_date format "%Y-%m-%dT%H:%M:%S"
-            now = datetime.datetime.now()
+            now = timeutils.utcnow() 
             start_date = now + datetime.timedelta(0, 2, 0)
             if (utils.date_to_timestamp(date) >
                     utils.date_to_timestamp(now.isoformat().split('.')[0])):
@@ -299,7 +300,7 @@ class Job(object):
         else:
             # no scheduling information, schedule to start within a few seconds
             return {'trigger': 'date',
-                    'run_date': datetime.datetime.now() +
+                    'run_date': timeutils.utcnow() +
                     datetime.timedelta(0, 2, 0)}
 
     def process_event(self, job_doc):

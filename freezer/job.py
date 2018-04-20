@@ -25,6 +25,7 @@ import time
 from oslo_config import cfg
 from oslo_log import log
 from oslo_utils import importutils
+from oslo_utils import timeutils
 import six
 
 from freezer.openstack import admin
@@ -438,7 +439,7 @@ class AdminJob(Job):
         if self.conf.remove_from_date:
             timestamp = utils.date_to_timestamp(self.conf.remove_from_date)
         else:
-            timestamp = datetime.datetime.now() - \
+            timestamp = timeutils.utcnow() - \
                 datetime.timedelta(days=float(self.conf.remove_older_than))
             timestamp = int(time.mktime(timestamp.timetuple()))
 
