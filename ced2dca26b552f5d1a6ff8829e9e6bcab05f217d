@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9f6a8fd7_d1e7bb11",
+        "filename": "freezer/job.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 442,
+      "author": {
+        "id": 27621
+      },
+      "writtenOn": "2018-04-23T10:57:20Z",
+      "side": 1,
+      "message": "Thanks for the patch. Can I know the reason of replacing datetime.now() with timeutils.utcnow().\n\nAnd If you are doing this everywhere I think you missed it in L211 in class Backup().",
+      "range": {
+        "startLine": 442,
+        "startChar": 12,
+        "endLine": 442,
+        "endChar": 21
+      },
+      "revId": "ced2dca26b552f5d1a6ff8829e9e6bcab05f217d",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
