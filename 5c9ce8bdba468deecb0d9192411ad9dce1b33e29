@@ -1,0 +1,372 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5f7c97a3_f904b3c8",
+        "filename": "freezer/engine/rsync/pyrsync.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 27766
+      },
+      "writtenOn": "2018-05-04T13:50:59Z",
+      "side": 1,
+      "message": "this part should stay a docstring",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 34
+      },
+      "revId": "5c9ce8bdba468deecb0d9192411ad9dce1b33e29",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5f7c97a3_f92d9346",
+        "filename": "freezer/engine/rsync/rsync.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 27766
+      },
+      "writtenOn": "2018-05-04T13:50:59Z",
+      "side": 1,
+      "message": "it\u0027s not much, but I\u0027d say it\u0027s a docstring and I\u0027d move it below the license",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 34
+      },
+      "revId": "5c9ce8bdba468deecb0d9192411ad9dce1b33e29",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5f7c97a3_1933afad",
+        "filename": "freezer/engine/rsyncv2/rsyncv2.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 27766
+      },
+      "writtenOn": "2018-05-04T13:50:59Z",
+      "side": 1,
+      "message": "it\u0027s not much, but I\u0027d say it\u0027s a docstring and I\u0027d move it below the license",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 34
+      },
+      "revId": "5c9ce8bdba468deecb0d9192411ad9dce1b33e29",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5f7c97a3_b9271b65",
+        "filename": "freezer/engine/tar/tar.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 27766
+      },
+      "writtenOn": "2018-05-04T13:50:59Z",
+      "side": 1,
+      "message": "it\u0027s not much, but I\u0027d say it\u0027s a docstring",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 33
+      },
+      "revId": "5c9ce8bdba468deecb0d9192411ad9dce1b33e29",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5f7c97a3_391b0b1c",
+        "filename": "freezer/engine/tar/tar_builders.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 27766
+      },
+      "writtenOn": "2018-05-04T13:50:59Z",
+      "side": 1,
+      "message": "it\u0027s not much, but I\u0027d say it\u0027s a docstring",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 31
+      },
+      "revId": "5c9ce8bdba468deecb0d9192411ad9dce1b33e29",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5f7c97a3_39f0ebc9",
+        "filename": "freezer/lib/pep3143daemon/__init__.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 27766
+      },
+      "writtenOn": "2018-05-04T13:50:59Z",
+      "side": 1,
+      "message": "it\u0027s not much, but I\u0027d say it\u0027s a docstring and I\u0027d move it below the license",
+      "range": {
+        "startLine": 3,
+        "startChar": 0,
+        "endLine": 4,
+        "endChar": 66
+      },
+      "revId": "5c9ce8bdba468deecb0d9192411ad9dce1b33e29",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5f7c97a3_19c16f55",
+        "filename": "freezer/main.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 27766
+      },
+      "writtenOn": "2018-05-04T13:50:59Z",
+      "side": 1,
+      "message": "it\u0027s not much, but I\u0027d say it\u0027s a docstring",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 33
+      },
+      "revId": "5c9ce8bdba468deecb0d9192411ad9dce1b33e29",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5f7c97a3_79cf437f",
+        "filename": "freezer/openstack/admin.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 27766
+      },
+      "writtenOn": "2018-05-04T13:50:59Z",
+      "side": 1,
+      "message": "it\u0027s not much, but I\u0027d say it\u0027s a docstring",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 39
+      },
+      "revId": "5c9ce8bdba468deecb0d9192411ad9dce1b33e29",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5f7c97a3_99cc9f8a",
+        "filename": "freezer/openstack/backup.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 27766
+      },
+      "writtenOn": "2018-05-04T13:50:59Z",
+      "side": 1,
+      "message": "it\u0027s not much, but I\u0027d say it\u0027s a docstring",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 40
+      },
+      "revId": "5c9ce8bdba468deecb0d9192411ad9dce1b33e29",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5f7c97a3_39c9cb77",
+        "filename": "freezer/openstack/restore.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 27766
+      },
+      "writtenOn": "2018-05-04T13:50:59Z",
+      "side": 1,
+      "message": "it\u0027s not much, but I\u0027d say it\u0027s a docstring",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 41
+      },
+      "revId": "5c9ce8bdba468deecb0d9192411ad9dce1b33e29",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5f7c97a3_59c6076a",
+        "filename": "freezer/snapshot/lvm.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 27766
+      },
+      "writtenOn": "2018-05-04T13:50:59Z",
+      "side": 1,
+      "message": "it\u0027s not much, but I\u0027d say it\u0027s a docstring",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 31
+      },
+      "revId": "5c9ce8bdba468deecb0d9192411ad9dce1b33e29",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5f7c97a3_19a64fc3",
+        "filename": "freezer/snapshot/snapshot.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 27766
+      },
+      "writtenOn": "2018-05-04T13:50:59Z",
+      "side": 1,
+      "message": "it\u0027s not much, but I\u0027d say it\u0027s a docstring",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 40
+      },
+      "revId": "5c9ce8bdba468deecb0d9192411ad9dce1b33e29",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5f7c97a3_d9af7792",
+        "filename": "freezer/tests/unit/openstack/test_restore.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 27766
+      },
+      "writtenOn": "2018-05-04T13:50:59Z",
+      "side": 1,
+      "message": "it\u0027s not much, but I\u0027d say it\u0027s a docstring and I\u0027d move it below the license",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 34
+      },
+      "revId": "5c9ce8bdba468deecb0d9192411ad9dce1b33e29",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5f7c97a3_79942345",
+        "filename": "freezer/tests/unit/test_job.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 27766
+      },
+      "writtenOn": "2018-05-04T13:50:59Z",
+      "side": 1,
+      "message": "it\u0027s not much, but I\u0027d say it\u0027s a docstring and I\u0027d move it below the license",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 31
+      },
+      "revId": "5c9ce8bdba468deecb0d9192411ad9dce1b33e29",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5f7c97a3_399eab63",
+        "filename": "freezer/utils/streaming.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 27766
+      },
+      "writtenOn": "2018-05-04T13:50:59Z",
+      "side": 1,
+      "message": "it\u0027s not much, but I\u0027d say it\u0027s a docstring",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 33
+      },
+      "revId": "5c9ce8bdba468deecb0d9192411ad9dce1b33e29",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5f7c97a3_599b6771",
+        "filename": "freezer/utils/utils.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 27766
+      },
+      "writtenOn": "2018-05-04T13:50:59Z",
+      "side": 1,
+      "message": "it\u0027s not much, but I\u0027d say it\u0027s a docstring",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 33
+      },
+      "revId": "5c9ce8bdba468deecb0d9192411ad9dce1b33e29",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
