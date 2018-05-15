@@ -1,0 +1,10 @@
+Code-Review+2: Saad Zaher <eng.szaher@gmail.com>
+Code-Review+1: wu.chunyang <wu.chunyang@99cloud.net>
+Code-Review+1: kaka <huang.zhiping@99cloud.net>
+Workflow+1: Saad Zaher <eng.szaher@gmail.com>
+Verified+2: Zuul
+Submitted-by: Zuul
+Submitted-at: Tue, 15 May 2018 10:06:40 +0000
+Reviewed-on: https://review.openstack.org/567853
+Project: openstack/freezer
+Branch: refs/heads/master
