@@ -23,6 +23,7 @@ from oslo_config import cfg
 from oslo_config.cfg import NoSuchOptError
 from oslo_log import log
 from oslo_utils import encodeutils
+from oslo_utils import fileutils
 
 from freezer import __version__ as FREEZER_VERSION
 from freezer.utils import config as freezer_config
@@ -613,7 +614,7 @@ def get_backup_args():
     backup_args.__dict__['work_dir'] = work_dir
     if not os.path.exists(work_dir):
         try:
-            os.makedirs(work_dir)
+            fileutils.ensure_tree(work_dir)
         except (OSError, IOError) as err_msg:
             # This avoids freezer-agent to crash if it can't write to
             # ~/.freezer, which may happen on some env (for me,

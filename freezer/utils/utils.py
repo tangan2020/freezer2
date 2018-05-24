@@ -31,6 +31,7 @@ from distutils import spawn as distspawn
 from freezer.exceptions import utils
 from functools import wraps
 from oslo_log import log
+from oslo_utils import fileutils
 from six.moves import configparser
 
 logging.getLogger('botocore').setLevel(logging.WARNING)
@@ -40,7 +41,7 @@ LOG = log.getLogger(__name__)
 
 def create_dir_tree(directory_path):
     try:
-        os.makedirs(directory_path)
+        fileutils.ensure_tree(directory_path)
     except OSError as exc:
         if exc.errno == errno.EEXIST and os.path.isdir(directory_path):
             pass
@@ -63,7 +64,7 @@ def create_dir(directory, do_log=True):
             if do_log:
                 LOG.debug('Directory {0} does not exist, creating...'.format(
                     expanded_dir_name))
-            os.makedirs(expanded_dir_name)
+            directory_path(expanded_dir_name)
         else:
             if do_log:
                 LOG.debug('Directory {0} found!'.format(

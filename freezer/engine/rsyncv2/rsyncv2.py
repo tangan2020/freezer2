@@ -28,6 +28,7 @@ import threading
 
 import msgpack
 from oslo_log import log
+from oslo_utils import fileutils
 import six
 
 
@@ -270,7 +271,7 @@ class Rsyncv2Engine(engine.BackupEngine):
 
         elif stat.S_ISDIR(file_mode):
             try:
-                os.makedirs(file_abs_path, file_mode)
+                fileutils.ensure_tree(file_abs_path, mode=file_mode)
             except (OSError, IOError) as error:
                 LOG.warning(
                     'Directory {0} creation error: {1}'.format(

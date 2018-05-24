@@ -27,6 +27,7 @@ import sys
 import threading
 
 from oslo_log import log
+from oslo_utils import fileutils
 from six.moves import cStringIO
 
 from freezer.engine import engine
@@ -546,7 +547,7 @@ class RsyncEngine(engine.BackupEngine):
 
         elif file_type == 'd':
             try:
-                os.makedirs(file_abs_path, file_mode)
+                fileutils.ensure_tree(file_abs_path,mode=file_mode)
             except (OSError, IOError) as error:
                 if error.errno != 17:  # E_EXIST
                     LOG.warning(
