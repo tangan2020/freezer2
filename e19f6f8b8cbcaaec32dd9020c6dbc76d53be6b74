@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5f7c97a3_79259f08",
+        "filename": "tox.ini",
+        "patchSetId": 2
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 21486
+      },
+      "writtenOn": "2018-05-25T02:48:27Z",
+      "side": 1,
+      "message": "delete the blank space",
+      "revId": "e19f6f8b8cbcaaec32dd9020c6dbc76d53be6b74",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
