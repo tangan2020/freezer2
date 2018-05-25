@@ -16,6 +16,29 @@
       "revId": "e19f6f8b8cbcaaec32dd9020c6dbc76d53be6b74",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5f7c97a3_795d9f45",
+        "filename": "tox.ini",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 25254
+      },
+      "writtenOn": "2018-05-25T03:23:50Z",
+      "side": 1,
+      "message": "Could you show some issues? I think it will be overwrite/delete by below command.",
+      "range": {
+        "startLine": 82,
+        "startChar": 4,
+        "endLine": 82,
+        "endChar": 29
+      },
+      "revId": "e19f6f8b8cbcaaec32dd9020c6dbc76d53be6b74",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
     }
   ]
 }
