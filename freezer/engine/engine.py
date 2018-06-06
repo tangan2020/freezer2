@@ -16,7 +16,6 @@
 import abc
 import json
 import multiprocessing
-from multiprocessing import queues
 import shutil
 import tempfile
 import time
@@ -249,7 +248,8 @@ class BackupEngine(object):
         max_level = max(backups.keys())
 
         # Use SimpleQueue because Queue does not work on Mac OS X.
-        read_except_queue = queues.SimpleQueue()
+        # We can don't temporarily support Mac OS X.
+        read_except_queue = multiprocessing.Queue()
         LOG.info("Restoring backup {0}".format(hostname_backup_name))
         for level in range(0, max_level + 1):
             LOG.info("Restoring from level {0}".format(level))
@@ -266,7 +266,8 @@ class BackupEngine(object):
             # Start the tar pipe consumer process
 
             # Use SimpleQueue because Queue does not work on Mac OS X.
-            write_except_queue = queues.SimpleQueue()
+            # We can don't temporarily support Mac OS X.
+            write_except_queue = multiprocessing.Queue()
 
             engine_stream = multiprocessing.Process(
                 target=self.restore_level,
