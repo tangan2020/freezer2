@@ -14,8 +14,9 @@
 
 import hashlib
 
-from Crypto.Cipher import AES
-from Crypto import Random
+from os import urandom
+from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes
+from cryptography.hazmat.backends import default_backend
 
 SALT_HEADER = 'Salted__'
 AES256_KEY_LENGTH = 32
@@ -56,12 +57,12 @@ class AESEncrypt(AESCipher):
 
     def __init__(self, pass_file):
         super(AESEncrypt, self).__init__(pass_file)
-        self._salt = Random.new().read(BS - len(SALT_HEADER))
+        self._salt = urandom(BS - len(SALT_HEADER))
         key, iv = self._derive_key_and_iv(self._password,
                                           self._salt,
                                           AES256_KEY_LENGTH,
                                           BS)
-        self.cipher = AES.new(key, AES.MODE_CFB, iv, segment_size=BS * 8)
+        self.cipher = Cipher(algorithms.AES(key), modes.CFB(iv), backend=default_backend())
         self.remain = None
 
     def generate_header(self):
@@ -105,7 +106,7 @@ class AESDecrypt(AESCipher):
                                           self._salt,
                                           AES256_KEY_LENGTH,
                                           BS)
-        self.cipher = AES.new(key, AES.MODE_CFB, iv, segment_size=BS * 8)
+        self.cipher = Cipher(algorithms.AES(key), modes.CFB(iv), backend=default_backend())
 
     @staticmethod
     def _prepare_salt(salt):
