@@ -96,3 +96,6 @@ be found at:
 
 .. _Summit: https://www.openstack.org/summit/
 .. _Project Team Gathering: https://www.openstack.org/ptg/
+
+Release notes are available at
+https://docs.openstack.org/releasenotes/freezer/
