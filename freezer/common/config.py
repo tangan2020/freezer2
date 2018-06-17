@@ -570,6 +570,11 @@ def get_backup_args():
             except NoSuchOptError:
                 LOG.debug('No such opt, {0}, so set it'.format(config_key))
                 setattr(CONF, config_key, conf.default[config_key])
+            except KeyError:
+                ori_opt, ori_group = CONF._find_deprecated_opts(config_key)
+                if '-' in ori_opt:
+                    ori_opt = ori_opt.replace('-', '_')
+                CONF.set_override(ori_opt, conf.default[config_key])
 
         if defaults['log_file']:
             CONF.set_override('log_file', defaults['log_file'])
