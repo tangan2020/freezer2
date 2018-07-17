@@ -22,6 +22,30 @@
       "revId": "0490f7e1d0edcea453dd992bc5c9ae8037e7dae8",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5f7c97a3_227b67f4",
+        "filename": ".testr.conf",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 25903
+      },
+      "writtenOn": "2018-07-17T09:46:33Z",
+      "side": 0,
+      "message": "Thank you very much :)",
+      "parentUuid": "5f7c97a3_42fb03be",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 23
+      },
+      "revId": "0490f7e1d0edcea453dd992bc5c9ae8037e7dae8",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
     }
   ]
 }
