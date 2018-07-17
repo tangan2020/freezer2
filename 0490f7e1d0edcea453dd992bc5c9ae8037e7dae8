@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5f7c97a3_42fb03be",
+        "filename": ".testr.conf",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 28176
+      },
+      "writtenOn": "2018-07-17T09:39:35Z",
+      "side": 0,
+      "message": "Please add this line to .stestr.conf file",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 23
+      },
+      "revId": "0490f7e1d0edcea453dd992bc5c9ae8037e7dae8",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
