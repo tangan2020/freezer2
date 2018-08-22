@@ -6,8 +6,8 @@
       - publish-openstack-docs-pti
       - check-requirements
       - release-notes-jobs-python3
-      - publish-openstack-sphinx-docs
-      - release-notes-jobs
+      - publish-openstack-docs-pti
+      - release-notes-jobs-python3
     check:
       jobs:
         - freezer-ubuntu-xenial
