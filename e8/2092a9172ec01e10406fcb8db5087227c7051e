@@ -1,0 +1,10 @@
+Code-Review+2: Fausto Marzi <fausto.marzi@ericsson.com>
+Code-Review+1: gengchc2 <geng.changcai2@zte.com.cn>
+Code-Review+1: gecong <ge.cong@zte.com.cn>
+Workflow+1: gengchc2 <geng.changcai2@zte.com.cn>
+Verified+2: Zuul
+Submitted-by: Zuul
+Submitted-at: Tue, 28 Aug 2018 06:33:22 +0000
+Reviewed-on: https://review.openstack.org/591525
+Project: openstack/freezer
+Branch: refs/heads/master
