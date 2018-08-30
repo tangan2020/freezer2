@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3f79a3b5_84050017",
+        "filename": "freezer/engine/engine.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 27068
+      },
+      "writtenOn": "2018-08-30T10:19:13Z",
+      "side": 1,
+      "message": "I think dropping support for Mac OSX is outside of this patch\u0027s purpose. You\u0027d better propose another patch to do that.",
+      "range": {
+        "startLine": 251,
+        "startChar": 10,
+        "endLine": 251,
+        "endChar": 52
+      },
+      "revId": "c4f7b7c6d5ac05b86c36164d29fb1c4983389222",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
