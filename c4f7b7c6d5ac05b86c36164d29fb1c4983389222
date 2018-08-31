@@ -22,6 +22,29 @@
       "revId": "c4f7b7c6d5ac05b86c36164d29fb1c4983389222",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3f79a3b5_d9298c89",
+        "filename": "freezer/engine/engine.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 27068
+      },
+      "writtenOn": "2018-08-31T02:37:44Z",
+      "side": 1,
+      "message": "If you go with Queue, please resolve this.",
+      "range": {
+        "startLine": 285,
+        "startChar": 0,
+        "endLine": 285,
+        "endChar": 56
+      },
+      "revId": "c4f7b7c6d5ac05b86c36164d29fb1c4983389222",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
     }
   ]
 }
