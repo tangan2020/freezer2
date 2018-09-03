@@ -1,0 +1,9 @@
+Code-Review+2: Trinh Nguyen <dangtrinhnt@gmail.com>
+Code-Review+1: Nguyen Hai <nguyentrihai93@gmail.com>
+Workflow+1: Trinh Nguyen <dangtrinhnt@gmail.com>
+Verified+2: Zuul
+Submitted-by: Zuul
+Submitted-at: Mon, 03 Sep 2018 13:09:34 +0000
+Reviewed-on: https://review.openstack.org/594593
+Project: openstack/freezer
+Branch: refs/heads/master
