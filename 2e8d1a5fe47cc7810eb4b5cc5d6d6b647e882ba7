@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3f79a3b5_f3cb0a1b",
+        "filename": "doc/source/_static/freezer.conf.sample",
+        "patchSetId": 1
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 27068
+      },
+      "writtenOn": "2018-09-04T08:38:15Z",
+      "side": 1,
+      "message": "Qpid was removed in Mitaka from Oslo Messaging. We don\u0027t want to add it back.\n\nhttps://review.openstack.org/#/c/570846/",
+      "range": {
+        "startLine": 122,
+        "startChar": 55,
+        "endLine": 122,
+        "endChar": 64
+      },
+      "revId": "2e8d1a5fe47cc7810eb4b5cc5d6d6b647e882ba7",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3f79a3b5_936896f4",
+        "filename": "test-requirements.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 27068
+      },
+      "writtenOn": "2018-09-04T08:38:15Z",
+      "side": 1,
+      "message": "+1",
+      "revId": "2e8d1a5fe47cc7810eb4b5cc5d6d6b647e882ba7",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3f79a3b5_b3b83275",
+        "filename": "tox.ini",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 27068
+      },
+      "writtenOn": "2018-09-04T08:38:15Z",
+      "side": 1,
+      "message": "Missing doc\u0027s requirement?\n\ndeps \u003d -r{toxinidir}/doc/requirements.txt",
+      "revId": "2e8d1a5fe47cc7810eb4b5cc5d6d6b647e882ba7",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
