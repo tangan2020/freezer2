@@ -45,6 +45,29 @@
       "revId": "dd10f750a2e947a85a9761b3138a525415df8ab0",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3f79a3b5_8c603f03",
+        "filename": ".zuul.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 27068
+      },
+      "writtenOn": "2018-09-06T08:39:17Z",
+      "side": 1,
+      "message": "when you have docs-pti, sphinx-docs shouldn\u0027t be here.",
+      "range": {
+        "startLine": 9,
+        "startChar": 8,
+        "endLine": 9,
+        "endChar": 37
+      },
+      "revId": "dd10f750a2e947a85a9761b3138a525415df8ab0",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
     }
   ]
 }
