@@ -68,6 +68,29 @@
       "revId": "dd10f750a2e947a85a9761b3138a525415df8ab0",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3f79a3b5_8353d316",
+        "filename": ".zuul.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 27153
+      },
+      "writtenOn": "2018-09-11T08:25:21Z",
+      "side": 1,
+      "message": "This leaves in project-config.",
+      "range": {
+        "startLine": 19,
+        "startChar": 6,
+        "endLine": 19,
+        "endChar": 20
+      },
+      "revId": "dd10f750a2e947a85a9761b3138a525415df8ab0",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
     }
   ]
 }
