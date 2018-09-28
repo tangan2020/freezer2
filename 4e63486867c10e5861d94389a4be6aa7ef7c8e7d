@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3f79a3b5_48dc96e0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 23735
+      },
+      "writtenOn": "2018-09-28T09:43:34Z",
+      "side": 1,
+      "message": "I do see some older patches passing on stable/queens for this job, could you point out the reason why it is failing now ?",
+      "revId": "4e63486867c10e5861d94389a4be6aa7ef7c8e7d",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
