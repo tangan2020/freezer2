@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "3f79a3b5_584601aa",
+        "filename": "doc/source/cli/freezer-status.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 27615
+      },
+      "writtenOn": "2018-10-18T09:28:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3f79a3b5_98dd7941",
+      "range": {
+        "startLine": 10,
+        "startChar": 29,
+        "endLine": 10,
+        "endChar": 35
+      },
+      "revId": "b5fd2c278f7838b8eb6a984f4654c5232ccbd480",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3f79a3b5_b8d63526",
         "filename": "doc/source/cli/freezer-status.rst",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2018-10-18T09:07:45Z",
       "side": 1,
       "message": "freezer has not done the release in Rocky. their latest release is 6.0.0 so next will be 7.0.0\n\nhttps://releases.openstack.org/teams/freezer.html",
+      "range": {
+        "startLine": 76,
+        "startChar": 0,
+        "endLine": 76,
+        "endChar": 19
+      },
+      "revId": "b5fd2c278f7838b8eb6a984f4654c5232ccbd480",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3f79a3b5_98d1f9cd",
+        "filename": "doc/source/cli/freezer-status.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 27615
+      },
+      "writtenOn": "2018-10-18T09:28:38Z",
+      "side": 1,
+      "message": "Initially i checked and thought 7.0.0 was reserved for rocky.\nUpdated the version.",
+      "parentUuid": "3f79a3b5_b8d63526",
       "range": {
         "startLine": 76,
         "startChar": 0,
