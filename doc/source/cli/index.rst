@@ -6,6 +6,7 @@ CLI Guide
 
    freezer-agent
    freezer-scheduler
+   freezer-status
 
 
 This chapter assumes a working setup of OpenStack following the
