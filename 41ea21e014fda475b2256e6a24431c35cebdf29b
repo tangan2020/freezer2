@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3f79a3b5_9b3dcfbd",
+        "filename": "freezer/job.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 19098
+      },
+      "writtenOn": "2018-10-26T03:39:01Z",
+      "side": 1,
+      "message": "client_manager already exist in conf_dict,value is conf_dict[\u0027client_manager\u0027]",
+      "range": {
+        "startLine": 55,
+        "startChar": 22,
+        "endLine": 55,
+        "endChar": 36
+      },
+      "revId": "41ea21e014fda475b2256e6a24431c35cebdf29b",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3f79a3b5_c057d626",
+        "filename": "freezer/tests/unit/engines/nova/test_nova.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 19098
+      },
+      "writtenOn": "2018-10-26T03:39:01Z",
+      "side": 1,
+      "message": "this line does\u0027t work.nova_inst_name\u003d\u0027\u0027 in tests/commons.py ,so self.instance_ids\u003d[],but L53 self.instance_ids overwrite it",
+      "revId": "41ea21e014fda475b2256e6a24431c35cebdf29b",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
