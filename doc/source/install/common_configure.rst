@@ -15,7 +15,7 @@
         [storage]
         ...
         backend = elasticv2
-        driver = freezer_api.storage.elasticv2.ElasticSearchEngineV2
+        driver = elasticsearch
 
    * In the ``[elasticv2]`` section, configure elasticsearch access:
      You might need to create the elasticv2 section first.
