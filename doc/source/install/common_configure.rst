@@ -14,15 +14,15 @@
 
         [storage]
         ...
-        backend = elasticv2
-        driver = freezer_api.storage.elasticv2.ElasticSearchEngineV2
+        backend = elasticsearch
+        driver = elasticsearch
 
-   * In the ``[elasticv2]`` section, configure elasticsearch access:
-     You might need to create the elasticv2 section first.
+   * In the ``[elasticsearch]`` section, configure elasticsearch access:
+     You might need to create the elasticsearch section first.
 
      .. code-block:: ini
 
-        [elasticv2]
+        [elasticsearch]
         ...
         hosts=http://localhost:9200
         index=freezer
@@ -32,6 +32,17 @@
         timeout=60
         retries=20
         number_of_replicas = 1
+
+   * Currently, `Freezer API v2 <https://developer.openstack.org/api-ref/backup/v2/>`_
+     is enabled and used by default. If you want to use
+     `Freezer API v1 <https://developer.openstack.org/api-ref/backup/v1/>`_
+     instead, manually activate it in the [DEFAULT] section:
+
+    .. code-block:: ini
+
+       [DEFAULT]
+       ...
+       enable_v1_api=True
 
 Start elasticsearch
 -------------------
