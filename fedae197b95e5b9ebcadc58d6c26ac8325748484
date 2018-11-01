@@ -16,6 +16,24 @@
       "revId": "fedae197b95e5b9ebcadc58d6c26ac8325748484",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3f79a3b5_09183281",
+        "filename": "etc/scheduler.conf.sample",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 22484
+      },
+      "writtenOn": "2018-11-01T08:59:45Z",
+      "side": 1,
+      "message": "done",
+      "parentUuid": "3f79a3b5_49762ad8",
+      "revId": "fedae197b95e5b9ebcadc58d6c26ac8325748484",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
     }
   ]
 }
