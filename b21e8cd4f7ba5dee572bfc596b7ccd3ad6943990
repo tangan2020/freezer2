@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3f79a3b5_c977653c",
+        "filename": "devstack/lib/freezer",
+        "patchSetId": 1
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 21387
+      },
+      "writtenOn": "2018-11-03T15:19:37Z",
+      "side": 1,
+      "message": "IMHO, devstack is supposed to be under debug mode. if \nwe disable it, # disable debug ,thanks",
+      "revId": "b21e8cd4f7ba5dee572bfc596b7ccd3ad6943990",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
