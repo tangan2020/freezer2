@@ -16,6 +16,24 @@
       "revId": "5ea688f70dbfb8fd9392b49da2240f79bc5d9a08",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3f79a3b5_ca899029",
+        "filename": "doc/source/install/common_configure.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 22484
+      },
+      "writtenOn": "2018-11-05T03:46:07Z",
+      "side": 1,
+      "message": "done",
+      "parentUuid": "3f79a3b5_499b5578",
+      "revId": "5ea688f70dbfb8fd9392b49da2240f79bc5d9a08",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
     }
   ]
 }
