@@ -11,6 +11,8 @@
         - freezer-ubuntu-xenial
         - freezer-centos-7:
             voting: false
+        - freezer-opensuse-423:
+            voting: false
         - openstack-tox-lower-constraints
         - openstack-tox-pylint
         - freezer-tempest-agent
@@ -51,6 +53,6 @@
     nodeset: centos-7
 
 - job:
-    name: freezer-opensuse-150
+    name: freezer-opensuse-423
     parent: freezer-legacy-dsvm-base
-    nodeset: opensuse-150
+    nodeset: opensuse-423
