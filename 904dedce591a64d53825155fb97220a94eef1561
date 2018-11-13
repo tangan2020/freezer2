@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3f79a3b5_4324f05f",
+        "filename": ".zuul.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 22348
+      },
+      "writtenOn": "2018-11-13T07:51:32Z",
+      "side": 1,
+      "message": "Job freezer-opensuse-150 not defined",
+      "range": {
+        "startLine": 1,
+        "startChar": 2,
+        "endLine": 31,
+        "endChar": 0
+      },
+      "revId": "904dedce591a64d53825155fb97220a94eef1561",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
