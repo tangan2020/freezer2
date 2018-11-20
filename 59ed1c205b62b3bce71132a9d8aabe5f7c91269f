@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3f79a3b5_2af84416",
+        "filename": "freezer/main.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 27068
+      },
+      "writtenOn": "2018-11-20T08:58:43Z",
+      "side": 1,
+      "message": "If the password is provided, this becomes redundant.",
+      "range": {
+        "startLine": 218,
+        "startChar": 6,
+        "endLine": 218,
+        "endChar": 34
+      },
+      "revId": "59ed1c205b62b3bce71132a9d8aabe5f7c91269f",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3f79a3b5_c701890a",
+        "filename": "freezer/storage/ssh.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 27068
+      },
+      "writtenOn": "2018-11-20T08:58:43Z",
+      "side": 1,
+      "message": "If the user decides to use password as ssh authentication, she still has to provide the ssh_key_path when initialize the SshStorage object. So I think ssh_key_path should also be used as an option.",
+      "range": {
+        "startLine": 34,
+        "startChar": 37,
+        "endLine": 34,
+        "endChar": 49
+      },
+      "revId": "59ed1c205b62b3bce71132a9d8aabe5f7c91269f",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
