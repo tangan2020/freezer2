@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3f79a3b5_cda678c0",
+        "filename": "freezer/common/config.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 441,
+      "author": {
+        "id": 27068
+      },
+      "writtenOn": "2018-11-21T03:52:22Z",
+      "side": 1,
+      "message": "SSH (SFTP)",
+      "range": {
+        "startLine": 441,
+        "startChar": 62,
+        "endLine": 441,
+        "endChar": 72
+      },
+      "revId": "2f4f441a165ceaa7bcb3add6378735b7e063ddd5",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3f79a3b5_0d86b016",
+        "filename": "freezer/common/config.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 442,
+      "author": {
+        "id": 27068
+      },
+      "writtenOn": "2018-11-21T03:52:22Z",
+      "side": 1,
+      "message": "FTP, FTPS",
+      "range": {
+        "startLine": 442,
+        "startChar": 21,
+        "endLine": 442,
+        "endChar": 30
+      },
+      "revId": "2f4f441a165ceaa7bcb3add6378735b7e063ddd5",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3f79a3b5_6d764443",
+        "filename": "freezer/common/config.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 444,
+      "author": {
+        "id": 27068
+      },
+      "writtenOn": "2018-11-21T03:52:22Z",
+      "side": 1,
+      "message": "S3",
+      "range": {
+        "startLine": 444,
+        "startChar": 61,
+        "endLine": 444,
+        "endChar": 63
+      },
+      "revId": "2f4f441a165ceaa7bcb3add6378735b7e063ddd5",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3f79a3b5_0d9d506a",
+        "filename": "freezer/common/config.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 444,
+      "author": {
+        "id": 27068
+      },
+      "writtenOn": "2018-11-21T03:52:22Z",
+      "side": 1,
+      "message": "in container",
+      "range": {
+        "startLine": 444,
+        "startChar": 44,
+        "endLine": 444,
+        "endChar": 55
+      },
+      "revId": "2f4f441a165ceaa7bcb3add6378735b7e063ddd5",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3f79a3b5_4d6b4853",
+        "filename": "freezer/common/config.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 550,
+      "author": {
+        "id": 27068
+      },
+      "writtenOn": "2018-11-21T03:52:22Z",
+      "side": 1,
+      "message": "FTP, FTPS",
+      "range": {
+        "startLine": 550,
+        "startChar": 41,
+        "endLine": 550,
+        "endChar": 50
+      },
+      "revId": "2f4f441a165ceaa7bcb3add6378735b7e063ddd5",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3f79a3b5_0d8b1016",
+        "filename": "freezer/common/config.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 555,
+      "author": {
+        "id": 27068
+      },
+      "writtenOn": "2018-11-21T03:52:22Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 555,
+        "startChar": 41,
+        "endLine": 555,
+        "endChar": 50
+      },
+      "revId": "2f4f441a165ceaa7bcb3add6378735b7e063ddd5",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3f79a3b5_cd943838",
+        "filename": "freezer/common/config.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 560,
+      "author": {
+        "id": 27068
+      },
+      "writtenOn": "2018-11-21T03:52:22Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 560,
+        "startChar": 37,
+        "endLine": 560,
+        "endChar": 46
+      },
+      "revId": "2f4f441a165ceaa7bcb3add6378735b7e063ddd5",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3f79a3b5_6d9ba464",
+        "filename": "freezer/common/config.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 565,
+      "author": {
+        "id": 27068
+      },
+      "writtenOn": "2018-11-21T03:52:22Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 565,
+        "startChar": 37,
+        "endLine": 565,
+        "endChar": 46
+      },
+      "revId": "2f4f441a165ceaa7bcb3add6378735b7e063ddd5",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
