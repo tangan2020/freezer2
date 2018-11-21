@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "3f79a3b5_e35a6383",
+        "filename": "doc/source/user/freezer-agent.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 21387
+      },
+      "writtenOn": "2018-11-21T07:49:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3f79a3b5_23d37b04",
+      "range": {
+        "startLine": 306,
+        "startChar": 42,
+        "endLine": 306,
+        "endChar": 47
+      },
+      "revId": "ecf985705766153d5a26f5c965e3e09441a32564",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3f79a3b5_23a5bba0",
         "filename": "doc/source/user/freezer-agent.rst",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2018-11-21T07:43:37Z",
       "side": 1,
       "message": "delete",
+      "range": {
+        "startLine": 325,
+        "startChar": 50,
+        "endLine": 325,
+        "endChar": 51
+      },
+      "revId": "ecf985705766153d5a26f5c965e3e09441a32564",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3f79a3b5_436a3718",
+        "filename": "doc/source/user/freezer-agent.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 21387
+      },
+      "writtenOn": "2018-11-21T07:49:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3f79a3b5_23a5bba0",
       "range": {
         "startLine": 325,
         "startChar": 50,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "3f79a3b5_a37b0bf1",
+        "filename": "doc/source/user/freezer-agent.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 21387
+      },
+      "writtenOn": "2018-11-21T07:49:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3f79a3b5_a3f8eb7d",
+      "range": {
+        "startLine": 347,
+        "startChar": 40,
+        "endLine": 347,
+        "endChar": 64
+      },
+      "revId": "ecf985705766153d5a26f5c965e3e09441a32564",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3f79a3b5_e3b023e2",
         "filename": "doc/source/user/freezer-agent.rst",
         "patchSetId": 1
@@ -82,6 +154,30 @@
       "writtenOn": "2018-11-21T07:43:37Z",
       "side": 1,
       "message": "delete",
+      "range": {
+        "startLine": 367,
+        "startChar": 36,
+        "endLine": 367,
+        "endChar": 37
+      },
+      "revId": "ecf985705766153d5a26f5c965e3e09441a32564",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3f79a3b5_83604f3a",
+        "filename": "doc/source/user/freezer-agent.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 367,
+      "author": {
+        "id": 21387
+      },
+      "writtenOn": "2018-11-21T07:49:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3f79a3b5_e3b023e2",
       "range": {
         "startLine": 367,
         "startChar": 36,
