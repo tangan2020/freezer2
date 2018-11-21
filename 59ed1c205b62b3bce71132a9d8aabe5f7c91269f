@@ -45,6 +45,30 @@
       "revId": "59ed1c205b62b3bce71132a9d8aabe5f7c91269f",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3f79a3b5_6f4e3cc4",
+        "filename": "freezer/storage/ssh.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 22484
+      },
+      "writtenOn": "2018-11-21T00:51:23Z",
+      "side": 1,
+      "message": "In config.py, The code is as follos:\n\u0027ssh_key\u0027: os.path.join(home, \u0027.ssh/id_rsa\u0027).\nIf users don\u0027t provide ssh_key param, ssh_key exists default value, but ssh_key will not work without the default file .ssh/id_rsa.\n\nIn order to use the ssh_password, we prefer ssh_password to ssh_key. \n1. If the user providers ssh_password, ssh_password will be used, regardless of ssh_key. \n2. If the user does not use ssh_password, it can also be compatible with the usage of ssh_key.\nPlease look at the function def _validate(self):\n        elif self.remote_pwd:\n            return True\n        elif not self.ssh_key_path:\n            raise ValueError(\u0027Please provide path to ssh key using \u0027\n                             \u0027--ssh-key argument\u0027)\n        elif not os.path.exists(self.ssh_key_path):",
+      "parentUuid": "3f79a3b5_c701890a",
+      "range": {
+        "startLine": 34,
+        "startChar": 37,
+        "endLine": 34,
+        "endChar": 49
+      },
+      "revId": "59ed1c205b62b3bce71132a9d8aabe5f7c91269f",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
     }
   ]
 }
