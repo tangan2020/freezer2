@@ -69,6 +69,30 @@
       "revId": "59ed1c205b62b3bce71132a9d8aabe5f7c91269f",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3f79a3b5_326667be",
+        "filename": "freezer/storage/ssh.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 27068
+      },
+      "writtenOn": "2018-11-21T01:39:16Z",
+      "side": 1,
+      "message": "No, what I meant is with the current code, the user still needs to provide the ssh_key_path parameter when initializing SshStorage when she uses ssh_password:\n\nnewSshStorage \u003d SshStorage(storagepath, ssh_key_path, usename, ip, port, segmentsize, password)\n\nIt\u0027s better to make it optional, something like:\n\nnewSshStorage \u003d SshStorage(storagepath, usename, ip, port, segmentsize, password)\n\n\nIf you worry about the config.py, so change it.",
+      "parentUuid": "3f79a3b5_6f4e3cc4",
+      "range": {
+        "startLine": 34,
+        "startChar": 37,
+        "endLine": 34,
+        "endChar": 49
+      },
+      "revId": "59ed1c205b62b3bce71132a9d8aabe5f7c91269f",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
     }
   ]
 }
