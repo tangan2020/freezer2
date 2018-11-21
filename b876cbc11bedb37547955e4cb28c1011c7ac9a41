@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3f79a3b5_2de92ce3",
+        "filename": "freezer/common/config.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 483,
+      "author": {
+        "id": 27068
+      },
+      "writtenOn": "2018-11-21T03:46:29Z",
+      "side": 1,
+      "message": "This is confusing. Better be something like \"ssh and sftp\"",
+      "range": {
+        "startLine": 483,
+        "startChar": 40,
+        "endLine": 483,
+        "endChar": 46
+      },
+      "revId": "b876cbc11bedb37547955e4cb28c1011c7ac9a41",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
