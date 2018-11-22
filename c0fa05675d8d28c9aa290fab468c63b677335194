@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "3f79a3b5_b9bc8907",
+        "filename": "doc/source/user/freezer-agent.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 22484
+      },
+      "writtenOn": "2018-11-22T03:28:23Z",
+      "side": 1,
+      "message": "done",
+      "parentUuid": "3f79a3b5_59ae95e5",
+      "range": {
+        "startLine": 22,
+        "startChar": 34,
+        "endLine": 22,
+        "endChar": 35
+      },
+      "revId": "c0fa05675d8d28c9aa290fab468c63b677335194",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3f79a3b5_f9ed2123",
         "filename": "doc/source/user/freezer-agent.rst",
         "patchSetId": 2
@@ -36,6 +60,30 @@
       "writtenOn": "2018-11-22T03:20:27Z",
       "side": 1,
       "message": "Need to be consistent: SSH(SFTP)",
+      "range": {
+        "startLine": 270,
+        "startChar": 16,
+        "endLine": 270,
+        "endChar": 25
+      },
+      "revId": "c0fa05675d8d28c9aa290fab468c63b677335194",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3f79a3b5_79b27133",
+        "filename": "doc/source/user/freezer-agent.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 22484
+      },
+      "writtenOn": "2018-11-22T03:28:23Z",
+      "side": 1,
+      "message": "done",
+      "parentUuid": "3f79a3b5_f9ed2123",
       "range": {
         "startLine": 270,
         "startChar": 16,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "3f79a3b5_1931fdbb",
+        "filename": "doc/source/user/freezer-agent.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 22484
+      },
+      "writtenOn": "2018-11-22T03:28:23Z",
+      "side": 1,
+      "message": "done",
+      "parentUuid": "3f79a3b5_99d66d54",
+      "range": {
+        "startLine": 273,
+        "startChar": 7,
+        "endLine": 273,
+        "endChar": 16
+      },
+      "revId": "c0fa05675d8d28c9aa290fab468c63b677335194",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3f79a3b5_f978c17d",
         "filename": "doc/source/user/freezer-agent.rst",
         "patchSetId": 2
@@ -82,6 +154,24 @@
       "writtenOn": "2018-11-22T03:20:27Z",
       "side": 1,
       "message": "an",
+      "revId": "c0fa05675d8d28c9aa290fab468c63b677335194",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3f79a3b5_b941e90a",
+        "filename": "doc/source/user/freezer-agent.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 22484
+      },
+      "writtenOn": "2018-11-22T03:28:23Z",
+      "side": 1,
+      "message": "done",
+      "parentUuid": "3f79a3b5_f978c17d",
       "revId": "c0fa05675d8d28c9aa290fab468c63b677335194",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
