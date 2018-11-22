@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3f79a3b5_16d78af6",
+        "filename": "doc/source/user/freezer-agent.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 21387
+      },
+      "writtenOn": "2018-11-22T02:00:39Z",
+      "side": 1,
+      "message": "to remote",
+      "revId": "4f1329cb433354ef43a4202a600c23534639f2be",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
