@@ -1,0 +1,9 @@
+Code-Review+2: Trinh Nguyen <dangtrinhnt@gmail.com>
+Code-Review+2: gecong <ge.cong@zte.com.cn>
+Workflow+1: gecong <ge.cong@zte.com.cn>
+Verified+2: Zuul
+Submitted-by: Zuul
+Submitted-at: Fri, 23 Nov 2018 01:24:42 +0000
+Reviewed-on: https://review.openstack.org/619388
+Project: openstack/freezer
+Branch: refs/heads/master
