@@ -1,0 +1,8 @@
+Code-Review+2: gengchc2 <geng.changcai2@zte.com.cn>
+Workflow+1: gengchc2 <geng.changcai2@zte.com.cn>
+Verified+2: Zuul
+Submitted-by: Zuul
+Submitted-at: Mon, 26 Nov 2018 09:05:17 +0000
+Reviewed-on: https://review.openstack.org/619962
+Project: openstack/freezer
+Branch: refs/heads/master
