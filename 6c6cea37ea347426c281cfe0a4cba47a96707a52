@@ -22,6 +22,30 @@
       "revId": "6c6cea37ea347426c281cfe0a4cba47a96707a52",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3f79a3b5_74f57285",
+        "filename": "freezer/storage/ftp.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 21387
+      },
+      "writtenOn": "2018-11-26T02:53:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3f79a3b5_b4ff8a67",
+      "range": {
+        "startLine": 68,
+        "startChar": 45,
+        "endLine": 68,
+        "endChar": 60
+      },
+      "revId": "6c6cea37ea347426c281cfe0a4cba47a96707a52",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
     }
   ]
 }
