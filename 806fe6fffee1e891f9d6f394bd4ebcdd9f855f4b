@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3f79a3b5_34913a9c",
+        "filename": "README.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 22484
+      },
+      "writtenOn": "2018-11-26T01:32:46Z",
+      "side": 1,
+      "message": "freezer-api\u0027s log should look at /etc/freezer/freezer-api.conf\n[DEFAULT]\nlog_file \u003d /opt/stack/logs/freezer-api.log\n\nfreezer-scheduler ditto",
+      "range": {
+        "startLine": 79,
+        "startChar": 14,
+        "endLine": 79,
+        "endChar": 17
+      },
+      "revId": "806fe6fffee1e891f9d6f394bd4ebcdd9f855f4b",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
