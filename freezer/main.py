@@ -235,6 +235,9 @@ def storage_from_dict(backup_args, max_segment_size):
                 backup_args['ftp_username'],
                 backup_args['ftp_host'], int(backup_args['ftp_port']),
                 max_segment_size]
+        if storage_name == 'ftps':
+            args.append(backup_args['ftps_keyfile'])
+            args.append(backup_args['ftps_certfile'])        
         storage = importutils.import_object(
             "freezer.storage.{0}.{1}Storage".format(
                 storage_name, storage_name.capitalize()), *args)
