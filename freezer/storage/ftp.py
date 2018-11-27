@@ -51,9 +51,9 @@ class BaseFtpStorage(fslike.FsLikeStorage):
         self.ftp = None
         self._validate()
         self.init()
-        super(BaseFtpStorage, self).__init__(
-            storage_path=storage_path,
-            max_segment_size=max_segment_size)
+        super(FtpsStorage, self).__init__(storage_path, remote_pwd,
+                                          remote_username, remote_ip,
+                                          port, max_segment_size)
 
     def _validate(self):
         """
@@ -332,10 +332,35 @@ class FtpsStorage(BaseFtpStorage):
     _type = 'ftps'
 
     def __init__(self, storage_path, remote_pwd,
-                 remote_username, remote_ip, port, max_segment_size):
+                 remote_username, remote_ip, port, max_segment_size,
+                 keyfile, certfile):
         """
             :param storage_path: directory of storage
             :type storage_path: str
             :return:
             """
-        pass
+        self.keyfile = keyfile
+        self.certfile = certfile
+        LOG.info("key=%s cer=%s" % (self.keyfile, self.certfile))
+        super(FtpsStorage, self).__init__(storage_path, remote_pwd,
+              remote_username, remote_ip, port, max_segment_size)
+
+    def init(self):
+        try:
+            ftps = ftplib.FTP_TLS(keyfile=self.keyfile,
+                                  certfile=self.certfile)
+            ftps.set_pasv(True)
+            ftps.connect(self.remote_ip, self.port, 60)
+            ftps.login(self.remote_username, self.remote_pwd)
+            msg = ftps.prot_p()
+            LOG.info("ftps encrypt %s, ret=%s" % (self.remote_ip, msg))
+            nfiles = ftps.nlst()
+            LOG.info("ftps nlst result=%s" % nfiles)
+        except socket.error as e:
+            LOG.info("ftps socket error=%s" % e)
+            self.ftpclient.set_pasv(False)
+        except ftplib.all_errors as e:
+            msg = "create ftps failed error=%s" % e
+            LOG.info(msg)
+            raise Exception(msg)
+        self.ftp = ftps
