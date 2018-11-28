@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3f79a3b5_377eebbf",
+        "filename": "freezer/main.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 21387
+      },
+      "writtenOn": "2018-11-28T01:57:38Z",
+      "side": 1,
+      "message": "ftp_keyfile",
+      "revId": "830c2b14bb11b9ba5a239559f4fe0a7764053f22",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
