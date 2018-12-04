@@ -1,0 +1,9 @@
+Code-Review+1: Jason SUN <sunjia@inspur.com>
+Code-Review+2: gecong <ge.cong@zte.com.cn>
+Workflow+1: gecong <ge.cong@zte.com.cn>
+Verified+2: Zuul
+Submitted-by: Zuul
+Submitted-at: Tue, 04 Dec 2018 07:24:04 +0000
+Reviewed-on: https://review.openstack.org/620188
+Project: openstack/freezer
+Branch: refs/heads/master
