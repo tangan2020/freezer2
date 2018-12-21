@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "3f79a3b5_80ca3e41",
+        "filename": "freezer/tests/unit/engines/rsync/test_rsync.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 420,
+      "author": {
+        "id": 21387
+      },
+      "writtenOn": "2018-12-21T05:21:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3f79a3b5_a0c41a43",
+      "range": {
+        "startLine": 420,
+        "startChar": 19,
+        "endLine": 420,
+        "endChar": 30
+      },
+      "revId": "c67baf6b27fe471765fd10b74e64fbe05cce2b9f",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3f79a3b5_c0bfd6a9",
         "filename": "freezer/tests/unit/engines/rsync/test_rsync.py",
         "patchSetId": 3
@@ -36,6 +60,30 @@
       "writtenOn": "2018-12-21T05:20:18Z",
       "side": 1,
       "message": "should be True or False",
+      "range": {
+        "startLine": 448,
+        "startChar": 19,
+        "endLine": 448,
+        "endChar": 30
+      },
+      "revId": "c67baf6b27fe471765fd10b74e64fbe05cce2b9f",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3f79a3b5_20ffaa69",
+        "filename": "freezer/tests/unit/engines/rsync/test_rsync.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 448,
+      "author": {
+        "id": 21387
+      },
+      "writtenOn": "2018-12-21T05:21:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3f79a3b5_c0bfd6a9",
       "range": {
         "startLine": 448,
         "startChar": 19,
