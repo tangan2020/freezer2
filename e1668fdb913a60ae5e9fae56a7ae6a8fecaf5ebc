@@ -1,0 +1,211 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1f769fc5_0804c916",
+        "filename": "freezer/tests/unit/engines/rsync/test_rsync.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1708,
+      "author": {
+        "id": 22484
+      },
+      "writtenOn": "2018-12-25T06:02:24Z",
+      "side": 1,
+      "message": "delete",
+      "range": {
+        "startLine": 1708,
+        "startChar": 28,
+        "endLine": 1708,
+        "endChar": 41
+      },
+      "revId": "e1668fdb913a60ae5e9fae56a7ae6a8fecaf5ebc",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1f769fc5_abfeef02",
+        "filename": "freezer/tests/unit/engines/rsync/test_rsync.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1711,
+      "author": {
+        "id": 22484
+      },
+      "writtenOn": "2018-12-25T06:02:24Z",
+      "side": 1,
+      "message": "delete",
+      "range": {
+        "startLine": 1711,
+        "startChar": 24,
+        "endLine": 1711,
+        "endChar": 37
+      },
+      "revId": "e1668fdb913a60ae5e9fae56a7ae6a8fecaf5ebc",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1f769fc5_eb1b8770",
+        "filename": "freezer/tests/unit/engines/rsync/test_rsync.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1718,
+      "author": {
+        "id": 22484
+      },
+      "writtenOn": "2018-12-25T06:02:24Z",
+      "side": 1,
+      "message": "delete",
+      "range": {
+        "startLine": 1718,
+        "startChar": 30,
+        "endLine": 1718,
+        "endChar": 43
+      },
+      "revId": "e1668fdb913a60ae5e9fae56a7ae6a8fecaf5ebc",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1f769fc5_0b192378",
+        "filename": "freezer/tests/unit/engines/rsync/test_rsync.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1721,
+      "author": {
+        "id": 22484
+      },
+      "writtenOn": "2018-12-25T06:02:24Z",
+      "side": 1,
+      "message": "delete",
+      "range": {
+        "startLine": 1721,
+        "startChar": 29,
+        "endLine": 1721,
+        "endChar": 42
+      },
+      "revId": "e1668fdb913a60ae5e9fae56a7ae6a8fecaf5ebc",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1f769fc5_cb2c8b9b",
+        "filename": "freezer/tests/unit/engines/rsync/test_rsync.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1724,
+      "author": {
+        "id": 22484
+      },
+      "writtenOn": "2018-12-25T06:02:24Z",
+      "side": 1,
+      "message": "delete",
+      "range": {
+        "startLine": 1724,
+        "startChar": 30,
+        "endLine": 1724,
+        "endChar": 43
+      },
+      "revId": "e1668fdb913a60ae5e9fae56a7ae6a8fecaf5ebc",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1f769fc5_8bf773f6",
+        "filename": "freezer/tests/unit/engines/rsync/test_rsync.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1829,
+      "author": {
+        "id": 22484
+      },
+      "writtenOn": "2018-12-25T06:02:24Z",
+      "side": 1,
+      "message": "delete",
+      "range": {
+        "startLine": 1829,
+        "startChar": 8,
+        "endLine": 1829,
+        "endChar": 60
+      },
+      "revId": "e1668fdb913a60ae5e9fae56a7ae6a8fecaf5ebc",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1f769fc5_2bdc1f73",
+        "filename": "freezer/tests/unit/engines/rsync/test_rsync.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1839,
+      "author": {
+        "id": 22484
+      },
+      "writtenOn": "2018-12-25T06:02:24Z",
+      "side": 1,
+      "message": "delete",
+      "range": {
+        "startLine": 1839,
+        "startChar": 8,
+        "endLine": 1839,
+        "endChar": 62
+      },
+      "revId": "e1668fdb913a60ae5e9fae56a7ae6a8fecaf5ebc",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1f769fc5_ebe5c739",
+        "filename": "freezer/tests/unit/engines/rsync/test_rsync.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1842,
+      "author": {
+        "id": 22484
+      },
+      "writtenOn": "2018-12-25T06:02:24Z",
+      "side": 1,
+      "message": "delete",
+      "range": {
+        "startLine": 1842,
+        "startChar": 8,
+        "endLine": 1842,
+        "endChar": 61
+      },
+      "revId": "e1668fdb913a60ae5e9fae56a7ae6a8fecaf5ebc",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1f769fc5_abd10f5a",
+        "filename": "freezer/tests/unit/engines/rsync/test_rsync.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1845,
+      "author": {
+        "id": 22484
+      },
+      "writtenOn": "2018-12-25T06:02:24Z",
+      "side": 1,
+      "message": "delete",
+      "range": {
+        "startLine": 1845,
+        "startChar": 8,
+        "endLine": 1845,
+        "endChar": 62
+      },
+      "revId": "e1668fdb913a60ae5e9fae56a7ae6a8fecaf5ebc",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
