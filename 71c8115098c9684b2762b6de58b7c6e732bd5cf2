@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9fdfeff1_e7714a0e",
+        "filename": "freezer/tests/unit/engines/rsync/test_rsync.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1822,
+      "author": {
+        "id": 27068
+      },
+      "writtenOn": "2019-01-23T07:44:20Z",
+      "side": 1,
+      "message": "I see this path is used in many places in the test. If this location is the same for all the tests, Is it better to use a global var for better management?",
+      "range": {
+        "startLine": 1822,
+        "startChar": 24,
+        "endLine": 1822,
+        "endChar": 34
+      },
+      "revId": "71c8115098c9684b2762b6de58b7c6e732bd5cf2",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
