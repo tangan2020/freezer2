@@ -14,13 +14,13 @@
 
 
 import abc
-import json
 import multiprocessing
 import shutil
 import tempfile
 import time
 
 from oslo_log import log
+from oslo_serialization import jsonutils
 import six
 # PyCharm will not recognize queue. Puts red squiggle line under it. That's OK.
 from six.moves import queue
@@ -190,7 +190,7 @@ class BackupEngine(object):
                     "Engine error. Failed to backup.")
 
             with open(freezer_meta, mode='wb') as b_file:
-                b_file.write(json.dumps(self.metadata(backup_resource)))
+                b_file.write(jsonutils.dumps(self.metadata(backup_resource)))
             self.storage.put_metadata(engine_meta, freezer_meta, backup)
         finally:
             shutil.rmtree(tmpdir)

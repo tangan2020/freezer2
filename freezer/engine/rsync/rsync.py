@@ -17,7 +17,6 @@ Freezer rsync incremental engine
 
 import getpass
 import grp
-import json
 import os
 import pwd
 import re
@@ -26,6 +25,7 @@ import sys
 import threading
 
 from oslo_log import log
+from oslo_serialization import jsonutils
 from six.moves import cStringIO
 from six.moves import queue
 
@@ -820,7 +820,7 @@ class RsyncEngine(engine.BackupEngine):
         # Compress meta data file
         # Write meta data to disk as JSON
         compressed_json_meta = compress.one_shot_compress(
-            self.compression_algo, json.dumps(files_meta))
+            self.compression_algo, jsonutils.dumps(files_meta))
         with open(manifest_path, 'wb') as manifest_file:
             manifest_file.write(compressed_json_meta)
 
@@ -832,7 +832,7 @@ class RsyncEngine(engine.BackupEngine):
 
         if os.path.isfile(fs_meta_path):
             with open(fs_meta_path) as meta_file:
-                fs_meta_struct = json.loads(
+                fs_meta_struct = jsonutils.loads(
                     compress.one_shot_decompress(self.compression_algo,
                                                  meta_file.read()))
 

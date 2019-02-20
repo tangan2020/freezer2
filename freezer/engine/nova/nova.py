@@ -18,13 +18,13 @@ import os
 
 from oslo_config import cfg
 from oslo_log import log
+from oslo_serialization import jsonutils
 
 from freezer.common import client_manager
 from freezer.engine import engine
 from freezer.engine.tar import tar
 from freezer.utils import utils
 
-import json
 import tempfile
 
 LOG = log.getLogger(__name__)
@@ -91,7 +91,7 @@ class NovaEngine(engine.BackupEngine):
                 data = f.readline()
             LOG.info("get_nova_tenant download {0}".format(data))
 
-        return json.loads(data)
+        return jsonutils.loads(data)
 
     def restore_nova_tenant(self, project_id, hostname_backup_name,
                             overwrite, recent_to_date):
@@ -179,7 +179,7 @@ class NovaEngine(engine.BackupEngine):
                            restart_always_level):
         instance_ids = [server.id for server in
                         self.nova.servers.list(detailed=False)]
-        data = json.dumps(instance_ids)
+        data = jsonutils.dumps(instance_ids)
         LOG.info("Saving information about instances {0}".format(data))
 
         if self.storage._type == 'swift':
@@ -287,7 +287,7 @@ class NovaEngine(engine.BackupEngine):
             LOG.info('Volume or snapshot type instance backup')
             boot_device_type = "volume"
             image_block_mapping_info = image.get("block_device_mapping")
-            image_block_mapping = json.loads(image_block_mapping_info) \
+            image_block_mapping = jsonutils.loads(image_block_mapping_info) \
                 if image_block_mapping_info else None
             image_temporary_snapshot_id = \
                 image_block_mapping[0]['snapshot_id'] \
@@ -354,8 +354,8 @@ class NovaEngine(engine.BackupEngine):
     def set_tenant_meta(self, path, metadata):
         """push data to the manifest file"""
         with open(path, 'wb') as fb:
-            fb.writelines(json.dumps(metadata))
+            fb.writelines(jsonutils.dumps(metadata))
 
     def get_tenant_meta(self, path):
         with open(path, 'rb') as fb:
-            json.loads(fb.read())
+            jsonutils.loads(fb.read())
