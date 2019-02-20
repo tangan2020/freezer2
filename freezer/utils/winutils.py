@@ -13,9 +13,10 @@
 # limitations under the License.
 
 import ctypes
-import json
 import os
 import sys
+
+from oslo_serialization import jsonutils as json
 
 
 def is_windows():
@@ -64,7 +65,7 @@ def save_environment(home):
     """
     env_path = os.path.join(home, 'env.json')
     with open(env_path, 'wb') as tmp:
-        json.dump(os.environ.copy(), tmp)
+        jsonutils.dump(os.environ.copy(), tmp)
 
 
 def set_environment(home):
@@ -73,6 +74,6 @@ def set_environment(home):
     """
     json_env = os.path.join(home, 'env.json')
     with open(json_env, 'rb') as fp:
-        env = json.loads(fp.read())
+        env = jsonutils.loads(fp.read())
         for k, v in env.items():
             os.environ[str(k).strip()] = str(v).strip()
