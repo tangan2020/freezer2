@@ -14,7 +14,6 @@
 
 
 import datetime
-import json
 import os
 import subprocess
 import tempfile
@@ -23,6 +22,7 @@ import time
 from freezer.utils import utils
 from oslo_config import cfg
 from oslo_log import log
+from oslo_serialization import jsonutils as json
 from six.moves import configparser
 
 
@@ -234,7 +234,7 @@ class Job(object):
         cron_fields = ['year', 'month', 'day', 'week', 'day_of_week',
                        'hour', 'minute', 'second']
         cron_schedule = {}
-        for cron in self.job_doc['job_schedule'].keys():
+        for cron in self.job_doc['job_schedule']:
             if cron.startswith('schedule_'):
                 cron_key = cron.split('_', 1)[1]
                 cron_schedule.update({
