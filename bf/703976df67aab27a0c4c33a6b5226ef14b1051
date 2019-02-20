@@ -1,0 +1,11 @@
+Code-Review+2: Saad Zaher <eng.szaher@gmail.com>
+Code-Review+1: caoyuan <cao.yuan@99cloud.net>
+Code-Review+1: weizj <wzj334965317@outlook.com>
+Code-Review+2: Trinh Nguyen <dangtrinhnt@gmail.com>
+Workflow+1: Trinh Nguyen <dangtrinhnt@gmail.com>
+Verified+2: Zuul
+Submitted-by: Zuul
+Submitted-at: Wed, 20 Feb 2019 07:41:52 +0000
+Reviewed-on: https://review.openstack.org/637783
+Project: openstack/freezer
+Branch: refs/heads/master
