@@ -17,7 +17,6 @@
 Freezer restore modes related functions
 """
 
-import json
 import os
 import shutil
 import tempfile
@@ -25,6 +24,7 @@ import time
 
 from oslo_config import cfg
 from oslo_log import log
+from oslo_serialization import jsonutils as json
 
 from freezer.utils import utils
 
@@ -174,7 +174,8 @@ class RestoreOs(object):
                 msg = "Failed to open remote image file {}".format(image_file)
                 LOG.error(msg)
                 raise BaseException(msg)
-            info = json.loads(self.storage.read_metadata_file(metadata_file))
+            info = json.loads(
+                self.storage.read_metadata_file(metadata_file))
             image = self.client_manager.create_image(
                 name="restore_{}".format(path),
                 container_format="bare",
