@@ -13,9 +13,9 @@
 # limitations under the License.
 
 import abc
-import json
-
 import six
+
+from oslo_serialization import jsonutils
 
 from freezer.storage import physical
 
@@ -100,4 +100,4 @@ class FsLikeStorage(physical.PhysicalStorage):
                 backup_file.write(el)
         # write data matadata to backup_metadata
         with self.open(backup_metadata, 'wb') as backup_meta:
-            backup_meta.write(json.dumps(headers))
+            backup_meta.write(jsonutils.dumps(headers))

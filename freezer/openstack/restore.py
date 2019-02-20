@@ -17,7 +17,6 @@
 Freezer restore modes related functions
 """
 
-import json
 import os
 import shutil
 import tempfile
@@ -25,6 +24,7 @@ import time
 
 from oslo_config import cfg
 from oslo_log import log
+from oslo_serialization import jsonutils
 
 from freezer.utils import utils
 
@@ -137,7 +137,7 @@ class RestoreOs(object):
                 bucket_name=self.storage.get_bucket_name(),
                 key=metadata
             )
-            info = json.load(metadata_object['Body'])
+            info = jsonutils.load(metadata_object['Body'])
 
             image = self.client_manager.create_image(
                 name="restore_{}".format(path),
@@ -156,7 +156,7 @@ class RestoreOs(object):
                 msg = "Failed to open image file {}".format(image_file)
                 LOG.error(msg)
                 raise BaseException(msg)
-            info = json.load(open(metadata_file, 'r'))
+            info = jsonutils.load(open(metadata_file, 'r'))
             image = self.client_manager.create_image(
                 name="restore_{}".format(path),
                 container_format="bare",
@@ -174,7 +174,8 @@ class RestoreOs(object):
                 msg = "Failed to open remote image file {}".format(image_file)
                 LOG.error(msg)
                 raise BaseException(msg)
-            info = json.loads(self.storage.read_metadata_file(metadata_file))
+            info = jsonutils.loads(
+                self.storage.read_metadata_file(metadata_file))
             image = self.client_manager.create_image(
                 name="restore_{}".format(path),
                 container_format="bare",
@@ -198,7 +199,7 @@ class RestoreOs(object):
                 data_meta = utils.path_join(tmpdir, "data_meta")
                 self.storage.get_file(metadata_file, data_meta)
                 data = open(data_image, 'rb')
-                info = json.load(open(data_meta, 'r'))
+                info = jsonutils.load(open(data_meta, 'r'))
                 image = self.client_manager.create_image(
                     name="restore_{}".format(path),
                     container_format="bare",

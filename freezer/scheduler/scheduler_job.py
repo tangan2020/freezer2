@@ -14,7 +14,6 @@
 
 
 import datetime
-import json
 import os
 import subprocess
 import tempfile
@@ -23,6 +22,7 @@ import time
 from freezer.utils import utils
 from oslo_config import cfg
 from oslo_log import log
+from oslo_serialization import jsonutils
 from six.moves import configparser
 
 
@@ -320,7 +320,7 @@ class Job(object):
 
     def upload_metadata(self, metadata_string):
         try:
-            metadata = json.loads(metadata_string)
+            metadata = jsonutils.loads(metadata_string)
             if metadata:
                 metadata['job_id'] = self.id
                 self.scheduler.upload_metadata(metadata)

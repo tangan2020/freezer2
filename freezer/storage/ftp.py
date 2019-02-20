@@ -16,7 +16,6 @@ limitations under the License.
 """
 
 import ftplib
-import json
 import os
 import shutil
 import socket
@@ -25,6 +24,7 @@ import tempfile
 from freezer.storage import fslike
 from freezer.utils import utils
 from oslo_log import log
+from oslo_serialization import jsonutils
 
 CHUNK_SIZE = 32768
 LOG = log.getLogger(__name__)
@@ -253,7 +253,7 @@ class BaseFtpStorage(fslike.FsLikeStorage):
             # write data matadata to backup_metadata
             metadata = utils.path_join(tmpdir, "metadata")
             with open(metadata, 'wb') as backup_meta:
-                backup_meta.write(json.dumps(headers))
+                backup_meta.write(jsonutils.dumps(headers))
             self.put_file(metadata, backup_metadata)
         finally:
             shutil.rmtree(tmpdir)

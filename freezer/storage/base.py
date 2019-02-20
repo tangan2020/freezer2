@@ -15,10 +15,10 @@
 
 
 import abc
-import json
 import tempfile
 
 from oslo_log import log
+from oslo_serialization import jsonutils
 import six
 
 from freezer.utils import utils
@@ -285,7 +285,7 @@ class Backup(object):
         with open(file.name) as f:
             content = f.readlines()
         LOG.info("Content download {0}".format(content))
-        return json.loads(content[0])
+        return jsonutils.loads(content[0])
 
     def metadata(self):
         return self._get_file(self.metadata_path)

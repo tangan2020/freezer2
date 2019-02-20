@@ -13,13 +13,13 @@
 # limitations under the License.
 
 
-import json
 import os
 import signal
 import socket
 
 from freezerclient import exceptions
 from oslo_log import log
+from oslo_serialization import jsonutils
 from oslo_utils import uuidutils
 import psutil
 
@@ -61,7 +61,7 @@ def find_config_files(path):
 def load_doc_from_json_file(fname, debug=False):
     with open(fname, 'rb') as fd:
         try:
-            doc = json.load(fd)
+            doc = jsonutils.load(fd)
         except Exception as e:
             raise Exception("Unable to load conf file. {0}".format(e))
         if debug:
@@ -71,7 +71,7 @@ def load_doc_from_json_file(fname, debug=False):
 
 def save_doc_to_json_file(doc, fname, debug=False):
     with open(fname, 'w') as fd:
-        json.dump(doc, fd, indent=4)
+        jsonutils.dump(doc, fd, indent=4)
     if debug:
         print('Saved doc to file: {0}'.format(fname))
 

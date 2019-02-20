@@ -18,7 +18,6 @@
 Freezer main execution function
 """
 
-import json
 import os
 import prettytable
 import subprocess
@@ -26,6 +25,7 @@ import sys
 
 from oslo_config import cfg
 from oslo_log import log
+from oslo_serialization import jsonutils
 from oslo_utils import importutils
 
 from freezer.common import client_manager
@@ -152,17 +152,17 @@ def run_job(conf, storage):
     end_time = utils.DateTime.now()
     LOG.info('Job execution Finished, at: {0}'.format(end_time))
     LOG.info('Job time Elapsed: {0}'.format(end_time - start_time))
-    LOG.info('Backup metadata received: {0}'.format(json.dumps(response)))
+    LOG.info('Backup metadata received: {0}'.format(jsonutils.dumps(response)))
     if not conf.quiet:
         LOG.info("Run freezer agent process successfully")
 
     if conf.metadata_out and response:
         if conf.metadata_out == '-':
-            sys.stdout.write(json.dumps(response))
+            sys.stdout.write(jsonutils.dumps(response))
             sys.stdout.flush()
         else:
             with open(conf.metadata_out, 'w') as outfile:
-                outfile.write(json.dumps(response))
+                outfile.write(jsonutils.dumps(response))
     elif response and isinstance(response, dict):
         pp = prettytable.PrettyTable(["Property", "Value"])
         for k, v in response.items():

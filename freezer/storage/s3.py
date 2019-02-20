@@ -13,14 +13,13 @@
 # limitations under the License.
 
 
-import json
-
 import botocore
 import botocore.session
 import logging
 import requests
 
 from oslo_log import log
+from oslo_serialization import jsonutils
 from requests.packages.urllib3.exceptions import InsecureRequestWarning
 
 from freezer.storage import physical
@@ -143,7 +142,7 @@ class S3Storage(physical.PhysicalStorage):
 
         self.get_s3_connection().put_object(
             Bucket=self.get_bucket_name(),
-            Body=json.dumps(headers),
+            Body=jsonutils.dumps(headers),
             Key=backup_meta_data
         )
 

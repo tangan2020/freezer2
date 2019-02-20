@@ -14,10 +14,10 @@
 # ========================================================================
 
 from copy import copy
-import json
 import os
 import unittest
 
+from oslo_serialization import jsonutils
 from oslo_utils import uuidutils
 
 from freezer.tests.integration import common
@@ -209,7 +209,7 @@ class TestBackupSSH(common.TestFS):
 
         result = common.execute_freezerc(backup_args)
         self.assertIsNotNone(result)
-        result = json.loads(result)
+        result = jsonutils.loads(result)
         sub_path = '_'.join([result['hostname'], result['backup_name']])
         # It may be reasonable to insert a check of the files in the
         # storage directory
@@ -263,7 +263,7 @@ class TestBackupSSH(common.TestFS):
         result = common.execute_freezerc(backup_args)
         self.assertIsNotNone(result)
 
-        result = json.loads(result)
+        result = jsonutils.loads(result)
         sub_path = '_'.join([result['hostname'], result['backup_name']])
         # It may be reasonable to insert a check of the files in the
         # storage directory
@@ -403,7 +403,7 @@ class TestBackupUsingSwiftStorage(common.TestFS):
         # --- backup
         result = common.execute_freezerc(backup_args)
         self.assertIsNotNone(result)
-        result = json.loads(result)
+        result = jsonutils.loads(result)
         self.assertIn('backup_name', result)
         self.assertEqual(result['backup_name'], backup_args['backup_name'])
         self.assertIn('container', result)
@@ -467,7 +467,7 @@ class TestBackupUsingSwiftStorage(common.TestFS):
         # --- backup
         result = common.execute_freezerc(backup_args)
         self.assertIsNotNone(result)
-        result = json.loads(result)
+        result = jsonutils.loads(result)
         self.assertIn('backup_name', result)
         self.assertEqual(result['backup_name'], backup_args['backup_name'])
         self.assertIn('container', result)
@@ -579,7 +579,7 @@ class TestBackupUsingSwiftStorage(common.TestFS):
         # --- backup
         result = common.execute_freezerc(backup_args)
         self.assertIsNotNone(result)
-        result = json.loads(result)
+        result = jsonutils.loads(result)
         self.assertIn('backup_name', result)
         self.assertEqual(result['backup_name'], backup_args['backup_name'])
         self.assertIn('container', result)
