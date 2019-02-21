@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9fdfeff1_a7d3425f",
+        "filename": "freezer/engine/engine.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 22484
+      },
+      "writtenOn": "2019-02-21T02:11:10Z",
+      "side": 1,
+      "message": "suggest:\n    modify it to from oslo_serialization import jsonutils as json\n\nThe fellow code don\u0027t need to modify.\n\nThanks.",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 40
+      },
+      "revId": "af231f011b6b3ebe40847fbce00773463f7cf7cb",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
