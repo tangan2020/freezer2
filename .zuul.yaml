@@ -10,7 +10,7 @@
       - release-notes-jobs-python3
     check:
       jobs:
-        - freezer-ubuntu-xenial
+        - freezer-ubuntu
         - freezer-centos-7:
             voting: false
         - openstack-tox-pylint
@@ -19,7 +19,7 @@
     gate:
       queue: freezer
       jobs:
-        - freezer-ubuntu-xenial
+        - freezer-ubuntu
         - openstack-tox-pylint
         - freezer-tempest-agent
         - freezer-tempest-scheduler
@@ -42,7 +42,7 @@
       - openstack/freezer-tempest-plugin
 
 - job:
-    name: freezer-ubuntu-xenial
+    name: freezer-ubuntu
     parent: freezer-legacy-dsvm-base
 
 - job:
