@@ -14,3 +14,6 @@ mariadb [platform:rpm test]
 mariadb-server [platform:rpm test]
 mysql-client [platform:dpkg test]
 mysql-server [platform:dpkg test]
+# fix jdk compatibility issue in bionic
+default-jre [!platform:ubuntu-bionic]
+openjdk-8-jre [platform:ubuntu-bionic]
