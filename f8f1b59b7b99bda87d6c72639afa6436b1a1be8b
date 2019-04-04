@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5fc1f717_b5f33f9f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 11904
+      },
+      "writtenOn": "2019-04-04T13:35:52Z",
+      "side": 1,
+      "message": "https://wiki.openstack.org/wiki/GitCommitMessages#Executive_Summary",
+      "revId": "f8f1b59b7b99bda87d6c72639afa6436b1a1be8b",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
