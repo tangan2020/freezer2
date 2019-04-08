@@ -1,0 +1,9 @@
+Code-Review+2: Trinh Nguyen <dangtrinhnt@gmail.com>
+Code-Review+2: gengchc2 <geng.changcai2@zte.com.cn>
+Workflow+1: gengchc2 <geng.changcai2@zte.com.cn>
+Verified+2: Zuul
+Submitted-by: Zuul
+Submitted-at: Mon, 08 Apr 2019 02:10:04 +0000
+Reviewed-on: https://review.openstack.org/650003
+Project: openstack/freezer
+Branch: refs/heads/stable/stein
