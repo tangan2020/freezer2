@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dfbec78f_9963f5dc",
+        "filename": "tox.ini",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 12898
+      },
+      "writtenOn": "2019-05-08T15:15:50Z",
+      "side": 1,
+      "message": "While this change is technically correct, and fine to merge.  Overall it is the wrong direction.  The URL on master should be either: https://releases.openstack.org/constraints/upper/train or https://releases.openstack.org/constraints/upper/master.\n\nAs a community we need to discuss which is the best option.\n\nPlease watch out for a discussion on openstack-discuss in the near future",
+      "revId": "628e986892f95b393896037ed6c4971bcfccd474",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
