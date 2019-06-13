@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "9fb8cfa7_fc74e8d0",
+        "filename": "freezer/common/config.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 21387
+      },
+      "writtenOn": "2019-06-13T02:38:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9fb8cfa7_d1a1e1f9",
+      "revId": "b66ae6c61134e91911416b4281fa0e77e9be12df",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9fb8cfa7_11b3f94e",
         "filename": "freezer/job.py",
         "patchSetId": 5
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "9fb8cfa7_dc79e4c7",
+        "filename": "freezer/job.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 356,
+      "author": {
+        "id": 21387
+      },
+      "writtenOn": "2019-06-13T02:38:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9fb8cfa7_11b3f94e",
+      "revId": "b66ae6c61134e91911416b4281fa0e77e9be12df",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9fb8cfa7_51209148",
         "filename": "freezer/mode/glance.py",
         "patchSetId": 5
@@ -47,6 +83,24 @@
       "writtenOn": "2019-06-12T07:21:12Z",
       "side": 1,
       "message": "is \"Hewlett-Packard Enterprise Development\" right?",
+      "revId": "b66ae6c61134e91911416b4281fa0e77e9be12df",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9fb8cfa7_3c6fe0fc",
+        "filename": "freezer/mode/glance.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 21387
+      },
+      "writtenOn": "2019-06-13T02:38:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9fb8cfa7_51209148",
       "revId": "b66ae6c61134e91911416b4281fa0e77e9be12df",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
