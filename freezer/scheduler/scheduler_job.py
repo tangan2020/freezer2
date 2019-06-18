@@ -234,7 +234,7 @@ class Job(object):
         cron_fields = ['year', 'month', 'day', 'week', 'day_of_week',
                        'hour', 'minute', 'second']
         cron_schedule = {}
-        for cron in self.job_doc['job_schedule'].keys():
+        for cron in self.job_doc['job_schedule']:
             if cron.startswith('schedule_'):
                 cron_key = cron.split('_', 1)[1]
                 cron_schedule.update({

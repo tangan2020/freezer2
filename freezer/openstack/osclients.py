@@ -478,7 +478,7 @@ class OpenstackOpts(object):
             raise Exception('Keystone Auth version {0} is not supported!. '
                             'Generated from auth_url: {1}'.
                             format(self.auth_version, self.auth_url))
-        for i in opts.copy().keys():
+        for i in opts.copy():
             if opts.get(i) is None:
                 opts.pop(i)
         return opts

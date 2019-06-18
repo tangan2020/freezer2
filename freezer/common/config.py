@@ -637,7 +637,7 @@ def get_backup_args():
         defaults['log_config_append'] = None
 
         defaults.update(conf.default)
-        for config_key in conf.default.keys():
+        for config_key in conf.default:
             try:
                 CONF.get(config_key)
                 CONF.set_override(config_key, conf.default[config_key])
