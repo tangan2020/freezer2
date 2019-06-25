@@ -22,6 +22,30 @@
       "revId": "79b064a079cd6daaa1c104d775c1c0e9197776a6",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9fb8cfa7_8c161949",
+        "filename": "tox.ini",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 8556
+      },
+      "writtenOn": "2019-06-25T13:35:44Z",
+      "side": 1,
+      "message": "removing my -1 due to this change which does not fall under this goal. We can standardize things later.\n\nLeaving the decision of keeping py36 to the team.",
+      "parentUuid": "9fb8cfa7_c51e295e",
+      "range": {
+        "startLine": 2,
+        "startChar": 14,
+        "endLine": 2,
+        "endChar": 18
+      },
+      "revId": "79b064a079cd6daaa1c104d775c1c0e9197776a6",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
     }
   ]
 }
