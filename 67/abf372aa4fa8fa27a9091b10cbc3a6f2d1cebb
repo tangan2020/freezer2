@@ -1,0 +1,10 @@
+Code-Review+2: Carl Caihui <cai.hui@zte.com.cn>
+Code-Review+1: pengyuesheng <pengyuesheng@gohighsec.com>
+Code-Review+2: Trinh Nguyen <dangtrinhnt@gmail.com>
+Workflow+1: Trinh Nguyen <dangtrinhnt@gmail.com>
+Verified+2: Zuul
+Submitted-by: Zuul
+Submitted-at: Mon, 29 Jul 2019 12:59:54 +0000
+Reviewed-on: https://review.opendev.org/672084
+Project: openstack/freezer
+Branch: refs/heads/master
