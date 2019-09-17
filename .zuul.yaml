@@ -14,6 +14,7 @@
         - openstack-tox-pylint
         - freezer-tempest-agent
         - freezer-tempest-scheduler
+        - freezer-tempest-ipv6-only
     gate:
       queue: freezer
       jobs:
@@ -21,6 +22,7 @@
         - openstack-tox-pylint
         - freezer-tempest-agent
         - freezer-tempest-scheduler
+        - freezer-tempest-ipv6-only
     experimental:
       jobs:
         - freezer-opensuse-15
