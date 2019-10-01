@@ -1,0 +1,9 @@
+Code-Review+2: Sean McGinnis <sean.mcginnis@gmail.com>
+Code-Review+2: Erno Kuvaja <jokke@usr.fi>
+Workflow+1: Erno Kuvaja <jokke@usr.fi>
+Verified+2: Zuul
+Submitted-by: Zuul
+Submitted-at: Tue, 01 Oct 2019 12:06:18 +0000
+Reviewed-on: https://review.opendev.org/685416
+Project: openstack/freezer
+Branch: refs/heads/stable/train
