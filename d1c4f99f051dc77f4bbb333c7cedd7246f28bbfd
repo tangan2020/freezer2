@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3fa7e38b_c9d96783",
+        "filename": ".zuul.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 6547
+      },
+      "writtenOn": "2019-10-28T05:19:37Z",
+      "side": 1,
+      "message": "You must switch to python3-ussuri-jobs at the same time",
+      "range": {
+        "startLine": 5,
+        "startChar": 26,
+        "endLine": 5,
+        "endChar": 31
+      },
+      "revId": "d1c4f99f051dc77f4bbb333c7cedd7246f28bbfd",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
