@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3fa7e38b_efe543a5",
+        "filename": ".zuul.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 6547
+      },
+      "writtenOn": "2019-10-28T10:01:49Z",
+      "side": 1,
+      "message": "these jobs need updating to python3 - and newer Zuul v3 syntax as well.",
+      "range": {
+        "startLine": 27,
+        "startChar": 1,
+        "endLine": 53,
+        "endChar": 25
+      },
+      "revId": "30a0077221599d4874d6ed05c279a34699e99069",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
