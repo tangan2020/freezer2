@@ -52,6 +52,7 @@
           export PROJECTS="openstack/freezer $PROJECTS"
           export PROJECTS="openstack/python-freezerclient $PROJECTS"
           export PROJECTS="openstack/freezer-tempest-plugin $PROJECTS"
+          export DEVSTACK_GATE_USE_PYTHON3=True
           # tempest config
           export DEVSTACK_GATE_TEMPEST=1
           export DEVSTACK_GATE_TEMPEST_REGEX="freezer_tempest_plugin.tests.freezer"
