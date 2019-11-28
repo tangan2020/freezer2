@@ -35,7 +35,8 @@ class TestExec(unittest.TestCase):
         mock_popen.assert_called_with(['echo', 'test', '>', 'test.txt'],
                                       shell=False,
                                       stderr=subprocess.PIPE,
-                                      stdout=subprocess.PIPE)
+                                      stdout=subprocess.PIPE,
+                                      universal_newlines=True)
         popen.stop()
 
     def test__exec_cmd_with_pipe(self):

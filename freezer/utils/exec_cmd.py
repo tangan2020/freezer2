@@ -37,11 +37,13 @@ def popen_call(sub_cmd, input, is_last_process):
     if not input:
         process = subprocess.Popen(sub_cmd,
                                    stdout=subprocess.PIPE,
-                                   stderr=subprocess.PIPE, shell=False)
+                                   stderr=subprocess.PIPE, shell=False,
+                                   universal_newlines=True)
     else:
         process = subprocess.Popen(sub_cmd,
                                    stdout=subprocess.PIPE, stdin=input.stdout,
-                                   stderr=subprocess.PIPE, shell=False)
+                                   stderr=subprocess.PIPE, shell=False,
+                                   universal_newlines=True)
         input.stdout.close()
     if (is_last_process):
         process.communicate()[0]
