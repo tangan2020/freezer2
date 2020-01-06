@@ -126,8 +126,9 @@ class TarEngine(engine.BackupEngine):
                 os.chdir(restore_resource)
 
             tar_process = subprocess.Popen(
-                command, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
-                stderr=subprocess.PIPE, shell=True, executable='/bin/bash')
+                command, stdin=subprocess.PIPE,
+                stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                shell=True, executable='/bin/bash')
             # Start loop reading the pipe and pass the data to the tar
             # std input. If EOFError exception is raised, the loop end
             # the std err will be checked for errors.

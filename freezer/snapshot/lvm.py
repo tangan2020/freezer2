@@ -312,7 +312,8 @@ def _umount(path):
     umount_proc = subprocess.Popen('{0} -l -f {1}'.format(
         utils.find_executable('umount'), path),
         stdin=subprocess.PIPE,
-        stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
         shell=True, executable=utils.find_executable('bash'))
     (umount_out, mount_err) = umount_proc.communicate()
 
