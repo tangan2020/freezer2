@@ -66,7 +66,7 @@ def get_vol_fs_type(vol_name):
     file_process = subprocess.Popen(
         file_cmd, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
         stderr=subprocess.PIPE, shell=True,
-        executable=utils.find_executable("bash"))
+        executable=utils.find_executable("bash"), universal_newlines=True)
     (file_out, file_err) = file_process.communicate()
     file_match = re.search(r'(\S+?) filesystem data', file_out, re.I)
     if file_match is None:
@@ -140,7 +140,7 @@ def lvm_snap(backup_opt_dict):
     lvm_process = subprocess.Popen(
         lvm_create_command, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
         stderr=subprocess.PIPE, shell=True,
-        executable=utils.find_executable('bash'))
+        executable=utils.find_executable('bash'), universal_newlines=True)
     (lvm_out, lvm_err) = lvm_process.communicate()
 
     if lvm_process.returncode:
@@ -168,7 +168,7 @@ def lvm_snap(backup_opt_dict):
     mount_process = subprocess.Popen(
         mount_command, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
         stderr=subprocess.PIPE, shell=True,
-        executable=utils.find_executable('bash'))
+        executable=utils.find_executable('bash'), universal_newlines=True)
     mount_err = mount_process.communicate()[1]
     if 'already mounted' in mount_err:
         LOG.warning('Volume {0} already mounted on {1}\
@@ -213,7 +213,7 @@ def get_lvm_info(path):
     if not lvm_device:
         mount_process = subprocess.Popen(
             ['mount'], stdout=subprocess.PIPE, stderr=subprocess.PIPE,
-            env=os.environ)
+            env=os.environ, universal_newlines=True)
         mount_out, mount_err = mount_process.communicate()
         mount_points = mount_out.split('\n')
         lvm_volgroup, lvm_srcvol, lvm_device = lvm_guess(
@@ -312,8 +312,10 @@ def _umount(path):
     umount_proc = subprocess.Popen('{0} -l -f {1}'.format(
         utils.find_executable('umount'), path),
         stdin=subprocess.PIPE,
-        stdout=subprocess.PIPE, stderr=subprocess.PIPE,
-        shell=True, executable=utils.find_executable('bash'))
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+        shell=True, executable=utils.find_executable('bash'),
+        universal_newlines=True)
     (umount_out, mount_err) = umount_proc.communicate()
 
     if umount_proc.returncode:
@@ -330,7 +332,7 @@ def _lvremove(lv):
             stdin=subprocess.PIPE,
             stdout=subprocess.PIPE,
             stderr=subprocess.PIPE, shell=True,
-            executable=utils.find_executable('bash'))
+            executable=utils.find_executable('bash'), universal_newlines=True)
         output, error = lvremove_proc.communicate()
         if lvremove_proc.returncode:
             if "contains a filesystem in use" in error:

@@ -345,7 +345,8 @@ class Job(object):
                 self.process = subprocess.Popen(freezer_command.split(),
                                                 stdout=subprocess.PIPE,
                                                 stderr=subprocess.PIPE,
-                                                env=os.environ.copy())
+                                                env=os.environ.copy(),
+                                                universal_newlines=True)
 
                 # store the pid for this process in the api
                 try:

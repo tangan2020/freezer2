@@ -117,7 +117,8 @@ def freezer_main(backup_args):
         process = subprocess.Popen(freezer_command.split(),
                                    stdout=subprocess.PIPE,
                                    stderr=subprocess.PIPE,
-                                   env=os.environ.copy())
+                                   env=os.environ.copy(),
+                                   universal_newlines=True)
         while process.poll() is None:
             line = process.stdout.readline().strip()
             if line != '':
