@@ -26,7 +26,7 @@
 
 - job:
     name: freezer-legacy-dsvm-base
-    parent: legacy-dsvm-base
+    parent: devstack
     run: playbooks/legacy/freezer/run.yaml
     post-run: playbooks/legacy/freezer/post.yaml
     timeout: 7800
