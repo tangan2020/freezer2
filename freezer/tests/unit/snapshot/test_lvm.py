@@ -14,9 +14,8 @@
 
 
 import unittest
-
-import mock
-from mock import patch
+from unittest import mock
+from unittest.mock from patch
 
 from freezer.snapshot import lvm
 
