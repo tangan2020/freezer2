@@ -15,7 +15,7 @@
 import signal
 import unittest
 
-import mock
+from unittest import mock
 from mock import patch
 
 from freezer.scheduler import daemon

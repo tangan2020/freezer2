@@ -18,7 +18,7 @@
 import os
 
 from glanceclient.common import utils as glance_utils
-import mock
+from unittest import mock
 from oslo_config import cfg
 from oslo_config import fixture as cfg_fixture
 import testtools

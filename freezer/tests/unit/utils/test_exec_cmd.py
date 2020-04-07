@@ -15,7 +15,7 @@
 import subprocess
 import unittest
 
-import mock
+from unittest import mock
 from mock import patch
 
 from freezer.utils import exec_cmd

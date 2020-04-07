@@ -19,7 +19,7 @@ import os
 import time
 
 
-import mock
+from unittest import mock
 
 from mock import patch
 

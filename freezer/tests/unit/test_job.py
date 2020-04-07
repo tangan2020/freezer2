@@ -17,7 +17,7 @@
 Freezer main.py related tests
 """
 
-import mock
+from unittest import mock
 from mock import patch
 
 from freezer import job as jobs
