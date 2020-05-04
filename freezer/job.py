@@ -38,7 +38,7 @@ CONF = cfg.CONF
 LOG = log.getLogger(__name__)
 
 
-class Job(metaclass=abc.ABCMeta):
+class Job(object, metaclass=abc.ABCMeta):
     """
     :type storage: freezer.storage.base.Storage
     :type engine: freezer.engine.engine.BackupEngine

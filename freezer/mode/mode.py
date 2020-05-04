@@ -15,7 +15,7 @@
 import abc
 
 
-class Mode(metaclass=abc.ABCMeta):
+class Mode(object, metaclass=abc.ABCMeta):
     @abc.abstractproperty
     def name(self):
         pass

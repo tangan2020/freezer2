@@ -13,7 +13,6 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-
 import abc
 import tempfile
 
@@ -25,7 +24,7 @@ from freezer.utils import utils
 LOG = log.getLogger(__name__)
 
 
-class Storage(metaclass=abc.ABCMeta):
+class Storage(object, metaclass=abc.ABCMeta):
     """
     Any freezer storage implementation should be inherited from this abstract
     class.

@@ -34,7 +34,7 @@ from multiprocessing import SimpleQueue
 LOG = log.getLogger(__name__)
 
 
-class BackupEngine(metaclass=abc.ABCMeta):
+class BackupEngine(object, metaclass=abc.ABCMeta):
     """
     The main part of making a backup and making a restore is the mechanism of
     implementing it. For a long time Freezer had only one mechanism of
