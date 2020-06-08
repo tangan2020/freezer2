@@ -1,0 +1,10 @@
+Code-Review+1: Hervé Beraud <hberaud@redhat.com>
+Code-Review+2: Carl Caihui <cai.hui@zte.com.cn>
+Code-Review+2: gecong <ge.cong@zte.com.cn>
+Workflow+1: gecong <ge.cong@zte.com.cn>
+Verified+2: Zuul
+Submitted-by: Zuul
+Submitted-at: Mon, 08 Jun 2020 03:43:56 +0000
+Reviewed-on: https://review.opendev.org/731960
+Project: openstack/freezer
+Branch: refs/heads/master
