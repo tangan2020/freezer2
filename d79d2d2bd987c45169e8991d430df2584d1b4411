@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ff570b3c_7e08b090",
+        "filename": "releasenotes/source/conf.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 19098
+      },
+      "writtenOn": "2020-06-09T10:51:45Z",
+      "side": 1,
+      "message": "modified by\n\nhttps://review.opendev.org/#/c/731960/1/releasenotes/source/conf.py",
+      "revId": "d79d2d2bd987c45169e8991d430df2584d1b4411",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543",
+      "unresolved": false
+    }
+  ]
+}
