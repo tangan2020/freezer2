@@ -52,7 +52,7 @@ Install requirements with pip:
 
     cd freezer-api/
 
-    sudo pip install -r requirements.txt
+    sudo pip install --no-cache-dir -r requirements.txt
 
 Install Freezer API from source:
 

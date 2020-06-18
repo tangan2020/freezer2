@@ -58,7 +58,7 @@ Install requirements with pip:
 
     cd freezer/
 
-    sudo pip install -r requirements.txt
+    sudo pip install --no-cache-dir -r requirements.txt
 
 Install freezer from source:
 
@@ -137,7 +137,7 @@ Install requirements with pip:
 
     cd freezer/
 
-    sudo pip install -r requirements.txt
+    sudo pip install --no-cache-dir -r requirements.txt
 
 Install freezer from source:
 
@@ -215,7 +215,7 @@ After you have installed required packages install pip:
 .. code:: bash
 
     easy_install -U pip
-    pip install freezer
+    pip install --no-cache-dir freezer
 
 Freezer scheduler on windows run as a windows service and it needs to be installed as a user service:
 

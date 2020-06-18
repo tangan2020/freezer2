@@ -55,7 +55,7 @@ Install requirements with pip:
 
     cd freezer/
 
-    sudo pip install -r requirements.txt
+    sudo pip install --no-cache-dir -r requirements.txt
 
 Install freezer from source:
 

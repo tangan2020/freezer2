@@ -22,7 +22,7 @@ Note that installation and configuration vary by distribution.
 
   $ git clone https://git.openstack.org/openstack/freezer-api.git
   $ cd freezer-api
-  $ pip install ./
+  $ pip install --no-cache-dir ./
 
 
 .. toctree::

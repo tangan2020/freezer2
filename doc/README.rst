@@ -203,11 +203,11 @@ MongoDB backup::
 
 MySQL backup::
 
-    $ sudo pip install pymysql
+    $ sudo pip install --no-cache-dir pymysql
 
 Freezer installation from Python package repo::
 
-    $ sudo pip install freezer
+    $ sudo pip install --no-cache-dir freezer
 
 OR::
 
@@ -246,7 +246,7 @@ Windows
 General packages::
 
     > easy_install -U pip
-    > pip install freezer
+    > pip install --no-cache-dir freezer
 
 The basic Swift account configuration is needed to use freezer. Make sure python-swiftclient is installed::
 

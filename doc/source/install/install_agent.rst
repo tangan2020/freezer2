@@ -10,7 +10,7 @@ environment with at least the following components installed:
 
    git clone https://git.openstack.org/openstack/freezer.git
    cd freezer
-   pip install ./
+   pip install --no-cache-dir ./
 
 
 Configure the scheduler
