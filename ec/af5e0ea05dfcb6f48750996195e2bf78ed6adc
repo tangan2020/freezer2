@@ -1,0 +1,9 @@
+Code-Review+2: gecong <ge.cong@zte.com.cn>
+Code-Review+2: gengchc2 <geng.changcai2@zte.com.cn>
+Workflow+1: gengchc2 <geng.changcai2@zte.com.cn>
+Verified+2: Zuul
+Submitted-by: Zuul
+Submitted-at: Thu, 18 Jun 2020 02:03:53 +0000
+Reviewed-on: https://review.opendev.org/736119
+Project: openstack/freezer
+Branch: refs/heads/master
