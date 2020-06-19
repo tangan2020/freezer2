@@ -1,0 +1,10 @@
+Code-Review+2: gecong <ge.cong@zte.com.cn>
+Code-Review+1: wu.chunyang <wuchunyang@yovole.com>
+Code-Review+2: Carl Caihui <cai.hui@zte.com.cn>
+Workflow+1: Carl Caihui <cai.hui@zte.com.cn>
+Verified+2: Zuul
+Submitted-by: Zuul
+Submitted-at: Fri, 19 Jun 2020 06:20:21 +0000
+Reviewed-on: https://review.opendev.org/736460
+Project: openstack/freezer
+Branch: refs/heads/master
