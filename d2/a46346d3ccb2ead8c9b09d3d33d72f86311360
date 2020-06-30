@@ -1,0 +1,8 @@
+Code-Review+2: Carl Caihui <cai.hui@zte.com.cn>
+Workflow+1: Carl Caihui <cai.hui@zte.com.cn>
+Verified+2: Zuul
+Submitted-by: Zuul
+Submitted-at: Tue, 30 Jun 2020 04:26:13 +0000
+Reviewed-on: https://review.opendev.org/738424
+Project: openstack/freezer
+Branch: refs/heads/master
