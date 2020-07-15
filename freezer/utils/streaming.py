@@ -77,7 +77,7 @@ class RichQueue(object):
     def put(self, message):
         while True:
             try:
-                self.data_queue.put(message, timeout=1)
+                self.data_queue.put(message.encode("utf-8"), timeout=1)
                 break
             except queue.Full:
                 self.check_stop()
