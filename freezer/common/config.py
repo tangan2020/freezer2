@@ -108,7 +108,7 @@ _COMMON = [
                short='F',
                dest='path_to_backup',
                default=DEFAULT_PARAMS['path_to_backup'],
-               help='The file or directory you want to back up to Swift'
+               help='The file or directory you want to backup to Swift'
                ),
     cfg.StrOpt('backup-name',
                short='N',
