@@ -1,0 +1,10 @@
+Code-Review+1: Ghanshyam Mann <gmann@ghanshyammann.com>
+Code-Review+2: gecong <ge.cong@zte.com.cn>
+Workflow+1: gecong <ge.cong@zte.com.cn>
+Code-Review+1: Zihao Wang <wangzihao@yovole.com>
+Verified+2: Zuul
+Submitted-by: Zuul
+Submitted-at: Tue, 29 Sep 2020 07:33:40 +0000
+Reviewed-on: https://review.opendev.org/752689
+Project: openstack/freezer
+Branch: refs/heads/master
