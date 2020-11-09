@@ -455,6 +455,8 @@ class RestoreJob(Job):
         restore_timestamp = None
 
         restore_abs_path = conf.restore_abs_path
+        res = restore.RestoreOs(conf.client_manager, conf.container,
+                                self.storage)
         if conf.restore_from_date:
             restore_timestamp = utils.date_to_timestamp(conf.restore_from_date)
         if conf.backup_media == 'fs':
@@ -482,9 +484,8 @@ class RestoreJob(Job):
                     "Backup Consistency Check failed: could not checksum file"
                     " {0} ({1})".format(e.filename, e.strerror))
             return {}
-        res = restore.RestoreOs(conf.client_manager, conf.container,
-                                self.storage)
-        if conf.backup_media == 'nova':
+
+        elif conf.backup_media == 'nova':
             if self.conf.project_id:
                 return self.engine.restore_nova_tenant(
                     project_id=self.conf.project_id,
