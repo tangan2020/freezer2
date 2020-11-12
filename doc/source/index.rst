@@ -1,3 +1,4 @@
+===================================
 Welcome to Freezer's documentation!
 ===================================
 
@@ -58,10 +59,13 @@ Key Features
 -  Can execute scripts/commands before or after a job execution
 
 
-Freezer is combination for four different components:
+Freezer Components
+==================
+
 
 Freezer Agent
 -------------
+
 Multiprocessing Python software that runs on the client side, where the data
 backup is to be executed.
 
@@ -110,6 +114,7 @@ refer to: freezer_api/README.rst under JOB the sections.
 
 Freezer API
 -----------
+
 The API is used to store and provide meta-data to the Freezer Web UI
 and to the Freezer Scheduler. Also the API is used to store session
 information for multi node backup synchronization. No workload data is stored in the API.
@@ -118,18 +123,24 @@ For more information to the API please refer to: freezer_api/README.rst
 
 Freezer Web UI
 --------------
+
 Web interface that interacts with the Freezer API to configure and change
 settings. It provides most of the features from the Freezer Agent CLI, advanced
 scheduler settings such as multi-node backup synchronization, metrics,
 and reporting.
 
-DB Elasticsearch
-----------------
+DB 
+--
+
 Back-end used by the API to store and retrieve metrics, metadata sessions
 information, job status, etc.
 
+The DB support Elasticserch and Sqlalchemy.
+
+
 Low Resources Requirement
 -------------------------
+
 Freezer is designed to reduce to the minimum I/O, CPU and Memory Usage.
 This is achieved by generating a data stream from tar (for archiving)
 and gzip (for compressing). Freezer segments the stream in a configurable
