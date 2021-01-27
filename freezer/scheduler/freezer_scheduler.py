@@ -212,7 +212,7 @@ def main():
                 apiclient = client_utils.get_client_instance(opts=CONF,
                                                              api_version='1')
             else:
-                apiclient = client_utils.get_client_instance(opts=CONF,
+                apiclient = client_utils.get_client_instance(opts={},
                                                              api_version='2')
 
             if CONF.client_id:
