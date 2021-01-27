@@ -2,6 +2,7 @@
     templates:
       - check-requirements
       - openstack-lower-constraints-jobs
+          voting: false
       - openstack-python3-wallaby-jobs
       - publish-openstack-docs-pti
       - release-notes-jobs-python3
