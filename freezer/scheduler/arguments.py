@@ -69,7 +69,7 @@ def get_common_opts():
                     dest='no_api',
                     short='n',
                     help='Prevents the scheduler from using the api service'),
-        cfg.StrOpt('conf',
+        cfg.StrOpt('config_source',
                    default=scheduler_conf_d,
                    dest='jobs_dir',
                    short='f',
