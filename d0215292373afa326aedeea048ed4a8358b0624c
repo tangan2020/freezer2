@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d00fd886_ad375b86",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 8556
+      },
+      "writtenOn": "2021-11-26T15:41:34Z",
+      "side": 1,
+      "message": "let\u0027s get some consensus on testing runtime which is again going back to py36 testing\n\n- http://lists.openstack.org/pipermail/openstack-discuss/2021-November/025988.html",
+      "revId": "d0215292373afa326aedeea048ed4a8358b0624c",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    }
+  ]
+}
