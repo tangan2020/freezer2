@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "42d1471b_2e9a561e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 17685
+      },
+      "writtenOn": "2022-03-10T18:50:09Z",
+      "side": 1,
+      "message": "Generated patch + looks good + trivial. Fast-approving.",
+      "revId": "5a5ade2c75bdc25cb2934231b68ef7136a56e92b",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    }
+  ]
+}
