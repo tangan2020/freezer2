@@ -16,6 +16,23 @@
       "message": "LGTM.Thanks.",
       "revId": "7e145f562435f4e54fd5fcb11f573bf6d5ffd523",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "66553658_b41478d4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 9816
+      },
+      "writtenOn": "2022-05-08T23:13:14Z",
+      "side": 1,
+      "message": "recheck\n\nhttps://review.opendev.org/c/openstack/freezer/+/841029 fixed the pylint error",
+      "revId": "7e145f562435f4e54fd5fcb11f573bf6d5ffd523",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     }
   ]
 }
