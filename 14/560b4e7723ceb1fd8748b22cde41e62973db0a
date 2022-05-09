@@ -1,0 +1,8 @@
+Code-Review+2: Carl caihui <caihui_nj@163.com>
+Workflow+1: Carl caihui <caihui_nj@163.com>
+Verified+2: Zuul
+Submitted-by: Zuul
+Submitted-at: Mon, 09 May 2022 01:34:02 +0000
+Reviewed-on: https://review.opendev.org/c/openstack/freezer/+/841032
+Project: openstack/freezer
+Branch: refs/heads/master
