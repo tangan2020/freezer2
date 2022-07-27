@@ -82,8 +82,8 @@ openstackdocs_auto_name = False
 openstackdocs_repo_name = 'openstack/freezer'
 openstackdocs_bug_project = 'freezer'
 openstackdocs_bug_tag = 'doc'
-project = u'Freezer'
-copyright = u'OpenStack Foundation'
+project = 'Freezer'
+copyright = 'OpenStack Foundation'
 
 # The version info for the project you're documenting, acts as replacement for
 # |version| and |release|, also used in various other places throughout the
