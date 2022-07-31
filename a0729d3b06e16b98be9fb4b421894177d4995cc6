@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6cde152b_f15608dc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 21069
+      },
+      "writtenOn": "2022-07-31T23:58:41Z",
+      "side": 1,
+      "message": "In the tox.ini , \"UPPER_CONSTRAINTS_FILE\" is used yet.",
+      "revId": "a0729d3b06e16b98be9fb4b421894177d4995cc6",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    }
+  ]
+}
