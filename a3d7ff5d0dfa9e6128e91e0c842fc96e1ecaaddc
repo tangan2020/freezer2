@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f564afb5_803fc944",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 17685
+      },
+      "writtenOn": "2022-09-13T17:50:35Z",
+      "side": 1,
+      "message": "Generated patch, looks correct, fast-approving.",
+      "revId": "a3d7ff5d0dfa9e6128e91e0c842fc96e1ecaaddc",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    }
+  ]
+}
