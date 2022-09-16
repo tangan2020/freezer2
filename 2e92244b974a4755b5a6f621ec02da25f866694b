@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5fbcd42_d4f9d0f0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 8556
+      },
+      "writtenOn": "2022-09-16T12:56:26Z",
+      "side": 1,
+      "message": "recheck job template is updated, we can get new set of job running now.",
+      "revId": "2e92244b974a4755b5a6f621ec02da25f866694b",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    }
+  ]
+}
