@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ff34f90_07ce5fe0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 21387
+      },
+      "writtenOn": "2023-02-09T09:45:44Z",
+      "side": 1,
+      "message": "\u003e Patch Set 2: Code-Review+2 Workflow+1\n\u003e \n\u003e This change is ready for review.\n\n",
+      "revId": "f318accb77d8c70e6e537a831b489803d507d573",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    }
+  ]
+}
