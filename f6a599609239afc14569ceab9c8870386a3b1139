@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a4ede3f_aa9b8984",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 17685
+      },
+      "writtenOn": "2023-02-23T16:56:27Z",
+      "side": 1,
+      "message": "recheck - unrelated \u0027REMOTE HOST IDENTIFICATION HAS CHANGED\u0027 post job failure :/",
+      "revId": "f6a599609239afc14569ceab9c8870386a3b1139",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    }
+  ]
+}
