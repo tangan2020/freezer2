@@ -33,6 +33,23 @@
       "message": "reminder to approve it",
       "revId": "3d7b522156dfa099afef81647161108e7830633e",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5903abe8_49935ab9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 17685
+      },
+      "writtenOn": "2023-02-24T08:50:13Z",
+      "side": 1,
+      "message": "recheck - gate fix has landed",
+      "revId": "3d7b522156dfa099afef81647161108e7830633e",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     }
   ]
 }
