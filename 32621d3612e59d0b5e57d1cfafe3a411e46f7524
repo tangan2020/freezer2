@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "abfccc61_7396ff37",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 17685
+      },
+      "writtenOn": "2023-03-07T09:57:16Z",
+      "side": 1,
+      "message": "Generated patch, LGTM, fast-approving.",
+      "revId": "32621d3612e59d0b5e57d1cfafe3a411e46f7524",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    }
+  ]
+}
