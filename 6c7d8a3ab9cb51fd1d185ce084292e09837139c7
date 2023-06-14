@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "efb32911_394a43d8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 17685
+      },
+      "writtenOn": "2023-06-14T08:04:50Z",
+      "side": 1,
+      "message": "Trivial zuul config fix that unblocks the gate. Looks good from stable maintainer point of view.",
+      "revId": "6c7d8a3ab9cb51fd1d185ce084292e09837139c7",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    }
+  ]
+}
