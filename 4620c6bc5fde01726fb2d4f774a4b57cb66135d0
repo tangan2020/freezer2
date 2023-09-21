@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8874c625_400ae7c6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 17685
+      },
+      "writtenOn": "2023-09-21T15:39:47Z",
+      "side": 1,
+      "message": "Generated patch \u0026 LGTM. Fast-approving as these patches need to be merged as soon as possible.",
+      "revId": "4620c6bc5fde01726fb2d4f774a4b57cb66135d0",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    }
+  ]
+}
