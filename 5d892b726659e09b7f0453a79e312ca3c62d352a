@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c70ad82_f3a2d721",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 17685
+      },
+      "writtenOn": "2024-02-09T20:02:29Z",
+      "side": 1,
+      "message": "recheck - unmaintained/requirements branch is created, gate should be in a better shape",
+      "revId": "5d892b726659e09b7f0453a79e312ca3c62d352a",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    }
+  ]
+}
