@@ -1,0 +1,10 @@
+Code-Review+1: Elod Illes <elod.illes@est.tech>
+Verified+2: Zuul
+Workflow+1: Dmitriy Rabotyagov <noonedeadpunk@gmail.com>
+Code-Review+2: Dmitriy Rabotyagov <noonedeadpunk@gmail.com>
+Submitted-by: Zuul
+Submitted-at: Thu, 02 May 2024 17:29:20 +0000
+Reviewed-on: https://review.opendev.org/c/openstack/freezer/+/895048
+Comments-Total: 1
+Project: openstack/freezer
+Branch: refs/heads/master
