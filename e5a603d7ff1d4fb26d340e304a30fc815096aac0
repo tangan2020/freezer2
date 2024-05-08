@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eda8db24_aabee446",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 17685
+      },
+      "writtenOn": "2024-05-08T14:46:27Z",
+      "side": 1,
+      "message": "generated patch, looks fine, fast-approving.",
+      "revId": "e5a603d7ff1d4fb26d340e304a30fc815096aac0",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    }
+  ]
+}
