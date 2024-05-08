@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "caf7c4e4_a2c6d475",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 17685
+      },
+      "writtenOn": "2024-05-08T14:28:10Z",
+      "side": 1,
+      "message": "Let\u0027s get rid of zuul config errors!",
+      "revId": "007332943161daf401ec2874bba65c75f3c709c9",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    }
+  ]
+}
