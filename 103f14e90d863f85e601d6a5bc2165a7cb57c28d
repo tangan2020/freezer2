@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dcea5e41_e632ba32",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 17685
+      },
+      "writtenOn": "2024-11-14T16:15:12Z",
+      "side": 1,
+      "message": "generated patch, looks correct, fast-approving.",
+      "revId": "103f14e90d863f85e601d6a5bc2165a7cb57c28d",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    }
+  ]
+}
