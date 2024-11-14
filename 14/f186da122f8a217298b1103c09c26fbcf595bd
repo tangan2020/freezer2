@@ -1,0 +1,11 @@
+Verified+2: Zuul
+Code-Review+2: Saad Zaher <eng.szaher@gmail.com>
+Code-Review+1: suzhengwei <suzhengwei@inspur.com>
+Code-Review+2: Dmitriy Rabotyagov <noonedeadpunk@gmail.com>
+Workflow+1: Dmitriy Rabotyagov <noonedeadpunk@gmail.com>
+Submitted-by: Zuul
+Submitted-at: Thu, 14 Nov 2024 11:23:10 +0000
+Reviewed-on: https://review.opendev.org/c/openstack/freezer/+/863831
+Comments-Total: 1
+Project: openstack/freezer
+Branch: refs/heads/master
