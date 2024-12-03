@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "52c0d669_54fb6762",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 28619
+      },
+      "writtenOn": "2024-12-03T13:39:15Z",
+      "side": 1,
+      "message": "recheck Critical Error: Error while creating directory /home/tempest/.freezer: [Errno 17] File exists: \u0027/home/tempest/.freezer\u0027",
+      "revId": "aa6ce8dfcc52fc2de6c0f32056cf4a96a54540c0",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    }
+  ]
+}
