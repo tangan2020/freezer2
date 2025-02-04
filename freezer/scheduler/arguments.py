@@ -28,6 +28,12 @@ if winutils.is_windows():
 else:
     DEFAULT_FREEZER_SCHEDULER_CONF_D = '/etc/freezer/scheduler/conf.d'
 
+DEFAULT_SUPPORTED_ACTIONS = 'backup,restore,info,admin,exec'
+DEFAULT_SUPPORTED_MODES = ('fs,mongo,mysql,sqlserver,cinder,glance,'
+                           'cindernative,nova')
+DEFAULT_SUPPORTED_STORAGES = 'local,swift,ssh,s3,ftp,ftps'
+DEFAULT_SUPPORTED_ENGINES = 'tar,rsync,rsyncv2,nova,osbrick,glance'
+
 
 def add_filter():
 
@@ -107,6 +113,42 @@ def get_common_opts():
                     help='Use freezer-api v1 interface if enable_v1_api'
                          ' is set as True, otherwise use freezer-api'
                          ' v2 interface'),
+        cfg.ListOpt('supported-actions',
+                    item_type=cfg.types.String(),
+                    default=env('FREEZER_SCHEDULER_SUPPORTED_ACTIONS',
+                                default=DEFAULT_SUPPORTED_ACTIONS),
+                    dest='supported_actions',
+                    help='List of supported actions separated by comma.'
+                         'Other actions will be ignored. Default value is'
+                         ' env[FREEZER_SCHEDULER_SUPPORTED_ACTIONS]'
+                         f' or "{DEFAULT_SUPPORTED_ACTIONS}"'),
+        cfg.ListOpt('supported-modes',
+                    item_type=cfg.types.String(),
+                    default=env('FREEZER_SCHEDULER_SUPPORTED_MODES',
+                                default=DEFAULT_SUPPORTED_MODES),
+                    dest='supported_modes',
+                    help='List of supported modes separated by comma.'
+                         'Other modes will be ignored. Default value is'
+                         ' env[FREEZER_SCHEDULER_SUPPORTED_MODES]'
+                         f' or "{DEFAULT_SUPPORTED_MODES}"'),
+        cfg.ListOpt('supported-storages',
+                    item_type=cfg.types.String(),
+                    default=env('FREEZER_SCHEDULER_SUPPORTED_STORAGES',
+                                default=DEFAULT_SUPPORTED_STORAGES),
+                    dest='supported_storages',
+                    help='List of supported storages separated by comma.'
+                         'Other storages will be ignored. Default value is'
+                         ' env[FREEZER_SCHEDULER_SUPPORTED_STORAGES]'
+                         f' or "{DEFAULT_SUPPORTED_STORAGES}"'),
+        cfg.ListOpt('supported-engines',
+                    item_type=cfg.types.String(),
+                    default=env('FREEZER_SCHEDULER_SUPPORTED_ENGINES',
+                                default=DEFAULT_SUPPORTED_ENGINES),
+                    dest='supported_engines',
+                    help='List of supported engines separated by comma.'
+                         'Other engines will be ignored. Default value is'
+                         ' env[FREEZER_SCHEDULER_SUPPORTED_ENGINES]'
+                         f' or "{DEFAULT_SUPPORTED_ENGINES}"'),
     ]
 
     return _COMMON
