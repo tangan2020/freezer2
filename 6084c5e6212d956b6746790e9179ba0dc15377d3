@@ -16,6 +16,69 @@
       "message": "Hi Volodymyr, sorry I was on PTO, tomorrow I\u0027ll check on this a provide my vote.\nCheers.",
       "revId": "6084c5e6212d956b6746790e9179ba0dc15377d3",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a69f0cb4_c00c1aef",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 28619
+      },
+      "writtenOn": "2025-02-14T11:45:00Z",
+      "side": 1,
+      "message": "it looks good overall, just some minor comments",
+      "revId": "6084c5e6212d956b6746790e9179ba0dc15377d3",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "edadf256_8ba6aa7c",
+        "filename": "freezer/scheduler/arguments.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 28619
+      },
+      "writtenOn": "2025-02-14T11:45:00Z",
+      "side": 1,
+      "message": "I kinda wonder if there\u0027s any need to introduce env vars, as no openstack project does that right now, when we\u0027re talking about config files.",
+      "range": {
+        "startLine": 118,
+        "startChar": 28,
+        "endLine": 118,
+        "endChar": 69
+      },
+      "revId": "6084c5e6212d956b6746790e9179ba0dc15377d3",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95ff4a7d_fa24a657",
+        "filename": "freezer/scheduler/arguments.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 28619
+      },
+      "writtenOn": "2025-02-14T11:45:00Z",
+      "side": 1,
+      "message": "can we also, please, add a `[scheduler]` section to config and place these options there right away?\n\nI see some candidates to be moved to such section as well (like `disable-exec`) but this to be done separately.",
+      "range": {
+        "startLine": 116,
+        "startChar": 0,
+        "endLine": 151,
+        "endChar": 63
+      },
+      "revId": "6084c5e6212d956b6746790e9179ba0dc15377d3",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     }
   ]
 }
