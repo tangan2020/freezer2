@@ -58,6 +58,30 @@
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9834931_e28cf181",
+        "filename": "freezer/scheduler/arguments.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 37587
+      },
+      "writtenOn": "2025-02-17T16:48:07Z",
+      "side": 1,
+      "message": "Thanks for the feedback! I\u0027ve removed the use of env vars as there is no need to use them.",
+      "parentUuid": "edadf256_8ba6aa7c",
+      "range": {
+        "startLine": 118,
+        "startChar": 28,
+        "endLine": 118,
+        "endChar": 69
+      },
+      "revId": "6084c5e6212d956b6746790e9179ba0dc15377d3",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "95ff4a7d_fa24a657",
@@ -71,6 +95,30 @@
       "writtenOn": "2025-02-14T11:45:00Z",
       "side": 1,
       "message": "can we also, please, add a `[scheduler]` section to config and place these options there right away?\n\nI see some candidates to be moved to such section as well (like `disable-exec`) but this to be done separately.",
+      "range": {
+        "startLine": 116,
+        "startChar": 0,
+        "endLine": 151,
+        "endChar": 63
+      },
+      "revId": "6084c5e6212d956b6746790e9179ba0dc15377d3",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4fb53439_6aeef8f4",
+        "filename": "freezer/scheduler/arguments.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 37587
+      },
+      "writtenOn": "2025-02-17T16:48:07Z",
+      "side": 1,
+      "message": "I think we can choose a more informative section name and propose using [capabilities] instead of [scheduler] inside the scheduler.conf config file.",
+      "parentUuid": "95ff4a7d_fa24a657",
       "range": {
         "startLine": 116,
         "startChar": 0,

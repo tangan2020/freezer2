@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "781181df_111fd4bd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 37587
+      },
+      "writtenOn": "2025-02-17T16:48:07Z",
+      "side": 1,
+      "message": "Thank you for review! Have a proposition on config section name.",
+      "revId": "7e66cc0ca6ff38f31d47958700e1916bd2ecebb6",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    }
+  ]
+}
