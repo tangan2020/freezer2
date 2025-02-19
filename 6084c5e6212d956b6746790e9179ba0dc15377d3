@@ -127,6 +127,30 @@
       },
       "revId": "6084c5e6212d956b6746790e9179ba0dc15377d3",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "170dc376_ddd72d93",
+        "filename": "freezer/scheduler/arguments.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 28619
+      },
+      "writtenOn": "2025-02-19T09:37:52Z",
+      "side": 1,
+      "message": "ok, well, yeah, given that shceduler and agent are coming together, using `capabilities` makes even more sense",
+      "parentUuid": "4fb53439_6aeef8f4",
+      "range": {
+        "startLine": 116,
+        "startChar": 0,
+        "endLine": 151,
+        "endChar": 63
+      },
+      "revId": "6084c5e6212d956b6746790e9179ba0dc15377d3",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     }
   ]
 }
