@@ -1,0 +1,10 @@
+Workflow+1: Alvaro Soto <alsotoes@gmail.com>
+Code-Review+1: Dmitriy Chubinidze <dcu995@gmail.com>
+Verified+2: Zuul
+Code-Review+1: Ivan Anfimov <lazekteam@gmail.com>
+Code-Review+2: Alvaro Soto <alsotoes@gmail.com>
+Submitted-by: Zuul
+Submitted-at: Tue, 04 Mar 2025 16:14:22 +0000
+Reviewed-on: https://review.opendev.org/c/openstack/freezer/+/782158
+Project: openstack/freezer
+Branch: refs/heads/master
