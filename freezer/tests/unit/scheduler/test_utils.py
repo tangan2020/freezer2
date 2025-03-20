@@ -18,7 +18,7 @@ import tempfile
 import unittest
 from unittest import mock
 from unittest.mock import patch
-
+from oslo_config import cfg
 from freezer.scheduler import utils
 
 job_list = [{"job_id": "test"}]
