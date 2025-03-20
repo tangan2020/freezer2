@@ -18,8 +18,12 @@ import tempfile
 import unittest
 from unittest import mock
 from unittest.mock import patch
-
+#from freezer.scheduler import utils
+from freezer.scheduler import arguments
+from freezer.scheduler import scheduler_job
 from freezer.scheduler import utils
+from freezer.utils import utils as freezer_utils
+from freezer.utils import winutils
 
 job_list = [{"job_id": "test"}]
 
