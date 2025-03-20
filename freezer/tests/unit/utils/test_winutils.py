@@ -46,11 +46,12 @@ class TestWinutils(unittest.TestCase):
         test_volume2 = 'C:\\'
         path = 'C:\\Users\\Test'
         expected = 'C:\\freezer_shadowcopy\\Users\\Test'
-        assert winutils.use_shadow(path, test_volume2) == expected
+        self.assertEqual(winutils.use_shadow(path, test_volume2), expected)
 
         # test if the volume format is incorrect
-        self.assertRaises(Exception,
-                          winutils.use_shadow(path, test_volume))  # noqa
+        with self.assertRaises(Exception):
+            winutils.use_shadow(path, test_volume)
+
 
     # def test_start_sql_server(self):
     #     backup_opt = BackupOpt1()
