@@ -16,6 +16,23 @@
       "message": "recheck",
       "revId": "109f1ef80cf547d889986bb9246092dbea5f3eb4",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7179178a_06636600",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 28619
+      },
+      "writtenOn": "2025-03-21T13:39:48Z",
+      "side": 1,
+      "message": "@lazekteam@gmail.com I can recall you pushing some change importing oslo.config to tests on a master branch but now can\u0027t find it... Did it help after all? As it seems to be an exact same issue.",
+      "revId": "109f1ef80cf547d889986bb9246092dbea5f3eb4",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     }
   ]
 }
