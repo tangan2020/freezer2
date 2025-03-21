@@ -68,6 +68,24 @@
       "message": "recheck (just for test)",
       "revId": "109f1ef80cf547d889986bb9246092dbea5f3eb4",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "952e0f95_889418ce",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 37598
+      },
+      "writtenOn": "2025-03-21T15:01:22Z",
+      "side": 1,
+      "message": "@noonedeadpunk@gmail.com during testing I noticed random results during checks, this MR is merged, but we will continue in https://review.opendev.org/c/openstack/freezer/+/945138",
+      "parentUuid": "57923c91_c39ee34b",
+      "revId": "109f1ef80cf547d889986bb9246092dbea5f3eb4",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     }
   ],
   "submitRequirementResults": [
