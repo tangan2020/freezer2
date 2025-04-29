@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e89aabe_b5b9f871",
+        "filename": "README.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 8556
+      },
+      "writtenOn": "2025-04-29T22:15:06Z",
+      "side": 0,
+      "message": "this is wrong ref which is what we removed and it can be removed.",
+      "range": {
+        "startLine": 6,
+        "startChar": 0,
+        "endLine": 6,
+        "endChar": 74
+      },
+      "revId": "fa22d2887a07b7fa43aafa5bf2b8eb7a976969f3",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    }
+  ]
+}
