@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27c0cf41_647bd96d",
+        "filename": "README.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 28619
+      },
+      "writtenOn": "2025-05-06T17:19:13Z",
+      "side": 1,
+      "message": "I think we should drop it as a whole",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 35
+      },
+      "revId": "d76921d6209edfcfc734159e9249186c6b82cf9c",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    }
+  ]
+}
