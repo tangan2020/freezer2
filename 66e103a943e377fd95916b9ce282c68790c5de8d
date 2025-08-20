@@ -33,6 +33,23 @@
       "message": "recheck race condition on capabilities check",
       "revId": "66e103a943e377fd95916b9ce282c68790c5de8d",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "574041b6_c269ce50",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 9816
+      },
+      "writtenOn": "2025-08-20T11:43:56Z",
+      "side": 1,
+      "message": "recheck",
+      "revId": "66e103a943e377fd95916b9ce282c68790c5de8d",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     }
   ]
 }
