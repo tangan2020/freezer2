@@ -50,6 +50,23 @@
       "message": "recheck",
       "revId": "66e103a943e377fd95916b9ce282c68790c5de8d",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d1dffd1_144c2b6d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 28619
+      },
+      "writtenOn": "2025-08-20T11:46:25Z",
+      "side": 1,
+      "message": "this should be resolving the race condition: https://review.opendev.org/c/openstack/freezer/+/958025",
+      "revId": "66e103a943e377fd95916b9ce282c68790c5de8d",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     }
   ]
 }
