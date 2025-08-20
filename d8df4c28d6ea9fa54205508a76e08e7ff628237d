@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e87f2fc1_987b37fe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 28619
+      },
+      "writtenOn": "2025-08-20T10:41:50Z",
+      "side": 1,
+      "message": "recheck - setup failed intermittently for freezer",
+      "revId": "d8df4c28d6ea9fa54205508a76e08e7ff628237d",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    }
+  ]
+}
