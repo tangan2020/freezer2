@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a81c5f1_4a50f65d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 28619
+      },
+      "writtenOn": "2025-08-20T10:26:34Z",
+      "side": 1,
+      "message": "recheck - tempest-agent seems to intermittently fails",
+      "revId": "cf813ce34c62d8bb008e0b7da426bb48b55ccb9a",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    }
+  ]
+}
