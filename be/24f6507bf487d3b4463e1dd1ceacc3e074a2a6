@@ -1,0 +1,9 @@
+Code-Review+2: Dmitriy Rabotyagov <noonedeadpunk@gmail.com>
+Workflow+1: Dmitriy Rabotyagov <noonedeadpunk@gmail.com>
+Verified+2: Zuul
+Submitted-by: Zuul
+Submitted-at: Thu, 21 Aug 2025 08:47:09 +0000
+Reviewed-on: https://review.opendev.org/c/openstack/freezer/+/958041
+Comments-Total: 2
+Project: openstack/freezer
+Branch: refs/heads/master
