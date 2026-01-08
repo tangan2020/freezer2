@@ -10,5 +10,3 @@ build-essential [platform:dpkg test]
 # these are needed by infra for python-* jobs
 mariadb [platform:rpm test]
 mariadb-server [platform:rpm test]
-mysql-client [platform:dpkg test]
-mysql-server [platform:dpkg test]
