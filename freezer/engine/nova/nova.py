@@ -118,22 +118,22 @@ class NovaEngine(engine.BackupEngine):
             server_info = metadata.get('server', {})
             length = int(engine_metadata.get('length'))
             available_networks = server_info.get('addresses')
-            nova_networks = self.neutron.list_networks()['networks']
+            nova_networks = self.neutron.networks()
 
             net_names = [network for network, _ in
                          available_networks.items()]
-            match_networks = [{"net-id": network.get('id')} for network in
+            match_networks = [{"uuid": network.id} for network in
                               nova_networks
-                              if network.get('name') in net_names]
+                              if network.name in net_names]
 
             stream = self.stream_image(read_pipe)
             data = utils.ReSizeStream(stream, length, 1)
             image = self.client.create_image(
-                "Restore: {0}".format(
+                "restore_{0}".format(
                     server_info.get('name', server_info.get('id', None))
                 ),
-                'bare',
-                'raw',
+                engine_metadata.get('image_container_format', 'bare'),
+                engine_metadata.get('image_disk_format', 'raw'),
                 data=data
             )
 
@@ -162,11 +162,15 @@ class NovaEngine(engine.BackupEngine):
                         " active".format(image.id),
                 kwargs={"glance_client": self.glance, "image_id": image.id}
             )
-            server = self.nova.servers.create(
+            # note: nova may have returned the flavor's name mislabeled as
+            # "id" in the original server info dict, so we need to look up
+            # the actual id
+            flavor = self.nova.find_flavor(server_info['flavor']['id'])
+            server = self.nova.create_server(
                 name=server_info.get('name'),
-                flavor=server_info['flavor']['id'],
-                image=image.id,
-                nics=match_networks
+                flavor_id=flavor.id,
+                image_id=image.id,
+                networks=match_networks
             )
             return server
         except Exception as e:
@@ -178,7 +182,7 @@ class NovaEngine(engine.BackupEngine):
                            no_incremental, max_level, always_level,
                            restart_always_level):
         instance_ids = [server.id for server in
-                        self.nova.servers.list(detailed=False)]
+                        self.nova.servers(details=False)]
         data = json.dumps(instance_ids)
         LOG.info("Saving information about instances {0}".format(data))
 
@@ -197,13 +201,13 @@ class NovaEngine(engine.BackupEngine):
         elif self.storage._type in ['local', 'ssh']:
             backup_basepath = os.path.join(self.storage.storage_path,
                                            "project_" + project_id)
-            with self.storage.open(backup_basepath, 'wb') as backup_file:
+            with self.storage.open(backup_basepath, 'w') as backup_file:
                 backup_file.write(data)
         elif self.storage._type in ['ftp', 'ftps']:
             backup_basepath = os.path.join(self.storage.storage_path,
                                            'project_' + project_id)
             file = tempfile.NamedTemporaryFile('wb', delete=True)
-            with open(file.name, 'wb') as f:
+            with open(file.name, 'w') as f:
                 f.write(data)
             LOG.info("backup_nova_tenant data={0}".format(data))
             self.storage.put_file(file.name, backup_basepath)
@@ -239,27 +243,27 @@ class NovaEngine(engine.BackupEngine):
         return self.storage.get_bucket_name(), object_name
 
     def backup_data(self, backup_resource, manifest_path):
-        server = self.nova.servers.get(backup_resource)
+        server = self.nova.get_server(backup_resource)
         if not server:
             raise Exception("Server not found {0}".format(backup_resource))
 
         def instance_finish_task():
-            server = self.nova.servers.get(backup_resource)
-            return not server.__dict__['OS-EXT-STS:task_state']
+            server = self.nova.get_server(backup_resource)
+            return not server.task_state
 
         utils.wait_for(
             instance_finish_task, 1, CONF.timeout,
             message="Waiting for instance {0} to finish {1} to start the "
                     "snapshot process".format(
                         backup_resource,
-                        server.__dict__['OS-EXT-STS:task_state']
+                        server.task_state
                     )
         )
-        image_id = self.nova.servers.create_image(
+        image_id = self.nova.create_server_image(
             server,
             "snapshot_of_{0}".format(backup_resource)
         )
-        image = self.glance.images.get(image_id)
+        image = self.glance.get_image(image_id)
         if not image:
             raise Exception(
                 "Image {0} is not created or can't be found.".format(image_id)
@@ -275,7 +279,7 @@ class NovaEngine(engine.BackupEngine):
             kwargs={"glance_client": self.glance, "image_id": image_id}
         )
 
-        image = self.glance.images.get(image_id)
+        image = self.glance.get_image(image_id)
         image_temporary_snapshot_id = None
         copied_volume = None
         image_info = getattr(server, "image", None)
@@ -297,7 +301,7 @@ class NovaEngine(engine.BackupEngine):
                     image_temporary_snapshot_id))
             LOG.debug("Deleting temporary glance image "
                       "generated by snapshot")
-            self.glance.images.delete(image.id)
+            self.glance.delete_image(image.id)
             LOG.debug("Creation temporary glance image")
             image = self.client.make_glance_image(
                 copied_volume.id, copied_volume)
@@ -307,8 +311,11 @@ class NovaEngine(engine.BackupEngine):
         LOG.info("Uploading image to storage path")
         headers = {"server_name": server.name,
                    "flavour_id": str(server.flavor.get('id')),
-                   'length': str(len(stream)),
-                   "boot_device_type": boot_device_type}
+                   'length': str(image.size),
+                   "boot_device_type": boot_device_type,
+                   "image_container_format": image.get('container_format',
+                                                       'bare'),
+                   "image_disk_format": image.get('disk_format', 'raw')}
         self.set_tenant_meta(manifest_path, headers)
         for chunk in stream:
             yield chunk
@@ -333,17 +340,17 @@ class NovaEngine(engine.BackupEngine):
             self.cinder.volumes.delete(copied_volume)
 
         LOG.info("Deleting temporary image {0}".format(image.id))
-        self.glance.images.delete(image.id)
+        self.glance.delete_image(image.id)
 
     @staticmethod
     def image_active(glance_client, image_id):
         """Check if the image is in the active state or not"""
-        image = glance_client.images.get(image_id)
+        image = glance_client.get_image(image_id)
         return image.status == 'active'
 
     def metadata(self, backup_resource):
         """Construct metadata"""
-        server_info = self.nova.servers.get(backup_resource).to_dict()
+        server_info = self.nova.get_server(backup_resource).to_dict()
 
         return {
             "engine_name": self.name,
@@ -353,9 +360,9 @@ class NovaEngine(engine.BackupEngine):
 
     def set_tenant_meta(self, path, metadata):
         """push data to the manifest file"""
-        with open(path, 'wb') as fb:
+        with open(path, 'w') as fb:
             fb.writelines(json.dumps(metadata))
 
     def get_tenant_meta(self, path):
-        with open(path, 'rb') as fb:
+        with open(path, 'r') as fb:
             json.loads(fb.read())

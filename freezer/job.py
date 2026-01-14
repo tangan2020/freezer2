@@ -56,24 +56,24 @@ class Job(metaclass=abc.ABCMeta):
         self._validate()
         if self.conf.nova_inst_name:
             self.nova_instance_ids = [server.id for server in
-                                      self.nova.servers.list(detailed=False)
+                                      self.nova.servers(details=False)
                                       if server.name ==
                                       self.conf.nova_inst_name]
         if self.conf.cinder_vol_name:
             self.cinder_vol_ids = [volume.id for volume in
-                                   self.cinder.volumes.list()
+                                   self.cinder.volumes()
                                    if volume.name ==
                                    self.conf.cinder_inst_name]
 
         if self.conf.glance_image_name:
             self.glance_image_ids = [image.id for image in
-                                     self.glance.images.list()
+                                     self.glance.images()
                                      if image.name ==
                                      self.conf.glance_image_name]
 
         if self.conf.glance_image_name_filter:
             self.glance_image_ids = [image.id for image in
-                                     self.glance.images.list()
+                                     self.glance.images()
                                      if self.conf.glance_image_name_filter
                                      not in image.name]
 
