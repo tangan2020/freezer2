@@ -16,11 +16,8 @@
 import os
 import time
 
-from cinderclient import client as cinder_client
 from keystoneauth1 import loading
 from keystoneauth1 import session
-from neutronclient.v2_0 import client as neutron_client
-from novaclient import client as nova_client
 from openstack import connection as os_conn
 from oslo_config import cfg
 from oslo_log import log
@@ -79,25 +76,23 @@ class OSClientManager(object):
     def create_nova(self):
         """
         Use pre-initialized session to create an instance of nova client.
-        :return: novaclient instance
+        :return: compute service proxy instance from OpenStack SDK
         """
-        self.nova = nova_client.Client(self.compute_version, session=self.sess,
-                                       **self.client_kwargs)
+        self.nova = os_conn.Connection(session=self.sess).compute
         return self.nova
 
     def create_neutron(self):
         """
         Use pre-initialized session to create an instance of neutron client.
-        :return: neutronclient instance
+        :return: network service proxy instance from OpenStack SDK
         """
-        self.neutron = neutron_client.Client(session=self.sess,
-                                             **self.client_kwargs)
+        self.neutron = os_conn.Connection(session=self.sess).network
         return self.neutron
 
     def create_glance(self):
         """
         Use pre-initialized session to create an instance of glance client.
-        :return: glanceclient instance
+        :return: image service proxy instance from OpenStack SDK
         """
         self.glance = os_conn.Connection(session=self.sess).image
         return self.glance
@@ -105,11 +100,9 @@ class OSClientManager(object):
     def create_cinder(self):
         """
         Use pre-initialized session to create an instance of cinder client.
-        :return: cinderclient instance
+        :return: volume service proxy instance from OpenStack SDK
         """
-        self.cinder = cinder_client.Client(self.volume_version,
-                                           session=self.sess,
-                                           **self.client_kwargs)
+        self.cinder = os_conn.Connection(session=self.sess).block_storage
         return self.cinder
 
     def create_swift(self):
@@ -161,8 +154,8 @@ class OSClientManager(object):
 
     def get_nova(self):
         """
-        Get novaclient instance
-        :return: novaclient instance
+        Get nova client instance
+        :return: compute service proxy instance from OpenStack SDK
         """
         if not self.nova:
             self.nova = self.create_nova()
@@ -170,8 +163,8 @@ class OSClientManager(object):
 
     def get_neutron(self):
         """
-        Get neutronclient instance
-        :return: neutronclient instance
+        Get neutron client instance
+        :return: network service proxy instance from OpenStack SDK
         """
         if not self.neutron:
             self.neutron = self.create_neutron()
@@ -179,8 +172,8 @@ class OSClientManager(object):
 
     def get_glance(self):
         """
-        Get glanceclient instance
-        :return: glanceclient instance
+        Get glance client instance
+        :return: image service proxy instance from OpenStack SDK
         """
         if not self.glance:
             self.glance = self.create_glance()
@@ -188,8 +181,8 @@ class OSClientManager(object):
 
     def get_cinder(self):
         """
-        Get cinderclient instance
-        :return: cinderclient instance
+        Get cinder client instance
+        :return: volume service proxy instance from OpenStack SDK
         """
         if not self.cinder:
             self.cinder = self.create_cinder()
@@ -211,7 +204,7 @@ class OSClientManager(object):
         :param snapshot_name: name of snapshot
         :return: snapshot object
         """
-        snapshot = self.get_cinder().volume_snapshots.create(
+        snapshot = self.get_cinder().create_snapshot(
             volume_id=volume.id,
             name=snapshot_name,
             force=True)
@@ -221,13 +214,13 @@ class OSClientManager(object):
         while snapshot.status != "available":
             try:
                 LOG.debug("Snapshot status: " + snapshot.status)
-                snapshot = self.get_cinder().volume_snapshots.get(snapshot.id)
+                snapshot = self.get_cinder().get_snapshot(snapshot.id)
                 if snapshot.status == "error":
                     raise RuntimeError("snapshot has error state")
                 time.sleep(5)
             except RuntimeError:
                 LOG.info("Delete snapshot in error state " + snapshot.id)
-                self.get_cinder().volume_snapshots.delete(snapshot)
+                self.get_cinder().delete_snapshot(snapshot)
                 raise Exception("Delete snapshot in error"
                                 " state " + snapshot.id)
             except Exception as e:
@@ -240,20 +233,20 @@ class OSClientManager(object):
         :param snapshot: provided snapshot
         :return: created volume
         """
-        volume = self.get_cinder().volumes.create(
+        volume = self.get_cinder().create_volume(
             size=snapshot.size,
             snapshot_id=snapshot.id)
 
         while volume.status != "available":
             try:
                 LOG.info("Volume copy status: " + volume.status)
-                volume = self.get_cinder().volumes.get(volume.id)
+                volume = self.get_cinder().get_volume(volume.id)
                 if volume.status == "error":
                     raise RuntimeError("Volume copy has error state")
                 time.sleep(5)
             except RuntimeError:
                 LOG.info("Delete volume in error state " + volume.id)
-                self.get_cinder().volumes.delete(volume.id)
+                self.get_cinder().delete_volume(volume.id)
                 raise Exception("Delete volume in error state " + volume.id)
             except Exception as e:
                 LOG.exception(e)
@@ -267,12 +260,12 @@ class OSClientManager(object):
         :param copy_volume: volume to make an image
         :return: Glance image object
         """
-        image_id = self.get_cinder().volumes.upload_to_image(
+        image_id = self.get_cinder().upload_volume_to_image(
             volume=copy_volume,
             force=True,
             image_name=image_volume_name,
             container_format="bare",
-            disk_format="raw")[1]["os-volume_upload_image"]["image_id"]
+            disk_format="raw")["image_id"]
         image = self.get_glance().get_image(image_id)
         while image.status != "active":
             try:
@@ -300,7 +293,7 @@ class OSClientManager(object):
         :param snapshot: snapshot name
         """
         LOG.info("Deleting existed snapshot: " + snapshot.id)
-        self.get_cinder().volume_snapshots.delete(snapshot)
+        self.get_cinder().delete_snapshot(snapshot)
 
     def download_image(self, image):
         """
@@ -311,8 +304,7 @@ class OSClientManager(object):
         LOG.debug("Download image enter")
         stream = self.get_glance().download_image(image.id, stream=True)
         LOG.debug("Stream with size {0}".format(image.size))
-        return utils.ReSizeStream(stream, image.size,
-                                  CONF.get('max_segment_size'))
+        return stream.iter_content(chunk_size=CONF.get('max_segment_size'))
 
     def create_image(self, name, container_format, disk_format, data=None):
         LOG.info("Creating glance image")
@@ -326,7 +318,7 @@ class OSClientManager(object):
             raise BaseException(msg)
         if data is None:
             return image
-        glance.upload_image(image.id, data)
+        image.upload(glance, data=data)
         while image.status not in ('active', 'killed'):
             LOG.info("Waiting for glance image upload")
             time.sleep(5)
