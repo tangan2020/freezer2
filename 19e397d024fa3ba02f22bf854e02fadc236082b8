@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6bf75fe3_7b39f46e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 27665
+      },
+      "writtenOn": "2026-01-14T15:18:30Z",
+      "side": 1,
+      "message": "Setting workflow -1 for now.\n\nBasic backup and restore actions involving images, volumes (both image and cindernative snapshot) and servers are working again now.\n\nStill need to check tenant-wide backups (specifying whole project_id) and osbrick engine. Also unit tests will need updates as well.",
+      "revId": "19e397d024fa3ba02f22bf854e02fadc236082b8",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    }
+  ]
+}
