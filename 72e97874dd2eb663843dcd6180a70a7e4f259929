@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb26719a_7c2c5882",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 28619
+      },
+      "writtenOn": "2026-01-15T17:49:00Z",
+      "side": 1,
+      "message": "We totally need to have a release note for a change like that.",
+      "revId": "72e97874dd2eb663843dcd6180a70a7e4f259929",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    }
+  ]
+}
