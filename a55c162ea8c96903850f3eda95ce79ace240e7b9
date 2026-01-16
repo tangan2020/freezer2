@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "30509e52_4ca174a1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 28619
+      },
+      "writtenOn": "2026-01-16T10:44:06Z",
+      "side": 1,
+      "message": "LGMT, thanks! Will wait for Alavaro for couple of days before merging",
+      "revId": "a55c162ea8c96903850f3eda95ce79ace240e7b9",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    }
+  ]
+}
