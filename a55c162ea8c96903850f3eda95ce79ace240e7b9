@@ -16,6 +16,23 @@
       "message": "LGMT, thanks! Will wait for Alavaro for couple of days before merging",
       "revId": "a55c162ea8c96903850f3eda95ce79ace240e7b9",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c57581c_12c49cf2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 36848
+      },
+      "writtenOn": "2026-01-16T19:49:02Z",
+      "side": 1,
+      "message": "Thanks.",
+      "revId": "a55c162ea8c96903850f3eda95ce79ace240e7b9",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     }
   ]
 }
