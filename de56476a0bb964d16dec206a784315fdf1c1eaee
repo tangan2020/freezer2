@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f49a48a4_08550129",
+        "filename": "releasenotes/notes/remove-conflicting-no-incremental-option-4d4465b205efd463.yaml",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 28619
+      },
+      "writtenOn": "2026-01-16T10:21:09Z",
+      "side": 1,
+      "message": "It would be good for prelude to include to conclusion, even though it would partially repeat things from other sections.\n\nAs prelude is being rendered separately, and at the very beginning for release notes. So having actual behavior now would be good in addition to how things were before.",
+      "range": {
+        "startLine": 3,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 61
+      },
+      "revId": "de56476a0bb964d16dec206a784315fdf1c1eaee",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30ba57e9_8b2faa91",
+        "filename": "releasenotes/notes/remove-conflicting-no-incremental-option-4d4465b205efd463.yaml",
+        "patchSetId": 4
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 28619
+      },
+      "writtenOn": "2026-01-16T10:21:09Z",
+      "side": 1,
+      "message": "I think this should be either in `upgrade` or `deprecations` sections, not really `fixes`, as the text is describing change in the behavior, not the actual bug.",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 5
+      },
+      "revId": "de56476a0bb964d16dec206a784315fdf1c1eaee",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    }
+  ]
+}
