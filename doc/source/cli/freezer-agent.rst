@@ -511,9 +511,9 @@ OPTIONS
 
   :Type: string
   :Default: ``<None>``
-  :Valid Values: 1, 2, 2.0, 3
+  :Valid Values: 3
 
-  Openstack identity api version, can be 1, 2, 2.0 or 3
+  Openstack identity api version, must be 3
 
   .. list-table:: Deprecated Variations
      :header-rows: 1

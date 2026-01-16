@@ -399,8 +399,8 @@ _COMMON = [
                deprecated_name='os-auth-ver',
                default=DEFAULT_PARAMS['os_identity_api_version'],
                dest='os_identity_api_version',
-               choices=['1', '2', '2.0', '3'],
-               help="Openstack identity api version, can be 1, 2, 2.0 or 3"
+               choices=['3'],
+               help="Openstack identity api version, must be 3"
                ),
     cfg.StrOpt('proxy',
                dest='proxy',
