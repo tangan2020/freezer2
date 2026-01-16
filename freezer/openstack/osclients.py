@@ -411,7 +411,13 @@ class OpenstackOpts(object):
                             'export OS_AUTH_URL=http://keystone_url:5000/v3')
         if auth_version is None and identity_api_version is None:
             version = auth_url.rstrip('/').rsplit('/')[-1]
-            if version == 'v3':
+            if version == 'identity' or version.isdigit():
+                # no Version is given in the url. The url ends either with a
+                # port number or `identity`. In this case we default to
+                # identity version 3.
+                self.auth_url = auth_url + "/v3"
+                self.auth_version = self.identity_api_version = str('3')
+            elif version == 'v3':
                 self.auth_version = self.identity_api_version = str('3')
             elif version == 'v2.0':
                 self.auth_version = self.identity_api_version = str('2.0')
