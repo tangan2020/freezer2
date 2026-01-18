@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf762181_87a2a89d",
+        "filename": "freezer/openstack/osclients.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 422,
+      "author": {
+        "id": 37598
+      },
+      "writtenOn": "2026-01-18T19:57:59Z",
+      "side": 1,
+      "message": "Hello, we can remove v2 - this just no effect and just harcode v3.",
+      "revId": "b31edcc692d9321b9d8720c7151af9cdde1e41f7",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    }
+  ]
+}
