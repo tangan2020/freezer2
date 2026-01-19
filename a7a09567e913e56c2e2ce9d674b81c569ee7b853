@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "93afdfce_fcd10cd0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 28619
+      },
+      "writtenOn": "2026-01-19T13:12:41Z",
+      "side": 1,
+      "message": "recheck - retry limit is fixed now",
+      "revId": "a7a09567e913e56c2e2ce9d674b81c569ee7b853",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    }
+  ]
+}
