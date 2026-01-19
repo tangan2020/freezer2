@@ -16,6 +16,23 @@
       "message": "recheck because of time-out",
       "revId": "c03722ebbaa1a01173ca405706da064b65b47d06",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9bea475_ee79596e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 37598
+      },
+      "writtenOn": "2026-01-19T13:00:56Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "c03722ebbaa1a01173ca405706da064b65b47d06",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     }
   ]
 }
