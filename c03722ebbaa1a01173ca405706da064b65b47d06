@@ -50,6 +50,29 @@
       "message": "recheck",
       "revId": "c03722ebbaa1a01173ca405706da064b65b47d06",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0143c68b_14d2e201",
+        "filename": "freezer/openstack/osclients.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 416,
+      "author": {
+        "id": 28619
+      },
+      "writtenOn": "2026-01-19T15:10:29Z",
+      "side": 1,
+      "message": "I don\u0027t think it\u0027s true actually. I\u0027m not sure in which case `isdigit` will be the case, as you\u0027re not splitting on `:`.\n\n```\n\u003e\u003e\u003e url \u003d \"https://example.cloud.com:5000\"\n\u003e\u003e\u003e url.rstrip(\u0027/\u0027).rsplit(\u0027/\u0027)[-1]\n\u0027example.cloud.com:5000\u0027\n\u003e\u003e\u003e url \u003d \"https://example.cloud.com:5000/\"\n\u003e\u003e\u003e url.rstrip(\u0027/\u0027).rsplit(\u0027/\u0027)[-1]\n\u0027example.cloud.com:5000\u0027\n\u003e\u003e\u003e \n```",
+      "range": {
+        "startLine": 415,
+        "startChar": 16,
+        "endLine": 416,
+        "endChar": 43
+      },
+      "revId": "c03722ebbaa1a01173ca405706da064b65b47d06",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     }
   ]
 }
