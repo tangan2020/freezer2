@@ -33,6 +33,23 @@
       "message": "recheck retry limit",
       "revId": "74375ae6038dfe0be2dbe211fe75b68124c600c0",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8a3cff7_14ad26b1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 28619
+      },
+      "writtenOn": "2026-01-19T12:23:16Z",
+      "side": 1,
+      "message": "recheck - https://review.opendev.org/c/openstack/freezer/+/972797 merged",
+      "revId": "74375ae6038dfe0be2dbe211fe75b68124c600c0",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     }
   ]
 }
