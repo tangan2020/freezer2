@@ -73,6 +73,30 @@
       },
       "revId": "c03722ebbaa1a01173ca405706da064b65b47d06",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c83111da_dca41bd2",
+        "filename": "freezer/openstack/osclients.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 416,
+      "author": {
+        "id": 28271
+      },
+      "writtenOn": "2026-01-20T13:48:26Z",
+      "side": 1,
+      "message": "I found a better way to set the default. I just hope, this will not break any case, when the url is not ending with /v3.",
+      "parentUuid": "0143c68b_14d2e201",
+      "range": {
+        "startLine": 415,
+        "startChar": 16,
+        "endLine": 416,
+        "endChar": 43
+      },
+      "revId": "c03722ebbaa1a01173ca405706da064b65b47d06",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     }
   ]
 }
