@@ -39,6 +39,30 @@
       },
       "revId": "9c5f90622f285a6c0374c230ef94a81079c066d6",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0eaaebf_3f94557e",
+        "filename": "freezer/openstack/osclients.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 412,
+      "author": {
+        "id": 28619
+      },
+      "writtenOn": "2026-01-20T18:33:47Z",
+      "side": 1,
+      "message": "pretty much because of this: https://opendev.org/openstack/freezer/src/commit/a6378ee78b86409957954574318afa2bd0d11db2/freezer/common/config.py#L390-L396",
+      "parentUuid": "d0c9dce1_5bde92f5",
+      "range": {
+        "startLine": 412,
+        "startChar": 11,
+        "endLine": 412,
+        "endChar": 15
+      },
+      "revId": "9c5f90622f285a6c0374c230ef94a81079c066d6",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     }
   ]
 }
