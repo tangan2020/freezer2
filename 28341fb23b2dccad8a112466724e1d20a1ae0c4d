@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e589d72a_8065c109",
+        "filename": "freezer/engine/osbrick/client.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 28619
+      },
+      "writtenOn": "2026-01-26T18:33:26Z",
+      "side": 1,
+      "message": "This should be configurable, imo.\n\nIe, in nova there\u0027s a [os_brick]/lock_path which defaults to [oslo_concurrency]/lock_path\n\nI\u0027d say we should introduce simmilar options here as well.",
+      "range": {
+        "startLine": 31,
+        "startChar": 31,
+        "endLine": 32,
+        "endChar": 43
+      },
+      "revId": "28341fb23b2dccad8a112466724e1d20a1ae0c4d",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    }
+  ]
+}
