@@ -69,8 +69,10 @@ class BackupOs(object):
                                    copied_volume.id),
             copied_volume)
         LOG.debug("Download temporary glance image {0}".format(image.id))
+        image_created_at = image.created_at.split('.')[0]
+        image_timestamp = utils.DateTime(image_created_at).timestamp
         stream = client_manager.download_image(image)
-        package = "{0}/{1}".format(volume_id, utils.DateTime.now().timestamp)
+        package = "{0}/{1}".format(volume_id, image_timestamp)
         LOG.debug("Saving image to {0}".format(self.storage.type))
         if volume.name is None:
             name = volume_id
