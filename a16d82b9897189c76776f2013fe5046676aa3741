@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "955760b1_1a86d40a",
+        "filename": "freezer/openstack/backup.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 27665
+      },
+      "writtenOn": "2026-02-03T09:59:30Z",
+      "side": 1,
+      "message": "Wouldn\u0027t it make more sense to grab this from the snapshot created above rather than the image? According to the SDK it should also have a `created_at` attribute [1].\n\nI think the time of the snapshot is the actual point in time where the volume\u0027s data had been \"frozen\" for the backup and represents the timestamp of the data. The creation of the temporary volume and subsequent image for downloading takes variable time depending on the volume\u0027s size and will shift the timestamp unnecessarily if measured after image creation.\n\n[1] https://docs.openstack.org/openstacksdk/latest/user/resources/block_storage/v3/snapshot.html#openstack.block_storage.v3.snapshot.Snapshot",
+      "revId": "a16d82b9897189c76776f2013fe5046676aa3741",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    }
+  ]
+}
