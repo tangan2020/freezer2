@@ -1,0 +1,10 @@
+Verified+2: Zuul
+Workflow+1: Dmitriy Rabotyagov <noonedeadpunk@gmail.com>
+Code-Review+2: Dmitriy Rabotyagov <noonedeadpunk@gmail.com>
+Code-Review+1: Markus Hentsch <markus.hentsch@cloudandheat.com>
+Submitted-by: Zuul
+Submitted-at: Wed, 04 Feb 2026 16:48:28 +0000
+Reviewed-on: https://review.opendev.org/c/openstack/freezer/+/975437
+Comments-Total: 1
+Project: openstack/freezer
+Branch: refs/heads/master
