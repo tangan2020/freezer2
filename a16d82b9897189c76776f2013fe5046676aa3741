@@ -34,6 +34,24 @@
       "parentUuid": "955760b1_1a86d40a",
       "revId": "a16d82b9897189c76776f2013fe5046676aa3741",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ee24655_792f3f49",
+        "filename": "freezer/openstack/backup.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 28619
+      },
+      "writtenOn": "2026-02-04T14:23:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "daab1c54_ca28a49f",
+      "revId": "a16d82b9897189c76776f2013fe5046676aa3741",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     }
   ]
 }
