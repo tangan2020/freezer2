@@ -85,6 +85,18 @@ class TestRestore(commons.FreezerBaseTestCase):
         result = restore_os.restore_cinder(restore_from_timestamp=1598862749)
         self.assertIsNone(result)
 
+    def test_restore_cinder_no_backups(self):
+        storage = mock.MagicMock()
+        storage.type = 'swift'
+        cinder_client = mock.MagicMock()
+        cinder_client.backups.return_value = []
+        client_manager = mock.MagicMock()
+        client_manager.get_cinder.return_value = cinder_client
+        restore_os = restore.RestoreOs(client_manager, '/root/test/', storage,
+                                       'freezer_')
+        result = restore_os.restore_cinder(volume_id='vol-123')
+        self.assertIsNone(result)
+
     @mock.patch('shutil.rmtree')
     @mock.patch('tempfile.mkdtemp')
     @mock.patch('oslo_serialization.jsonutils.load')

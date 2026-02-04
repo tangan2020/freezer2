@@ -243,6 +243,10 @@ class RestoreOs(object):
                     if backup_created_timestamp <= restore_from_timestamp:
                         yield backup
 
+            if not backups:
+                LOG.warning("No backups found for cinder volume")
+                return
+
             if restore_from_timestamp:
                 backups_filter = list(get_backups_from_timestamp(
                     backups, restore_from_timestamp))
