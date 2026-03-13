@@ -33,6 +33,24 @@
       "message": "```suggestion\n               help\u003d\"OpenStack identity API version, must be 3\"\n```",
       "revId": "92158d8efa65ab279c40abcd5516fdef3b1c4a5a",
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a6633a1_b3d3dbf7",
+        "filename": "freezer/common/config.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 28619
+      },
+      "writtenOn": "2026-03-13T10:54:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c74cce01_9d59a86b",
+      "revId": "92158d8efa65ab279c40abcd5516fdef3b1c4a5a",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     }
   ]
 }
