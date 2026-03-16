@@ -18,6 +18,24 @@
       "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b04bd8ef_4c0c29ca",
+        "filename": "doc/source/cli/freezer-agent.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 516,
+      "author": {
+        "id": 37598
+      },
+      "writtenOn": "2026-03-16T15:32:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3baca8bd_7359c718",
+      "revId": "92158d8efa65ab279c40abcd5516fdef3b1c4a5a",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c74cce01_9d59a86b",
