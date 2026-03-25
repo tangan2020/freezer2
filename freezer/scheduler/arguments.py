@@ -113,6 +113,10 @@ def get_common_opts():
                     help='Use freezer-api v1 interface if enable_v1_api'
                          ' is set as True, otherwise use freezer-api'
                          ' v2 interface'),
+        cfg.BoolOpt('centralized-scheduler',
+                    default=False,
+                    dest='centralized_scheduler',
+                    help='Enable centralized scheduler mode'),
     ]
 
     return _COMMON
