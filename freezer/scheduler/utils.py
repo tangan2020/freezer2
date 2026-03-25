@@ -104,7 +104,8 @@ def get_active_jobs_from_api(client):
     search = {"match_not": [{"status": "completed"}]}
     job_list, offset = [], 0
     while True:
-        jobs = client.jobs.list(limit=10, offset=offset, search=search)
+        jobs = client.jobs.list(limit=10, offset=offset, search=search,
+                                all_projects=CONF.centralized_scheduler)
         job_list.extend(jobs)
         if len(jobs) < 10:
             break

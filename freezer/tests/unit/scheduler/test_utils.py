@@ -20,6 +20,7 @@ from unittest import mock
 from unittest.mock import patch
 
 from freezer.scheduler.arguments import configure_capabilities_options
+from freezer.scheduler.arguments import get_common_opts
 from freezer.scheduler import utils
 
 job_list = [{"job_id": "test"}]
@@ -94,6 +95,7 @@ class TestUtils(unittest.TestCase):
         shutil.rmtree(tmpdir)
 
     def test_get_active_jobs_from_api(self):
+        utils.CONF.register_opts(get_common_opts())
         ret = utils.get_active_jobs_from_api(self.client)
         self.assertEqual(job_list, ret)
 
