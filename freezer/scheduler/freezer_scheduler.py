@@ -241,22 +241,23 @@ def main():
         return 65  # os.EX_DATAERR
 
     apiclient = None
-    if CONF.no_api is False:
+    if CONF.scheduler.no_api is False:
         try:
             opts = client_utils.Namespace({})
             opts.opts = CONF
 
             update_auth_options(CONF, opts)
+            opts.insecure = CONF.scheduler.insecure
 
-            if CONF.enable_v1_api:
+            if CONF.scheduler.enable_v1_api:
                 apiclient = client_utils.get_client_instance(opts=opts,
                                                              api_version='1')
             else:
                 apiclient = client_utils.get_client_instance(opts=opts,
                                                              api_version='2')
 
-            if CONF.client_id:
-                apiclient.client_id = CONF.client_id
+            if CONF.scheduler.client_id:
+                apiclient.client_id = CONF.scheduler.client_id
         except Exception as e:
             LOG.error(e)
             print(e)
@@ -266,13 +267,15 @@ def main():
             print("--no-api mode is not available on windows")
             return 69  # os.EX_UNAVAILABLE
 
-    freezer_utils.create_dir(CONF.jobs_dir, do_log=False)
-    freezer_scheduler = FreezerScheduler(apiclient=apiclient,
-                                         interval=int(CONF.interval),
-                                         job_path=CONF.jobs_dir,
-                                         concurrent_jobs=CONF.concurrent_jobs)
+    freezer_utils.create_dir(CONF.scheduler.jobs_dir, do_log=False)
+    freezer_scheduler = FreezerScheduler(
+        apiclient=apiclient,
+        interval=int(CONF.scheduler.interval),
+        job_path=CONF.scheduler.jobs_dir,
+        concurrent_jobs=CONF.scheduler.concurrent_jobs
+    )
 
-    if CONF.no_daemon:
+    if CONF.scheduler.no_daemon:
         print('Freezer Scheduler running in no-daemon mode')
         LOG.debug('Freezer Scheduler running in no-daemon mode')
         if winutils.is_windows():
@@ -281,11 +284,13 @@ def main():
             daemon = linux_daemon.NoDaemon(daemonizable=freezer_scheduler)
     else:
         if winutils.is_windows():
-            daemon = win_daemon.Daemon(daemonizable=freezer_scheduler,
-                                       interval=int(CONF.interval),
-                                       job_path=CONF.jobs_dir,
-                                       insecure=CONF.insecure,
-                                       concurrent_jobs=CONF.concurrent_jobs)
+            daemon = win_daemon.Daemon(
+                daemonizable=freezer_scheduler,
+                interval=int(CONF.scheduler.interval),
+                job_path=CONF.scheduler.jobs_dir,
+                insecure=CONF.scheduler.insecure,
+                concurrent_jobs=CONF.scheduler.concurrent_jobs
+            )
         else:
             daemon = linux_daemon.Daemon(daemonizable=freezer_scheduler)
 
