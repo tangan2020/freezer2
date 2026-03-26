@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a2f66b9_3a821b9a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 28619
+      },
+      "writtenOn": "2026-03-26T10:54:03Z",
+      "side": 1,
+      "message": "recheck Err:1 https://mirror.gra1.ovh.opendev.org/ubuntu noble InRelease\n  Could not wait for server fd - select (11: Resource temporarily unavailable) [IP: 217.182.142.242 443]",
+      "revId": "d23d7c7964c11f43745d506ae3a2ff1aa377e9d7",
+      "serverId": "4a232e18-c5a9-48ee-94c0-e04e7cca6543"
+    }
+  ]
+}
