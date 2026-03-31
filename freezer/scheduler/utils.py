@@ -40,6 +40,7 @@ def do_register(client, args=None):
             "supported_modes": CONF.capabilities.supported_modes,
             "supported_storages": CONF.capabilities.supported_storages,
             "supported_engines": CONF.capabilities.supported_engines,
+            "is_central": CONF.scheduler.centralized_scheduler,
         }
         try:
             client.clients.create(client_info)
@@ -106,8 +107,10 @@ def get_active_jobs_from_api(client):
     job_list, offset = [], 0
     while True:
         LOG.debug("Fetching jobs from API with offset {0}".format(offset))
-        jobs = client.jobs.list(limit=10, offset=offset, search=search,
-                                all_projects=CONF.centralized_scheduler)
+        jobs = client.jobs.list(
+            limit=10, offset=offset, search=search,
+            all_projects=CONF.scheduler.centralized_scheduler
+        )
         LOG.info("Fetched {0} jobs from API".format(len(jobs)))
         job_list.extend(jobs)
         if len(jobs) < 10:
